@@ -1,0 +1,58 @@
+.card-geral{
+  position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: none;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    /* border: 1px solid rgba(0,0,0,0.125); */
+    border-radius: 17px;
+    box-shadow: 0 10px 20px -2px rgb(0 0 0 / 10%);
+}
+
+.card-planos {
+  background-color: #018af2;
+  color: #ffffff;
+  text-align: center;
+  border-top-right-radius: 15PX;
+  border-top-left-radius: 15PX;
+}
+
+.planos-titulo {
+  color: #2e71c2 !important;
+  font-size: 25px;
+  font-family: Mulish;
+}
+
+.topo-card {
+  background-color: white !important;
+  border-top: 5px solid #fff;
+  border-top: 5px solid #018af2;
+  transition: .5s;
+}
+
+.card-espacamento {
+  margin: 10px !important;
+}
+
+.planos-texto {
+  color: #000;
+  font-family: Mulish;
+}
+
+.list-group-flush>.list-group-item {
+  /* border-width: 1px 0 1px; */
+  border-color: #f0f0f0;
+}
+
+.icone-nao-tem-app {
+  width: 14px;
+}
+
+.alinhamento-itens-planos {
+  text-align: start;
+  margin-left: 33px;
+  font-size: 14px;
+}
