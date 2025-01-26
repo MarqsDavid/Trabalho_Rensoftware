@@ -1,0 +1,40 @@
+          div class=col-md-6 col-12 text-start
+            div class=text-center p-4 bg-white rounded style=max-width 80%; margin 0 auto;
+              h1 class=fs-3 mb-5 text-start style=font-size 1.5rem;
+                O span class=highlightEasyrenspan transforma sua gestão em uma
+                span class=highlightexperiênciaspan simples e fácil.
+              h1
+              div class=mt-4
+                !-- Botões com ícones --
+                a href=# class=btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6
+                  img src=.assetsiconesicones neosfinanceiro.png alt=Imagem 1
+                    style=width 20px; height 20px; margin-right 8px;
+                  spanControle financeiro simplificadospan
+                  span class=bi bi-chevron-rightspan
+                a
+
+                a href=# class=btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6
+                  style=margin-left 40px; !-- Aumente o valor aqui --
+                  img src=.assetsiconesicones neosestoque.png alt=Imagem 2
+                    style=width 20px; height 20px; margin-right 8px;
+                  spanGestão de estoque intuitivaspan
+                  span class=bi bi-chevron-rightspan
+                a
+
+
+                a href=# class=btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6
+                  img src=.assetsiconesicones neosprocesos.png alt=Imagem 3
+                    style=width 20px; height 20px; margin-right 8px;
+                  spanAutomatização de processosspan
+                  span class=bi bi-chevron-rightspan
+                a
+
+                a href=# class=btn btn-custom w-100 d-flex align-items-center justify-content-between mb-5 fs-6
+                  style=margin-left 40px; !-- Aumento o valor do margin-left --
+                  img src=.assetsiconesicones neospdv.png alt=Imagem 4
+                    style=width 20px; height 20px; margin-right 8px;
+                  spanPDV inteligentespan
+                  span class=bi bi-chevron-rightspan
+                a
+
+              div

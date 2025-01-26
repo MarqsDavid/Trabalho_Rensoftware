@@ -34,7 +34,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
   <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
@@ -63,6 +62,146 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     .navbar-mobile ul {
       height: 250px !important;
     }
+
+    .highlight {
+      color: orange;
+      font-weight: bold;
+    }
+
+    .btn-custom {
+      background-color: #001E6C;
+      color: white;
+      border-radius: 30px;
+    }
+
+    .btn-custom:hover {
+      background-color: #00134D;
+    }
+
+    .btn-orange {
+      background-color: orange;
+      color: white;
+      font-weight: bold;
+      border-radius: 30px;
+    }
+
+    .btn-orange:hover {
+      background-color: #FF8C00;
+    }
+
+    @media (max-width: 768px) {
+
+      /* Ajusta o tamanho da fonte e o alinhamento para telas pequenas */
+      .btn-custom {
+        font-size: 10px;
+        /* Tamanho da fonte bem pequeno */
+      }
+
+      .btn-custom img {
+        width: 16px;
+        /* Reduz o tamanho das imagens para mais compactação */
+        height: 16px;
+      }
+
+      .btn-custom span {
+        margin-left: 5px;
+        /* Ajuste de espaçamento entre ícones e texto */
+      }
+
+      /* Remove qualquer margem extra em dispositivos móveis */
+      .btn-custom {
+        margin-left: 0 !important;
+        padding: 5px;
+        /* Reduz o padding para compactar mais ainda */
+      }
+
+      /* Ajusta os botões para ter mais uso da tela */
+      .btn-custom {
+        display: block;
+        /* Faz os botões ocuparem 100% da largura */
+        padding: 5px 10px;
+        /* Reduz o espaçamento interno */
+      }
+    }
+
+    @media (max-width: 767px) {
+      #gestao-pedidos {
+        height: auto;
+        /* Ajuste a altura conforme necessário */
+      }
+
+      .mobile-g-pedidos {
+        padding: 10px;
+      }
+
+      .fs-4 {
+        font-size: 1.5rem;
+        /* Ajusta o tamanho da fonte em dispositivos móveis */
+      }
+
+      .fs-6 {
+        font-size: 1rem;
+        /* Ajusta o tamanho da fonte em dispositivos móveis */
+      }
+
+      .fs-md-5 {
+        font-size: 1.25rem;
+        /* Ajuste específico para telas grandes */
+      }
+    }
+
+    /* Responsividade para telas pequenas */
+    @media (max-width: 767px) {
+      .d-flex.flex-column {
+        flex-direction: column !important;
+      }
+
+      .d-flex.flex-column .p-3 {
+        text-align: center;
+      }
+
+      /* Garantindo que a imagem fique abaixo do texto em telas pequenas */
+      .d-flex.justify-content-center.align-items-start.position-relative {
+        order: 2;
+        /* Faz a imagem ficar abaixo do texto */
+        margin-top: 20px;
+      }
+
+      .d-flex.justify-content-center.align-items-start.position-relative img {
+        max-width: 100%;
+        height: auto;
+        /* Mantém a proporção da imagem */
+      }
+
+      .d-flex.justify-content-center.align-items-start {
+        margin-top: 20px;
+        /* Distância entre o texto e a imagem */
+      }
+    }
+
+    /* Para telas maiores, manter o comportamento original */
+    @media (min-width: 768px) {
+      .d-flex.justify-content-center.align-items-start.position-relative {
+        order: 1;
+        /* A imagem volta para o topo no desktop */
+      }
+
+      .d-flex.justify-content-center.align-items-start.position-relative img {
+        position: absolute;
+        right: -80px;
+        bottom: -60px;
+        max-width: 105%;
+        height: auto;
+      }
+    }
+
+    .background-section {
+      background-image: url('./assets/imagens/baner inteiro.png');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      /* Ajuste a altura conforme necessário */
+    }
   </style>
 
 
@@ -73,23 +212,23 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
   <!-- ======= Header ======= -->
   <header id="header">
-  <div class="container d-flex align-items-center">
-    <a href="#" class="logo me-auto">
-      <img src="assets/img/logo-easy.png" alt="EasyRen - Rensoftware" title="EasyRen - Rensoftware"
-        class="img-fluid logo-m ms-5">
-    </a>
+    <div class="container d-flex align-items-center">
+      <a href="#" class="logo me-auto">
+        <img src="assets/img/logo-easy.png" alt="EasyRen - Rensoftware" title="EasyRen - Rensoftware"
+          class="img-fluid logo-m ms-5">
+      </a>
 
-    <nav id="navbar" class="navbar order-last order-lg-0">
-      <ul>
-        <li><a class="nav-link scrollto active" href="#">Planos</a></li>
-        <li><a class="nav-link scrollto" href="#precos">Contato</a></li>
-      </ul>
-      <i class="bi bi-list mobile-nav-toggle" onclick="toggleMobileMenu()"></i>
-      <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
-        class="appointment-btn-topo scrollto mobile-btn">Entrar</a> <!-- Ícone para menu em dispositivos móveis -->
-    </nav><!-- .navbar -->
-  </div>
-</header>
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto active" href="#">Planos</a></li>
+          <li><a class="nav-link scrollto" href="#precos">Contato</a></li>
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle" onclick="toggleMobileMenu()"></i>
+        <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
+          class="appointment-btn-topo scrollto mobile-btn">Entrar</a> <!-- Ícone para menu em dispositivos móveis -->
+      </nav><!-- .navbar -->
+    </div>
+  </header>
 
   <!-- End Header -->
 
@@ -157,6 +296,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
         <div class="d-flex flex-column flex-md-row"
           style="background-color: #002471; border-radius: 30px; padding: 10px;">
+
+          <!-- Bloco de Texto -->
           <div class="d-flex flex-column justify-content-center align-items-start p-3"
             style="width: 100%; text-align: left;">
             <h3 style="color: #ebebeb;">Ferramentas versáteis e intuitivas que tornam a gestão mais</h3>
@@ -164,16 +305,17 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
             <a href="#" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
               data-bs-target="#formularioModal" style="width: auto; padding: 10px 20px; text-align: left;">Teste
               gratuitamente</a>
-
           </div>
 
-          <div class="d-flex justify-content-center align-items-end position-relative"
+          <!-- Bloco de Imagem -->
+          <div class="d-flex justify-content-center align-items-start position-relative"
             style="width: 100%; margin-top: 20px;">
-            <img src="./assets/imagens/homem tablet.png" alt="" class="position-absolute"
-              style="right: -80px; bottom: -60px; max-width: 105%; height: auto;">
+            <img src="./assets/imagens/homem tablet.png" alt="" class="img-fluid">
           </div>
 
         </div>
+
+
       </div>
       </div>
     </section>
@@ -224,11 +366,15 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     </section>
 
 
-    <section id="gestao-pedidos" class="gestao-pedidos bg-cliente pt-1 details">
-      <div class="container p-100">
+    <section id="gestao-pedidos" class="gestao-pedidos bg-cliente pt-1 details" style="height: 80vh;">
+      <div class="container p-4">
         <div class="row">
-          <div class="col-md-6 text-start mt-5 mobile-g-pedidos"></div>
-          <div class="col-md-6 text-start mt-5 mobile-g-pedidos">
+          <!-- Primeira coluna (para dispositivos móveis e desktop) -->
+          <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
+            <!-- Conteúdo da primeira coluna -->
+          </div>
+          <!-- Segunda coluna (para dispositivos móveis e desktop) -->
+          <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
             <h1 class="button-text">Precificação Inteligente</h1>
             <p class="button-text-p">
               <span class="n-laranja">Evite prejuízos,</span> eliminando erros na hora de precificar e <span
@@ -244,28 +390,83 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       </div>
     </section>
 
+
     <section id="gestao-pedidos" class="gestao-pedidos details" style="padding-top:60px; padding-bottom:60px;">
       <div class="container">
-        <div class="row">
-          <div class="col-md-6 col-12 text-start gestao-img-mobile align-self-center d-none">
-            <img src="assets/img/laptop.png" class="img-fluid m-2" title="MD-e Busca NF-e" alt="MD-e Busca NF-e">
-          </div>
-
-          <div class="col-md-6 col-12 text-start gestao-img gestao-img-desk">
+        <div class="row align-items-center">
+          <!-- Coluna da imagem -->
+          <div class="col-md-6 col-12 text-center">
             <img src="assets/img/imgfront/easyren-gestao.png" title="MD-e Busca NF-e" alt="MD-e Busca NF-e"
               class="img-fluid mt-3">
           </div>
-          <div class="col-md-6 col-12 text-start mt-5 mobile-g-pedidos"></div>
+
+          <!-- Coluna do texto -->
+          <div class="col-md-6 col-12 text-start">
+            <div class="text-center p-4 bg-white rounded" style="max-width: 80%; margin: 0 auto;">
+              <h1 class="fs-3 mb-5 text-start" style="font-size: 1.5rem; color: #002471;">
+                O <span class="highlight" style="color: #e28f1c;">Easyren</span> transforma sua gestão em uma
+                <span class="highlight" style="color: #e28f1c;">experiência</span> simples e fácil.
+              </h1>
+
+              <div class="mt-4">
+                <!-- Botões com ícones -->
+                <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6">
+                  <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1"
+                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  <span>Controle financeiro simplificado:</span>
+                  <span class="bi bi-chevron-right"></span>
+                </a>
+
+                <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6"
+                  style="margin-left: 40px;">
+                  <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
+                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  <span>Gestão de estoque intuitiva:</span>
+                  <span class="bi bi-chevron-right"></span>
+                </a>
+
+                <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6">
+                  <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
+                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  <span>Automatização de processos:</span>
+                  <span class="bi bi-chevron-right"></span>
+                </a>
+
+                <a href="#" class="btn btn-custom w-100 d-flex align-items-center justify-content-between mb-5 fs-6"
+                  style="margin-left: 40px;">
+                  <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
+                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  <span>PDV inteligente:</span>
+                  <span class="bi bi-chevron-right"></span>
+                </a>
+                <div class="mt-5">
+                  <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="margin-top: 80px;">
+            <h3><span style="color: #e28f1c; font-weight: bold;">Soluções pensadas</span>
+              <span style="color: #002471; font-weight: bold;">para cada necessidade</span>
+            </h3>
+            <h1 style="font-size: 4rem; color: #002471; font-weight: bold;">do seu negócio</h1>
+          </div>
+
+
         </div>
       </div>
     </section>
+
+
 
     <!-- Outros scripts -->
     <div id="preloader"></div>
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.16.0/jquery.validate.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Vendor JS Files -->
     <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
