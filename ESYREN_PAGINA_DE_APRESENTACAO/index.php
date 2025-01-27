@@ -365,6 +365,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       height: 95px;
       /* Altura do fundo retangular */
     }
+
+    
   </style>
 
 
@@ -778,8 +780,10 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
           </div>
         </div>
       </div>
-      <div class="mt-7 pt-4" style="background-color: #002471; width: 100%; margin-left: 0; margin-right: 0; margin-top: 150px;">
-      </div>
+      <!-- <div class="mt-7 pt-4" style="background-color: #002471; width: 100%; margin-left: 0; margin-right: 0; margin-top: 150px;">
+      </div> -->
+
+      
     </section>
 
 
