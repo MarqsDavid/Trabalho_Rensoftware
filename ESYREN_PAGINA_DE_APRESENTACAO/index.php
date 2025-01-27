@@ -268,6 +268,103 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         /* Espaçamento entre o carrossel e o botão */
       }
     }
+
+    /* Ajuste para telas pequenas */
+    @media (max-width: 768px) {
+      #hero .row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #hero .col-lg-6 {
+        order: 2;
+        /* Coloca a imagem abaixo do texto */
+        margin-top: 40px;
+        /* Aumenta o espaço acima da imagem */
+      }
+
+      #hero .col-md-12 {
+        order: 1;
+        /* Mantém o texto no topo */
+      }
+    }
+
+    /* Efeito de profundidade ao passar o mouse no carousel */
+    /* Efeito de profundidade estático */
+
+
+    /* .carousel-item:hover {
+  box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.4);
+
+  transform: translateY(-10px);
+
+
+} */
+
+    .carousel-item:hover h5 {
+      color: #e28f1c;
+    }
+
+    /* Estilo personalizado para o carrossel */
+    #customCarousel .carousel-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+      opacity: 0;
+      transform: translateX(100%);
+    }
+
+    #customCarousel .carousel-item.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    #customCarousel .carousel-item-next {
+      transform: translateX(100%);
+    }
+
+    #customCarousel .carousel-item-prev {
+      transform: translateX(-100%);
+    }
+
+    .carousel-item.starting-next {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+
+    .carousel-item.starting-prev {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    .img-carousel {
+      width: 80px;
+      /* Define a largura fixa para as imagens */
+      height: 80px;
+      /* Define a altura fixa para as imagens */
+      object-fit: contain;
+      /* Garante que as imagens sejam redimensionadas mantendo a proporção */
+    }
+
+    .icon-card {
+      margin: 0 30px;
+      /* Aumenta o espaçamento entre as imagens */
+      background-color: #d3d3d3;
+      /* Cor de fundo cinza */
+      padding: 20px;
+      /* Espaçamento interno entre o fundo e a imagem */
+      border-radius: 20px;
+      /* Adiciona borda arredondada nas caixas */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 300px;
+      /* Aumenta a largura do fundo retangular */
+      height: 95px;
+      /* Altura do fundo retangular */
+    }
   </style>
 
 
@@ -276,8 +373,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
 <body>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
+  <header id="header" style="padding-top: 20px;">
     <div class="container d-flex align-items-center">
       <a href="#" class="logo me-auto">
         <img src="assets/img/logo-easy.png" alt="EasyRen - Rensoftware" title="EasyRen - Rensoftware"
@@ -286,16 +382,16 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
       <nav id="navbar" class="navbar order-last order-lg-0">
         <ul>
-          <li><a class="nav-link scrollto active" href="#">Planos</a></li>
-          <li><a class="nav-link scrollto" href="#precos">Contato</a></li>
+          <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
+          <li><a class="nav-link scrollto" href="#precos" style="font-size: 1.5rem;">Contato</a></li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle" onclick="toggleMobileMenu()"></i>
         <!-- Ícone para menu em dispositivos móveis -->
-      </nav><!-- .navbar -->
+      </nav>
+      <!-- .navbar -->
       <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
         class="appointment-btn-topo scrollto mobile-btn">Entrar</a>
     </div>
-
   </header>
 
   <!-- End Header -->
@@ -307,10 +403,10 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       <div class="row align-items-center">
         <!-- Texto -->
         <div class="col-lg-6 col-md-12 text-start animate__animated animate__fadeInLeft">
-          <h1 class="text-white estilo-banner-t" style="font-family: 'Poppins'; font-size: 1.8rem;">
+          <h1 class="text-white estilo-banner-t" style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">
             Soluções inteligentes para gestão empresarial, ao seu alcance.
           </h1>
-          <p class="mt-3 estilo-banner-p" style="font-size: 1rem;">
+          <p class="mt-3 estilo-banner-p" style="font-size: 1rem; font-family: 'Poppins', sans-serif;">
             Descubra o Easyren: o sistema de gestão web que combina praticidade e resultados concretos.
           </p>
           <a href="#" class="appointment-btn-topo scrollto btn btn-lg btn-light mt-3" data-bs-toggle="modal"
@@ -329,6 +425,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       </div>
     </div>
   </section>
+
   <!-- End Hero Section -->
 
   <main id="main">
@@ -544,8 +641,11 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
             <div class="d-flex justify-content-center align-items-center"
               style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
               <div>
-                <h5>Texto de Exemplo 1: A inovação começa aqui.</h5>
-                <p>Descrição adicional sobre o exemplo 1.</p>
+                <h5>Suporte humanizado:</h5>
+                <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.</p>
+                <img src="./assets/icones/icones neos/bater-papo.png" alt="Imagem 4"
+                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                <span></span>
               </div>
             </div>
           </div>
@@ -554,8 +654,11 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
             <div class="d-flex justify-content-center align-items-center"
               style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
               <div>
-                <h5>Texto de Exemplo 2: O futuro da sua empresa está em boas mãos.</h5>
-                <p>Descrição adicional sobre o exemplo 2.</p>
+                <h5>Treinamento:</h5>
+                <p>Comece a usar em minutos, sem complicações.</p>
+                <img src="./assets/icones/icones neos/cronometro.png" alt="Imagem 4"
+                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                <span></span>
               </div>
             </div>
           </div>
@@ -564,8 +667,39 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
             <div class="d-flex justify-content-center align-items-center"
               style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
               <div>
-                <h5>Texto de Exemplo 3: Soluções inteligentes para desafios reais.</h5>
-                <p>Descrição adicional sobre o exemplo 3.</p>
+                <h5>Software web:</h5>
+                <p>Acesse de qualquer lugar com total segurança.</p>
+                <img src="./assets/icones/icones neos/nuvem.png" alt="Imagem 4"
+                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <!-- Quinto Slide -->
+
+          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+            <div class="d-flex justify-content-center align-items-center"
+              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+              <div>
+                <h5>Custo-benefício incomparável:</h5>
+                <p>Invista menos e obtenha mais resultados.</p>
+                <img src="./assets/icones/icones neos/grafico.png" alt="Imagem 4"
+                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- sexto Slide -->
+          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+            <div class="d-flex justify-content-center align-items-center"
+              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+              <div>
+                <h5>Design intuitivo:</h5>
+                <p>Interface fácil para qualquer nível de usuário.</p>
+                <img src="./assets/icones/icones neos/usabilidade.png" alt="Imagem 4"
+                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                <span></span>
               </div>
             </div>
           </div>
@@ -587,10 +721,92 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       </div>
     </section>
 
+    <section class="separador-interno-50 py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h3 class="display-4" style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold;">
+              Veja por que empresas como estas escolhem o Easyren.
+            </h3>
+          </div>
+          <div class="col-md-6 text-white p-4 rounded-5" style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
+            <h3>
+              Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade. Nossas soluções são projetadas
+              para simplificar a rotina e maximizar resultados.
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top: 100px;">
+        <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <!-- Grupo 1 -->
+            <div class="carousel-item active">
+              <div class="d-flex justify-content-center w-100">
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/grafico.png" alt="Ícone 1" class="img-fluid img-carousel">
+                </div>
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2" class="img-fluid img-carousel">
+                </div>
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
+                </div>
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
+                </div>
+              </div>
+            </div>
+            <!-- Grupo 2 -->
+            <div class="carousel-item">
+              <div class="d-flex justify-content-center w-100">
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 4" class="img-fluid img-carousel">
+                </div>
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 5" class="img-fluid img-carousel">
+                </div>
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 6" class="img-fluid img-carousel">
+                </div>
+                <div class="icon-card">
+                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-7 pt-4" style="background-color: #002471; width: 100%; margin-left: 0; margin-right: 0; margin-top: 150px;">
+      </div>
+    </section>
+
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const carousel = document.querySelector('#customCarousel');
+        const items = carousel.querySelectorAll('.carousel-item');
+
+        carousel.addEventListener('slide.bs.carousel', function(e) {
+          const activeIndex = e.from;
+          const nextIndex = e.to;
+
+          items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' : 'starting-prev');
+        });
+
+        carousel.addEventListener('slid.bs.carousel', function(e) {
+          items.forEach((item) => {
+            item.classList.remove('starting-next', 'starting-prev');
+          });
+        });
+      });
+    </script>
+
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Outros scripts -->
     <div id="preloader"></div>
 
