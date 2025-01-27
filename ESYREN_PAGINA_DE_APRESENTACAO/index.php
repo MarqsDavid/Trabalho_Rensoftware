@@ -487,12 +487,13 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 </a>
 
                 <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6"
-                  style="margin-left: 40px;">
+                  style="margin-left: 80px;">
                   <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
                     style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
                   <span>Gestão de estoque intuitiva:</span>
                   <span class="bi bi-chevron-right"></span>
                 </a>
+
 
                 <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6">
                   <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
@@ -502,12 +503,13 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 </a>
 
                 <a href="#" class="btn btn-custom w-100 d-flex align-items-center justify-content-between mb-5 fs-6"
-                  style="margin-left: 40px;">
+                  style="margin-left: 80px;">
                   <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
                     style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
                   <span>PDV inteligente:</span>
                   <span class="bi bi-chevron-right"></span>
                 </a>
+
                 <div class="mt-5">
                   <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
                 </div>
