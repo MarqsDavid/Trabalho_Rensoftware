@@ -197,10 +197,71 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
     .background-section {
       background-image: url('./assets/imagens/baner inteiro.png');
-      background-size: cover;
       background-position: center;
-      height: 100vh;
-      /* Ajuste a altura conforme necessário */
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+
+
+    .carousel-item-next,
+    .carousel-item-prev,
+    .carousel-item.active {
+      transition: transform 2s ease-in-out !important;
+    }
+
+    .carousel-item-next {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+
+    .carousel-item-prev {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    .carousel-item.active {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .next-button-custom {
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      position: absolute;
+      background-color: #002471;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .next-button-custom:hover {
+      background-color: #002471;
+      box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .next-button-custom .carousel-control-next-icon {
+      filter: invert(1);
+    }
+
+    /* Media query para telas pequenas (celulares) */
+    @media (max-width: 767px) {
+      .next-button-custom {
+        position: relative;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        /* Ajusta a posição abaixo */
+        margin-top: 20px;
+        /* Espaçamento entre o carrossel e o botão */
+      }
     }
   </style>
 
@@ -224,10 +285,12 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
           <li><a class="nav-link scrollto" href="#precos">Contato</a></li>
         </ul>
         <i class="bi bi-list mobile-nav-toggle" onclick="toggleMobileMenu()"></i>
-        <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
-          class="appointment-btn-topo scrollto mobile-btn">Entrar</a> <!-- Ícone para menu em dispositivos móveis -->
+        <!-- Ícone para menu em dispositivos móveis -->
       </nav><!-- .navbar -->
+      <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
+        class="appointment-btn-topo scrollto mobile-btn">Entrar</a>
     </div>
+
   </header>
 
   <!-- End Header -->
@@ -391,7 +454,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     </section>
 
 
-    <section id="gestao-pedidos" class="gestao-pedidos details" style="padding-top:60px; padding-bottom:60px;">
+    <section id="gestao-pedidos" class="gestao-pedidos details separador-interno-50"
+      style="padding-top:60px; padding-bottom:60px background-color: #c0c0c0;">
       <div class="container">
         <div class="row align-items-center">
           <!-- Coluna da imagem -->
@@ -459,7 +523,66 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       </div>
     </section>
 
+    <section class="background-section separador-interno-50">
+      <div class="section-title mb-4 text-start" style="margin-left: 10%;">
+        <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
+        <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
+      </div>
 
+      <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
+        style="max-width: 500px; margin: 50px auto 0 10%; position: relative;">
+        <div class="carousel-inner">
+          <!-- Primeiro Slide -->
+          <div class="carousel-item active" style="background-color: #002471; color: white; border-radius: 15px;">
+            <div class="d-flex justify-content-center align-items-center"
+              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+              <div>
+                <h5>Texto de Exemplo 1: A inovação começa aqui.</h5>
+                <p>Descrição adicional sobre o exemplo 1.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Segundo Slide -->
+          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+            <div class="d-flex justify-content-center align-items-center"
+              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+              <div>
+                <h5>Texto de Exemplo 2: O futuro da sua empresa está em boas mãos.</h5>
+                <p>Descrição adicional sobre o exemplo 2.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Terceiro Slide -->
+          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+            <div class="d-flex justify-content-center align-items-center"
+              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+              <div>
+                <h5>Texto de Exemplo 3: Soluções inteligentes para desafios reais.</h5>
+                <p>Descrição adicional sobre o exemplo 3.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões de navegação -->
+        <button class="carousel-control-next next-button-custom" type="button"
+          data-bs-target="#carouselExampleSlidesOnly" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+
+      </div>
+
+      <!-- Botão Teste Gratuitamente mais à direita -->
+      <div class="mt-5 d-flex justify-content-start" style="margin-left: 15%;">
+        <!-- Margem aumentada para mover à direita -->
+        <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+      </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Outros scripts -->
     <div id="preloader"></div>
@@ -479,7 +602,16 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     <script src="assets/js/main.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/imask"></script>
+    <!-- <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const carouselElement = document.querySelector('#carouselExampleSlidesOnly');
+        const carousel = new bootstrap.Carousel(carouselElement, {
+          interval: false, // Desativa a transição automática
+          ride: false // Garante que o carrossel não inicie automaticamente
+        });
+      });
 
+    </script> -->
     <script>
       var telefoneInput = document.getElementById('telefone');
       var telefoneMask = IMask(telefoneInput, {
@@ -499,6 +631,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         }
       }
     </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
