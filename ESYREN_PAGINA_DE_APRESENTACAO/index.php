@@ -251,6 +251,11 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       filter: invert(1);
     }
 
+    .carousel-control-next .bi-chevron-right {
+      font-size: 2rem;
+      /* Ajuste o tamanho conforme necessário */
+    }
+
     /* Media query para telas pequenas (celulares) */
     @media (max-width: 767px) {
       .next-button-custom {
@@ -567,7 +572,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         <!-- Botões de navegação -->
         <button class="carousel-control-next next-button-custom" type="button"
           data-bs-target="#carouselExampleSlidesOnly" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="bi bi-chevron-right" aria-hidden="true"></span>
           <span class="visually-hidden">Próximo</span>
         </button>
 
