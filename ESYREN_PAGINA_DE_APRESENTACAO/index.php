@@ -340,9 +340,9 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     }
 
     .img-carousel {
-      width: 80px;
+      width: 50px;
       /* Define a largura fixa para as imagens */
-      height: 80px;
+      height: 50px;
       /* Define a altura fixa para as imagens */
       object-fit: contain;
       /* Garante que as imagens sejam redimensionadas mantendo a proporção */
@@ -355,14 +355,14 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       /* Cor de fundo cinza */
       padding: 20px;
       /* Espaçamento interno entre o fundo e a imagem */
-      border-radius: 20px;
+      border-radius: 30px;
       /* Adiciona borda arredondada nas caixas */
       display: flex;
       justify-content: center;
       align-items: center;
       width: 300px;
       /* Aumenta a largura do fundo retangular */
-      height: 95px;
+      height: 80px;
       /* Altura do fundo retangular */
     }
 
@@ -406,6 +406,21 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       .carousel-item .d-flex {
         flex-direction: row;
         justify-content: space-evenly;
+      }
+    }
+
+    .card-item-video iframe {
+      border-radius: 30px;
+      /* Ajuste o valor conforme desejado */
+      overflow: hidden;
+      /* Garante que a borda arredondada seja visível */
+    }
+
+    /* Ajuste para telas com resolução de 1280x1024 */
+    @media (max-width: 1280px) and (max-height: 1024px) {
+      .img-custom {
+        margin-left: -200px;
+        /* Ajuste o valor conforme necessário */
       }
     }
   </style>
@@ -769,13 +784,13 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         <div class="row">
           <div class="col-md-6">
             <h3 class="display-4"
-              style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 1.8rem;">
+              style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 2.5rem;">
               Veja por que empresas como estas escolhem o Easyren.
             </h3>
           </div>
           <div class="col-md-6 text-white p-4 rounded-5"
             style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
-            <h3 style="font-size: 1.2rem;">
+            <h3 style="font-size: 1.6rem;">
               Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade. Nossas soluções são
               projetadas para simplificar a rotina e maximizar resultados.
             </h3>
@@ -783,120 +798,264 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         </div>
       </div>
 
-
-      <div class="container" style="margin-top: 100px;">
-        <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
-          <div class="carousel-inner">
-            <!-- Grupo 1 -->
-            <div class="carousel-item active">
-              <div class="d-flex justify-content-center w-100">
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/grafico.png" alt="Ícone 1" class="img-fluid img-carousel">
+      <div style="background-image: linear-gradient(to bottom, #012B85  56%, white 30%);">
+        <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
+          <div class="container" style="margin-top: 100px; ">
+            <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <!-- Grupo 1 -->
+                <div class="carousel-item active">
+                  <div class="d-flex justify-content-center w-100">
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/grafico.png" alt="Ícone 1" class="img-fluid img-carousel">
+                    </div>
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2" class="img-fluid img-carousel">
+                    </div>
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
+                    </div>
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 4" class="img-fluid img-carousel">
+                    </div>
+                  </div>
                 </div>
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2" class="img-fluid img-carousel">
-                </div>
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
-                </div>
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 4" class="img-fluid img-carousel">
-                </div>
-              </div>
-            </div>
-            <!-- Grupo 2 -->
-            <div class="carousel-item">
-              <div class="d-flex justify-content-center w-100">
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5" class="img-fluid img-carousel">
-                </div>
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6" class="img-fluid img-carousel">
-                </div>
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 7" class="img-fluid img-carousel">
-                </div>
-                <div class="icon-card">
-                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 8" class="img-fluid img-carousel">
+                <!-- Grupo 2 -->
+                <div class="carousel-item">
+                  <div class="d-flex justify-content-center w-100">
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5" class="img-fluid img-carousel">
+                    </div>
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6" class="img-fluid img-carousel">
+                    </div>
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 7" class="img-fluid img-carousel">
+                    </div>
+                    <div class="icon-card">
+                      <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 8" class="img-fluid img-carousel">
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <!-- <div class="mt-7 pt-4" style="background-color: #002471; width: 100%; margin-left: 0; margin-right: 0; margin-top: 150px;">
-      </div> -->
-      <div class="container" style="margin-top: 50px;">
-        <div class="row">
-          <!-- Coluna do carrossel (50% largura) -->
-          <div class="col-md-6">
-            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                <!-- Slide 1 (com 2 imagens lado a lado) -->
-                <div class="carousel-item active">
-                  <div class="row">
-                    <div class="col-6">
-                      <img src="./assets/imagens/Screenshot_1.png" class="d-block w-100 img-fluid" alt="Imagem 1">
-                    </div>
-                    <div class="col-6">
-                      <img src="./assets/imagens/Screenshot_2.png" class="d-block w-100 img-fluid" alt="Imagem 2">
-                    </div>
-                  </div>
-                </div>
-                <!-- Slide 2 (com 2 imagens lado a lado) -->
-                <div class="carousel-item">
-                  <div class="row">
-                    <div class="col-6">
-                      <img src="./assets/imagens/Screenshot_3.png" class="d-block w-100 img-fluid" alt="Imagem 3">
-                    </div>
-                    <div class="col-6">
-                      <img src="./assets/imagens/Screenshot_1.png" class="d-block w-100 img-fluid" alt="Imagem 4">
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Controles do carrossel -->
-              <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
-                data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
-                data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-              </button>
-            </div>
-          </div>
 
-          <div class="col-md-6 d-flex flex-column justify-content-center">
-            <h1 style="font-size: 32px;">Resultados comprovados</h1>
-            <h1 style="font-size: 32px;">por nossos clientes</h1>
-            <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos segmentos já confiaram
-              no Easyren. Veja como</h2>
-            <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
-              <!-- Margem ajustada para alinhar à esquerda -->
-              <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+        <div class="container" style="margin-top: 50px;">
+          <div class="row">
+            <!-- Coluna do carrossel (50% largura) -->
+            <div class="col-md-6">
+              <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                  <!-- Slide 1 (com 2 imagens lado a lado) -->
+                  <div class="carousel-item active">
+                    <div class="row">
+                      <div class="col-6 card-item-video">
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                      </div>
+                      <div class="col-6 card-item-video">
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/BrSgVlmFvCk" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Slide 2 (com 2 imagens lado a lado) -->
+                  <div class="carousel-item">
+                    <div class="row">
+                      <div class="col-6 card-item-video">
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/v7ClxDD_w7w" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                      </div>
+                      <div class="col-6 card-item-video">
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Controles do carrossel -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                  data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                  data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
+              <h1 class="text-white" style="font-size: 32px;">Resultados comprovados</h1>
+              <h1 class="text-white" style="font-size: 32px;">por nossos clientes</h1>
+              <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos segmentos já confiaram
+                no Easyren. Veja como</h2>
+              <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
+                <!-- Margem ajustada para alinhar à esquerda -->
+                <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="separador-interno-50 py-5" style="color: #002471;">
+      <div style="background-image: linear-gradient(to bottom, white 13%, #F1F2F4 10%);">
+        <div class="container">
+          <div class="row align-items-center">
+            <!-- Coluna de texto -->
+            <div class="col-12 col-md-6" style="padding-top: 40px;">
+              <p class="mt-5 mb-4" style="font-size: 1.0rem; font-weight: bold;">
+                O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma visão geral do desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais funcionalidades do sistema, ajudando na tomada de decisões estratégicas com base em informações precisas e atualizadas.
+              </p>
+              <h2 class="mt-5 mb-4" style="font-weight: bold; color: #002471;">
+                É ideal para otimizar a gestão empresarial com praticidade e eficiência.
+              </h2>
+            </div>
+
+            <!-- Coluna da imagem -->
+            <div class="col-md-6">
+              <img src="./assets/imagens/computador 2 1.png" alt="Computador" class="img-custom">
+            </div>
+          </div>
+
+        </div>
+        <div style="height: 40px;"></div>
+      </div>
+    </section>
+
+
+    <section id="faq" class="faq section-bg mb-5">
+      <div class="container">
+
+        <div class="section-title">
+          <h2 style="font-size: 40px;">Tire suas dúvidas</h2>
+        </div>
+
+        <div class="faq-list">
+          <ul>
+
+            <li data-aos="fade-up">
+              <a href="#" data-bs-toggle="collapse" class="collapse" data-bs-target="#faq-list-1">
+                Posso fazer um teste grátis do sistema?
+                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
+              <div id="faq-list-1" class="collapse show" data-bs-parent=".faq-list" style="line-height: 25px;">
+                <p class="lista">
+                  <strong>Sim!</strong>. O período de teste grátis tem uma duração de <strong>15 (Quinze)</strong> dias, mais em qualquer momento o usuário poderá adquirir a
+                  licença de uso por meio da assinatura da plataforma para usufruir de todos os recursos e ferramentas de forma ilimitada.
+                </p>
+              </div>
+            </li>
+
+            <li data-aos="fade-up" data-aos-delay="100">
+              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-2" class="collapsed">
+                O que acontece com minhas informações quando acabar o teste?
+                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
+              <div id="faq-list-2" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
+                <p>
+                  <!-- <strong> Quando o teste acabar </strong>, seu acesso à plataforma será encerrado, a menos que você adquira uma licença de uso por meio de assinatura.
+                Você pode cancelar o período de teste a qualquer momento, deixando de acessar a plataforma ou solicitando a exclusão do seu cadastro por e-mail.
+                <strong>Após o término do teste </strong>, seus acessos serão revogados e suas informações serão removidas após seis meses, 
+                conforme a lei nº 12.965/14 (Marco Civil da Internet). -->
+
+                  Ao <strong>término do período de teste</strong>, seu acesso à plataforma será encerrado, a menos que você adquira uma licença por meio de assinatura.
+                  Você pode cancelar o período de teste a qualquer momento, simplesmente deixando de acessar a plataforma ou solicitando a exclusão do seu cadastro por e-mail.
+                  <strong>Após o fim do teste </strong>,seus acessos serão revogados e suas informações serão removidas após seis meses, conforme a lei nº 12.965/14
+                  (Marco Civil da Internet).
+
+                </p>
+              </div>
+            </li>
+
+
+            <li data-aos="fade-up" data-aos-delay="200">
+              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-3" class="collapsed">
+                É preciso ter acesso à internet para usar o Easyren?
+                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
+              <div id="faq-list-3" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
+                <p class="lista">
+                  Sim. O <strong>Easyren</strong> é um sistema totalmente baseado na web, permitindo que você acesse as informações da sua empresa de qualquer lugar e a qualquer momento.
+                  Foi criado seguindo as melhores práticas para garantir uma performance otimizada. Por exemplo, para o seu Frente de Caixa, é aconselhável
+                  uma conexão de internet estável para evitar esperas prolongadas.
+                </p>
+              </div>
+            </li>
+
+            <li data-aos="fade-up" data-aos-delay="300">
+              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-4" class="collapsed">
+                Minhas informações estarão seguras no Easyren?
+                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
+              <div id="faq-list-4" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
+                <p class="lista">
+                  Sim. O <strong>Easyren</strong> adota medidas de segurança equivalentes às dos bancos online, assegurando que todos os dados da sua empresa sejam trafegados e
+                  armazenados de forma segura. Além disso, o Easyren é hospedado no renomado datacenter da Amazon Web Services (AWS), que possui
+                  diversas certificações de segurança, garantindo ainda mais a proteção dos seus dados.
+                </p>
+              </div>
+            </li>
+
+            <li data-aos="fade-up" data-aos-delay="400">
+              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-10" class="collapsed">
+                O Easyren emite nota fiscal eletrônica? Quais tipos?
+                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
+              <div id="faq-list-10" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
+                <p class="lista">
+                  <strong>Sim</strong>, Será precisa de um Certificado Digital A1 para emitir nota fiscal. Os modelos de nota disponíveis são:
+                </p>
+                <br>
+                <ul style="list-style: disc;margin-left: 60px; font-size: 14px;">
+                  <li>NFS-e: Nota fiscal eletrônica de prestação de serviço </li>
+                  <li>NFC-e: Nota fiscal eletrônica do consumidor </li>
+                  <li>NF-e: Nota de venda de produtos, quando sua empresa vende um bem ou mercadoria para outra empresa ou para o consumidor final. </li>
+                </ul>
+
+                <p>Entre outros modelos também temos: </p>
+                <br>
+                <ul style="list-style: disc;margin-left: 60px; font-size: 14px;">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <li>Nota complementar ICMS ST</li>
+                      <li>Nota de compra ( Substituir a nota de entrada pelo nome nota de compra)</li>
+                      <li>Nota de venda consignada</li>
+                      <li>Nota de venda à ordem</li>
+                      <li>Nota de venda para entrega futura</li>
+                    </div>
+                    <div class="col-md-4">
+                      <li>Nota de venda de industrialização</li>
+                      <li>Nota fiscal de remessa</li>
+                      <li>Nota fiscal de retorno</li>
+                      <li>Nota fiscal de devolução</li>
+                    </div>
+                    <div class="col-md-4">
+                      <li>Nota fiscal de exportação</li>
+                      <li>Nota fiscal de importação</li>
+                    </div>
+                  </div>
+
+                </ul>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+    </section>
 
     <script>
-      document.addEventListener('DOMContentLoaded', function () {
+      document.addEventListener('DOMContentLoaded', function() {
         const carousel = document.querySelector('#customCarousel');
         const items = carousel.querySelectorAll('.carousel-item');
 
-        carousel.addEventListener('slide.bs.carousel', function (e) {
+        carousel.addEventListener('slide.bs.carousel', function(e) {
           const activeIndex = e.from;
           const nextIndex = e.to;
 
           items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' : 'starting-prev');
         });
 
-        carousel.addEventListener('slid.bs.carousel', function (e) {
+        carousel.addEventListener('slid.bs.carousel', function(e) {
           items.forEach((item) => {
             item.classList.remove('starting-next', 'starting-prev');
           });
@@ -926,16 +1085,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     <script src="assets/js/main.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/imask"></script>
-    <!-- <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        const carouselElement = document.querySelector('#carouselExampleSlidesOnly');
-        const carousel = new bootstrap.Carousel(carouselElement, {
-          interval: false, // Desativa a transição automática
-          ride: false // Garante que o carrossel não inicie automaticamente
-        });
-      });
-
-    </script> -->
     <script>
       var telefoneInput = document.getElementById('telefone');
       var telefoneMask = IMask(telefoneInput, {
