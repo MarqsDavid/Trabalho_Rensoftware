@@ -366,7 +366,48 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       /* Altura do fundo retangular */
     }
 
-    
+    .icon-card {
+      margin: 10px;
+    }
+
+    .img-carousel {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Responsividade para telas pequenas (como smartphones) */
+    @media (max-width: 576px) {
+      .carousel-item .d-flex {
+        flex-direction: column;
+        /* Coloca os ícones em coluna em telas pequenas */
+        align-items: center;
+      }
+
+      .icon-card {
+        margin: 10px 0;
+      }
+    }
+
+    /* Responsividade para telas médias (tablets e telas de tamanho médio) */
+    @media (min-width: 577px) and (max-width: 992px) {
+      .carousel-item .d-flex {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .icon-card {
+        margin: 10px;
+      }
+    }
+
+    /* Responsividade para telas grandes (desktops) */
+    @media (min-width: 993px) {
+      .carousel-item .d-flex {
+        flex-direction: row;
+        justify-content: space-evenly;
+      }
+    }
   </style>
 
 
@@ -731,9 +772,11 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
               Veja por que empresas como estas escolhem o Easyren.
             </h3>
           </div>
-          <div class="col-md-6 text-white p-4 rounded-5" style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
+          <div class="col-md-6 text-white p-4 rounded-5"
+            style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
             <h3>
-              Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade. Nossas soluções são projetadas
+              Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade. Nossas soluções são
+              projetadas
               para simplificar a rotina e maximizar resultados.
             </h3>
           </div>
@@ -783,23 +826,23 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       <!-- <div class="mt-7 pt-4" style="background-color: #002471; width: 100%; margin-left: 0; margin-right: 0; margin-top: 150px;">
       </div> -->
 
-      
+
     </section>
 
 
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
+      document.addEventListener('DOMContentLoaded', function () {
         const carousel = document.querySelector('#customCarousel');
         const items = carousel.querySelectorAll('.carousel-item');
 
-        carousel.addEventListener('slide.bs.carousel', function(e) {
+        carousel.addEventListener('slide.bs.carousel', function (e) {
           const activeIndex = e.from;
           const nextIndex = e.to;
 
           items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' : 'starting-prev');
         });
 
-        carousel.addEventListener('slid.bs.carousel', function(e) {
+        carousel.addEventListener('slid.bs.carousel', function (e) {
           items.forEach((item) => {
             item.classList.remove('starting-next', 'starting-prev');
           });
