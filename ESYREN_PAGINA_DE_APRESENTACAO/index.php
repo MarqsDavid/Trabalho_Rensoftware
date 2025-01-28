@@ -768,20 +768,21 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       <div class="container">
         <div class="row">
           <div class="col-md-6">
-            <h3 class="display-4" style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold;">
+            <h3 class="display-4"
+              style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 1.8rem;">
               Veja por que empresas como estas escolhem o Easyren.
             </h3>
           </div>
           <div class="col-md-6 text-white p-4 rounded-5"
             style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
-            <h3>
+            <h3 style="font-size: 1.2rem;">
               Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade. Nossas soluções são
-              projetadas
-              para simplificar a rotina e maximizar resultados.
+              projetadas para simplificar a rotina e maximizar resultados.
             </h3>
           </div>
         </div>
       </div>
+
 
       <div class="container" style="margin-top: 100px;">
         <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
@@ -799,7 +800,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
                 </div>
                 <div class="icon-card">
-                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
+                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 4" class="img-fluid img-carousel">
                 </div>
               </div>
             </div>
@@ -807,16 +808,16 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
             <div class="carousel-item">
               <div class="d-flex justify-content-center w-100">
                 <div class="icon-card">
-                  <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 4" class="img-fluid img-carousel">
+                  <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5" class="img-fluid img-carousel">
                 </div>
                 <div class="icon-card">
-                  <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 5" class="img-fluid img-carousel">
+                  <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6" class="img-fluid img-carousel">
                 </div>
                 <div class="icon-card">
-                  <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 6" class="img-fluid img-carousel">
+                  <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 7" class="img-fluid img-carousel">
                 </div>
                 <div class="icon-card">
-                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
+                  <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 8" class="img-fluid img-carousel">
                 </div>
               </div>
             </div>
@@ -825,8 +826,61 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       </div>
       <!-- <div class="mt-7 pt-4" style="background-color: #002471; width: 100%; margin-left: 0; margin-right: 0; margin-top: 150px;">
       </div> -->
+      <div class="container" style="margin-top: 50px;">
+        <div class="row">
+          <!-- Coluna do carrossel (50% largura) -->
+          <div class="col-md-6">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <!-- Slide 1 (com 2 imagens lado a lado) -->
+                <div class="carousel-item active">
+                  <div class="row">
+                    <div class="col-6">
+                      <img src="./assets/imagens/Screenshot_1.png" class="d-block w-100 img-fluid" alt="Imagem 1">
+                    </div>
+                    <div class="col-6">
+                      <img src="./assets/imagens/Screenshot_2.png" class="d-block w-100 img-fluid" alt="Imagem 2">
+                    </div>
+                  </div>
+                </div>
+                <!-- Slide 2 (com 2 imagens lado a lado) -->
+                <div class="carousel-item">
+                  <div class="row">
+                    <div class="col-6">
+                      <img src="./assets/imagens/Screenshot_3.png" class="d-block w-100 img-fluid" alt="Imagem 3">
+                    </div>
+                    <div class="col-6">
+                      <img src="./assets/imagens/Screenshot_1.png" class="d-block w-100 img-fluid" alt="Imagem 4">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Controles do carrossel -->
+              <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
 
-
+          <div class="col-md-6 d-flex flex-column justify-content-center">
+            <h1 style="font-size: 32px;">Resultados comprovados</h1>
+            <h1 style="font-size: 32px;">por nossos clientes</h1>
+            <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos segmentos já confiaram
+              no Easyren. Veja como</h2>
+            <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
+              <!-- Margem ajustada para alinhar à esquerda -->
+              <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
 

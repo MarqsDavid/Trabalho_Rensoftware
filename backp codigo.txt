@@ -1,40 +1,35 @@
-          div class=col-md-6 col-12 text-start
-            div class=text-center p-4 bg-white rounded style=max-width 80%; margin 0 auto;
-              h1 class=fs-3 mb-5 text-start style=font-size 1.5rem;
-                O span class=highlightEasyrenspan transforma sua gestão em uma
-                span class=highlightexperiênciaspan simples e fácil.
-              h1
-              div class=mt-4
-                !-- Botões com ícones --
-                a href=# class=btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6
-                  img src=.assetsiconesicones neosfinanceiro.png alt=Imagem 1
-                    style=width 20px; height 20px; margin-right 8px;
-                  spanControle financeiro simplificadospan
-                  span class=bi bi-chevron-rightspan
-                a
+<section id="" class="bg-categorias separador-interno-50">
+  <div class="container" id="" style="max-width: 1140px;">
+    <div class="d-flex justify-content-center mb-4">
+      <span>
+        <img src="./assets/icones/icones neos/grafico.png" alt="" style="width: 80px; height: 80px; margin: 20px;">
+      </span>
+    </div>
 
-                a href=# class=btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6
-                  style=margin-left 40px; !-- Aumente o valor aqui --
-                  img src=.assetsiconesicones neosestoque.png alt=Imagem 2
-                    style=width 20px; height 20px; margin-right 8px;
-                  spanGestão de estoque intuitivaspan
-                  span class=bi bi-chevron-rightspan
-                a
+    <div class="section-title mb-4">
+      <h2 style="font-size: 2.5rem; color: #002471; font-weight: bold;">Uma solução completa</h2>
+      <h3 style="font-size: 1.8rem; color: #002471; font-weight: bold;">para o seu negócio.</h3>
+    </div>
 
+    <div class="d-flex flex-column flex-md-row"
+      style="background-color: #002471; border-radius: 30px; padding: 10px;">
 
-                a href=# class=btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6
-                  img src=.assetsiconesicones neosprocesos.png alt=Imagem 3
-                    style=width 20px; height 20px; margin-right 8px;
-                  spanAutomatização de processosspan
-                  span class=bi bi-chevron-rightspan
-                a
+      <!-- Bloco de Texto -->
+      <div class="d-flex flex-column justify-content-center align-items-start p-3"
+        style="width: 100%; text-align: left;">
+        <h3 style="color: #ebebeb; font-size: 1.2rem;">Ferramentas versáteis e intuitivas que tornam a gestão mais</h3>
+        <h1 style="color: #e28f1c; font-size: 1.8rem;">Simples e eficiente.</h1>
+        <a href="#" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
+          data-bs-target="#formularioModal" style="width: auto; padding: 10px 20px; text-align: left;">Teste
+          gratuitamente</a>
+      </div>
 
-                a href=# class=btn btn-custom w-100 d-flex align-items-center justify-content-between mb-5 fs-6
-                  style=margin-left 40px; !-- Aumento o valor do margin-left --
-                  img src=.assetsiconesicones neospdv.png alt=Imagem 4
-                    style=width 20px; height 20px; margin-right 8px;
-                  spanPDV inteligentespan
-                  span class=bi bi-chevron-rightspan
-                a
+      <!-- Bloco de Imagem -->
+      <div class="d-flex justify-content-center align-items-start position-relative"
+        style="width: 100%; margin-top: 20px;">
+        <img src="./assets/imagens/homem tablet.png" alt="" class="img-fluid">
+      </div>
 
-              div
+    </div>
+  </div>
+</section>
