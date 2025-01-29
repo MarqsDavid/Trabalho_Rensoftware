@@ -423,6 +423,13 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         /* Ajuste o valor conforme necessário */
       }
     }
+    @media (max-width: 1366px) and (max-height: 768px) {
+      .img-custom {
+        margin-left: -200px;
+        /* Ajuste o valor conforme necessário */
+      }
+    }
+
   </style>
 
 
