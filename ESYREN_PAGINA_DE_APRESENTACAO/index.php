@@ -423,13 +423,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         /* Ajuste o valor conforme necessário */
       }
     }
-
-    @media (max-width: 1366px) and (max-height: 768px) {
-      .img-custom {
-        margin-left: -200px;
-        /* Ajuste o valor conforme necessário */
-      }
-    }
   </style>
 
 
@@ -641,35 +634,55 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
               <div class="mt-4">
                 <!-- Botões com ícones -->
-                <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6">
-                  <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1"
-                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
-                  <span>Controle financeiro simplificado:</span>
-                  <span class="bi bi-chevron-right"></span>
+                <a href="#info-financeiro" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-financeiro">
+                  <div class="d-flex align-items-center mb-2">
+                    <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 30px; height: 30px; margin-right: 8px;">
+                    <span>Controle financeiro simplificado:</span>
+                    <span class="bi bi-chevron-right"></span>
+                  </div>
+                  <div id="info-financeiro" class="collapse">
+                    <p class="text-white">O controle financeiro simplificado ajuda a gerenciar suas finanças de forma rápida e eficiente.</p>
+                  </div>
                 </a>
 
-                <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6"
-                  style="margin-left: 80px;">
-                  <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
-                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
-                  <span>Gestão de estoque intuitiva:</span>
-                  <span class="bi bi-chevron-right"></span>
+                <a href="#info-estoque" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-estoque">
+                  <div class="d-flex align-items-center mb-2">
+                    <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
+                      style="width: 30px; height: 30px; margin-right: 8px;">
+                    <span>Gestão de estoque intuitiva:</span>
+                    <span class="bi bi-chevron-right"></span>
+                  </div>
+                  <div id="info-estoque" class="collapse">
+                    <p class="text-white">Gerencie seu estoque de forma intuitiva e tenha mais controle sobre os produtos.</p>
+                  </div>
                 </a>
 
 
-                <a href="#" class="btn btn-custom w-100 mb-4 d-flex align-items-center justify-content-between fs-6">
-                  <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
-                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
-                  <span>Automatização de processos:</span>
-                  <span class="bi bi-chevron-right"></span>
+                <a href="#info-processos" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-processos">
+                  <div class="d-flex align-items-center mb-2">
+                    <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
+                      style="width: 30px; height: 30px; margin-right: 8px;">
+                    <span>Automatização de processos:</span>
+                    <span class="bi bi-chevron-right"></span>
+                  </div>
+
+                  <div id="info-processos" class="collapse">
+                    <p class="text-white">Automatize seus processos para melhorar a eficiência e reduzir erros operacionais.</p>
+                  </div>
                 </a>
 
-                <a href="#" class="btn btn-custom w-100 d-flex align-items-center justify-content-between mb-5 fs-6"
-                  style="margin-left: 80px;">
-                  <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
-                    style="width: 30px; height: 30px; margin-right: 8px;"> <!-- Tamanho ajustado -->
-                  <span>PDV inteligente:</span>
-                  <span class="bi bi-chevron-right"></span>
+                <a href="#info-pdv" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-pdv">
+                  <div class="d-flex align-items-center mb-2">
+                    <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
+                      style="width: 30px; height: 30px; margin-right: 8px;">
+                    <span>PDV inteligente:</span>
+                    <span class="bi bi-chevron-right"></span>
+                  </div>
+                  <div id="info-pdv" class="collapse" style="">
+                    <p class="text-white">Com um PDV inteligente, suas vendas ficam mais rápidas e precisas, garantindo uma experiência mais ágil.</p>
+                  </div>
                 </a>
 
                 <div class="mt-5">
@@ -677,8 +690,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 </div>
               </div>
             </div>
-
           </div>
+
 
           <div style="margin-top: 80px;">
             <h3><span style="color: #e28f1c; font-weight: bold;">Soluções pensadas</span>
@@ -690,6 +703,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
         </div>
       </div>
+
     </section>
 
     <section class="background-section separador-interno-50">
@@ -831,8 +845,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <div class="carousel-item">
                   <div class="d-flex justify-content-center w-100">
                     <div class="icon-card">
-                      <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5"
-                        class="img-fluid img-carousel">
+                      <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5" class="img-fluid img-carousel">
                     </div>
                     <div class="icon-card">
                       <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6" class="img-fluid img-carousel">
@@ -860,12 +873,10 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   <div class="carousel-item active">
                     <div class="row">
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/BrSgVlmFvCk"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/BrSgVlmFvCk" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                     </div>
                   </div>
@@ -873,12 +884,10 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   <div class="carousel-item">
                     <div class="row">
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/v7ClxDD_w7w"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/v7ClxDD_w7w" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                     </div>
                   </div>
@@ -919,9 +928,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
             <!-- Coluna de texto -->
             <div class="col-12 col-md-6" style="padding-top: 40px;">
               <p class="mt-5 mb-4" style="font-size: 1.0rem; font-weight: bold;">
-                O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma visão geral do
-                desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais funcionalidades
-                do sistema, ajudando na tomada de decisões estratégicas com base em informações precisas e atualizadas.
+                O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma visão geral do desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais funcionalidades do sistema, ajudando na tomada de decisões estratégicas com base em informações precisas e atualizadas.
               </p>
               <h2 class="mt-5 mb-4" style="font-weight: bold; color: #002471;">
                 É ideal para otimizar a gestão empresarial com praticidade e eficiência.
@@ -956,10 +963,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
               <div id="faq-list-1" class="collapse show" data-bs-parent=".faq-list" style="line-height: 25px;">
                 <p class="lista">
-                  <strong>Sim!</strong>. O período de teste grátis tem uma duração de <strong>15 (Quinze)</strong> dias,
-                  mais em qualquer momento o usuário poderá adquirir a
-                  licença de uso por meio da assinatura da plataforma para usufruir de todos os recursos e ferramentas
-                  de forma ilimitada.
+                  <strong>Sim!</strong>. O período de teste grátis tem uma duração de <strong>15 (Quinze)</strong> dias, mais em qualquer momento o usuário poderá adquirir a
+                  licença de uso por meio da assinatura da plataforma para usufruir de todos os recursos e ferramentas de forma ilimitada.
                 </p>
               </div>
             </li>
@@ -975,12 +980,9 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <strong>Após o término do teste </strong>, seus acessos serão revogados e suas informações serão removidas após seis meses, 
                 conforme a lei nº 12.965/14 (Marco Civil da Internet). -->
 
-                  Ao <strong>término do período de teste</strong>, seu acesso à plataforma será encerrado, a menos que
-                  você adquira uma licença por meio de assinatura.
-                  Você pode cancelar o período de teste a qualquer momento, simplesmente deixando de acessar a
-                  plataforma ou solicitando a exclusão do seu cadastro por e-mail.
-                  <strong>Após o fim do teste </strong>,seus acessos serão revogados e suas informações serão removidas
-                  após seis meses, conforme a lei nº 12.965/14
+                  Ao <strong>término do período de teste</strong>, seu acesso à plataforma será encerrado, a menos que você adquira uma licença por meio de assinatura.
+                  Você pode cancelar o período de teste a qualquer momento, simplesmente deixando de acessar a plataforma ou solicitando a exclusão do seu cadastro por e-mail.
+                  <strong>Após o fim do teste </strong>,seus acessos serão revogados e suas informações serão removidas após seis meses, conforme a lei nº 12.965/14
                   (Marco Civil da Internet).
 
                 </p>
@@ -994,10 +996,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
               <div id="faq-list-3" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
                 <p class="lista">
-                  Sim. O <strong>Easyren</strong> é um sistema totalmente baseado na web, permitindo que você acesse as
-                  informações da sua empresa de qualquer lugar e a qualquer momento.
-                  Foi criado seguindo as melhores práticas para garantir uma performance otimizada. Por exemplo, para o
-                  seu Frente de Caixa, é aconselhável
+                  Sim. O <strong>Easyren</strong> é um sistema totalmente baseado na web, permitindo que você acesse as informações da sua empresa de qualquer lugar e a qualquer momento.
+                  Foi criado seguindo as melhores práticas para garantir uma performance otimizada. Por exemplo, para o seu Frente de Caixa, é aconselhável
                   uma conexão de internet estável para evitar esperas prolongadas.
                 </p>
               </div>
@@ -1009,10 +1009,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
               <div id="faq-list-4" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
                 <p class="lista">
-                  Sim. O <strong>Easyren</strong> adota medidas de segurança equivalentes às dos bancos online,
-                  assegurando que todos os dados da sua empresa sejam trafegados e
-                  armazenados de forma segura. Além disso, o Easyren é hospedado no renomado datacenter da Amazon Web
-                  Services (AWS), que possui
+                  Sim. O <strong>Easyren</strong> adota medidas de segurança equivalentes às dos bancos online, assegurando que todos os dados da sua empresa sejam trafegados e
+                  armazenados de forma segura. Além disso, o Easyren é hospedado no renomado datacenter da Amazon Web Services (AWS), que possui
                   diversas certificações de segurança, garantindo ainda mais a proteção dos seus dados.
                 </p>
               </div>
@@ -1024,15 +1022,13 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
               <div id="faq-list-10" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
                 <p class="lista">
-                  <strong>Sim</strong>, Será precisa de um Certificado Digital A1 para emitir nota fiscal. Os modelos de
-                  nota disponíveis são:
+                  <strong>Sim</strong>, Será precisa de um Certificado Digital A1 para emitir nota fiscal. Os modelos de nota disponíveis são:
                 </p>
                 <br>
                 <ul style="list-style: disc;margin-left: 60px; font-size: 14px;">
                   <li>NFS-e: Nota fiscal eletrônica de prestação de serviço </li>
                   <li>NFC-e: Nota fiscal eletrônica do consumidor </li>
-                  <li>NF-e: Nota de venda de produtos, quando sua empresa vende um bem ou mercadoria para outra empresa
-                    ou para o consumidor final. </li>
+                  <li>NF-e: Nota de venda de produtos, quando sua empresa vende um bem ou mercadoria para outra empresa ou para o consumidor final. </li>
                 </ul>
 
                 <p>Entre outros modelos também temos: </p>
@@ -1069,18 +1065,18 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     </section>
 
     <script>
-      document.addEventListener('DOMContentLoaded', function () {
+      document.addEventListener('DOMContentLoaded', function() {
         const carousel = document.querySelector('#customCarousel');
         const items = carousel.querySelectorAll('.carousel-item');
 
-        carousel.addEventListener('slide.bs.carousel', function (e) {
+        carousel.addEventListener('slide.bs.carousel', function(e) {
           const activeIndex = e.from;
           const nextIndex = e.to;
 
           items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' : 'starting-prev');
         });
 
-        carousel.addEventListener('slid.bs.carousel', function (e) {
+        carousel.addEventListener('slid.bs.carousel', function(e) {
           items.forEach((item) => {
             item.classList.remove('starting-next', 'starting-prev');
           });
