@@ -645,11 +645,9 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   </div>
                 </a>
 
-                <a href="#info-estoque" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-estoque">
+                <a href="#info-estoque" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-estoque">
                   <div class="d-flex align-items-center mb-2">
-                    <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
-                      style="width: 30px; height: 30px; margin-right: 8px;">
+                    <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 30px; height: 30px; margin-right: 8px;">
                     <span>Gestão de estoque intuitiva:</span>
                     <span class="bi bi-chevron-right"></span>
                   </div>
@@ -658,29 +656,24 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   </div>
                 </a>
 
-
                 <a href="#info-processos" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-processos">
                   <div class="d-flex align-items-center mb-2">
-                    <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
-                      style="width: 30px; height: 30px; margin-right: 8px;">
+                    <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 30px; height: 30px; margin-right: 8px;">
                     <span>Automatização de processos:</span>
                     <span class="bi bi-chevron-right"></span>
                   </div>
-
                   <div id="info-processos" class="collapse">
                     <p class="text-white">Automatize seus processos para melhorar a eficiência e reduzir erros operacionais.</p>
                   </div>
                 </a>
 
-                <a href="#info-pdv" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-pdv">
+                <a href="#info-pdv" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-pdv">
                   <div class="d-flex align-items-center mb-2">
-                    <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
-                      style="width: 30px; height: 30px; margin-right: 8px;">
+                    <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 30px; height: 30px; margin-right: 8px;">
                     <span>PDV inteligente:</span>
                     <span class="bi bi-chevron-right"></span>
                   </div>
-                  <div id="info-pdv" class="collapse" style="">
+                  <div id="info-pdv" class="collapse">
                     <p class="text-white">Com um PDV inteligente, suas vendas ficam mais rápidas e precisas, garantindo uma experiência mais ágil.</p>
                   </div>
                 </a>
@@ -689,6 +682,45 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
                 </div>
               </div>
+
+              <!-- Adicionando JavaScript para fazer o toggle dos collapses -->
+              <script>
+                // Seleciona todos os collapses
+                const collapses = document.querySelectorAll('.collapse');
+
+                collapses.forEach(collapse => {
+                  collapse.addEventListener('show.bs.collapse', function() {
+                    // Muda o ícone para baixo quando o conteúdo abre
+                    const button = collapse.previousElementSibling;
+                    if (button) {
+                      const icon = button.querySelector('span.bi');
+                      icon.classList.remove('bi-chevron-right');
+                      icon.classList.add('bi-chevron-up');
+                    }
+
+                    // Esconde outros collapses abertos
+                    collapses.forEach(otherCollapse => {
+                      if (otherCollapse !== collapse) {
+                        const collapseInstance = bootstrap.Collapse.getInstance(otherCollapse);
+                        if (collapseInstance) {
+                          collapseInstance.hide();
+                        }
+                      }
+                    });
+                  });
+
+                  collapse.addEventListener('hidden.bs.collapse', function() {
+                    // Muda o ícone para direita quando o conteúdo fecha
+                    const button = collapse.previousElementSibling;
+                    if (button) {
+                      const icon = button.querySelector('span.bi');
+                      icon.classList.remove('bi-chevron-up');
+                      icon.classList.add('bi-chevron-right');
+                    }
+                  });
+                });
+              </script>
+
             </div>
           </div>
 
@@ -947,122 +979,142 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     </section>
 
 
-    <section id="faq" class="faq section-bg mb-5">
+    <section class="separador-interno-50 py-5">
+
+
       <div class="container">
-
-        <div class="section-title">
-          <h2 style="font-size: 40px;">Tire suas dúvidas</h2>
-        </div>
-
-        <div class="faq-list">
-          <ul>
-
-            <li data-aos="fade-up">
-              <a href="#" data-bs-toggle="collapse" class="collapse" data-bs-target="#faq-list-1">
-                Posso fazer um teste grátis do sistema?
-                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-1" class="collapse show" data-bs-parent=".faq-list" style="line-height: 25px;">
-                <p class="lista">
-                  <strong>Sim!</strong>. O período de teste grátis tem uma duração de <strong>15 (Quinze)</strong> dias, mais em qualquer momento o usuário poderá adquirir a
-                  licença de uso por meio da assinatura da plataforma para usufruir de todos os recursos e ferramentas de forma ilimitada.
-                </p>
-              </div>
-            </li>
-
-            <li data-aos="fade-up" data-aos-delay="100">
-              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-2" class="collapsed">
-                O que acontece com minhas informações quando acabar o teste?
-                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-2" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
-                <p>
-                  <!-- <strong> Quando o teste acabar </strong>, seu acesso à plataforma será encerrado, a menos que você adquira uma licença de uso por meio de assinatura.
-                Você pode cancelar o período de teste a qualquer momento, deixando de acessar a plataforma ou solicitando a exclusão do seu cadastro por e-mail.
-                <strong>Após o término do teste </strong>, seus acessos serão revogados e suas informações serão removidas após seis meses, 
-                conforme a lei nº 12.965/14 (Marco Civil da Internet). -->
-
-                  Ao <strong>término do período de teste</strong>, seu acesso à plataforma será encerrado, a menos que você adquira uma licença por meio de assinatura.
-                  Você pode cancelar o período de teste a qualquer momento, simplesmente deixando de acessar a plataforma ou solicitando a exclusão do seu cadastro por e-mail.
-                  <strong>Após o fim do teste </strong>,seus acessos serão revogados e suas informações serão removidas após seis meses, conforme a lei nº 12.965/14
-                  (Marco Civil da Internet).
-
-                </p>
-              </div>
-            </li>
+        <div class="row d-flex align-items-start">
+          <!-- Texto à esquerda -->
+          <div class="col-md-6">
+            <div class="faq-container text-start">
+              <p class="faq-header">Quer saber mais?</p>
+              <h2 class="faq-title">Um espaço para tirar suas dúvidas.</h2>
+              <button class="faq-button">Mais dúvidas</button>
+            </div>
+          </div>
 
 
-            <li data-aos="fade-up" data-aos-delay="200">
-              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-3" class="collapsed">
-                É preciso ter acesso à internet para usar o Easyren?
-                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-3" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
-                <p class="lista">
-                  Sim. O <strong>Easyren</strong> é um sistema totalmente baseado na web, permitindo que você acesse as informações da sua empresa de qualquer lugar e a qualquer momento.
-                  Foi criado seguindo as melhores práticas para garantir uma performance otimizada. Por exemplo, para o seu Frente de Caixa, é aconselhável
-                  uma conexão de internet estável para evitar esperas prolongadas.
-                </p>
-              </div>
-            </li>
+          <!-- Accordion à direita -->
+          <!-- <div class="col-md-6">
+            <div class="mt-4">
 
-            <li data-aos="fade-up" data-aos-delay="300">
-              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-4" class="collapsed">
-                Minhas informações estarão seguras no Easyren?
-                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-4" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
-                <p class="lista">
-                  Sim. O <strong>Easyren</strong> adota medidas de segurança equivalentes às dos bancos online, assegurando que todos os dados da sua empresa sejam trafegados e
-                  armazenados de forma segura. Além disso, o Easyren é hospedado no renomado datacenter da Amazon Web Services (AWS), que possui
-                  diversas certificações de segurança, garantindo ainda mais a proteção dos seus dados.
-                </p>
-              </div>
-            </li>
+     
+            </div>
+          </div> -->
 
-            <li data-aos="fade-up" data-aos-delay="400">
-              <a href="#" data-bs-toggle="collapse" data-bs-target="#faq-list-10" class="collapsed">
-                O Easyren emite nota fiscal eletrônica? Quais tipos?
-                <i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
-              <div id="faq-list-10" class="collapse" data-bs-parent=".faq-list" style="line-height: 25px;">
-                <p class="lista">
-                  <strong>Sim</strong>, Será precisa de um Certificado Digital A1 para emitir nota fiscal. Os modelos de nota disponíveis são:
-                </p>
-                <br>
-                <ul style="list-style: disc;margin-left: 60px; font-size: 14px;">
-                  <li>NFS-e: Nota fiscal eletrônica de prestação de serviço </li>
-                  <li>NFC-e: Nota fiscal eletrônica do consumidor </li>
-                  <li>NF-e: Nota de venda de produtos, quando sua empresa vende um bem ou mercadoria para outra empresa ou para o consumidor final. </li>
-                </ul>
-
-                <p>Entre outros modelos também temos: </p>
-                <br>
-                <ul style="list-style: disc;margin-left: 60px; font-size: 14px;">
-                  <div class="row">
-                    <div class="col-md-4">
-                      <li>Nota complementar ICMS ST</li>
-                      <li>Nota de compra ( Substituir a nota de entrada pelo nome nota de compra)</li>
-                      <li>Nota de venda consignada</li>
-                      <li>Nota de venda à ordem</li>
-                      <li>Nota de venda para entrega futura</li>
+          <!-- Adicionando o CSS -->
+          <div class="container mt-5">
+            <div class="container">
+              <div class="row justify-content-center">
+                <div class="col-md-8">
+                  <div class="accordion" id="sleekAccordion">
+                    <div class="accordion-item">
+                      <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                          Features
+                        </button>
+                      </h2>
+                      <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#sleekAccordion">
+                        <div class="accordion-body">
+                          Discover our product's cutting-edge features designed to enhance your productivity and
+                          streamline your workflow.
+                        </div>
+                      </div>
                     </div>
-                    <div class="col-md-4">
-                      <li>Nota de venda de industrialização</li>
-                      <li>Nota fiscal de remessa</li>
-                      <li>Nota fiscal de retorno</li>
-                      <li>Nota fiscal de devolução</li>
+                    <div class="accordion-item">
+                      <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                          Pricing
+                        </button>
+                      </h2>
+                      <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#sleekAccordion">
+                        <div class="accordion-body">
+                          Explore our flexible pricing options tailored to fit your needs, from individual users
+                          to enterprise solutions.
+                        </div>
+                      </div>
                     </div>
-                    <div class="col-md-4">
-                      <li>Nota fiscal de exportação</li>
-                      <li>Nota fiscal de importação</li>
+                    <div class="accordion-item">
+                      <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                          Support
+                        </button>
+                      </h2>
+                      <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#sleekAccordion">
+                        <div class="accordion-body">
+                          Get assistance from our dedicated support team, available 24/7 to help you with any
+                          questions or issues you may encounter.
+                        </div>
+                      </div>
                     </div>
                   </div>
-
-                </ul>
+                </div>
               </div>
-            </li>
+            </div>
+          </div>
+          <style>
+            .accordion-item {
+              border: none;
+              margin-bottom: 16px;
+              border-radius: 12px;
+              overflow: hidden;
+              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+              transition: all 0.3s ease;
+            }
 
-          </ul>
+            .accordion-item:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            .accordion-button {
+              padding: 20px 25px;
+              font-weight: 600;
+              color: #333;
+              background-color: #ffffff;
+              transition: all 0.3s ease;
+            }
+
+            .accordion-button:not(.collapsed) {
+              color: #ffffff;
+              background-color: #4a4a4a;
+            }
+
+            .accordion-button:hover {
+              color: #ffffff;
+              background-color: #4a4a4a;
+            }
+
+            .accordion-body:not(.collapsed) {
+              color: #ffffff;
+              background-color: #4a4a4a;
+            }
+
+
+            .accordion-button:focus {
+              box-shadow: none;
+              border-color: rgba(0, 0, 0, .125);
+            }
+
+            .accordion-button::after {
+              background-size: 20px;
+              transition: all 0.3s ease;
+            }
+
+            .accordion-button:not(.collapsed)::after {
+              background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            }
+
+            .accordion-body {
+              padding: 25px;
+              background-color: #ffffff;
+            }
+          </style>
         </div>
-
       </div>
     </section>
+
+
 
     <script>
       document.addEventListener('DOMContentLoaded', function() {
