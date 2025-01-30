@@ -1089,7 +1089,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
               color: #ffffff;
               background-color: #4a4a4a;
             }
-
+s
 
             .accordion-button:focus {
               box-shadow: none;
