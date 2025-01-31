@@ -1,12 +1,3 @@
-<?php
-$visitor_ip = $_SERVER['REMOTE_ADDR'];
-
-$numero = rand(10, 100);
-$numeroString = (string) $numero;
-
-$n1 = substr($numeroString, 0, strlen($numeroString) / 2);
-$n2 = substr($numeroString, strlen($numeroString) / 2);
-?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -25,7 +16,9 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     <link
         href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@100..900&family=Mulish:wght@900&display=swap"
         rel="stylesheet">
-
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Vendor CSS Files -->
     <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
     <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
@@ -53,740 +46,806 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade, com um sistema web simples e eficiente.">
 
     <style>
-    @media (min-width: 992px) {
-        .mobile-app {
-            display: none !important;
-        }
-    }
-
-    .navbar-mobile ul {
-        height: 250px !important;
-    }
-
-    .highlight {
-        color: orange;
-        font-weight: bold;
-    }
-
-    .btn-custom {
-        background-color: #001E6C;
-        color: white;
-        border-radius: 30px;
-    }
-
-    .btn-custom:hover {
-        background-color: #00134D;
-    }
-
-    .btn-orange {
-        background-color: orange;
-        color: white;
-        font-weight: bold;
-        border-radius: 30px;
-    }
-
-    .btn-orange:hover {
-        background-color: #FF8C00;
-    }
-
-    @media (max-width: 768px) {
-        .btn-custom {
-            font-size: 10px;
-            display: block;
-            padding: 5px 10px;
-            margin-left: 0 !important;
-        }
-
-        .btn-custom img {
-            width: 16px;
-            height: 16px;
-        }
-
-        .btn-custom span {
-            margin-left: 5px;
-        }
-
-        .btn-custom {
-            margin-left: 0 !important;
-            padding: 5px;
-        }
-
-        .btn-custom {
-            display: block;
-            padding: 5px 10px;
-        }
-    }
-
-    @media (max-width: 767px) {
-        #gestao-pedidos {
-            height: auto;
-        }
-
-        .mobile-g-pedidos {
-            padding: 10px;
-        }
-
-        .fs-4 {
-            font-size: 1.5rem;
-        }
-
-        .fs-6 {
-            font-size: 1rem;
-        }
-
-        .fs-md-5 {
-            font-size: 1.25rem;
-        }
-    }
-
-    @media (max-width: 767px) {
-        .d-flex.flex-column {
-            flex-direction: column !important;
-        }
-
-        .d-flex.flex-column .p-3 {
-            text-align: center;
-        }
-
-        .d-flex.justify-content-center.align-items-start.position-relative {
-            order: 2;
-            margin-top: 20px;
-        }
-
-        .d-flex.justify-content-center.align-items-start.position-relative img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        .d-flex.justify-content-center.align-items-start {
-            margin-top: 20px;
-        }
-    }
-
-    @media (min-width: 768px) {
-        .d-flex.justify-content-center.align-items-start.position-relative {
-            order: 1;
-        }
-
-        .d-flex.justify-content-center.align-items-start.position-relative img {
-            position: absolute;
-            right: -80px;
-            bottom: -60px;
-            max-width: 105%;
-            height: auto;
-        }
-    }
-
-    .carousel-item-next,
-    .carousel-item-prev,
-    .carousel-item.active {
-        transition: transform 2s ease-in-out !important;
-    }
-
-    .carousel-item-next {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-
-    .carousel-item-prev {
-        transform: translateX(100%);
-        opacity: 0;
-    }
-
-    .carousel-item.active {
-        transform: translateX(0);
-        opacity: 1;
-    }
-
-    .next-button-custom {
-        right: -80px;
-        top: 50%;
-        transform: translateY(-50%);
-        position: absolute;
-        background-color: #002471;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border: none;
-        cursor: pointer;
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
-    }
-
-    .next-button-custom:hover {
-        background-color: #002471;
-        box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .next-button-custom .carousel-control-next-icon {
-        filter: invert(1);
-    }
-
-    .carousel-control-next .bi-chevron-right {
-        font-size: 2rem;
-    }
-
-    @media (max-width: 767px) {
-        .next-button-custom {
-            position: relative;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            margin-top: 20px;
-        }
-    }
-
-    @media (max-width: 768px) {
-        #hero .row {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        #hero .col-lg-6 {
-            order: 2;
-            margin-top: 40px;
-        }
-
-        #hero .col-md-12 {
-            order: 1;
-        }
-    }
-
-    .carousel-item:hover h5 {
-        color: #e28f1c;
-    }
-
-    #customCarousel .carousel-item {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
-        opacity: 0;
-        transform: translateX(100%);
-    }
-
-    #customCarousel .carousel-item.active {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-    #customCarousel .carousel-item-next {
-        transform: translateX(100%);
-    }
-
-    #customCarousel .carousel-item-prev {
-        transform: translateX(-100%);
-    }
-
-    .carousel-item.starting-next {
-        transform: translateX(-100%);
-        opacity: 0;
-    }
-
-    .carousel-item.starting-prev {
-        transform: translateX(100%);
-        opacity: 0;
-    }
-
-    .img-carousel {
-        width: 50px;
-        height: 50px;
-        object-fit: contain;
-    }
-
-    .icon-card {
-        margin: 0 30px;
-        background-color: #d3d3d3;
-        padding: 20px;
-        border-radius: 30px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 300px;
-        height: 80px;
-    }
-
-    .icon-card {
-        margin: 10px;
-    }
-
-    .img-carousel {
-        max-width: 100%;
-        height: auto;
-    }
-
-    @media (max-width: 576px) {
-        .carousel-item .d-flex {
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .icon-card {
-            margin: 10px 0;
-        }
-    }
-
-    @media (min-width: 577px) and (max-width: 992px) {
-        .carousel-item .d-flex {
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .icon-card {
-            margin: 10px;
-        }
-    }
-
-    @media (min-width: 993px) {
-        .carousel-item .d-flex {
-            flex-direction: row;
-            justify-content: space-evenly;
-        }
-    }
-
-    .card-item-video iframe {
-        border-radius: 30px;
-        overflow: hidden;
-    }
-
-    @media (max-width: 1280px) and (max-height: 1024px) {
-        .img-custom {
-            margin-left: -200px;
-        }
-    }
-
-    @media (max-width: 1366px) and (max-height: 768px) {
-        .img-custom {
-            margin-left: -200px;
-        }
-    }
-
-    @media (max-width: 767px) {
-        #hero {
-            padding: 30px 0;
-        }
-
-        #hero h1 {
-            font-size: 1.5rem !important;
-            text-align: center;
-        }
-
-        #hero p {
-            font-size: 0.9rem !important;
-            text-align: center;
-        }
-
-        #hero .appointment-btn-topo {
-            width: 100%;
-            text-align: center;
-            margin: 20px auto;
-        }
-
-        .card-item-video iframe {
-            height: 200px !important;
-        }
-
-        .col-md-6.d-flex.flex-column.justify-content-center {
-            padding-left: 15px !important;
-            margin-top: 30px;
-            text-align: center;
-        }
-
-        .icon-card {
-            width: 100% !important;
-            margin: 10px 0 !important;
-        }
-
-        .carousel-item .d-flex {
-            flex-wrap: wrap;
-        }
-
-        .faq-section .col-md-4 {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .accordion-button {
-            font-size: 0.9rem;
-            padding: 0.8rem;
-        }
-
-        .img-custom {
-            width: 100%;
-            margin-left: 0 !important;
-            margin-top: 20px;
-        }
-
-        .stats-item {
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .d-flex.flex-column.flex-md-row {
-            padding: 15px !important;
-        }
-
-        .d-flex.flex-column.justify-content-center.align-items-start p-3 {
-            text-align: center !important;
-        }
-
-        h3,
-        h1 {
-            text-align: center;
-        }
-
-        .logo-m {
-            margin-left: 0 !important;
-        }
-
-        .navbar {
-            padding: 10px;
-        }
-
-        .btn-custom,
-        .btn-orange {
-            width: 100%;
-            margin: 10px 0;
-        }
-    }
-
-    @media (max-width: 375px) {
-        #hero h1 {
-            font-size: 1.3rem !important;
-        }
-
-        .icon-card {
-            height: 60px;
-        }
-
-        .card-item-video iframe {
-            height: 160px !important;
-        }
-    }
-
-    .accordion-button {
-        color: #002471;
-        font-weight: 500;
-        box-shadow: none !important;
-        border-radius: 8px !important;
-        padding: 1rem;
-    }
-
-    .accordion-button:not(.collapsed) {
-        background-color: #f8f9fa;
-        color: #002471;
-    }
-
-    .accordion-button::after {
-        content: '+';
-        background-image: none;
-        font-size: 1.5rem;
-        font-weight: 300;
-        color: #002471;
-    }
-
-    .accordion-button:not(.collapsed)::after {
-        content: '-';
-        transform: none;
-    }
-
-    .accordion-item {
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    }
-
-    .navbar-toggler {
-        border: none;
-        padding: 0.25rem 0.75rem;
-        font-size: 1.25rem;
-        background: transparent;
-    }
-
-    .offcanvas {
-        max-width: 300px;
-    }
-
-    .offcanvas-title {
-        color: #002471;
-        font-weight: bold;
-    }
-
-    .offcanvas .nav-link {
-        padding: 0.5rem 1rem;
-        color: #002471;
-    }
-
-    .offcanvas .nav-link:hover {
-        background-color: #f8f9fa;
-    }
-
-    .offcanvas .btn-primary {
-        background-color: #002471;
-        border: none;
-    }
-
-    .offcanvas .btn-primary:hover {
-        background-color: #001d5a;
-    }
-
-    @media (max-width: 375px) {
-        .button-text {
-            font-size: 1.3rem !important;
-        }
-
-        .button-text-p {
-            font-size: 0.85rem !important;
-        }
-
-        .n-laranja {
-            font-size: 0.85rem !important;
-        }
-    }
-
-    @media (min-width: 376px) and (max-width: 767px) {
-        .button-text {
-            font-size: 1.5rem !important;
-        }
-
-        .button-text-p {
-            font-size: 0.9rem !important;
-        }
-
-        .n-laranja {
-            font-size: 0.9rem !important;
-        }
-    }
-
-    @media (min-width: 768px) and (max-width: 991px) {
-        .button-text {
-            font-size: 1.8rem !important;
-        }
-
-        .button-text-p {
-            font-size: 1.1rem !important;
-        }
-
-        .n-laranja {
-            font-size: 1.1rem !important;
-        }
-    }
-
-    @media (min-width: 768px) and (max-width: 1024px) {
-        .logo-m {
-            max-width: 180px;
-        }
-
-        #hero h1 {
-            font-size: 2rem !important;
-        }
-
-        #hero p {
-            font-size: 1.1rem !important;
-        }
-
-        .icon-card {
-            width: 250px;
-            height: 70px;
-            margin: 10px;
-        }
-
-        .card-item-video iframe {
-            height: 400px !important;
-        }
-
-        .img-custom {
-            max-width: 90%;
-            margin-left: -50px;
-        }
-
-        .btn-custom,
-        .btn-orange {
-            padding: 8px 15px;
-            font-size: 0.9rem;
-        }
-
-        .col-md-6 {
-            padding: 15px;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem !important;
-        }
-
-        .section-title h3 {
-            font-size: 1.8rem !important;
-        }
-
-        .accordion-button {
-            font-size: 1rem;
-            padding: 15px;
-        }
-
-        .separador-interno-50 {
-            padding: 30px 0;
-        }
-    }
-
-    @media (min-width: 768px) and (max-width: 991px) {
-        .d-flex.justify-content-center.align-items-start.position-relative img {
-            position: relative;
-            right: 0;
-            bottom: 0;
-            max-width: 100%;
-        }
-
-        .col-md-6.d-flex.flex-column.justify-content-center {
-            padding-left: 30px !important;
-        }
-
-        #customCarousel .carousel-item .d-flex {
-            flex-wrap: wrap;
-        }
-    }
-
-    /* Ajustes gerais para dispositivos móveis */
-    @media (max-width: 767px) {
-
-        /* Ajustes de texto */
-        h1 {
-            font-size: 1.8rem !important;
-        }
-
-        h2 {
-            font-size: 1.5rem !important;
-        }
-
-        h3 {
-            font-size: 1.3rem !important;
-        }
-
-        p {
-            font-size: 1rem !important;
-        }
-
-        /* Ajustes de layout */
-        .container {
-            padding: 0 15px;
-        }
-
-        /* Ajustes da seção hero */
-        #hero {
-            padding: 20px 0;
-            text-align: center;
-        }
-
-        #hero img {
-            max-width: 100%;
-            margin-top: 20px;
-        }
-
-        /* Ajustes dos cards e carrossel */
-        .icon-card {
-            width: 100% !important;
-            margin: 10px 0 !important;
-            height: auto !important;
-            padding: 15px !important;
-        }
-
-        .carousel-item .d-flex {
-            flex-direction: column !important;
-        }
-
-        /* Ajustes dos vídeos */
-        .card-item-video iframe {
-            height: 200px !important;
-        }
-    }
-
-    /* Ajustes específicos para tablets */
-    @media (min-width: 768px) and (max-width: 991px) {
-
-        /* Ajustes de layout */
-        .container {
-            padding: 0 20px;
-        }
-
-        /* Ajustes dos cards */
-        .icon-card {
-            width: 45% !important;
-            margin: 10px !important;
-        }
-
-        /* Ajustes da seção de vídeos */
-        .card-item-video iframe {
-            height: 300px !important;
-        }
-
-        /* Ajustes de texto */
-        .col-md-6 {
-            padding: 20px !important;
-        }
-    }
-
-    /* Ajustes de navegação */
-    @media (max-width: 991px) {
-        .navbar-mobile {
-            position: fixed;
-            overflow: hidden;
-            top: 0;
-            right: 0;
-            left: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.9);
-            transition: 0.3s;
-            z-index: 999;
-        }
-
-        .navbar-mobile .mobile-nav-toggle {
-            position: absolute;
-            top: 15px;
-            right: 15px;
+        @media (min-width: 992px) {
+            .mobile-app {
+                display: none !important;
+            }
         }
 
         .navbar-mobile ul {
-            display: block;
-            position: absolute;
-            top: 55px;
-            right: 15px;
-            bottom: 15px;
-            left: 15px;
-            padding: 10px 0;
-            background-color: #fff;
-            overflow-y: auto;
-            transition: 0.3s;
+            height: 250px !important;
         }
-    }
 
-    /* Ajustes de botões */
-    @media (max-width: 767px) {
+        .highlight {
+            color: orange;
+            font-weight: bold;
+        }
 
-        .btn-custom,
+        .btn-custom {
+            background-color: #001E6C;
+            color: white;
+            border-radius: 30px;
+        }
+
+        .btn-custom:hover {
+            background-color: #00134D;
+        }
+
         .btn-orange {
+            background-color: orange;
+            color: white;
+            font-weight: bold;
+            border-radius: 30px;
+        }
+
+        .btn-orange:hover {
+            background-color: #FF8C00;
+        }
+
+        @media (max-width: 768px) {
+            .btn-custom {
+                font-size: 10px;
+                display: block;
+                padding: 5px 10px;
+                margin-left: 0 !important;
+            }
+
+            .btn-custom img {
+                width: 16px;
+                height: 16px;
+            }
+
+            .btn-custom span {
+                margin-left: 5px;
+            }
+
+            .btn-custom {
+                margin-left: 0 !important;
+                padding: 5px;
+            }
+
+            .btn-custom {
+                display: block;
+                padding: 5px 10px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #gestao-pedidos {
+                height: auto;
+            }
+
+            .mobile-g-pedidos {
+                padding: 10px;
+            }
+
+            .fs-4 {
+                font-size: 1.5rem;
+            }
+
+            .fs-6 {
+                font-size: 1rem;
+            }
+
+            .fs-md-5 {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .d-flex.flex-column {
+                flex-direction: column !important;
+            }
+
+            .d-flex.flex-column .p-3 {
+                text-align: center;
+            }
+
+            .d-flex.justify-content-center.align-items-start.position-relative {
+                order: 2;
+                margin-top: 20px;
+            }
+
+            .d-flex.justify-content-center.align-items-start.position-relative img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .d-flex.justify-content-center.align-items-start {
+                margin-top: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .d-flex.justify-content-center.align-items-start.position-relative {
+                order: 1;
+            }
+
+            .d-flex.justify-content-center.align-items-start.position-relative img {
+                position: absolute;
+                right: -80px;
+                bottom: -60px;
+                max-width: 105%;
+                height: auto;
+            }
+        }
+
+        .carousel-item-next,
+        .carousel-item-prev,
+        .carousel-item.active {
+            transition: transform 2s ease-in-out !important;
+        }
+
+        .carousel-item-next {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .carousel-item-prev {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .carousel-item.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .next-button-custom {
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            position: absolute;
+            background-color: #002471;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .next-button-custom:hover {
+            background-color: #002471;
+            box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .next-button-custom .carousel-control-next-icon {
+            filter: invert(1);
+        }
+
+        .carousel-control-next .bi-chevron-right {
+            font-size: 2rem;
+        }
+
+        @media (max-width: 767px) {
+            .next-button-custom {
+                position: relative;
+                top: 100%;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #hero .row {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            #hero .col-lg-6 {
+                order: 2;
+                margin-top: 40px;
+            }
+
+            #hero .col-md-12 {
+                order: 1;
+            }
+        }
+
+        .carousel-item:hover h5 {
+            color: #e28f1c;
+        }
+
+        #customCarousel .carousel-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        #customCarousel .carousel-item.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        #customCarousel .carousel-item-next {
+            transform: translateX(100%);
+        }
+
+        #customCarousel .carousel-item-prev {
+            transform: translateX(-100%);
+        }
+
+        .carousel-item.starting-next {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .carousel-item.starting-prev {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .img-carousel {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .icon-card {
+            margin: 0 30px;
+            background-color: #d3d3d3;
+            padding: 20px;
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 300px;
+            height: 80px;
+        }
+
+        .icon-card {
+            margin: 10px;
+        }
+
+        .img-carousel {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 576px) {
+            .carousel-item .d-flex {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .icon-card {
+                margin: 10px 0;
+            }
+        }
+
+        @media (min-width: 577px) and (max-width: 992px) {
+            .carousel-item .d-flex {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .icon-card {
+                margin: 10px;
+            }
+        }
+
+        @media (min-width: 993px) {
+            .carousel-item .d-flex {
+                flex-direction: row;
+                justify-content: space-evenly;
+            }
+        }
+
+        .card-item-video iframe {
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 1280px) and (max-height: 1024px) {
+            .img-custom {
+                margin-left: -200px;
+            }
+        }
+
+        @media (max-width: 1366px) and (max-height: 768px) {
+            .img-custom {
+                margin-left: -200px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #hero {
+                padding: 30px 0;
+            }
+
+            #hero h1 {
+                font-size: 1.5rem !important;
+                text-align: center;
+            }
+
+            #hero p {
+                font-size: 0.9rem !important;
+                text-align: center;
+            }
+
+            #hero .appointment-btn-topo {
+                width: 100%;
+                text-align: center;
+                margin: 20px auto;
+            }
+
+            .card-item-video iframe {
+                height: 200px !important;
+            }
+
+            .col-md-6.d-flex.flex-column.justify-content-center {
+                padding-left: 15px !important;
+                margin-top: 30px;
+                text-align: center;
+            }
+
+            .icon-card {
+                width: 100% !important;
+                margin: 10px 0 !important;
+            }
+
+            .carousel-item .d-flex {
+                flex-wrap: wrap;
+            }
+
+            .faq-section .col-md-4 {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .accordion-button {
+                font-size: 0.9rem;
+                padding: 0.8rem;
+            }
+
+            .img-custom {
+                width: 100%;
+                margin-left: 0 !important;
+                margin-top: 20px;
+            }
+
+            .stats-item {
+                margin-bottom: 20px;
+                text-align: center;
+            }
+
+            .d-flex.flex-column.flex-md-row {
+                padding: 15px !important;
+            }
+
+            .d-flex.flex-column.justify-content-center.align-items-start p-3 {
+                text-align: center !important;
+            }
+
+            h3,
+            h1 {
+                text-align: center;
+            }
+
+            .logo-m {
+                margin-left: 0 !important;
+            }
+
+            .navbar {
+                padding: 10px;
+            }
+
+            .btn-custom,
+            .btn-orange {
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 375px) {
+            #hero h1 {
+                font-size: 1.3rem !important;
+            }
+
+            .icon-card {
+                height: 60px;
+            }
+
+            .card-item-video iframe {
+                height: 160px !important;
+            }
+        }
+
+        .accordion-button {
+            color: #002471;
+            font-weight: 500;
+            box-shadow: none !important;
+            border-radius: 8px !important;
+            padding: 1rem;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #f8f9fa;
+            color: #002471;
+        }
+
+        .accordion-button::after {
+            content: '+';
+            background-image: none;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #002471;
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            content: '-';
+            transform: none;
+        }
+
+        .accordion-item {
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 0.25rem 0.75rem;
+            font-size: 1.25rem;
+            background: transparent;
+        }
+
+        .offcanvas {
+            max-width: 300px;
+        }
+
+        .offcanvas-title {
+            color: #002471;
+            font-weight: bold;
+        }
+
+        .offcanvas .nav-link {
+            padding: 0.5rem 1rem;
+            color: #002471;
+        }
+
+        .offcanvas .nav-link:hover {
+            background-color: #f8f9fa;
+        }
+
+        .offcanvas .btn-primary {
+            background-color: #002471;
+            border: none;
+        }
+
+        .offcanvas .btn-primary:hover {
+            background-color: #001d5a;
+        }
+
+        @media (max-width: 375px) {
+            .button-text {
+                font-size: 1.3rem !important;
+            }
+
+            .button-text-p {
+                font-size: 0.85rem !important;
+            }
+
+            .n-laranja {
+                font-size: 0.85rem !important;
+            }
+        }
+
+        @media (min-width: 376px) and (max-width: 767px) {
+            .button-text {
+                font-size: 1.5rem !important;
+            }
+
+            .button-text-p {
+                font-size: 0.9rem !important;
+            }
+
+            .n-laranja {
+                font-size: 0.9rem !important;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 991px) {
+            .button-text {
+                font-size: 1.8rem !important;
+            }
+
+            .button-text-p {
+                font-size: 1.1rem !important;
+            }
+
+            .n-laranja {
+                font-size: 1.1rem !important;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .logo-m {
+                max-width: 180px;
+            }
+
+            #hero h1 {
+                font-size: 2rem !important;
+            }
+
+            #hero p {
+                font-size: 1.1rem !important;
+            }
+
+            .icon-card {
+                width: 250px;
+                height: 70px;
+                margin: 10px;
+            }
+
+            .card-item-video iframe {
+                height: 400px !important;
+            }
+
+            .img-custom {
+                max-width: 90%;
+                margin-left: -50px;
+            }
+
+            .btn-custom,
+            .btn-orange {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .col-md-6 {
+                padding: 15px;
+            }
+
+            .section-title h2 {
+                font-size: 2.5rem !important;
+            }
+
+            .section-title h3 {
+                font-size: 1.8rem !important;
+            }
+
+            .accordion-button {
+                font-size: 1rem;
+                padding: 15px;
+            }
+
+            .separador-interno-50 {
+                padding: 30px 0;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 991px) {
+            .d-flex.justify-content-center.align-items-start.position-relative img {
+                position: relative;
+                right: 0;
+                bottom: 0;
+                max-width: 100%;
+            }
+
+            .col-md-6.d-flex.flex-column.justify-content-center {
+                padding-left: 30px !important;
+            }
+
+            #customCarousel .carousel-item .d-flex {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Ajustes gerais para dispositivos móveis */
+        @media (max-width: 767px) {
+
+            /* Ajustes de texto */
+            h1 {
+                font-size: 1.8rem !important;
+            }
+
+            h2 {
+                font-size: 1.5rem !important;
+            }
+
+            h3 {
+                font-size: 1.3rem !important;
+            }
+
+            p {
+                font-size: 1rem !important;
+            }
+
+            /* Ajustes de layout */
+            .container {
+                padding: 0 15px;
+            }
+
+            /* Ajustes da seção hero */
+            #hero {
+                padding: 20px 0;
+                text-align: center;
+            }
+
+            #hero img {
+                max-width: 100%;
+                margin-top: 20px;
+            }
+
+            /* Ajustes dos cards e carrossel */
+            .icon-card {
+                width: 100% !important;
+                margin: 10px 0 !important;
+                height: auto !important;
+                padding: 15px !important;
+            }
+
+            .carousel-item .d-flex {
+                flex-direction: column !important;
+            }
+
+            /* Ajustes dos vídeos */
+            .card-item-video iframe {
+                height: 200px !important;
+            }
+        }
+
+        /* Ajustes específicos para tablets */
+        @media (min-width: 768px) and (max-width: 991px) {
+
+            /* Ajustes de layout */
+            .container {
+                padding: 0 20px;
+            }
+
+            /* Ajustes dos cards */
+            .icon-card {
+                width: 45% !important;
+                margin: 10px !important;
+            }
+
+            /* Ajustes da seção de vídeos */
+            .card-item-video iframe {
+                height: 300px !important;
+            }
+
+            /* Ajustes de texto */
+            .col-md-6 {
+                padding: 20px !important;
+            }
+        }
+
+        /* Ajustes de navegação */
+        @media (max-width: 991px) {
+            .navbar-mobile {
+                position: fixed;
+                overflow: hidden;
+                top: 0;
+                right: 0;
+                left: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.9);
+                transition: 0.3s;
+                z-index: 999;
+            }
+
+            .navbar-mobile .mobile-nav-toggle {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+            }
+
+            .navbar-mobile ul {
+                display: block;
+                position: absolute;
+                top: 55px;
+                right: 15px;
+                bottom: 15px;
+                left: 15px;
+                padding: 10px 0;
+                background-color: #fff;
+                overflow-y: auto;
+                transition: 0.3s;
+            }
+        }
+
+        /* Ajustes de botões */
+        @media (max-width: 767px) {
+
+            .btn-custom,
+            .btn-orange {
+                width: 100%;
+                margin: 10px 0;
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+        /* Ajustes de espaçamento */
+        @media (max-width: 767px) {
+            .separador-interno-50 {
+                padding: 30px 0;
+            }
+
+            .section-title {
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            footer {
+                padding: 40px 0 !important;
+            }
+
+            footer .container {
+                padding: 0 20px;
+            }
+
+            footer h2 {
+                margin-top: 20px;
+            }
+
+            footer .btn-orange {
+                margin: 0 auto;
+                max-width: 300px;
+                display: block;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 991px) {
+            footer {
+                padding: 60px 0 !important;
+            }
+
+            footer .img-fluid {
+                max-width: 130% !important;
+                margin: -5% 0 -20% -20% !important;
+            }
+
+            footer h2 {
+                font-size: 2rem !important;
+            }
+
+            footer h3 {
+                font-size: 1.3rem !important;
+            }
+        }
+
+        .swiper {
             width: 100%;
-            margin: 10px 0;
-            padding: 10px;
-            font-size: 14px;
-        }
-    }
-
-    /* Ajustes de espaçamento */
-    @media (max-width: 767px) {
-        .separador-interno-50 {
-            padding: 30px 0;
+            height: 100%;
         }
 
-        .section-title {
-            margin-bottom: 20px;
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-    }
+
+        .swiper-slide .card-item-video {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide iframe {
+            border-radius: 30px;
+            width: 100%;
+            height: 555px;
+        }
     </style>
 
     <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
 </head>
+
+<div id="preloader"></div>
 
 <body>
 
@@ -838,40 +897,36 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 </ul>
             </div>
         </div>
-    </header>
 
-    <!-- End Header -->
 
-    <!-- ======= Hero Section ======= -->
-    <!-- Hero Section -->
-    <section id="hero" class="align-items-center" style="background:#012F91;">
-        <div class="container">
-            <div class="row align-items-center">
-                <!-- Texto -->
-                <div class="col-lg-6 col-md-12 text-start animate__animated animate__fadeInLeft">
-                    <h1 class="text-white estilo-banner-t"
-                        style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">
-                        Soluções inteligentes para gestão empresarial, ao seu alcance.
-                    </h1>
-                    <p class="mt-3 estilo-banner-p" style="font-size: 1rem; font-family: 'Poppins', sans-serif;">
-                        Descubra o Easyren: o sistema de gestão web que combina praticidade e resultados concretos.
-                    </p>
-                    <a href="#" class="appointment-btn-topo scrollto btn btn-lg btn-light mt-3" data-bs-toggle="modal"
-                        data-bs-target="#formularioModal">
-                        Explore o Easyren gratuitamente
-                    </a>
-                </div>
+        <div id="hero" class="align-items-center">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- Texto -->
+                    <div class="col-lg-6 col-md-12 text-start animate__animated animate__fadeInLeft"
+                        style="margin-top: 130px;">
+                        <div id="text-home">
+                            <h1 class="text-white estilo-banner-t">
+                                Soluções inteligentes para gestão empresarial, ao seu alcance.
+                            </h1>
+                            <p class="mt-3 estilo-banner-p mt-5 mb-5">
+                                Descubra o Easyren: o sistema de gestão web que combina praticidade e resultados
+                                concretos.
+                            </p>
 
-                <!-- Imagem -->
-                <div class="col-lg-6 col-md-12 d-flex justify-content-center mt-4 mt-lg-0">
-                    <img src="assets/imagens/topo-img.png" class="img-fluid"
-                        alt="EasyRen Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade"
-                        title="EasyRen Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade"
-                        style="object-fit: contain; max-width: 100%; height: auto;">
+                        </div>
+                        <div id="botao-home">
+                            <a href="#" class="appointment-btn-topo scrollto btn btn-lg btn-light mt-3"
+                                data-bs-toggle="modal" data-bs-target="#formularioModal">
+                                Explore o Easyren gratuitamente
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </header>
+
 
     <!-- End Hero Section -->
 
@@ -1109,41 +1164,41 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
                             <!-- Adicionando JavaScript para fazer o toggle dos collapses -->
                             <script>
-                            // Seleciona todos os collapses
-                            const collapses = document.querySelectorAll('.collapse');
+                                // Seleciona todos os collapses
+                                const collapses = document.querySelectorAll('.collapse');
 
-                            collapses.forEach(collapse => {
-                                collapse.addEventListener('show.bs.collapse', function() {
-                                    // Muda o ícone para baixo quando o conteúdo abre
-                                    const button = collapse.previousElementSibling;
-                                    if (button) {
-                                        const icon = button.querySelector('span.bi');
-                                        icon.classList.remove('bi-chevron-right');
-                                        icon.classList.add('bi-chevron-up');
-                                    }
+                                collapses.forEach(collapse => {
+                                    collapse.addEventListener('show.bs.collapse', function() {
+                                        // Muda o ícone para baixo quando o conteúdo abre
+                                        const button = collapse.previousElementSibling;
+                                        if (button) {
+                                            const icon = button.querySelector('span.bi');
+                                            icon.classList.remove('bi-chevron-right');
+                                            icon.classList.add('bi-chevron-up');
+                                        }
 
-                                    // Esconde outros collapses abertos
-                                    collapses.forEach(otherCollapse => {
-                                        if (otherCollapse !== collapse) {
-                                            const collapseInstance = bootstrap.Collapse
-                                                .getInstance(otherCollapse);
-                                            if (collapseInstance) {
-                                                collapseInstance.hide();
+                                        // Esconde outros collapses abertos
+                                        collapses.forEach(otherCollapse => {
+                                            if (otherCollapse !== collapse) {
+                                                const collapseInstance = bootstrap.Collapse
+                                                    .getInstance(otherCollapse);
+                                                if (collapseInstance) {
+                                                    collapseInstance.hide();
+                                                }
                                             }
+                                        });
+                                    });
+
+                                    collapse.addEventListener('hidden.bs.collapse', function() {
+                                        // Muda o ícone para direita quando o conteúdo fecha
+                                        const button = collapse.previousElementSibling;
+                                        if (button) {
+                                            const icon = button.querySelector('span.bi');
+                                            icon.classList.remove('bi-chevron-up');
+                                            icon.classList.add('bi-chevron-right');
                                         }
                                     });
                                 });
-
-                                collapse.addEventListener('hidden.bs.collapse', function() {
-                                    // Muda o ícone para direita quando o conteúdo fecha
-                                    const button = collapse.previousElementSibling;
-                                    if (button) {
-                                        const icon = button.querySelector('span.bi');
-                                        icon.classList.remove('bi-chevron-up');
-                                        icon.classList.add('bi-chevron-right');
-                                    }
-                                });
-                            });
                             </script>
 
                         </div>
@@ -1335,50 +1390,50 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                     <div class="row">
                         <!-- Coluna do carrossel (50% largura) -->
                         <div class="col-md-6">
-                            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
-                                <div class="carousel-inner">
-                                    <!-- Slide 1 (com 2 imagens lado a lado) -->
-                                    <div class="carousel-item active">
-                                        <div class="row">
-                                            <div class="col-6 card-item-video">
-                                                <iframe width="100%" height="555px"
-                                                    src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
-                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                                            </div>
-                                            <div class="col-6 card-item-video">
-                                                <iframe width="100%" height="555px"
-                                                    src="https://www.youtube.com/embed/BrSgVlmFvCk" frameborder="0"
-                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                                            </div>
+                            <div class="swiper mySwiper">
+                                <div class="swiper-wrapper">
+                                    <!-- Slide 1 -->
+                                    <div class="swiper-slide">
+                                        <div class="card-item-video">
+                                            <iframe width="100%" height="555px"
+                                                src="https://www.youtube.com/embed/NSfs0slr2hI"
+                                                frameborder="0"
+                                                allow="autoplay; encrypted-media"
+                                                allowfullscreen></iframe>
                                         </div>
                                     </div>
-                                    <!-- Slide 2 (com 2 imagens lado a lado) -->
-                                    <div class="carousel-item">
-                                        <div class="row">
-                                            <div class="col-6 card-item-video">
-                                                <iframe width="100%" height="555px"
-                                                    src="https://www.youtube.com/embed/v7ClxDD_w7w" frameborder="0"
-                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                                            </div>
-                                            <div class="col-6 card-item-video">
-                                                <iframe width="100%" height="555px"
-                                                    src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
-                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                                            </div>
+                                    <!-- Slide 2 -->
+                                    <div class="swiper-slide">
+                                        <div class="card-item-video">
+                                            <iframe width="100%" height="555px"
+                                                src="https://www.youtube.com/embed/BrSgVlmFvCk"
+                                                frameborder="0"
+                                                allow="autoplay; encrypted-media"
+                                                allowfullscreen></iframe>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 3 -->
+                                    <div class="swiper-slide">
+                                        <div class="card-item-video">
+                                            <iframe width="100%" height="555px"
+                                                src="https://www.youtube.com/embed/v7ClxDD_w7w"
+                                                frameborder="0"
+                                                allow="autoplay; encrypted-media"
+                                                allowfullscreen></iframe>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 4 -->
+                                    <div class="swiper-slide">
+                                        <div class="card-item-video">
+                                            <iframe width="100%" height="555px"
+                                                src="https://www.youtube.com/embed/NSfs0slr2hI"
+                                                frameborder="0"
+                                                allow="autoplay; encrypted-media"
+                                                allowfullscreen></iframe>
                                         </div>
                                     </div>
                                 </div>
-                                <!-- Controles do carrossel -->
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
+                                <div class="swiper-pagination"></div>
                             </div>
                         </div>
 
@@ -1526,30 +1581,29 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         </section>
 
 
-        <footer class="py-5" style="background-color: #002471;">
+        <footer style="background-color: #001a52; padding: 80px 0; width: 100%; margin: 0;">
             <div class="container">
                 <div class="row align-items-center">
                     <!-- Coluna da esquerda com a imagem -->
-                    <div class="col-md-5">
-                        <img src="assets/imagens/mulher-laptop.png" alt="Pessoa usando laptop" class="img-fluid rounded"
-                            style="max-width: 100%; clip-path: circle(50% at 50% 50%);">
+                    <div class="col-md-7 d-none d-md-block">
+                        <img src="./assets/imagens/persona 4.png" alt="Pessoa usando laptop" class="img-fluid"
+                            style="max-width: 140%; height: auto; margin: -5% 0 -11% -30%;">
                     </div>
 
                     <!-- Coluna da direita com o texto -->
-                    <div class="col-md-7 text-white">
-                        <h2 class="mb-3">
+                    <div class="col-12 col-md-5 text-white text-center text-md-start">
+                        <h2 class="mb-4" style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: bold;">
                             Está pronto para <span style="color: #FFA500;">transformar</span> sua gestão?
                         </h2>
-                        <h3 class="mb-4">
+                        <h3 class="mb-5" style="font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.4;">
                             Dê o próximo passo e <span style="color: #FFA500;">experimente gratuitamente por 15
                                 dias.</span> Não perca tempo com processos complicados.
                         </h3>
 
                         <!-- Botão de teste gratuito -->
-                        <a href="#" class="btn btn-orange px-4 py-2"
-                            style="background-color: #FFA500; border: none; border-radius: 25px; font-weight: bold;">
-                            Teste gratuitamente
-                        </a>
+                        <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
+                            <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1567,51 +1621,71 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         <script src="assets/js/script.js"></script>
         <script src="assets/js/validacao.js?v1.0.0.1"></script>
         <script src="assets/js/main.js"></script>
-
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
         <!-- Consolidar todo JavaScript inline em um único bloco -->
         <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Máscara para telefone
-            var telefoneInput = document.getElementById('telefone');
-            var telefoneMask = IMask(telefoneInput, {
-                mask: '(00) 00000-0000'
+            document.addEventListener('DOMContentLoaded', function() {
+                // Máscara para telefone
+                var telefoneInput = document.getElementById('telefone');
+                var telefoneMask = IMask(telefoneInput, {
+                    mask: '(00) 00000-0000'
+                });
+
+                // Função toggle text
+                window.toggleText = function(card) {
+                    var listaOculta = card.querySelector('.lista-escondida');
+                    var listaOculta2 = card.querySelector('.lista-oculta');
+
+                    if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
+                        listaOculta.style.display = "block";
+                        listaOculta2.style.display = "none";
+                    } else {
+                        listaOculta.style.display = "none";
+                        listaOculta2.style.display = "block";
+                    }
+                }
+
+                // Configuração do carrossel customizado
+                const carousel = document.querySelector('#customCarousel');
+                if (carousel) {
+                    const items = carousel.querySelectorAll('.carousel-item');
+
+                    carousel.addEventListener('slide.bs.carousel', function(e) {
+                        const activeIndex = e.from;
+                        const nextIndex = e.to;
+                        items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
+                            'starting-prev');
+                    });
+
+                    carousel.addEventListener('slid.bs.carousel', function() {
+                        items.forEach((item) => {
+                            item.classList.remove('starting-next', 'starting-prev');
+                        });
+                    });
+                }
             });
 
-            // Função toggle text
-            window.toggleText = function(card) {
-                var listaOculta = card.querySelector('.lista-escondida');
-                var listaOculta2 = card.querySelector('.lista-oculta');
-
-                if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
-                    listaOculta.style.display = "block";
-                    listaOculta2.style.display = "none";
-                } else {
-                    listaOculta.style.display = "none";
-                    listaOculta2.style.display = "block";
+            var swiper = new Swiper(".mySwiper", {
+                slidesPerView: 2,
+                spaceBetween: 30,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    // when window width is <= 768px
+                    768: {
+                        slidesPerView: 1,
+                        spaceBetween: 20
+                    },
+                    // when window width is > 768px
+                    769: {
+                        slidesPerView: 2,
+                        spaceBetween: 30
+                    }
                 }
-            }
-
-            // Configuração do carrossel customizado
-            const carousel = document.querySelector('#customCarousel');
-            if (carousel) {
-                const items = carousel.querySelectorAll('.carousel-item');
-
-                carousel.addEventListener('slide.bs.carousel', function(e) {
-                    const activeIndex = e.from;
-                    const nextIndex = e.to;
-                    items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
-                        'starting-prev');
-                });
-
-                carousel.addEventListener('slid.bs.carousel', function() {
-                    items.forEach((item) => {
-                        item.classList.remove('starting-next', 'starting-prev');
-                    });
-                });
-            }
-        });
+            });
         </script>
-
 
 
     </main>

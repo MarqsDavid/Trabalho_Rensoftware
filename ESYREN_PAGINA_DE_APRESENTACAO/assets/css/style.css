@@ -1,7 +1,18 @@
 @font-face {
-  font-family: 'MinhaFonte';
-  src: url('../fonts/CodeNext-Trial-HeavyItalic.otf') format('otf');
+  font-family: 'HelveticaBold';
+  src: url('../fonts/HelveticaNeueBold.otf') format('opentype');
 }
+
+@font-face {
+  font-family: 'HelveticaMedium';
+  src: url('../fonts/HelveticaNeueMedium.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'HelveticaLight';
+  src: url('../fonts/HelveticaNeueLight.otf') format('opentype');
+}
+
 
 body {
   font-family: "Open Sans", sans-serif;
@@ -95,6 +106,51 @@ section {
   transition: all 0.5s;
   z-index: 997;
   padding: 60px 0 0 0;
+  width: auto;
+  height: 73vh;
+  background-size: cover;
+  margin-bottom: -150px;
+  background: #012f91 url(../imagens/topo-img.png) no-repeat 85% center;
+}
+
+@media (max-width: 768px) {
+  #header {
+    height: auto;
+    min-height: 100vh;
+    padding: 30px 0;
+    background-size: contain;
+    background-position: bottom center;
+    margin-bottom: 0;
+  }
+
+  #header #text-home {
+    margin-top: 20px;
+    padding: 0 15px;
+    text-align: center;
+  }
+
+  #header #botao-home {
+    margin-top: 30px;
+    text-align: center;
+    width: 100%;
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  #header {
+    background-size: 150%;
+    padding-bottom: 60%;
+  }
+
+  #header #text-home {
+    margin-top: 10px;
+    font-size: 90%;
+  }
+
+  #header #botao-home {
+    margin-top: 20px;
+  }
 }
 
 #header .logo {
@@ -252,29 +308,24 @@ section {
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
-#hero {
-  width: 100%;
-  background-size: cover;
-  margin-bottom: -150px;
-}
-
 #hero .container {
   position: relative;
 }
 
 #hero h1 {
   margin: 0;
-  font-size: 43px;
   font-weight: 700;
   line-height: 56px;
-  text-transform: uppercase;
   color: #2c4964;
+  font-size: 50px;
+  font-family: 'HelveticaBold', sans-serif;
 }
 
-#hero h2 {
-  color: #2c4964;
-  margin: 10px 0 0 0;
-  font-size: 24px;
+#hero p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 30px;
+  font-family: 'HelveticaLight', sans-serif;
 }
 
 /* Media Queries */
