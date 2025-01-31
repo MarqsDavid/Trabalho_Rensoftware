@@ -23,7 +23,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
   <!-- Google Fonts -->
   <link
-    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@100..900&family=Mulish:wght@900&display=swap"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
@@ -32,8 +32,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
@@ -195,12 +195,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       }
     }
 
-    .background-section {
-      background-image: url('./assets/imagens/baner inteiro.png');
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
-    }
 
 
 
@@ -423,6 +417,153 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         /* Ajuste o valor conforme necessário */
       }
     }
+
+    /* Ajustes gerais de responsividade para mobile */
+    @media (max-width: 767px) {
+
+      /* Ajustes do Hero Section */
+      #hero {
+        padding: 30px 0;
+      }
+
+      #hero h1 {
+        font-size: 1.5rem !important;
+        text-align: center;
+      }
+
+      #hero p {
+        font-size: 0.9rem !important;
+        text-align: center;
+      }
+
+      #hero .appointment-btn-topo {
+        width: 100%;
+        text-align: center;
+        margin: 20px auto;
+      }
+
+      /* Ajustes para seção de vídeos */
+      .card-item-video iframe {
+        height: 200px !important;
+      }
+
+      .col-md-6.d-flex.flex-column.justify-content-center {
+        padding-left: 15px !important;
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      /* Ajustes para o carrossel de ícones */
+      .icon-card {
+        width: 100% !important;
+        margin: 10px 0 !important;
+      }
+
+      .carousel-item .d-flex {
+        flex-wrap: wrap;
+      }
+
+      /* Ajustes para seção de FAQ */
+      .faq-section .col-md-4 {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .accordion-button {
+        font-size: 0.9rem;
+        padding: 0.8rem;
+      }
+
+      /* Ajustes para seção de computador */
+      .img-custom {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-top: 20px;
+      }
+
+      /* Ajustes para seção de segmentos */
+      .stats-item {
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      /* Ajustes para seção de solução completa */
+      .d-flex.flex-column.flex-md-row {
+        padding: 15px !important;
+      }
+
+      .d-flex.flex-column.justify-content-center.align-items-start p-3 {
+        text-align: center !important;
+      }
+
+      h3,
+      h1 {
+        text-align: center;
+      }
+
+      /* Ajustes para o header */
+      .logo-m {
+        margin-left: 0 !important;
+      }
+
+      .navbar {
+        padding: 10px;
+      }
+
+      /* Ajustes para os botões */
+      .btn-custom,
+      .btn-orange {
+        width: 100%;
+        margin: 10px 0;
+      }
+    }
+
+    /* Ajustes específicos para telas muito pequenas */
+    @media (max-width: 375px) {
+      #hero h1 {
+        font-size: 1.3rem !important;
+      }
+
+      .icon-card {
+        height: 60px;
+      }
+
+      .card-item-video iframe {
+        height: 160px !important;
+      }
+    }
+
+    /* Estilos do accordion que estavam na seção FAQ */
+    .accordion-button {
+      color: #002471;
+      font-weight: 500;
+      box-shadow: none !important;
+      border-radius: 8px !important;
+      padding: 1rem;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: #f8f9fa;
+      color: #002471;
+    }
+
+    .accordion-button::after {
+      content: '+';
+      background-image: none;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #002471;
+    }
+
+    .accordion-button:not(.collapsed)::after {
+      content: '-';
+      transform: none;
+    }
+
+    .accordion-item {
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
   </style>
 
 
@@ -634,47 +775,69 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
               <div class="mt-4">
                 <!-- Botões com ícones -->
-                <a href="#info-financeiro" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-financeiro">
-                  <div class="d-flex align-items-center mb-2">
-                    <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 30px; height: 30px; margin-right: 8px;">
-                    <span>Controle financeiro simplificado:</span>
+                <a href="#info-financeiro" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                  data-bs-toggle="collapse" data-bs-target="#info-financeiro" aria-expanded="false"
+                  aria-controls="info-financeiro">
+                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1"
+                        style="width: 30px; height: 30px; margin-right: 8px;">
+                      <span>Controle financeiro simplificado:</span>
+                    </div>
                     <span class="bi bi-chevron-right"></span>
                   </div>
-                  <div id="info-financeiro" class="collapse">
-                    <p class="text-white">O controle financeiro simplificado ajuda a gerenciar suas finanças de forma rápida e eficiente.</p>
+                  <div class="collapse" id="info-financeiro">
+                    <p class="text-white">O controle financeiro simplificado ajuda a gerenciar suas finanças de forma
+                      rápida e eficiente.</p>
                   </div>
                 </a>
 
-                <a href="#info-estoque" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-estoque">
-                  <div class="d-flex align-items-center mb-2">
-                    <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 30px; height: 30px; margin-right: 8px;">
-                    <span>Gestão de estoque intuitiva:</span>
+                <a href="#info-estoque" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false"
+                  aria-controls="info-estoque">
+                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
+                        style="width: 30px; height: 30px; margin-right: 8px;">
+                      <span>Gestão de estoque intuitiva:</span>
+                    </div>
                     <span class="bi bi-chevron-right"></span>
                   </div>
                   <div id="info-estoque" class="collapse">
-                    <p class="text-white">Gerencie seu estoque de forma intuitiva e tenha mais controle sobre os produtos.</p>
+                    <p class="text-white">Gerencie seu estoque de forma intuitiva e tenha mais controle sobre os
+                      produtos.</p>
                   </div>
                 </a>
 
-                <a href="#info-processos" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-processos">
-                  <div class="d-flex align-items-center mb-2">
-                    <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 30px; height: 30px; margin-right: 8px;">
-                    <span>Automatização de processos:</span>
+                <a href="#info-processos" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                  data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-processos">
+                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
+                        style="width: 30px; height: 30px; margin-right: 8px;">
+                      <span>Automatização de processos:</span>
+                    </div>
                     <span class="bi bi-chevron-right"></span>
                   </div>
                   <div id="info-processos" class="collapse">
-                    <p class="text-white">Automatize seus processos para melhorar a eficiência e reduzir erros operacionais.</p>
+                    <p class="text-white">Automatize seus processos para melhorar a eficiência e reduzir erros
+                      operacionais.</p>
                   </div>
                 </a>
 
-                <a href="#info-pdv" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-pdv">
-                  <div class="d-flex align-items-center mb-2">
-                    <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 30px; height: 30px; margin-right: 8px;">
-                    <span>PDV inteligente:</span>
+                <a href="#info-pdv" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-pdv">
+                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
+                        style="width: 30px; height: 30px; margin-right: 8px;">
+                      <span>PDV inteligente:</span>
+                    </div>
                     <span class="bi bi-chevron-right"></span>
                   </div>
                   <div id="info-pdv" class="collapse">
-                    <p class="text-white">Com um PDV inteligente, suas vendas ficam mais rápidas e precisas, garantindo uma experiência mais ágil.</p>
+                    <p class="text-white">Com um PDV inteligente, suas vendas ficam mais rápidas e precisas, garantindo
+                      uma experiência mais ágil.</p>
                   </div>
                 </a>
 
@@ -689,7 +852,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 const collapses = document.querySelectorAll('.collapse');
 
                 collapses.forEach(collapse => {
-                  collapse.addEventListener('show.bs.collapse', function() {
+                  collapse.addEventListener('show.bs.collapse', function () {
                     // Muda o ícone para baixo quando o conteúdo abre
                     const button = collapse.previousElementSibling;
                     if (button) {
@@ -709,7 +872,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                     });
                   });
 
-                  collapse.addEventListener('hidden.bs.collapse', function() {
+                  collapse.addEventListener('hidden.bs.collapse', function () {
                     // Muda o ícone para direita quando o conteúdo fecha
                     const button = collapse.previousElementSibling;
                     if (button) {
@@ -860,7 +1023,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <div class="carousel-item active">
                   <div class="d-flex justify-content-center w-100">
                     <div class="icon-card">
-                      <img src="./assets/icones/icones neos/grafico.png" alt="Ícone 1" class="img-fluid img-carousel">
+                      <img src="./assets/icones/icones neos/grafico.png" alt="Ícone de gráfico estatístico"
+                        class="img-fluid img-carousel">
                     </div>
                     <div class="icon-card">
                       <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2" class="img-fluid img-carousel">
@@ -877,7 +1041,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <div class="carousel-item">
                   <div class="d-flex justify-content-center w-100">
                     <div class="icon-card">
-                      <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5" class="img-fluid img-carousel">
+                      <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5"
+                        class="img-fluid img-carousel">
                     </div>
                     <div class="icon-card">
                       <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6" class="img-fluid img-carousel">
@@ -905,10 +1070,12 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   <div class="carousel-item active">
                     <div class="row">
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI"
+                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/BrSgVlmFvCk" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/BrSgVlmFvCk"
+                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                     </div>
                   </div>
@@ -916,10 +1083,12 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                   <div class="carousel-item">
                     <div class="row">
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/v7ClxDD_w7w" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/v7ClxDD_w7w"
+                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                       <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI"
+                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                       </div>
                     </div>
                   </div>
@@ -960,7 +1129,9 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
             <!-- Coluna de texto -->
             <div class="col-12 col-md-6" style="padding-top: 40px;">
               <p class="mt-5 mb-4" style="font-size: 1.0rem; font-weight: bold;">
-                O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma visão geral do desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais funcionalidades do sistema, ajudando na tomada de decisões estratégicas com base em informações precisas e atualizadas.
+                O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma visão geral do
+                desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais funcionalidades
+                do sistema, ajudando na tomada de decisões estratégicas com base em informações precisas e atualizadas.
               </p>
               <h2 class="mt-5 mb-4" style="font-weight: bold; color: #002471;">
                 É ideal para otimizar a gestão empresarial com praticidade e eficiência.
@@ -978,207 +1149,160 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       </div>
     </section>
 
-
-    <section class="separador-interno-50 py-5">
-
-
+    <section class="faq-section py-5">
       <div class="container">
-        <div class="row d-flex align-items-start">
-          <!-- Texto à esquerda -->
-          <div class="col-md-6">
-            <div class="faq-container text-start">
-              <p class="faq-header">Quer saber mais?</p>
-              <h2 class="faq-title">Um espaço para tirar suas dúvidas.</h2>
-              <button class="faq-button">Mais dúvidas</button>
-            </div>
+        <div class="row">
+          <!-- Coluna da esquerda -->
+          <div class="col-md-4">
+            <h3 style="color: #FFA500;">Quer saber mais?</h3>
+            <h2 style="color: #002471; font-size: 2.5rem; font-weight: bold;">Um espaço para<br>tirar suas dúvidas.</h2>
+
+            <button class="btn btn-secondary rounded-pill px-4 py-2 mt-4"
+              style="background-color: #E8E8E8; color: #FFA500; border: none;">
+              Mais dúvidas
+            </button>
           </div>
 
+          <!-- Coluna da direita -->
+          <div class="col-md-8">
+            <div class="accordion" id="faqAccordion">
+              <!-- Item 1 -->
+              <div class="accordion-item border-0 mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq1">
+                    O Easyren é fácil de usar para quem nunca teve contato com sistemas de gestão?
+                  </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Sim, o Easyren foi desenvolvido pensando em usuários iniciantes.
+                  </div>
+                </div>
+              </div>
 
-          <!-- Accordion à direita -->
-          <!-- <div class="col-md-6">
-            <div class="mt-4">
+              <!-- Item 2 -->
+              <div class="accordion-item border-0 mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq2">
+                    O sistema funciona em dispositivos móveis?
+                  </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Sim, o Easyren é totalmente responsivo e funciona em qualquer dispositivo.
+                  </div>
+                </div>
+              </div>
 
-     
-            </div>
-          </div> -->
+              <!-- Item 3 -->
+              <div class="accordion-item border-0 mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq3">
+                    O Easyren atende diferentes tipos de negócios?
+                  </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Sim, nossa plataforma é versátil e atende diversos segmentos.
+                  </div>
+                </div>
+              </div>
 
-          <!-- Adicionando o CSS -->
-          <div class="container mt-5">
-            <div class="container">
-              <div class="row justify-content-center">
-                <div class="col-md-8">
-                  <div class="accordion" id="sleekAccordion">
-                    <div class="accordion-item">
-                      <h2 class="accordion-header">
-                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                          Features
-                        </button>
-                      </h2>
-                      <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#sleekAccordion">
-                        <div class="accordion-body">
-                          Discover our product's cutting-edge features designed to enhance your productivity and
-                          streamline your workflow.
-                        </div>
-                      </div>
-                    </div>
-                    <div class="accordion-item">
-                      <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                          Pricing
-                        </button>
-                      </h2>
-                      <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#sleekAccordion">
-                        <div class="accordion-body">
-                          Explore our flexible pricing options tailored to fit your needs, from individual users
-                          to enterprise solutions.
-                        </div>
-                      </div>
-                    </div>
-                    <div class="accordion-item">
-                      <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                          Support
-                        </button>
-                      </h2>
-                      <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#sleekAccordion">
-                        <div class="accordion-body">
-                          Get assistance from our dedicated support team, available 24/7 to help you with any
-                          questions or issues you may encounter.
-                        </div>
-                      </div>
-                    </div>
+              <!-- Item 4 -->
+              <div class="accordion-item border-0 mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq4">
+                    Preciso cadastrar um cartão de crédito para o teste gratuito?
+                  </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Não, o teste gratuito não requer cartão de crédito.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 5 -->
+              <div class="accordion-item border-0 mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq5">
+                    O suporte é rápido e atende via WhatsApp ou apenas por e-mail?
+                  </button>
+                </h2>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Oferecemos suporte via WhatsApp e e-mail para sua conveniência.
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <style>
-            .accordion-item {
-              border: none;
-              margin-bottom: 16px;
-              border-radius: 12px;
-              overflow: hidden;
-              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-              transition: all 0.3s ease;
-            }
-
-            .accordion-item:hover {
-              transform: translateY(-2px);
-              box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-            }
-
-            .accordion-button {
-              padding: 20px 25px;
-              font-weight: 600;
-              color: #333;
-              background-color: #ffffff;
-              transition: all 0.3s ease;
-            }
-
-            .accordion-button:not(.collapsed) {
-              color: #ffffff;
-              background-color: #4a4a4a;
-            }
-
-            .accordion-button:hover {
-              color: #ffffff;
-              background-color: #4a4a4a;
-            }
-
-            .accordion-body:not(.collapsed) {
-              color: #ffffff;
-              background-color: #4a4a4a;
-            }
-
-
-            .accordion-button:focus {
-              box-shadow: none;
-              border-color: rgba(0, 0, 0, .125);
-            }
-
-            .accordion-button::after {
-              background-size: 20px;
-              transition: all 0.3s ease;
-            }
-
-            .accordion-button:not(.collapsed)::after {
-              background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
-            }
-
-            .accordion-body {
-              padding: 25px;
-              background-color: #ffffff;
-            }
-          </style>
         </div>
       </div>
     </section>
 
-
-
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const carousel = document.querySelector('#customCarousel');
-        const items = carousel.querySelectorAll('.carousel-item');
-
-        carousel.addEventListener('slide.bs.carousel', function(e) {
-          const activeIndex = e.from;
-          const nextIndex = e.to;
-
-          items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' : 'starting-prev');
-        });
-
-        carousel.addEventListener('slid.bs.carousel', function(e) {
-          items.forEach((item) => {
-            item.classList.remove('starting-next', 'starting-prev');
-          });
-        });
-      });
-    </script>
-
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Outros scripts -->
-    <div id="preloader"></div>
-
+    <!-- Scripts consolidados -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.16.0/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Vendor JS Files -->
-    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.16.0/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/imask"></script>
 
+    <!-- Scripts customizados -->
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
     <script src="assets/js/functions.js"></script>
     <script src="assets/js/script.js"></script>
     <script src="assets/js/validacao.js?v1.0.0.1"></script>
-
-    <!-- Template Main JS File -->
     <script src="assets/js/main.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/imask"></script>
+    <!-- Consolidar todo JavaScript inline em um único bloco -->
     <script>
-      var telefoneInput = document.getElementById('telefone');
-      var telefoneMask = IMask(telefoneInput, {
-        mask: '(00) 00000-0000'
-      });
+      document.addEventListener('DOMContentLoaded', function () {
+        // Máscara para telefone
+        var telefoneInput = document.getElementById('telefone');
+        var telefoneMask = IMask(telefoneInput, {
+          mask: '(00) 00000-0000'
+        });
 
-      function toggleText(card) {
-        var listaOculta = card.querySelector('.lista-escondida');
-        var listaOculta2 = card.querySelector('.lista-oculta');
+        // Função toggle text
+        window.toggleText = function (card) {
+          var listaOculta = card.querySelector('.lista-escondida');
+          var listaOculta2 = card.querySelector('.lista-oculta');
 
-        if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
-          listaOculta.style.display = "block";
-          listaOculta2.style.display = "none";
-        } else {
-          listaOculta.style.display = "none";
-          listaOculta2.style.display = "block";
+          if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
+            listaOculta.style.display = "block";
+            listaOculta2.style.display = "none";
+          } else {
+            listaOculta.style.display = "none";
+            listaOculta2.style.display = "block";
+          }
         }
-      }
+
+        // Configuração do carrossel customizado
+        const carousel = document.querySelector('#customCarousel');
+        if (carousel) {
+          const items = carousel.querySelectorAll('.carousel-item');
+
+          carousel.addEventListener('slide.bs.carousel', function (e) {
+            const activeIndex = e.from;
+            const nextIndex = e.to;
+            items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' : 'starting-prev');
+          });
+
+          carousel.addEventListener('slid.bs.carousel', function () {
+            items.forEach((item) => {
+              item.classList.remove('starting-next', 'starting-prev');
+            });
+          });
+        }
+      });
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  </main>
 </body>
 
 </html>
