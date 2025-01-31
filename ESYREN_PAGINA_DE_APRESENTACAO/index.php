@@ -11,1539 +11,1610 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 <html lang="pt">
 
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png">
 
-  <title>EasyRen</title>
+    <title>EasyRen</title>
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+    <!-- Favicons -->
+    <link href="assets/img/favicon.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@100..900&family=Mulish:wght@900&display=swap"
-    rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@100..900&family=Mulish:wght@900&display=swap"
+        rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@900&display=swap" rel="stylesheet">
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@900&display=swap" rel="stylesheet">
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- Template Main CSS File -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
-  <!-- SEO Geral -->
-  <meta name="description"
-    content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade, com um sistema web simples e eficiente.">
-  <link rel="canonical" href="https://easyren.com.br/">
-  <meta name="author" content="Rensoftware">
-  <meta name="subject"
-    content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade, com um sistema web simples e eficiente.">
+    <!-- SEO Geral -->
+    <meta name="description"
+        content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade, com um sistema web simples e eficiente.">
+    <link rel="canonical" href="https://easyren.com.br/">
+    <meta name="author" content="Rensoftware">
+    <meta name="subject"
+        content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade, com um sistema web simples e eficiente.">
 
-  <style>
+    <style>
     @media (min-width: 992px) {
-      .mobile-app {
-        display: none !important;
-      }
+        .mobile-app {
+            display: none !important;
+        }
     }
 
     .navbar-mobile ul {
-      height: 250px !important;
+        height: 250px !important;
     }
 
     .highlight {
-      color: orange;
-      font-weight: bold;
+        color: orange;
+        font-weight: bold;
     }
 
     .btn-custom {
-      background-color: #001E6C;
-      color: white;
-      border-radius: 30px;
+        background-color: #001E6C;
+        color: white;
+        border-radius: 30px;
     }
 
     .btn-custom:hover {
-      background-color: #00134D;
+        background-color: #00134D;
     }
 
     .btn-orange {
-      background-color: orange;
-      color: white;
-      font-weight: bold;
-      border-radius: 30px;
+        background-color: orange;
+        color: white;
+        font-weight: bold;
+        border-radius: 30px;
     }
 
     .btn-orange:hover {
-      background-color: #FF8C00;
+        background-color: #FF8C00;
     }
 
     @media (max-width: 768px) {
-      .btn-custom {
-        font-size: 10px;
-        display: block;
-        padding: 5px 10px;
-        margin-left: 0 !important;
-      }
+        .btn-custom {
+            font-size: 10px;
+            display: block;
+            padding: 5px 10px;
+            margin-left: 0 !important;
+        }
 
-      .btn-custom img {
-        width: 16px;
-        height: 16px;
-      }
+        .btn-custom img {
+            width: 16px;
+            height: 16px;
+        }
 
-      .btn-custom span {
-        margin-left: 5px;
-      }
+        .btn-custom span {
+            margin-left: 5px;
+        }
 
-      .btn-custom {
-        margin-left: 0 !important;
-        padding: 5px;
-      }
+        .btn-custom {
+            margin-left: 0 !important;
+            padding: 5px;
+        }
 
-      .btn-custom {
-        display: block;
-        padding: 5px 10px;
-      }
+        .btn-custom {
+            display: block;
+            padding: 5px 10px;
+        }
     }
 
     @media (max-width: 767px) {
-      #gestao-pedidos {
-        height: auto;
-      }
+        #gestao-pedidos {
+            height: auto;
+        }
 
-      .mobile-g-pedidos {
-        padding: 10px;
-      }
+        .mobile-g-pedidos {
+            padding: 10px;
+        }
 
-      .fs-4 {
-        font-size: 1.5rem;
-      }
+        .fs-4 {
+            font-size: 1.5rem;
+        }
 
-      .fs-6 {
-        font-size: 1rem;
-      }
+        .fs-6 {
+            font-size: 1rem;
+        }
 
-      .fs-md-5 {
-        font-size: 1.25rem;
-      }
+        .fs-md-5 {
+            font-size: 1.25rem;
+        }
     }
 
     @media (max-width: 767px) {
-      .d-flex.flex-column {
-        flex-direction: column !important;
-      }
+        .d-flex.flex-column {
+            flex-direction: column !important;
+        }
 
-      .d-flex.flex-column .p-3 {
-        text-align: center;
-      }
+        .d-flex.flex-column .p-3 {
+            text-align: center;
+        }
 
-      .d-flex.justify-content-center.align-items-start.position-relative {
-        order: 2;
-        margin-top: 20px;
-      }
+        .d-flex.justify-content-center.align-items-start.position-relative {
+            order: 2;
+            margin-top: 20px;
+        }
 
-      .d-flex.justify-content-center.align-items-start.position-relative img {
-        max-width: 100%;
-        height: auto;
-      }
+        .d-flex.justify-content-center.align-items-start.position-relative img {
+            max-width: 100%;
+            height: auto;
+        }
 
-      .d-flex.justify-content-center.align-items-start {
-        margin-top: 20px;
-      }
+        .d-flex.justify-content-center.align-items-start {
+            margin-top: 20px;
+        }
     }
 
     @media (min-width: 768px) {
-      .d-flex.justify-content-center.align-items-start.position-relative {
-        order: 1;
-      }
+        .d-flex.justify-content-center.align-items-start.position-relative {
+            order: 1;
+        }
 
-      .d-flex.justify-content-center.align-items-start.position-relative img {
-        position: absolute;
-        right: -80px;
-        bottom: -60px;
-        max-width: 105%;
-        height: auto;
-      }
+        .d-flex.justify-content-center.align-items-start.position-relative img {
+            position: absolute;
+            right: -80px;
+            bottom: -60px;
+            max-width: 105%;
+            height: auto;
+        }
     }
 
     .carousel-item-next,
     .carousel-item-prev,
     .carousel-item.active {
-      transition: transform 2s ease-in-out !important;
+        transition: transform 2s ease-in-out !important;
     }
 
     .carousel-item-next {
-      transform: translateX(-100%);
-      opacity: 0;
+        transform: translateX(-100%);
+        opacity: 0;
     }
 
     .carousel-item-prev {
-      transform: translateX(100%);
-      opacity: 0;
+        transform: translateX(100%);
+        opacity: 0;
     }
 
     .carousel-item.active {
-      transform: translateX(0);
-      opacity: 1;
+        transform: translateX(0);
+        opacity: 1;
     }
 
     .next-button-custom {
-      right: -80px;
-      top: 50%;
-      transform: translateY(-50%);
-      position: absolute;
-      background-color: #002471;
-      border-radius: 50%;
-      width: 50px;
-      height: 50px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        right: -80px;
+        top: 50%;
+        transform: translateY(-50%);
+        position: absolute;
+        background-color: #002471;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
     }
 
     .next-button-custom:hover {
-      background-color: #002471;
-      box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+        background-color: #002471;
+        box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
     }
 
     .next-button-custom .carousel-control-next-icon {
-      filter: invert(1);
+        filter: invert(1);
     }
 
     .carousel-control-next .bi-chevron-right {
-      font-size: 2rem;
+        font-size: 2rem;
     }
 
     @media (max-width: 767px) {
-      .next-button-custom {
-        position: relative;
-        top: 100%;
-        left: 50%;
-        transform: translateX(-50%) translateY(20px);
-        margin-top: 20px;
-      }
+        .next-button-custom {
+            position: relative;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            margin-top: 20px;
+        }
     }
 
     @media (max-width: 768px) {
-      #hero .row {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
+        #hero .row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-      #hero .col-lg-6 {
-        order: 2;
-        margin-top: 40px;
-      }
+        #hero .col-lg-6 {
+            order: 2;
+            margin-top: 40px;
+        }
 
-      #hero .col-md-12 {
-        order: 1;
-      }
+        #hero .col-md-12 {
+            order: 1;
+        }
     }
 
     .carousel-item:hover h5 {
-      color: #e28f1c;
+        color: #e28f1c;
     }
 
     #customCarousel .carousel-item {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
-      opacity: 0;
-      transform: translateX(100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+        opacity: 0;
+        transform: translateX(100%);
     }
 
     #customCarousel .carousel-item.active {
-      opacity: 1;
-      transform: translateX(0);
+        opacity: 1;
+        transform: translateX(0);
     }
 
     #customCarousel .carousel-item-next {
-      transform: translateX(100%);
+        transform: translateX(100%);
     }
 
     #customCarousel .carousel-item-prev {
-      transform: translateX(-100%);
+        transform: translateX(-100%);
     }
 
     .carousel-item.starting-next {
-      transform: translateX(-100%);
-      opacity: 0;
+        transform: translateX(-100%);
+        opacity: 0;
     }
 
     .carousel-item.starting-prev {
-      transform: translateX(100%);
-      opacity: 0;
+        transform: translateX(100%);
+        opacity: 0;
     }
 
     .img-carousel {
-      width: 50px;
-      height: 50px;
-      object-fit: contain;
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
     }
 
     .icon-card {
-      margin: 0 30px;
-      background-color: #d3d3d3;
-      padding: 20px;
-      border-radius: 30px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 300px;
-      height: 80px;
+        margin: 0 30px;
+        background-color: #d3d3d3;
+        padding: 20px;
+        border-radius: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 300px;
+        height: 80px;
     }
 
     .icon-card {
-      margin: 10px;
+        margin: 10px;
     }
 
     .img-carousel {
-      max-width: 100%;
-      height: auto;
+        max-width: 100%;
+        height: auto;
     }
 
     @media (max-width: 576px) {
-      .carousel-item .d-flex {
-        flex-direction: column;
-        align-items: center;
-      }
+        .carousel-item .d-flex {
+            flex-direction: column;
+            align-items: center;
+        }
 
-      .icon-card {
-        margin: 10px 0;
-      }
+        .icon-card {
+            margin: 10px 0;
+        }
     }
 
     @media (min-width: 577px) and (max-width: 992px) {
-      .carousel-item .d-flex {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
+        .carousel-item .d-flex {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
 
-      .icon-card {
-        margin: 10px;
-      }
+        .icon-card {
+            margin: 10px;
+        }
     }
 
     @media (min-width: 993px) {
-      .carousel-item .d-flex {
-        flex-direction: row;
-        justify-content: space-evenly;
-      }
+        .carousel-item .d-flex {
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
     }
 
     .card-item-video iframe {
-      border-radius: 30px;
-      overflow: hidden;
+        border-radius: 30px;
+        overflow: hidden;
     }
 
     @media (max-width: 1280px) and (max-height: 1024px) {
-      .img-custom {
-        margin-left: -200px;
-      }
+        .img-custom {
+            margin-left: -200px;
+        }
+    }
+
+    @media (max-width: 1366px) and (max-height: 768px) {
+        .img-custom {
+            margin-left: -200px;
+        }
     }
 
     @media (max-width: 767px) {
-      #hero {
-        padding: 30px 0;
-      }
+        #hero {
+            padding: 30px 0;
+        }
 
-      #hero h1 {
-        font-size: 1.5rem !important;
-        text-align: center;
-      }
+        #hero h1 {
+            font-size: 1.5rem !important;
+            text-align: center;
+        }
 
-      #hero p {
-        font-size: 0.9rem !important;
-        text-align: center;
-      }
+        #hero p {
+            font-size: 0.9rem !important;
+            text-align: center;
+        }
 
-      #hero .appointment-btn-topo {
-        width: 100%;
-        text-align: center;
-        margin: 20px auto;
-      }
+        #hero .appointment-btn-topo {
+            width: 100%;
+            text-align: center;
+            margin: 20px auto;
+        }
 
-      .card-item-video iframe {
-        height: 200px !important;
-      }
+        .card-item-video iframe {
+            height: 200px !important;
+        }
 
-      .col-md-6.d-flex.flex-column.justify-content-center {
-        padding-left: 15px !important;
-        margin-top: 30px;
-        text-align: center;
-      }
+        .col-md-6.d-flex.flex-column.justify-content-center {
+            padding-left: 15px !important;
+            margin-top: 30px;
+            text-align: center;
+        }
 
-      .icon-card {
-        width: 100% !important;
-        margin: 10px 0 !important;
-      }
+        .icon-card {
+            width: 100% !important;
+            margin: 10px 0 !important;
+        }
 
-      .carousel-item .d-flex {
-        flex-wrap: wrap;
-      }
+        .carousel-item .d-flex {
+            flex-wrap: wrap;
+        }
 
-      .faq-section .col-md-4 {
-        text-align: center;
-        margin-bottom: 30px;
-      }
+        .faq-section .col-md-4 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
 
-      .accordion-button {
-        font-size: 0.9rem;
-        padding: 0.8rem;
-      }
+        .accordion-button {
+            font-size: 0.9rem;
+            padding: 0.8rem;
+        }
 
-      .img-custom {
-        width: 100%;
-        margin-left: 0 !important;
-        margin-top: 20px;
-      }
+        .img-custom {
+            width: 100%;
+            margin-left: 0 !important;
+            margin-top: 20px;
+        }
 
-      .stats-item {
-        margin-bottom: 20px;
-        text-align: center;
-      }
+        .stats-item {
+            margin-bottom: 20px;
+            text-align: center;
+        }
 
-      .d-flex.flex-column.flex-md-row {
-        padding: 15px !important;
-      }
+        .d-flex.flex-column.flex-md-row {
+            padding: 15px !important;
+        }
 
-      .d-flex.flex-column.justify-content-center.align-items-start p-3 {
-        text-align: center !important;
-      }
+        .d-flex.flex-column.justify-content-center.align-items-start p-3 {
+            text-align: center !important;
+        }
 
-      h3,
-      h1 {
-        text-align: center;
-      }
+        h3,
+        h1 {
+            text-align: center;
+        }
 
-      .logo-m {
-        margin-left: 0 !important;
-      }
+        .logo-m {
+            margin-left: 0 !important;
+        }
 
-      .navbar {
-        padding: 10px;
-      }
+        .navbar {
+            padding: 10px;
+        }
 
-      .btn-custom,
-      .btn-orange {
-        width: 100%;
-        margin: 10px 0;
-      }
+        .btn-custom,
+        .btn-orange {
+            width: 100%;
+            margin: 10px 0;
+        }
     }
 
     @media (max-width: 375px) {
-      #hero h1 {
-        font-size: 1.3rem !important;
-      }
+        #hero h1 {
+            font-size: 1.3rem !important;
+        }
 
-      .icon-card {
-        height: 60px;
-      }
+        .icon-card {
+            height: 60px;
+        }
 
-      .card-item-video iframe {
-        height: 160px !important;
-      }
+        .card-item-video iframe {
+            height: 160px !important;
+        }
     }
 
     .accordion-button {
-      color: #002471;
-      font-weight: 500;
-      box-shadow: none !important;
-      border-radius: 8px !important;
-      padding: 1rem;
+        color: #002471;
+        font-weight: 500;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        padding: 1rem;
     }
 
     .accordion-button:not(.collapsed) {
-      background-color: #f8f9fa;
-      color: #002471;
+        background-color: #f8f9fa;
+        color: #002471;
     }
 
     .accordion-button::after {
-      content: '+';
-      background-image: none;
-      font-size: 1.5rem;
-      font-weight: 300;
-      color: #002471;
+        content: '+';
+        background-image: none;
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: #002471;
     }
 
     .accordion-button:not(.collapsed)::after {
-      content: '-';
-      transform: none;
+        content: '-';
+        transform: none;
     }
 
     .accordion-item {
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     }
 
     .navbar-toggler {
-      border: none;
-      padding: 0.25rem 0.75rem;
-      font-size: 1.25rem;
-      background: transparent;
+        border: none;
+        padding: 0.25rem 0.75rem;
+        font-size: 1.25rem;
+        background: transparent;
     }
 
     .offcanvas {
-      max-width: 300px;
+        max-width: 300px;
     }
 
     .offcanvas-title {
-      color: #002471;
-      font-weight: bold;
+        color: #002471;
+        font-weight: bold;
     }
 
     .offcanvas .nav-link {
-      padding: 0.5rem 1rem;
-      color: #002471;
+        padding: 0.5rem 1rem;
+        color: #002471;
     }
 
     .offcanvas .nav-link:hover {
-      background-color: #f8f9fa;
+        background-color: #f8f9fa;
     }
 
     .offcanvas .btn-primary {
-      background-color: #002471;
-      border: none;
+        background-color: #002471;
+        border: none;
     }
 
     .offcanvas .btn-primary:hover {
-      background-color: #001d5a;
+        background-color: #001d5a;
     }
 
     @media (max-width: 375px) {
-      .button-text {
-        font-size: 1.3rem !important;
-      }
+        .button-text {
+            font-size: 1.3rem !important;
+        }
 
-      .button-text-p {
-        font-size: 0.85rem !important;
-      }
+        .button-text-p {
+            font-size: 0.85rem !important;
+        }
 
-      .n-laranja {
-        font-size: 0.85rem !important;
-      }
+        .n-laranja {
+            font-size: 0.85rem !important;
+        }
     }
 
     @media (min-width: 376px) and (max-width: 767px) {
-      .button-text {
-        font-size: 1.5rem !important;
-      }
+        .button-text {
+            font-size: 1.5rem !important;
+        }
 
-      .button-text-p {
-        font-size: 0.9rem !important;
-      }
+        .button-text-p {
+            font-size: 0.9rem !important;
+        }
 
-      .n-laranja {
-        font-size: 0.9rem !important;
-      }
+        .n-laranja {
+            font-size: 0.9rem !important;
+        }
     }
 
     @media (min-width: 768px) and (max-width: 991px) {
-      .button-text {
-        font-size: 1.8rem !important;
-      }
+        .button-text {
+            font-size: 1.8rem !important;
+        }
 
-      .button-text-p {
-        font-size: 1.1rem !important;
-      }
+        .button-text-p {
+            font-size: 1.1rem !important;
+        }
 
-      .n-laranja {
-        font-size: 1.1rem !important;
-      }
+        .n-laranja {
+            font-size: 1.1rem !important;
+        }
     }
 
     @media (min-width: 768px) and (max-width: 1024px) {
-      .logo-m {
-        max-width: 180px;
-      }
+        .logo-m {
+            max-width: 180px;
+        }
 
-      #hero h1 {
-        font-size: 2rem !important;
-      }
+        #hero h1 {
+            font-size: 2rem !important;
+        }
 
-      #hero p {
-        font-size: 1.1rem !important;
-      }
+        #hero p {
+            font-size: 1.1rem !important;
+        }
 
-      .icon-card {
-        width: 250px;
-        height: 70px;
-        margin: 10px;
-      }
+        .icon-card {
+            width: 250px;
+            height: 70px;
+            margin: 10px;
+        }
 
-      .card-item-video iframe {
-        height: 400px !important;
-      }
+        .card-item-video iframe {
+            height: 400px !important;
+        }
 
-      .img-custom {
-        max-width: 90%;
-        margin-left: -50px;
-      }
+        .img-custom {
+            max-width: 90%;
+            margin-left: -50px;
+        }
 
-      .btn-custom,
-      .btn-orange {
-        padding: 8px 15px;
-        font-size: 0.9rem;
-      }
+        .btn-custom,
+        .btn-orange {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
 
-      .col-md-6 {
-        padding: 15px;
-      }
+        .col-md-6 {
+            padding: 15px;
+        }
 
-      .section-title h2 {
-        font-size: 2.5rem !important;
-      }
+        .section-title h2 {
+            font-size: 2.5rem !important;
+        }
 
-      .section-title h3 {
-        font-size: 1.8rem !important;
-      }
+        .section-title h3 {
+            font-size: 1.8rem !important;
+        }
 
-      .accordion-button {
-        font-size: 1rem;
-        padding: 15px;
-      }
+        .accordion-button {
+            font-size: 1rem;
+            padding: 15px;
+        }
 
-      .separador-interno-50 {
-        padding: 30px 0;
-      }
+        .separador-interno-50 {
+            padding: 30px 0;
+        }
     }
 
     @media (min-width: 768px) and (max-width: 991px) {
-      .d-flex.justify-content-center.align-items-start.position-relative img {
-        position: relative;
-        right: 0;
-        bottom: 0;
-        max-width: 100%;
-      }
+        .d-flex.justify-content-center.align-items-start.position-relative img {
+            position: relative;
+            right: 0;
+            bottom: 0;
+            max-width: 100%;
+        }
 
-      .col-md-6.d-flex.flex-column.justify-content-center {
-        padding-left: 30px !important;
-      }
+        .col-md-6.d-flex.flex-column.justify-content-center {
+            padding-left: 30px !important;
+        }
 
-      #customCarousel .carousel-item .d-flex {
-        flex-wrap: wrap;
-      }
+        #customCarousel .carousel-item .d-flex {
+            flex-wrap: wrap;
+        }
     }
 
     /* Ajustes gerais para dispositivos móveis */
     @media (max-width: 767px) {
 
-      /* Ajustes de texto */
-      h1 {
-        font-size: 1.8rem !important;
-      }
+        /* Ajustes de texto */
+        h1 {
+            font-size: 1.8rem !important;
+        }
 
-      h2 {
-        font-size: 1.5rem !important;
-      }
+        h2 {
+            font-size: 1.5rem !important;
+        }
 
-      h3 {
-        font-size: 1.3rem !important;
-      }
+        h3 {
+            font-size: 1.3rem !important;
+        }
 
-      p {
-        font-size: 1rem !important;
-      }
+        p {
+            font-size: 1rem !important;
+        }
 
-      /* Ajustes de layout */
-      .container {
-        padding: 0 15px;
-      }
+        /* Ajustes de layout */
+        .container {
+            padding: 0 15px;
+        }
 
-      /* Ajustes da seção hero */
-      #hero {
-        padding: 20px 0;
-        text-align: center;
-      }
+        /* Ajustes da seção hero */
+        #hero {
+            padding: 20px 0;
+            text-align: center;
+        }
 
-      #hero img {
-        max-width: 100%;
-        margin-top: 20px;
-      }
+        #hero img {
+            max-width: 100%;
+            margin-top: 20px;
+        }
 
-      /* Ajustes dos cards e carrossel */
-      .icon-card {
-        width: 100% !important;
-        margin: 10px 0 !important;
-        height: auto !important;
-        padding: 15px !important;
-      }
+        /* Ajustes dos cards e carrossel */
+        .icon-card {
+            width: 100% !important;
+            margin: 10px 0 !important;
+            height: auto !important;
+            padding: 15px !important;
+        }
 
-      .carousel-item .d-flex {
-        flex-direction: column !important;
-      }
+        .carousel-item .d-flex {
+            flex-direction: column !important;
+        }
 
-      /* Ajustes dos vídeos */
-      .card-item-video iframe {
-        height: 200px !important;
-      }
+        /* Ajustes dos vídeos */
+        .card-item-video iframe {
+            height: 200px !important;
+        }
     }
 
     /* Ajustes específicos para tablets */
     @media (min-width: 768px) and (max-width: 991px) {
 
-      /* Ajustes de layout */
-      .container {
-        padding: 0 20px;
-      }
+        /* Ajustes de layout */
+        .container {
+            padding: 0 20px;
+        }
 
-      /* Ajustes dos cards */
-      .icon-card {
-        width: 45% !important;
-        margin: 10px !important;
-      }
+        /* Ajustes dos cards */
+        .icon-card {
+            width: 45% !important;
+            margin: 10px !important;
+        }
 
-      /* Ajustes da seção de vídeos */
-      .card-item-video iframe {
-        height: 300px !important;
-      }
+        /* Ajustes da seção de vídeos */
+        .card-item-video iframe {
+            height: 300px !important;
+        }
 
-      /* Ajustes de texto */
-      .col-md-6 {
-        padding: 20px !important;
-      }
+        /* Ajustes de texto */
+        .col-md-6 {
+            padding: 20px !important;
+        }
     }
 
     /* Ajustes de navegação */
     @media (max-width: 991px) {
-      .navbar-mobile {
-        position: fixed;
-        overflow: hidden;
-        top: 0;
-        right: 0;
-        left: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.9);
-        transition: 0.3s;
-        z-index: 999;
-      }
+        .navbar-mobile {
+            position: fixed;
+            overflow: hidden;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            transition: 0.3s;
+            z-index: 999;
+        }
 
-      .navbar-mobile .mobile-nav-toggle {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-      }
+        .navbar-mobile .mobile-nav-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
 
-      .navbar-mobile ul {
-        display: block;
-        position: absolute;
-        top: 55px;
-        right: 15px;
-        bottom: 15px;
-        left: 15px;
-        padding: 10px 0;
-        background-color: #fff;
-        overflow-y: auto;
-        transition: 0.3s;
-      }
+        .navbar-mobile ul {
+            display: block;
+            position: absolute;
+            top: 55px;
+            right: 15px;
+            bottom: 15px;
+            left: 15px;
+            padding: 10px 0;
+            background-color: #fff;
+            overflow-y: auto;
+            transition: 0.3s;
+        }
     }
 
     /* Ajustes de botões */
     @media (max-width: 767px) {
 
-      .btn-custom,
-      .btn-orange {
-        width: 100%;
-        margin: 10px 0;
-        padding: 10px;
-        font-size: 14px;
-      }
+        .btn-custom,
+        .btn-orange {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 14px;
+        }
     }
 
     /* Ajustes de espaçamento */
     @media (max-width: 767px) {
-      .separador-interno-50 {
-        padding: 30px 0;
-      }
+        .separador-interno-50 {
+            padding: 30px 0;
+        }
 
-      .section-title {
-        margin-bottom: 20px;
-      }
+        .section-title {
+            margin-bottom: 20px;
+        }
     }
-  </style>
+    </style>
 
-  <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
+    <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
 </head>
 
 <body>
 
-  <header id="header" style="padding-top: 20px;">
-    <div class="container d-flex align-items-center">
-      <!-- Logo -->
-      <a href="#" class="logo me-auto">
-        <img src="assets/img/logo-easy.png" alt="EasyRen - Rensoftware" title="EasyRen - Rensoftware"
-          class="img-fluid logo-m ms-5">
-      </a>
+    <header id="header" style="padding-top: 20px;">
+        <div class="container d-flex align-items-center">
+            <!-- Logo -->
+            <a href="#" class="logo me-auto">
+                <img src="assets/img/logo-easy.png" alt="EasyRen - Rensoftware" title="EasyRen - Rensoftware"
+                    class="img-fluid logo-m ms-5">
+            </a>
 
-      <!-- Botão toggle para mobile -->
-      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
-        aria-controls="sidebar">
-        <i class="bi bi-list"></i>
-      </button>
-
-      <!-- Menu para desktop -->
-      <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
-          <li><a class="nav-link scrollto" href="#precos" style="font-size: 1.5rem;">Contato</a></li>
-        </ul>
-      </nav>
-
-      <!-- Botão Entrar para desktop -->
-      <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
-        class="appointment-btn-topo scrollto d-none d-lg-block">Entrar</a>
-    </div>
-
-    <!-- Sidebar para mobile -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="sidebarLabel">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-      </div>
-      <div class="offcanvas-body">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link active" href="#" style="font-size: 1.5rem;">Planos</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#precos" style="font-size: 1.5rem;">Contato</a>
-          </li>
-          <li class="nav-item mt-3">
-            <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
-              class="btn btn-primary w-100">Entrar</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </header>
-
-  <!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <!-- Hero Section -->
-  <section id="hero" class="align-items-center" style="background:#012F91;">
-    <div class="container">
-      <div class="row align-items-center">
-        <!-- Texto -->
-        <div class="col-lg-6 col-md-12 text-start animate__animated animate__fadeInLeft">
-          <h1 class="text-white estilo-banner-t" style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">
-            Soluções inteligentes para gestão empresarial, ao seu alcance.
-          </h1>
-          <p class="mt-3 estilo-banner-p" style="font-size: 1rem; font-family: 'Poppins', sans-serif;">
-            Descubra o Easyren: o sistema de gestão web que combina praticidade e resultados concretos.
-          </p>
-          <a href="#" class="appointment-btn-topo scrollto btn btn-lg btn-light mt-3" data-bs-toggle="modal"
-            data-bs-target="#formularioModal">
-            Explore o Easyren gratuitamente
-          </a>
-        </div>
-
-        <!-- Imagem -->
-        <div class="col-lg-6 col-md-12 d-flex justify-content-center mt-4 mt-lg-0">
-          <img src="assets/imagens/topo-img.png" class="img-fluid"
-            alt="EasyRen Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade"
-            title="EasyRen Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade"
-            style="object-fit: contain; max-width: 100%; height: auto;">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- End Hero Section -->
-
-  <main id="main">
-    <!-- ======= Why Us Section ======= -->
-    <section id="why-us" class="why-us">
-      <div class="container">
-        <!-- Conteúdo da seção -->
-      </div>
-    </section>
-    <!-- End Why Us Section -->
-
-    <!-- ======= Home Session ======= -->
-    <section id="services" class="services separador-interno-80">
-      <div class="container">
-        <!-- Conteúdo da seção -->
-      </div>
-    </section>
-    <!-- End Home Session -->
-
-    <!-- ======= Principais Segmentos Section ======= -->
-    <section id="" class="bg-categorias separador-interno-50">
-      <div class="container" id="" style="max-width: 1140px;">
-        <div class="d-flex justify-content-center mb-4">
-          <span>
-            <img src="./assets/icones/icones neos/grafico.png" alt="Ícone de gráfico estatístico"
-              style="width: 80px; height: 80px; margin: 20px;">
-          </span>
-        </div>
-
-        <div class="section-title mb-4">
-          <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">Uma solução completa</h2>
-          <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">para o seu negócio.</h3>
-        </div>
-
-        <div class="d-flex flex-column flex-md-row"
-          style="background-color: #002471; border-radius: 30px; padding: 10px;">
-
-          <!-- Bloco de Texto -->
-          <div class="d-flex flex-column justify-content-center align-items-start p-3"
-            style="width: 100%; text-align: left;">
-            <h3 style="color: #ebebeb;">Ferramentas versáteis e intuitivas que tornam a gestão mais</h3>
-            <h1 style="color: #e28f1c;">Simples e eficiente.</h1>
-            <a href="#" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
-              data-bs-target="#formularioModal" style="width: auto; padding: 10px 20px; text-align: left;">Teste
-              gratuitamente</a>
-          </div>
-
-          <!-- Bloco de Imagem -->
-          <div class="d-flex justify-content-center align-items-start position-relative"
-            style="width: 100%; margin-top: 20px;">
-            <img src="./assets/imagens/homem tablet.png" alt="" class="img-fluid">
-          </div>
-
-        </div>
-
-
-      </div>
-      </div>
-    </section>
-    <!-- End Principais Segmentos Section -->
-    <section class="bg-categorias separador-interno-50">
-      <div class="col-12">
-        <div class="d-flex align-items-center justify-content-center">
-          <h1 class="titulo-categorias">Conheça os segmentos que já atendemos:</h1>
-        </div>
-
-        <div class="row justify-content-center">
-          <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
-            <div class="stats-item">
-              <img src="./assets/icones/icone01.png" alt="" class="img-fluid">
-              <p class="text-center">Vestuário</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
-            <div class="stats-item">
-              <img src="./assets/icones/icone02.png" alt="" class="img-fluid">
-              <p class="text-center">Quiosque</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
-            <div class="stats-item">
-              <img src="./assets/icones/icone03.png" alt="" class="img-fluid">
-              <p class="text-center">Oficinas</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
-            <div class="stats-item">
-              <img src="./assets/icones/icone04.png" alt="" class="img-fluid">
-              <p class="text-center">Enxovais</p>
-            </div>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
-            <div class="stats-item">
-              <img src="./assets/icones/icone05.png" alt="" class="img-fluid">
-              <p class="text-center">Presentes</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="gestao-pedidos" class="gestao-pedidos bg-cliente pt-1 details" style="height: 80vh;">
-      <div class="container p-4">
-        <div class="row">
-          <!-- Primeira coluna (para dispositivos móveis e desktop) -->
-          <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
-            <!-- Conteúdo da primeira coluna -->
-          </div>
-          <!-- Segunda coluna (para dispositivos móveis e desktop) -->
-          <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
-            <h1 class="button-text">Precificação Inteligente</h1>
-            <p class="button-text-p">
-              <span class="n-laranja">Evite prejuízos,</span> eliminando erros na hora de precificar e <span
-                class="n-laranja">garanta preços
-                competitivos</span> que impulsionam o lucro do seu negócio.<br><br>
-
-              O Easyren é o seu braço direito digital que cuida da parte chata, para
-              <span class="n-laranja"> você ter mais tempo livre</span> para <span class="n-laranja">inovar e
-                conquistar</span> clientes!
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="gestao-pedidos" class="gestao-pedidos details separador-interno-50"
-      style="padding-top:60px; padding-bottom:60px background-color: #c0c0c0;">
-      <div class="container">
-        <div class="row align-items-center">
-          <!-- Coluna da imagem -->
-          <div class="col-md-6 col-12 text-center">
-            <img src="assets/img/imgfront/easyren-gestao.png" title="MD-e Busca NF-e" alt="MD-e Busca NF-e"
-              class="img-fluid mt-3">
-          </div>
-
-          <!-- Coluna do texto -->
-          <div class="col-md-6 col-12 text-start">
-            <div class="text-center p-4 bg-white rounded" style="max-width: 80%; margin: 0 auto;">
-              <h1 class="fs-3 mb-5 text-start" style="font-size: 1.5rem; color: #002471;">
-                O <span class="highlight" style="color: #e28f1c;">Easyren</span> transforma sua gestão em uma
-                <span class="highlight" style="color: #e28f1c;">experiência</span> simples e fácil.
-              </h1>
-
-              <div class="mt-4">
-                <!-- Botões com ícones -->
-                <a href="#info-financeiro" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                  data-bs-toggle="collapse" data-bs-target="#info-financeiro" aria-expanded="false"
-                  aria-controls="info-financeiro">
-                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                    <div class="d-flex align-items-center">
-                      <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1"
-                        style="width: 30px; height: 30px; margin-right: 8px;">
-                      <span>Controle financeiro simplificado:</span>
-                    </div>
-                    <span class="bi bi-chevron-right"></span>
-                  </div>
-                  <div class="collapse" id="info-financeiro">
-                    <p class="text-white">O controle financeiro simplificado ajuda a gerenciar suas finanças de forma
-                      rápida e eficiente.</p>
-                  </div>
-                </a>
-
-                <a href="#info-estoque" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false"
-                  aria-controls="info-estoque">
-                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                    <div class="d-flex align-items-center">
-                      <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
-                        style="width: 30px; height: 30px; margin-right: 8px;">
-                      <span>Gestão de estoque intuitiva:</span>
-                    </div>
-                    <span class="bi bi-chevron-right"></span>
-                  </div>
-                  <div id="info-estoque" class="collapse">
-                    <p class="text-white">Gerencie seu estoque de forma intuitiva e tenha mais controle sobre os
-                      produtos.</p>
-                  </div>
-                </a>
-
-                <a href="#info-processos" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                  data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-processos">
-                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                    <div class="d-flex align-items-center">
-                      <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
-                        style="width: 30px; height: 30px; margin-right: 8px;">
-                      <span>Automatização de processos:</span>
-                    </div>
-                    <span class="bi bi-chevron-right"></span>
-                  </div>
-                  <div id="info-processos" class="collapse">
-                    <p class="text-white">Automatize seus processos para melhorar a eficiência e reduzir erros
-                      operacionais.</p>
-                  </div>
-                </a>
-
-                <a href="#info-pdv" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                  style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-pdv">
-                  <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                    <div class="d-flex align-items-center">
-                      <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
-                        style="width: 30px; height: 30px; margin-right: 8px;">
-                      <span>PDV inteligente:</span>
-                    </div>
-                    <span class="bi bi-chevron-right"></span>
-                  </div>
-                  <div id="info-pdv" class="collapse">
-                    <p class="text-white">Com um PDV inteligente, suas vendas ficam mais rápidas e precisas, garantindo
-                      uma experiência mais ágil.</p>
-                  </div>
-                </a>
-
-                <div class="mt-5">
-                  <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
-                </div>
-              </div>
-
-              <!-- Adicionando JavaScript para fazer o toggle dos collapses -->
-              <script>
-                // Seleciona todos os collapses
-                const collapses = document.querySelectorAll('.collapse');
-
-                collapses.forEach(collapse => {
-                  collapse.addEventListener('show.bs.collapse', function () {
-                    // Muda o ícone para baixo quando o conteúdo abre
-                    const button = collapse.previousElementSibling;
-                    if (button) {
-                      const icon = button.querySelector('span.bi');
-                      icon.classList.remove('bi-chevron-right');
-                      icon.classList.add('bi-chevron-up');
-                    }
-
-                    // Esconde outros collapses abertos
-                    collapses.forEach(otherCollapse => {
-                      if (otherCollapse !== collapse) {
-                        const collapseInstance = bootstrap.Collapse.getInstance(otherCollapse);
-                        if (collapseInstance) {
-                          collapseInstance.hide();
-                        }
-                      }
-                    });
-                  });
-
-                  collapse.addEventListener('hidden.bs.collapse', function () {
-                    // Muda o ícone para direita quando o conteúdo fecha
-                    const button = collapse.previousElementSibling;
-                    if (button) {
-                      const icon = button.querySelector('span.bi');
-                      icon.classList.remove('bi-chevron-up');
-                      icon.classList.add('bi-chevron-right');
-                    }
-                  });
-                });
-              </script>
-
-            </div>
-          </div>
-
-
-          <div
-            style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-            <h3><span style="color: #e28f1c; font-weight: bold;">Soluções pensadas</span>
-              <span style="color: #002471; font-weight: bold;">para cada necessidade</span>
-            </h3>
-            <h1 style="font-size: 4rem; color: #002471; font-weight: bold;">do seu negócio</h1>
-          </div>
-
-
-        </div>
-      </div>
-
-    </section>
-
-    <section class="background-section separador-interno-50">
-      <div class="section-title mb-4 text-start" style="margin-left: 10%;">
-        <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
-        <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
-      </div>
-
-      <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
-        style="max-width: 500px; margin: 50px auto 0 10%; position: relative;">
-        <div class="carousel-inner">
-          <!-- Primeiro Slide -->
-          <div class="carousel-item active" style="background-color: #002471; color: white; border-radius: 15px;">
-            <div class="d-flex justify-content-center align-items-center"
-              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
-              <div>
-                <h5>Suporte humanizado:</h5>
-                <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.</p>
-                <img src="./assets/icones/icones neos/bater-papo.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;">
-                <span></span>
-              </div>
-            </div>
-          </div>
-          <!-- Segundo Slide -->
-          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
-            <div class="d-flex justify-content-center align-items-center"
-              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
-              <div>
-                <h5>Treinamento:</h5>
-                <p>Comece a usar em minutos, sem complicações.</p>
-                <img src="./assets/icones/icones neos/cronometro.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;">
-                <span></span>
-              </div>
-            </div>
-          </div>
-          <!-- Terceiro Slide -->
-          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
-            <div class="d-flex justify-content-center align-items-center"
-              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
-              <div>
-                <h5>Software web:</h5>
-                <p>Acesse de qualquer lugar com total segurança.</p>
-                <img src="./assets/icones/icones neos/nuvem.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;">
-                <span></span>
-              </div>
-            </div>
-          </div>
-          <!-- Quinto Slide -->
-
-          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
-            <div class="d-flex justify-content-center align-items-center"
-              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
-              <div>
-                <h5>Custo-benefício incomparável:</h5>
-                <p>Invista menos e obtenha mais resultados.</p>
-                <img src="./assets/icones/icones neos/grafico.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;">
-                <span></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- sexto Slide -->
-          <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
-            <div class="d-flex justify-content-center align-items-center"
-              style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
-              <div>
-                <h5>Design intuitivo:</h5>
-                <p>Interface fácil para qualquer nível de usuário.</p>
-                <img src="./assets/icones/icones neos/usabilidade.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;">
-                <span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Botões de navegação -->
-        <button class="carousel-control-next next-button-custom" type="button"
-          data-bs-target="#carouselExampleSlidesOnly" data-bs-slide="next">
-          <span class="bi bi-chevron-right" aria-hidden="true"></span>
-          <span class="visually-hidden">Próximo</span>
-        </button>
-
-      </div>
-
-      <!-- Botão Teste Gratuitamente mais à direita -->
-      <div class="mt-5 d-flex justify-content-start" style="margin-left: 15%;">
-        <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
-      </div>
-    </section>
-
-    <section class="separador-interno-50 py-5">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-6">
-            <h3 class="display-4"
-              style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 2.5rem;">
-              Veja por que empresas como estas escolhem o Easyren.
-            </h3>
-          </div>
-          <div class="col-md-6 text-white p-4 rounded-5"
-            style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
-            <h3 style="font-size: 1.6rem;">
-              Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade. Nossas soluções são
-              projetadas para simplificar a rotina e maximizar resultados.
-            </h3>
-          </div>
-        </div>
-      </div>
-
-      <div style="background-image: linear-gradient(to bottom, #012B85  56%, white 30%);">
-        <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
-          <div class="container" style="margin-top: 100px; ">
-            <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                <!-- Grupo 1 -->
-                <div class="carousel-item active">
-                  <div class="d-flex justify-content-center w-100">
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/grafico.png" alt="Ícone de gráfico estatístico"
-                        class="img-fluid img-carousel">
-                    </div>
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2" class="img-fluid img-carousel">
-                    </div>
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3" class="img-fluid img-carousel">
-                    </div>
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 4" class="img-fluid img-carousel">
-                    </div>
-                  </div>
-                </div>
-                <!-- Grupo 2 -->
-                <div class="carousel-item">
-                  <div class="d-flex justify-content-center w-100">
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5"
-                        class="img-fluid img-carousel">
-                    </div>
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6" class="img-fluid img-carousel">
-                    </div>
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 7" class="img-fluid img-carousel">
-                    </div>
-                    <div class="icon-card">
-                      <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 8" class="img-fluid img-carousel">
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="container" style="margin-top: 50px;">
-          <div class="row">
-            <!-- Coluna do carrossel (50% largura) -->
-            <div class="col-md-6">
-              <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                  <!-- Slide 1 (com 2 imagens lado a lado) -->
-                  <div class="carousel-item active">
-                    <div class="row">
-                      <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                      </div>
-                      <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/BrSgVlmFvCk"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Slide 2 (com 2 imagens lado a lado) -->
-                  <div class="carousel-item">
-                    <div class="row">
-                      <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/v7ClxDD_w7w"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                      </div>
-                      <div class="col-6 card-item-video">
-                        <iframe width="100%" height="555px" src="https://www.youtube.com/embed/NSfs0slr2hI"
-                          frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Controles do carrossel -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
-                  data-bs-slide="prev">
-                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                  <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
-                  data-bs-slide="next">
-                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                  <span class="visually-hidden">Next</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
-              <h1 class="text-white" style="font-size: 32px;">Resultados comprovados</h1>
-              <h1 class="text-white" style="font-size: 32px;">por nossos clientes</h1>
-              <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos segmentos já confiaram
-                no Easyren. Veja como</h2>
-              <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
-                <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="separador-interno-50 py-5" style="color: #002471;">
-      <div style="background-image: linear-gradient(to bottom, white 13%, #F1F2F4 10%);">
-        <div class="container">
-          <div class="row align-items-center">
-            <!-- Coluna de texto -->
-            <div class="col-12 col-md-6" style="padding-top: 40px;">
-              <p class="mt-5 mb-4" style="font-size: 1.0rem; font-weight: bold;">
-                O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma visão geral do
-                desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais funcionalidades
-                do sistema, ajudando na tomada de decisões estratégicas com base em informações precisas e atualizadas.
-              </p>
-              <h2 class="mt-5 mb-4" style="font-weight: bold; color: #002471;">
-                É ideal para otimizar a gestão empresarial com praticidade e eficiência.
-              </h2>
-            </div>
-
-            <!-- Coluna da imagem -->
-            <div class="col-md-6">
-              <img src="./assets/imagens/computador 2 1.png" alt="Computador" class="img-custom">
-            </div>
-          </div>
-
-        </div>
-        <div style="height: 40px;"></div>
-      </div>
-    </section>
-
-    <section class="faq-section py-5">
-      <div class="container">
-        <div class="row">
-          <!-- Coluna da esquerda -->
-          <div class="col-md-4">
-            <h3 style="color: #FFA500;">Quer saber mais?</h3>
-            <h2 style="color: #002471; font-size: 2.5rem; font-weight: bold;">Um espaço para<br>tirar suas dúvidas.</h2>
-
-            <button class="btn btn-secondary rounded-pill px-4 py-2 mt-4"
-              style="background-color: #E8E8E8; color: #FFA500; border: none;">
-              Mais dúvidas
+            <!-- Botão toggle para mobile -->
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+                aria-controls="sidebar">
+                <i class="bi bi-list"></i>
             </button>
-          </div>
 
-          <!-- Coluna da direita -->
-          <div class="col-md-8">
-            <div class="accordion" id="faqAccordion">
-              <!-- Item 1 -->
-              <div class="accordion-item border-0 mb-3">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#faq1">
-                    O Easyren é fácil de usar para quem nunca teve contato com sistemas de gestão?
-                  </button>
-                </h2>
-                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Sim, o Easyren foi desenvolvido pensando em usuários iniciantes.
-                  </div>
-                </div>
-              </div>
+            <!-- Menu para desktop -->
+            <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
+                <ul>
+                    <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
+                    <li><a class="nav-link scrollto" href="#precos" style="font-size: 1.5rem;">Contato</a></li>
+                </ul>
+            </nav>
 
-              <!-- Item 2 -->
-              <div class="accordion-item border-0 mb-3">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#faq2">
-                    O sistema funciona em dispositivos móveis?
-                  </button>
-                </h2>
-                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Sim, o Easyren é totalmente responsivo e funciona em qualquer dispositivo.
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 3 -->
-              <div class="accordion-item border-0 mb-3">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#faq3">
-                    O Easyren atende diferentes tipos de negócios?
-                  </button>
-                </h2>
-                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Sim, nossa plataforma é versátil e atende diversos segmentos.
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 4 -->
-              <div class="accordion-item border-0 mb-3">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#faq4">
-                    Preciso cadastrar um cartão de crédito para o teste gratuito?
-                  </button>
-                </h2>
-                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Não, o teste gratuito não requer cartão de crédito.
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 5 -->
-              <div class="accordion-item border-0 mb-3">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#faq5">
-                    O suporte é rápido e atende via WhatsApp ou apenas por e-mail?
-                  </button>
-                </h2>
-                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body">
-                    Oferecemos suporte via WhatsApp e e-mail para sua conveniência.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+            <!-- Botão Entrar para desktop -->
+            <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
+                class="appointment-btn-topo scrollto d-none d-lg-block">Entrar</a>
         </div>
-      </div>
+
+        <!-- Sidebar para mobile -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="sidebarLabel">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" style="font-size: 1.5rem;">Planos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#precos" style="font-size: 1.5rem;">Contato</a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
+                            class="btn btn-primary w-100">Entrar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- End Header -->
+
+    <!-- ======= Hero Section ======= -->
+    <!-- Hero Section -->
+    <section id="hero" class="align-items-center" style="background:#012F91;">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Texto -->
+                <div class="col-lg-6 col-md-12 text-start animate__animated animate__fadeInLeft">
+                    <h1 class="text-white estilo-banner-t"
+                        style="font-size: 1.8rem; font-family: 'Poppins', sans-serif;">
+                        Soluções inteligentes para gestão empresarial, ao seu alcance.
+                    </h1>
+                    <p class="mt-3 estilo-banner-p" style="font-size: 1rem; font-family: 'Poppins', sans-serif;">
+                        Descubra o Easyren: o sistema de gestão web que combina praticidade e resultados concretos.
+                    </p>
+                    <a href="#" class="appointment-btn-topo scrollto btn btn-lg btn-light mt-3" data-bs-toggle="modal"
+                        data-bs-target="#formularioModal">
+                        Explore o Easyren gratuitamente
+                    </a>
+                </div>
+
+                <!-- Imagem -->
+                <div class="col-lg-6 col-md-12 d-flex justify-content-center mt-4 mt-lg-0">
+                    <img src="assets/imagens/topo-img.png" class="img-fluid"
+                        alt="EasyRen Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade"
+                        title="EasyRen Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade"
+                        style="object-fit: contain; max-width: 100%; height: auto;">
+                </div>
+            </div>
+        </div>
     </section>
 
-    <!-- Scripts consolidados -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.16.0/jquery.validate.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/imask"></script>
+    <!-- End Hero Section -->
 
-    <!-- Scripts customizados -->
-    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-    <script src="assets/js/functions.js"></script>
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/validacao.js?v1.0.0.1"></script>
-    <script src="assets/js/main.js"></script>
+    <main id="main">
+        <!-- ======= Why Us Section ======= -->
+        <section id="why-us" class="why-us">
+            <div class="container">
+                <!-- Conteúdo da seção -->
+            </div>
+        </section>
+        <!-- End Why Us Section -->
 
-    <!-- Consolidar todo JavaScript inline em um único bloco -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        // Máscara para telefone
-        var telefoneInput = document.getElementById('telefone');
-        var telefoneMask = IMask(telefoneInput, {
-          mask: '(00) 00000-0000'
-        });
+        <!-- ======= Home Session ======= -->
+        <section id="services" class="services separador-interno-80">
+            <div class="container">
+                <!-- Conteúdo da seção -->
+            </div>
+        </section>
+        <!-- End Home Session -->
 
-        // Função toggle text
-        window.toggleText = function (card) {
-          var listaOculta = card.querySelector('.lista-escondida');
-          var listaOculta2 = card.querySelector('.lista-oculta');
+        <!-- ======= Principais Segmentos Section ======= -->
+        <section id="" class="bg-categorias separador-interno-50">
+            <div class="container" id="" style="max-width: 1140px;">
+                <div class="d-flex justify-content-center mb-4">
+                    <span>
+                        <img src="./assets/icones/icones neos/grafico.png" alt="Ícone de gráfico estatístico"
+                            style="width: 80px; height: 80px; margin: 20px;">
+                    </span>
+                </div>
 
-          if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
-            listaOculta.style.display = "block";
-            listaOculta2.style.display = "none";
-          } else {
-            listaOculta.style.display = "none";
-            listaOculta2.style.display = "block";
-          }
-        }
+                <div class="section-title mb-4">
+                    <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">Uma solução completa</h2>
+                    <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">para o seu negócio.</h3>
+                </div>
 
-        // Configuração do carrossel customizado
-        const carousel = document.querySelector('#customCarousel');
-        if (carousel) {
-          const items = carousel.querySelectorAll('.carousel-item');
+                <div class="d-flex flex-column flex-md-row"
+                    style="background-color: #002471; border-radius: 30px; padding: 10px;">
 
-          carousel.addEventListener('slide.bs.carousel', function (e) {
-            const activeIndex = e.from;
-            const nextIndex = e.to;
-            items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' : 'starting-prev');
-          });
+                    <!-- Bloco de Texto -->
+                    <div class="d-flex flex-column justify-content-center align-items-start p-3"
+                        style="width: 100%; text-align: left;">
+                        <h3 style="color: #ebebeb;">Ferramentas versáteis e intuitivas que tornam a gestão mais</h3>
+                        <h1 style="color: #e28f1c;">Simples e eficiente.</h1>
+                        <a href="#" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
+                            data-bs-target="#formularioModal"
+                            style="width: auto; padding: 10px 20px; text-align: left;">Teste
+                            gratuitamente</a>
+                    </div>
 
-          carousel.addEventListener('slid.bs.carousel', function () {
-            items.forEach((item) => {
-              item.classList.remove('starting-next', 'starting-prev');
+                    <!-- Bloco de Imagem -->
+                    <div class="d-flex justify-content-center align-items-start position-relative"
+                        style="width: 100%; margin-top: 20px;">
+                        <img src="./assets/imagens/homem tablet.png" alt="" class="img-fluid">
+                    </div>
+
+                </div>
+
+
+            </div>
+            </div>
+        </section>
+        <!-- End Principais Segmentos Section -->
+        <section class="bg-categorias separador-interno-50">
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center">
+                    <h1 class="titulo-categorias">Conheça os segmentos que já atendemos:</h1>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
+                        <div class="stats-item">
+                            <img src="./assets/icones/icone01.png" alt="" class="img-fluid">
+                            <p class="text-center">Vestuário</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
+                        <div class="stats-item">
+                            <img src="./assets/icones/icone02.png" alt="" class="img-fluid">
+                            <p class="text-center">Quiosque</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
+                        <div class="stats-item">
+                            <img src="./assets/icones/icone03.png" alt="" class="img-fluid">
+                            <p class="text-center">Oficinas</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
+                        <div class="stats-item">
+                            <img src="./assets/icones/icone04.png" alt="" class="img-fluid">
+                            <p class="text-center">Enxovais</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2 d-flex flex-column align-items-center mb-4">
+                        <div class="stats-item">
+                            <img src="./assets/icones/icone05.png" alt="" class="img-fluid">
+                            <p class="text-center">Presentes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="gestao-pedidos" class="gestao-pedidos bg-cliente pt-1 details" style="height: 80vh;">
+            <div class="container p-4">
+                <div class="row">
+                    <!-- Primeira coluna (para dispositivos móveis e desktop) -->
+                    <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
+                        <!-- Conteúdo da primeira coluna -->
+                    </div>
+                    <!-- Segunda coluna (para dispositivos móveis e desktop) -->
+                    <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
+                        <h1 class="button-text">Precificação Inteligente</h1>
+                        <p class="button-text-p">
+                            <span class="n-laranja">Evite prejuízos,</span> eliminando erros na hora de precificar e
+                            <span class="n-laranja">garanta preços
+                                competitivos</span> que impulsionam o lucro do seu negócio.<br><br>
+
+                            O Easyren é o seu braço direito digital que cuida da parte chata, para
+                            <span class="n-laranja"> você ter mais tempo livre</span> para <span
+                                class="n-laranja">inovar e
+                                conquistar</span> clientes!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="gestao-pedidos" class="gestao-pedidos details separador-interno-50"
+            style="padding-top:60px; padding-bottom:60px background-color: #c0c0c0;">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- Coluna da imagem -->
+                    <div class="col-md-6 col-12 text-center">
+                        <img src="assets/img/imgfront/easyren-gestao.png" title="MD-e Busca NF-e" alt="MD-e Busca NF-e"
+                            class="img-fluid mt-3">
+                    </div>
+
+                    <!-- Coluna do texto -->
+                    <div class="col-md-6 col-12 text-start">
+                        <div class="text-center p-4 bg-white rounded" style="max-width: 80%; margin: 0 auto;">
+                            <h1 class="fs-3 mb-5 text-start" style="font-size: 1.5rem; color: #002471;">
+                                O <span class="highlight" style="color: #e28f1c;">Easyren</span> transforma sua gestão
+                                em uma
+                                <span class="highlight" style="color: #e28f1c;">experiência</span> simples e fácil.
+                            </h1>
+
+                            <div class="mt-4">
+                                <!-- Botões com ícones -->
+                                <a href="#info-financeiro"
+                                    class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                                    data-bs-toggle="collapse" data-bs-target="#info-financeiro" aria-expanded="false"
+                                    aria-controls="info-financeiro">
+                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                                        <div class="d-flex align-items-center">
+                                            <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1"
+                                                style="width: 30px; height: 30px; margin-right: 8px;">
+                                            <span>Controle financeiro simplificado:</span>
+                                        </div>
+                                        <span class="bi bi-chevron-right"></span>
+                                    </div>
+                                    <div class="collapse" id="info-financeiro">
+                                        <p class="text-white">O controle financeiro simplificado ajuda a gerenciar suas
+                                            finanças de forma
+                                            rápida e eficiente.</p>
+                                    </div>
+                                </a>
+
+                                <a href="#info-estoque"
+                                    class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                                    style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false"
+                                    aria-controls="info-estoque">
+                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                                        <div class="d-flex align-items-center">
+                                            <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
+                                                style="width: 30px; height: 30px; margin-right: 8px;">
+                                            <span>Gestão de estoque intuitiva:</span>
+                                        </div>
+                                        <span class="bi bi-chevron-right"></span>
+                                    </div>
+                                    <div id="info-estoque" class="collapse">
+                                        <p class="text-white">Gerencie seu estoque de forma intuitiva e tenha mais
+                                            controle sobre os
+                                            produtos.</p>
+                                    </div>
+                                </a>
+
+                                <a href="#info-processos"
+                                    class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                                    data-bs-toggle="collapse" aria-expanded="false" aria-controls="info-processos">
+                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                                        <div class="d-flex align-items-center">
+                                            <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
+                                                style="width: 30px; height: 30px; margin-right: 8px;">
+                                            <span>Automatização de processos:</span>
+                                        </div>
+                                        <span class="bi bi-chevron-right"></span>
+                                    </div>
+                                    <div id="info-processos" class="collapse">
+                                        <p class="text-white">Automatize seus processos para melhorar a eficiência e
+                                            reduzir erros
+                                            operacionais.</p>
+                                    </div>
+                                </a>
+
+                                <a href="#info-pdv"
+                                    class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
+                                    style="margin-left: 80px;" data-bs-toggle="collapse" aria-expanded="false"
+                                    aria-controls="info-pdv">
+                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
+                                        <div class="d-flex align-items-center">
+                                            <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
+                                                style="width: 30px; height: 30px; margin-right: 8px;">
+                                            <span>PDV inteligente:</span>
+                                        </div>
+                                        <span class="bi bi-chevron-right"></span>
+                                    </div>
+                                    <div id="info-pdv" class="collapse">
+                                        <p class="text-white">Com um PDV inteligente, suas vendas ficam mais rápidas e
+                                            precisas, garantindo
+                                            uma experiência mais ágil.</p>
+                                    </div>
+                                </a>
+
+                                <div class="mt-5">
+                                    <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                                </div>
+                            </div>
+
+                            <!-- Adicionando JavaScript para fazer o toggle dos collapses -->
+                            <script>
+                            // Seleciona todos os collapses
+                            const collapses = document.querySelectorAll('.collapse');
+
+                            collapses.forEach(collapse => {
+                                collapse.addEventListener('show.bs.collapse', function() {
+                                    // Muda o ícone para baixo quando o conteúdo abre
+                                    const button = collapse.previousElementSibling;
+                                    if (button) {
+                                        const icon = button.querySelector('span.bi');
+                                        icon.classList.remove('bi-chevron-right');
+                                        icon.classList.add('bi-chevron-up');
+                                    }
+
+                                    // Esconde outros collapses abertos
+                                    collapses.forEach(otherCollapse => {
+                                        if (otherCollapse !== collapse) {
+                                            const collapseInstance = bootstrap.Collapse
+                                                .getInstance(otherCollapse);
+                                            if (collapseInstance) {
+                                                collapseInstance.hide();
+                                            }
+                                        }
+                                    });
+                                });
+
+                                collapse.addEventListener('hidden.bs.collapse', function() {
+                                    // Muda o ícone para direita quando o conteúdo fecha
+                                    const button = collapse.previousElementSibling;
+                                    if (button) {
+                                        const icon = button.querySelector('span.bi');
+                                        icon.classList.remove('bi-chevron-up');
+                                        icon.classList.add('bi-chevron-right');
+                                    }
+                                });
+                            });
+                            </script>
+
+                        </div>
+                    </div>
+
+
+                    <div
+                        style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <h3><span style="color: #e28f1c; font-weight: bold;">Soluções pensadas</span>
+                            <span style="color: #002471; font-weight: bold;">para cada necessidade</span>
+                        </h3>
+                        <h1 style="font-size: 4rem; color: #002471; font-weight: bold;">do seu negócio</h1>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </section>
+
+        <section class="background-section separador-interno-50">
+            <div class="section-title mb-4 text-start" style="margin-left: 10%;">
+                <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
+                <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
+            </div>
+
+            <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
+                style="max-width: 500px; margin: 50px auto 0 10%; position: relative;">
+                <div class="carousel-inner">
+                    <!-- Primeiro Slide -->
+                    <div class="carousel-item active"
+                        style="background-color: #002471; color: white; border-radius: 15px;">
+                        <div class="d-flex justify-content-center align-items-center"
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            <div>
+                                <h5>Suporte humanizado:</h5>
+                                <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.
+                                </p>
+                                <img src="./assets/icones/icones neos/bater-papo.png" alt="Imagem 4"
+                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Segundo Slide -->
+                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                        <div class="d-flex justify-content-center align-items-center"
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            <div>
+                                <h5>Treinamento:</h5>
+                                <p>Comece a usar em minutos, sem complicações.</p>
+                                <img src="./assets/icones/icones neos/cronometro.png" alt="Imagem 4"
+                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Terceiro Slide -->
+                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                        <div class="d-flex justify-content-center align-items-center"
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            <div>
+                                <h5>Software web:</h5>
+                                <p>Acesse de qualquer lugar com total segurança.</p>
+                                <img src="./assets/icones/icones neos/nuvem.png" alt="Imagem 4"
+                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Quinto Slide -->
+
+                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                        <div class="d-flex justify-content-center align-items-center"
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            <div>
+                                <h5>Custo-benefício incomparável:</h5>
+                                <p>Invista menos e obtenha mais resultados.</p>
+                                <img src="./assets/icones/icones neos/grafico.png" alt="Imagem 4"
+                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- sexto Slide -->
+                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                        <div class="d-flex justify-content-center align-items-center"
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            <div>
+                                <h5>Design intuitivo:</h5>
+                                <p>Interface fácil para qualquer nível de usuário.</p>
+                                <img src="./assets/icones/icones neos/usabilidade.png" alt="Imagem 4"
+                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de navegação -->
+                <button class="carousel-control-next next-button-custom" type="button"
+                    data-bs-target="#carouselExampleSlidesOnly" data-bs-slide="next">
+                    <span class="bi bi-chevron-right" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
+                </button>
+
+            </div>
+
+            <!-- Botão Teste Gratuitamente mais à direita -->
+            <div class="mt-5 d-flex justify-content-start" style="margin-left: 15%;">
+                <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+            </div>
+        </section>
+
+        <section class="separador-interno-50 py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 class="display-4"
+                            style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 2.5rem;">
+                            Veja por que empresas como estas escolhem o Easyren.
+                        </h3>
+                    </div>
+                    <div class="col-md-6 text-white p-4 rounded-5"
+                        style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
+                        <h3 style="font-size: 1.6rem;">
+                            Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade.
+                            Nossas soluções são
+                            projetadas para simplificar a rotina e maximizar resultados.
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background-image: linear-gradient(to bottom, #012B85  56%, white 30%);">
+                <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
+                    <div class="container" style="margin-top: 100px; ">
+                        <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <!-- Grupo 1 -->
+                                <div class="carousel-item active">
+                                    <div class="d-flex justify-content-center w-100">
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/grafico.png"
+                                                alt="Ícone de gráfico estatístico" class="img-fluid img-carousel">
+                                        </div>
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2"
+                                                class="img-fluid img-carousel">
+                                        </div>
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3"
+                                                class="img-fluid img-carousel">
+                                        </div>
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 4"
+                                                class="img-fluid img-carousel">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Grupo 2 -->
+                                <div class="carousel-item">
+                                    <div class="d-flex justify-content-center w-100">
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5"
+                                                class="img-fluid img-carousel">
+                                        </div>
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6"
+                                                class="img-fluid img-carousel">
+                                        </div>
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 7"
+                                                class="img-fluid img-carousel">
+                                        </div>
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 8"
+                                                class="img-fluid img-carousel">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container" style="margin-top: 50px;">
+                    <div class="row">
+                        <!-- Coluna do carrossel (50% largura) -->
+                        <div class="col-md-6">
+                            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    <!-- Slide 1 (com 2 imagens lado a lado) -->
+                                    <div class="carousel-item active">
+                                        <div class="row">
+                                            <div class="col-6 card-item-video">
+                                                <iframe width="100%" height="555px"
+                                                    src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
+                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                                            </div>
+                                            <div class="col-6 card-item-video">
+                                                <iframe width="100%" height="555px"
+                                                    src="https://www.youtube.com/embed/BrSgVlmFvCk" frameborder="0"
+                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 2 (com 2 imagens lado a lado) -->
+                                    <div class="carousel-item">
+                                        <div class="row">
+                                            <div class="col-6 card-item-video">
+                                                <iframe width="100%" height="555px"
+                                                    src="https://www.youtube.com/embed/v7ClxDD_w7w" frameborder="0"
+                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                                            </div>
+                                            <div class="col-6 card-item-video">
+                                                <iframe width="100%" height="555px"
+                                                    src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
+                                                    allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Controles do carrossel -->
+                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                                    data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                                    data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
+                            <h1 class="text-white" style="font-size: 32px;">Resultados comprovados</h1>
+                            <h1 class="text-white" style="font-size: 32px;">por nossos clientes</h1>
+                            <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos
+                                segmentos já confiaram
+                                no Easyren. Veja como</h2>
+                            <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
+                                <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="separador-interno-50 py-5" style="color: #002471;">
+            <div style="background-image: linear-gradient(to bottom, white 13%, #F1F2F4 10%);">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <!-- Coluna de texto -->
+                        <div class="col-12 col-md-6" style="padding-top: 40px;">
+                            <p class="mt-5 mb-4" style="font-size: 1.0rem; font-weight: bold;">
+                                O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma
+                                visão geral do
+                                desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais
+                                funcionalidades
+                                do sistema, ajudando na tomada de decisões estratégicas com base em informações precisas
+                                e atualizadas.
+                            </p>
+                            <h2 class="mt-5 mb-4" style="font-weight: bold; color: #002471;">
+                                É ideal para otimizar a gestão empresarial com praticidade e eficiência.
+                            </h2>
+                        </div>
+
+                        <!-- Coluna da imagem -->
+                        <div class="col-md-6">
+                            <img src="./assets/imagens/computador 2 1.png" alt="Computador" class="img-custom">
+                        </div>
+                    </div>
+
+                </div>
+                <div style="height: 40px;"></div>
+            </div>
+        </section>
+
+        <section class="faq-section py-5">
+            <div class="container">
+                <div class="row">
+                    <!-- Coluna da esquerda -->
+                    <div class="col-md-4">
+                        <h3 style="color: #FFA500;">Quer saber mais?</h3>
+                        <h2 style="color: #002471; font-size: 2.5rem; font-weight: bold;">Um espaço para<br>tirar suas
+                            dúvidas.</h2>
+
+                        <button class="btn btn-secondary rounded-pill px-4 py-2 mt-4"
+                            style="background-color: #E8E8E8; color: #FFA500; border: none;">
+                            Mais dúvidas
+                        </button>
+                    </div>
+
+                    <!-- Coluna da direita -->
+                    <div class="col-md-8">
+                        <div class="accordion" id="faqAccordion">
+                            <!-- Item 1 -->
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        O Easyren é fácil de usar para quem nunca teve contato com sistemas de gestão?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Sim, o Easyren foi desenvolvido pensando em usuários iniciantes.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        O sistema funciona em dispositivos móveis?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Sim, o Easyren é totalmente responsivo e funciona em qualquer dispositivo.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        O Easyren atende diferentes tipos de negócios?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Sim, nossa plataforma é versátil e atende diversos segmentos.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 4 -->
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        Preciso cadastrar um cartão de crédito para o teste gratuito?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Não, o teste gratuito não requer cartão de crédito.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 5 -->
+                            <div class="accordion-item border-0 mb-3">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        O suporte é rápido e atende via WhatsApp ou apenas por e-mail?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Oferecemos suporte via WhatsApp e e-mail para sua conveniência.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="py-5" style="background-color: #002471;">
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- Coluna da esquerda com a imagem -->
+                    <div class="col-md-5">
+                        <img src="assets/imagens/mulher-laptop.png" alt="Pessoa usando laptop" class="img-fluid rounded"
+                            style="max-width: 100%; clip-path: circle(50% at 50% 50%);">
+                    </div>
+
+                    <!-- Coluna da direita com o texto -->
+                    <div class="col-md-7 text-white">
+                        <h2 class="mb-3">
+                            Está pronto para <span style="color: #FFA500;">transformar</span> sua gestão?
+                        </h2>
+                        <h3 class="mb-4">
+                            Dê o próximo passo e <span style="color: #FFA500;">experimente gratuitamente por 15
+                                dias.</span> Não perca tempo com processos complicados.
+                        </h3>
+
+                        <!-- Botão de teste gratuito -->
+                        <a href="#" class="btn btn-orange px-4 py-2"
+                            style="background-color: #FFA500; border: none; border-radius: 25px; font-weight: bold;">
+                            Teste gratuitamente
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts consolidados -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.16.0/jquery.validate.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/imask"></script>
+
+        <!-- Scripts customizados -->
+        <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+        <script src="assets/js/functions.js"></script>
+        <script src="assets/js/script.js"></script>
+        <script src="assets/js/validacao.js?v1.0.0.1"></script>
+        <script src="assets/js/main.js"></script>
+
+        <!-- Consolidar todo JavaScript inline em um único bloco -->
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Máscara para telefone
+            var telefoneInput = document.getElementById('telefone');
+            var telefoneMask = IMask(telefoneInput, {
+                mask: '(00) 00000-0000'
             });
-          });
-        }
-      });
-    </script>
 
-  </main>
+            // Função toggle text
+            window.toggleText = function(card) {
+                var listaOculta = card.querySelector('.lista-escondida');
+                var listaOculta2 = card.querySelector('.lista-oculta');
+
+                if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
+                    listaOculta.style.display = "block";
+                    listaOculta2.style.display = "none";
+                } else {
+                    listaOculta.style.display = "none";
+                    listaOculta2.style.display = "block";
+                }
+            }
+
+            // Configuração do carrossel customizado
+            const carousel = document.querySelector('#customCarousel');
+            if (carousel) {
+                const items = carousel.querySelectorAll('.carousel-item');
+
+                carousel.addEventListener('slide.bs.carousel', function(e) {
+                    const activeIndex = e.from;
+                    const nextIndex = e.to;
+                    items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
+                        'starting-prev');
+                });
+
+                carousel.addEventListener('slid.bs.carousel', function() {
+                    items.forEach((item) => {
+                        item.classList.remove('starting-next', 'starting-prev');
+                    });
+                });
+            }
+        });
+        </script>
+
+
+
+    </main>
 </body>
 
 </html>
