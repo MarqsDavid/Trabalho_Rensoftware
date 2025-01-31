@@ -90,44 +90,36 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
     }
 
     @media (max-width: 768px) {
-
-      /* Ajusta o tamanho da fonte e o alinhamento para telas pequenas */
       .btn-custom {
         font-size: 10px;
-        /* Tamanho da fonte bem pequeno */
+        display: block;
+        padding: 5px 10px;
+        margin-left: 0 !important;
       }
 
       .btn-custom img {
         width: 16px;
-        /* Reduz o tamanho das imagens para mais compactação */
         height: 16px;
       }
 
       .btn-custom span {
         margin-left: 5px;
-        /* Ajuste de espaçamento entre ícones e texto */
       }
 
-      /* Remove qualquer margem extra em dispositivos móveis */
       .btn-custom {
         margin-left: 0 !important;
         padding: 5px;
-        /* Reduz o padding para compactar mais ainda */
       }
 
-      /* Ajusta os botões para ter mais uso da tela */
       .btn-custom {
         display: block;
-        /* Faz os botões ocuparem 100% da largura */
         padding: 5px 10px;
-        /* Reduz o espaçamento interno */
       }
     }
 
     @media (max-width: 767px) {
       #gestao-pedidos {
         height: auto;
-        /* Ajuste a altura conforme necessário */
       }
 
       .mobile-g-pedidos {
@@ -136,21 +128,17 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
       .fs-4 {
         font-size: 1.5rem;
-        /* Ajusta o tamanho da fonte em dispositivos móveis */
       }
 
       .fs-6 {
         font-size: 1rem;
-        /* Ajusta o tamanho da fonte em dispositivos móveis */
       }
 
       .fs-md-5 {
         font-size: 1.25rem;
-        /* Ajuste específico para telas grandes */
       }
     }
 
-    /* Responsividade para telas pequenas */
     @media (max-width: 767px) {
       .d-flex.flex-column {
         flex-direction: column !important;
@@ -160,30 +148,24 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         text-align: center;
       }
 
-      /* Garantindo que a imagem fique abaixo do texto em telas pequenas */
       .d-flex.justify-content-center.align-items-start.position-relative {
         order: 2;
-        /* Faz a imagem ficar abaixo do texto */
         margin-top: 20px;
       }
 
       .d-flex.justify-content-center.align-items-start.position-relative img {
         max-width: 100%;
         height: auto;
-        /* Mantém a proporção da imagem */
       }
 
       .d-flex.justify-content-center.align-items-start {
         margin-top: 20px;
-        /* Distância entre o texto e a imagem */
       }
     }
 
-    /* Para telas maiores, manter o comportamento original */
     @media (min-width: 768px) {
       .d-flex.justify-content-center.align-items-start.position-relative {
         order: 1;
-        /* A imagem volta para o topo no desktop */
       }
 
       .d-flex.justify-content-center.align-items-start.position-relative img {
@@ -194,9 +176,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         height: auto;
       }
     }
-
-
-
 
     .carousel-item-next,
     .carousel-item-prev,
@@ -247,23 +226,18 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
     .carousel-control-next .bi-chevron-right {
       font-size: 2rem;
-      /* Ajuste o tamanho conforme necessário */
     }
 
-    /* Media query para telas pequenas (celulares) */
     @media (max-width: 767px) {
       .next-button-custom {
         position: relative;
         top: 100%;
         left: 50%;
         transform: translateX(-50%) translateY(20px);
-        /* Ajusta a posição abaixo */
         margin-top: 20px;
-        /* Espaçamento entre o carrossel e o botão */
       }
     }
 
-    /* Ajuste para telas pequenas */
     @media (max-width: 768px) {
       #hero .row {
         display: flex;
@@ -273,34 +247,18 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
       #hero .col-lg-6 {
         order: 2;
-        /* Coloca a imagem abaixo do texto */
         margin-top: 40px;
-        /* Aumenta o espaço acima da imagem */
       }
 
       #hero .col-md-12 {
         order: 1;
-        /* Mantém o texto no topo */
       }
     }
-
-    /* Efeito de profundidade ao passar o mouse no carousel */
-    /* Efeito de profundidade estático */
-
-
-    /* .carousel-item:hover {
-  box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.4);
-
-  transform: translateY(-10px);
-
-
-} */
 
     .carousel-item:hover h5 {
       color: #e28f1c;
     }
 
-    /* Estilo personalizado para o carrossel */
     #customCarousel .carousel-item {
       display: flex;
       justify-content: center;
@@ -335,29 +293,20 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
     .img-carousel {
       width: 50px;
-      /* Define a largura fixa para as imagens */
       height: 50px;
-      /* Define a altura fixa para as imagens */
       object-fit: contain;
-      /* Garante que as imagens sejam redimensionadas mantendo a proporção */
     }
 
     .icon-card {
       margin: 0 30px;
-      /* Aumenta o espaçamento entre as imagens */
       background-color: #d3d3d3;
-      /* Cor de fundo cinza */
       padding: 20px;
-      /* Espaçamento interno entre o fundo e a imagem */
       border-radius: 30px;
-      /* Adiciona borda arredondada nas caixas */
       display: flex;
       justify-content: center;
       align-items: center;
       width: 300px;
-      /* Aumenta a largura do fundo retangular */
       height: 80px;
-      /* Altura do fundo retangular */
     }
 
     .icon-card {
@@ -369,11 +318,9 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       height: auto;
     }
 
-    /* Responsividade para telas pequenas (como smartphones) */
     @media (max-width: 576px) {
       .carousel-item .d-flex {
         flex-direction: column;
-        /* Coloca os ícones em coluna em telas pequenas */
         align-items: center;
       }
 
@@ -382,7 +329,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       }
     }
 
-    /* Responsividade para telas médias (tablets e telas de tamanho médio) */
     @media (min-width: 577px) and (max-width: 992px) {
       .carousel-item .d-flex {
         flex-direction: row;
@@ -395,7 +341,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       }
     }
 
-    /* Responsividade para telas grandes (desktops) */
     @media (min-width: 993px) {
       .carousel-item .d-flex {
         flex-direction: row;
@@ -405,23 +350,16 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
     .card-item-video iframe {
       border-radius: 30px;
-      /* Ajuste o valor conforme desejado */
       overflow: hidden;
-      /* Garante que a borda arredondada seja visível */
     }
 
-    /* Ajuste para telas com resolução de 1280x1024 */
     @media (max-width: 1280px) and (max-height: 1024px) {
       .img-custom {
         margin-left: -200px;
-        /* Ajuste o valor conforme necessário */
       }
     }
 
-    /* Ajustes gerais de responsividade para mobile */
     @media (max-width: 767px) {
-
-      /* Ajustes do Hero Section */
       #hero {
         padding: 30px 0;
       }
@@ -442,7 +380,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         margin: 20px auto;
       }
 
-      /* Ajustes para seção de vídeos */
       .card-item-video iframe {
         height: 200px !important;
       }
@@ -453,7 +390,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         text-align: center;
       }
 
-      /* Ajustes para o carrossel de ícones */
       .icon-card {
         width: 100% !important;
         margin: 10px 0 !important;
@@ -463,7 +399,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         flex-wrap: wrap;
       }
 
-      /* Ajustes para seção de FAQ */
       .faq-section .col-md-4 {
         text-align: center;
         margin-bottom: 30px;
@@ -474,20 +409,17 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         padding: 0.8rem;
       }
 
-      /* Ajustes para seção de computador */
       .img-custom {
         width: 100%;
         margin-left: 0 !important;
         margin-top: 20px;
       }
 
-      /* Ajustes para seção de segmentos */
       .stats-item {
         margin-bottom: 20px;
         text-align: center;
       }
 
-      /* Ajustes para seção de solução completa */
       .d-flex.flex-column.flex-md-row {
         padding: 15px !important;
       }
@@ -501,7 +433,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         text-align: center;
       }
 
-      /* Ajustes para o header */
       .logo-m {
         margin-left: 0 !important;
       }
@@ -510,7 +441,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
         padding: 10px;
       }
 
-      /* Ajustes para os botões */
       .btn-custom,
       .btn-orange {
         width: 100%;
@@ -518,7 +448,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       }
     }
 
-    /* Ajustes específicos para telas muito pequenas */
     @media (max-width: 375px) {
       #hero h1 {
         font-size: 1.3rem !important;
@@ -533,7 +462,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       }
     }
 
-    /* Estilos do accordion que estavam na seção FAQ */
     .accordion-button {
       color: #002471;
       font-weight: 500;
@@ -564,8 +492,292 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       border-radius: 8px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     }
-  </style>
 
+    .navbar-toggler {
+      border: none;
+      padding: 0.25rem 0.75rem;
+      font-size: 1.25rem;
+      background: transparent;
+    }
+
+    .offcanvas {
+      max-width: 300px;
+    }
+
+    .offcanvas-title {
+      color: #002471;
+      font-weight: bold;
+    }
+
+    .offcanvas .nav-link {
+      padding: 0.5rem 1rem;
+      color: #002471;
+    }
+
+    .offcanvas .nav-link:hover {
+      background-color: #f8f9fa;
+    }
+
+    .offcanvas .btn-primary {
+      background-color: #002471;
+      border: none;
+    }
+
+    .offcanvas .btn-primary:hover {
+      background-color: #001d5a;
+    }
+
+    @media (max-width: 375px) {
+      .button-text {
+        font-size: 1.3rem !important;
+      }
+
+      .button-text-p {
+        font-size: 0.85rem !important;
+      }
+
+      .n-laranja {
+        font-size: 0.85rem !important;
+      }
+    }
+
+    @media (min-width: 376px) and (max-width: 767px) {
+      .button-text {
+        font-size: 1.5rem !important;
+      }
+
+      .button-text-p {
+        font-size: 0.9rem !important;
+      }
+
+      .n-laranja {
+        font-size: 0.9rem !important;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 991px) {
+      .button-text {
+        font-size: 1.8rem !important;
+      }
+
+      .button-text-p {
+        font-size: 1.1rem !important;
+      }
+
+      .n-laranja {
+        font-size: 1.1rem !important;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .logo-m {
+        max-width: 180px;
+      }
+
+      #hero h1 {
+        font-size: 2rem !important;
+      }
+
+      #hero p {
+        font-size: 1.1rem !important;
+      }
+
+      .icon-card {
+        width: 250px;
+        height: 70px;
+        margin: 10px;
+      }
+
+      .card-item-video iframe {
+        height: 400px !important;
+      }
+
+      .img-custom {
+        max-width: 90%;
+        margin-left: -50px;
+      }
+
+      .btn-custom,
+      .btn-orange {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+
+      .col-md-6 {
+        padding: 15px;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem !important;
+      }
+
+      .section-title h3 {
+        font-size: 1.8rem !important;
+      }
+
+      .accordion-button {
+        font-size: 1rem;
+        padding: 15px;
+      }
+
+      .separador-interno-50 {
+        padding: 30px 0;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 991px) {
+      .d-flex.justify-content-center.align-items-start.position-relative img {
+        position: relative;
+        right: 0;
+        bottom: 0;
+        max-width: 100%;
+      }
+
+      .col-md-6.d-flex.flex-column.justify-content-center {
+        padding-left: 30px !important;
+      }
+
+      #customCarousel .carousel-item .d-flex {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Ajustes gerais para dispositivos móveis */
+    @media (max-width: 767px) {
+
+      /* Ajustes de texto */
+      h1 {
+        font-size: 1.8rem !important;
+      }
+
+      h2 {
+        font-size: 1.5rem !important;
+      }
+
+      h3 {
+        font-size: 1.3rem !important;
+      }
+
+      p {
+        font-size: 1rem !important;
+      }
+
+      /* Ajustes de layout */
+      .container {
+        padding: 0 15px;
+      }
+
+      /* Ajustes da seção hero */
+      #hero {
+        padding: 20px 0;
+        text-align: center;
+      }
+
+      #hero img {
+        max-width: 100%;
+        margin-top: 20px;
+      }
+
+      /* Ajustes dos cards e carrossel */
+      .icon-card {
+        width: 100% !important;
+        margin: 10px 0 !important;
+        height: auto !important;
+        padding: 15px !important;
+      }
+
+      .carousel-item .d-flex {
+        flex-direction: column !important;
+      }
+
+      /* Ajustes dos vídeos */
+      .card-item-video iframe {
+        height: 200px !important;
+      }
+    }
+
+    /* Ajustes específicos para tablets */
+    @media (min-width: 768px) and (max-width: 991px) {
+
+      /* Ajustes de layout */
+      .container {
+        padding: 0 20px;
+      }
+
+      /* Ajustes dos cards */
+      .icon-card {
+        width: 45% !important;
+        margin: 10px !important;
+      }
+
+      /* Ajustes da seção de vídeos */
+      .card-item-video iframe {
+        height: 300px !important;
+      }
+
+      /* Ajustes de texto */
+      .col-md-6 {
+        padding: 20px !important;
+      }
+    }
+
+    /* Ajustes de navegação */
+    @media (max-width: 991px) {
+      .navbar-mobile {
+        position: fixed;
+        overflow: hidden;
+        top: 0;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.9);
+        transition: 0.3s;
+        z-index: 999;
+      }
+
+      .navbar-mobile .mobile-nav-toggle {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+
+      .navbar-mobile ul {
+        display: block;
+        position: absolute;
+        top: 55px;
+        right: 15px;
+        bottom: 15px;
+        left: 15px;
+        padding: 10px 0;
+        background-color: #fff;
+        overflow-y: auto;
+        transition: 0.3s;
+      }
+    }
+
+    /* Ajustes de botões */
+    @media (max-width: 767px) {
+
+      .btn-custom,
+      .btn-orange {
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        font-size: 14px;
+      }
+    }
+
+    /* Ajustes de espaçamento */
+    @media (max-width: 767px) {
+      .separador-interno-50 {
+        padding: 30px 0;
+      }
+
+      .section-title {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
 
   <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
 </head>
@@ -574,22 +786,51 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
   <header id="header" style="padding-top: 20px;">
     <div class="container d-flex align-items-center">
+      <!-- Logo -->
       <a href="#" class="logo me-auto">
         <img src="assets/img/logo-easy.png" alt="EasyRen - Rensoftware" title="EasyRen - Rensoftware"
           class="img-fluid logo-m ms-5">
       </a>
 
-      <nav id="navbar" class="navbar order-last order-lg-0">
+      <!-- Botão toggle para mobile -->
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+        aria-controls="sidebar">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <!-- Menu para desktop -->
+      <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
         <ul>
           <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
           <li><a class="nav-link scrollto" href="#precos" style="font-size: 1.5rem;">Contato</a></li>
         </ul>
-        <i class="bi bi-list mobile-nav-toggle" onclick="toggleMobileMenu()"></i>
-        <!-- Ícone para menu em dispositivos móveis -->
       </nav>
-      <!-- .navbar -->
+
+      <!-- Botão Entrar para desktop -->
       <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
-        class="appointment-btn-topo scrollto mobile-btn">Entrar</a>
+        class="appointment-btn-topo scrollto d-none d-lg-block">Entrar</a>
+    </div>
+
+    <!-- Sidebar para mobile -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="sidebarLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" style="font-size: 1.5rem;">Planos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#precos" style="font-size: 1.5rem;">Contato</a>
+          </li>
+          <li class="nav-item mt-3">
+            <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
+              class="btn btn-primary w-100">Entrar</a>
+          </li>
+        </ul>
+      </div>
     </div>
   </header>
 
@@ -649,7 +890,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
       <div class="container" id="" style="max-width: 1140px;">
         <div class="d-flex justify-content-center mb-4">
           <span>
-            <img src="./assets/icones/icones neos/grafico.png" alt="" style="width: 80px; height: 80px; margin: 20px;">
+            <img src="./assets/icones/icones neos/grafico.png" alt="Ícone de gráfico estatístico"
+              style="width: 80px; height: 80px; margin: 20px;">
           </span>
         </div>
 
@@ -888,7 +1130,8 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
           </div>
 
 
-          <div style="margin-top: 80px;">
+          <div
+            style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
             <h3><span style="color: #e28f1c; font-weight: bold;">Soluções pensadas</span>
               <span style="color: #002471; font-weight: bold;">para cada necessidade</span>
             </h3>
@@ -918,7 +1161,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <h5>Suporte humanizado:</h5>
                 <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.</p>
                 <img src="./assets/icones/icones neos/bater-papo.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  style="width: 50px; height: 50px; margin-right: 8px;">
                 <span></span>
               </div>
             </div>
@@ -931,7 +1174,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <h5>Treinamento:</h5>
                 <p>Comece a usar em minutos, sem complicações.</p>
                 <img src="./assets/icones/icones neos/cronometro.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  style="width: 50px; height: 50px; margin-right: 8px;">
                 <span></span>
               </div>
             </div>
@@ -944,7 +1187,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <h5>Software web:</h5>
                 <p>Acesse de qualquer lugar com total segurança.</p>
                 <img src="./assets/icones/icones neos/nuvem.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  style="width: 50px; height: 50px; margin-right: 8px;">
                 <span></span>
               </div>
             </div>
@@ -958,7 +1201,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <h5>Custo-benefício incomparável:</h5>
                 <p>Invista menos e obtenha mais resultados.</p>
                 <img src="./assets/icones/icones neos/grafico.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  style="width: 50px; height: 50px; margin-right: 8px;">
                 <span></span>
               </div>
             </div>
@@ -972,7 +1215,7 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
                 <h5>Design intuitivo:</h5>
                 <p>Interface fácil para qualquer nível de usuário.</p>
                 <img src="./assets/icones/icones neos/usabilidade.png" alt="Imagem 4"
-                  style="width: 50px; height: 50px; margin-right: 8px;"> <!-- Tamanho ajustado -->
+                  style="width: 50px; height: 50px; margin-right: 8px;">
                 <span></span>
               </div>
             </div>
@@ -990,7 +1233,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
 
       <!-- Botão Teste Gratuitamente mais à direita -->
       <div class="mt-5 d-flex justify-content-start" style="margin-left: 15%;">
-        <!-- Margem aumentada para mover à direita -->
         <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
       </div>
     </section>
@@ -1113,7 +1355,6 @@ $n2 = substr($numeroString, strlen($numeroString) / 2);
               <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos segmentos já confiaram
                 no Easyren. Veja como</h2>
               <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
-                <!-- Margem ajustada para alinhar à esquerda -->
                 <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
               </div>
             </div>
