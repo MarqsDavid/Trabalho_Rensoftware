@@ -4,7 +4,33 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- SEO Tags -->
+    <meta name="description"
+        content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade, com um sistema web simples e eficiente.">
+    <meta name="author" content="Rensoftware">
+    <meta property="og:title" content="EasyRen - Sistema de Gestão Empresarial">
+    <meta property="og:description"
+        content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade.">
+    <meta property="og:image" content="assets/img/og-image.png">
+    <meta property="og:url" content="https://easyren.com.br/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Google Fonts - Consolidado -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@100..900&family=Mulish:wght@900&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Consolidado -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/vendor/animate.css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 
     <title>EasyRen</title>
 
@@ -16,9 +42,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@100..900&family=Mulish:wght@900&display=swap"
         rel="stylesheet">
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Vendor CSS Files -->
     <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
     <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
@@ -46,800 +70,892 @@
         content="EasyRen - Melhore a performance da sua empresa reduzindo custos e aumentando sua lucratividade, com um sistema web simples e eficiente.">
 
     <style>
-        @media (min-width: 992px) {
-            .mobile-app {
-                display: none !important;
-            }
+    @media (min-width: 992px) {
+        .mobile-app {
+            display: none !important;
+        }
+    }
+
+    .navbar-mobile ul {
+        height: 250px !important;
+    }
+
+    .highlight {
+        color: orange;
+        font-weight: bold;
+    }
+
+    .btn-custom {
+        background-color: #001E6C;
+        color: white;
+        border-radius: 30px;
+    }
+
+    .btn-custom:hover {
+        background-color: #00134D;
+    }
+
+    .btn-orange {
+        background-color: orange;
+        color: white;
+        font-weight: bold;
+        border-radius: 30px;
+    }
+
+    .btn-orange:hover {
+        background-color: #FF8C00;
+    }
+
+    @media (max-width: 768px) {
+        .btn-custom {
+            font-size: 10px;
+            display: block;
+            padding: 5px 10px;
+            margin-left: 0 !important;
         }
 
-        .navbar-mobile ul {
-            height: 250px !important;
+        .btn-custom img {
+            width: 16px;
+            height: 16px;
         }
 
-        .highlight {
-            color: orange;
-            font-weight: bold;
+        .btn-custom span {
+            margin-left: 5px;
         }
 
         .btn-custom {
-            background-color: #001E6C;
-            color: white;
-            border-radius: 30px;
+            margin-left: 0 !important;
+            padding: 5px;
         }
 
-        .btn-custom:hover {
-            background-color: #00134D;
+        .btn-custom {
+            display: block;
+            padding: 5px 10px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        #gestao-pedidos {
+            height: auto;
         }
 
-        .btn-orange {
-            background-color: orange;
-            color: white;
-            font-weight: bold;
-            border-radius: 30px;
+        .mobile-g-pedidos {
+            padding: 10px;
         }
 
-        .btn-orange:hover {
-            background-color: #FF8C00;
+        .fs-4 {
+            font-size: 1.5rem;
         }
 
-        @media (max-width: 768px) {
-            .btn-custom {
-                font-size: 10px;
-                display: block;
-                padding: 5px 10px;
-                margin-left: 0 !important;
-            }
-
-            .btn-custom img {
-                width: 16px;
-                height: 16px;
-            }
-
-            .btn-custom span {
-                margin-left: 5px;
-            }
-
-            .btn-custom {
-                margin-left: 0 !important;
-                padding: 5px;
-            }
-
-            .btn-custom {
-                display: block;
-                padding: 5px 10px;
-            }
+        .fs-6 {
+            font-size: 1rem;
         }
 
-        @media (max-width: 767px) {
-            #gestao-pedidos {
-                height: auto;
-            }
+        .fs-md-5 {
+            font-size: 1.25rem;
+        }
+    }
 
-            .mobile-g-pedidos {
-                padding: 10px;
-            }
-
-            .fs-4 {
-                font-size: 1.5rem;
-            }
-
-            .fs-6 {
-                font-size: 1rem;
-            }
-
-            .fs-md-5 {
-                font-size: 1.25rem;
-            }
+    @media (max-width: 767px) {
+        .d-flex.flex-column {
+            flex-direction: column !important;
         }
 
-        @media (max-width: 767px) {
-            .d-flex.flex-column {
-                flex-direction: column !important;
-            }
-
-            .d-flex.flex-column .p-3 {
-                text-align: center;
-            }
-
-            .d-flex.justify-content-center.align-items-start.position-relative {
-                order: 2;
-                margin-top: 20px;
-            }
-
-            .d-flex.justify-content-center.align-items-start.position-relative img {
-                max-width: 100%;
-                height: auto;
-            }
-
-            .d-flex.justify-content-center.align-items-start {
-                margin-top: 20px;
-            }
+        .d-flex.flex-column .p-3 {
+            text-align: center;
         }
 
-        @media (min-width: 768px) {
-            .d-flex.justify-content-center.align-items-start.position-relative {
-                order: 1;
-            }
-
-            .d-flex.justify-content-center.align-items-start.position-relative img {
-                position: absolute;
-                right: -80px;
-                bottom: -60px;
-                max-width: 105%;
-                height: auto;
-            }
+        .d-flex.justify-content-center.align-items-start.position-relative {
+            order: 2;
+            margin-top: 20px;
         }
 
-        .carousel-item-next,
-        .carousel-item-prev,
-        .carousel-item.active {
-            transition: transform 2s ease-in-out !important;
+        .d-flex.justify-content-center.align-items-start.position-relative img {
+            max-width: 100%;
+            height: auto;
         }
 
-        .carousel-item-next {
-            transform: translateX(-100%);
-            opacity: 0;
+        .d-flex.justify-content-center.align-items-start {
+            margin-top: 20px;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .d-flex.justify-content-center.align-items-start.position-relative {
+            order: 1;
         }
 
-        .carousel-item-prev {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-
-        .carousel-item.active {
-            transform: translateX(0);
-            opacity: 1;
-        }
-
-        .next-button-custom {
-            right: -80px;
-            top: 50%;
-            transform: translateY(-50%);
+        .d-flex.justify-content-center.align-items-start.position-relative img {
             position: absolute;
-            background-color: #002471;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
+            right: -80px;
+            bottom: -60px;
+            max-width: 105%;
+            height: auto;
+        }
+    }
+
+    .carousel-item-next,
+    .carousel-item-prev,
+    .carousel-item.active {
+        transition: transform 2s ease-in-out !important;
+    }
+
+    .carousel-item-next {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    .carousel-item-prev {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    .carousel-item.active {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .next-button-custom {
+        right: -80px;
+        top: 50%;
+        transform: translateY(-50%);
+        position: absolute;
+        background-color: #002471;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .next-button-custom:hover {
+        background-color: #002471;
+        box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .next-button-custom .carousel-control-next-icon {
+        filter: invert(1);
+    }
+
+    .carousel-control-next .bi-chevron-right {
+        font-size: 2rem;
+    }
+
+    @media (max-width: 767px) {
+        .next-button-custom {
+            position: relative;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            margin-top: 20px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        #hero .row {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
         }
 
-        .next-button-custom:hover {
-            background-color: #002471;
-            box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+        #hero .col-lg-6 {
+            order: 2;
+            margin-top: 40px;
         }
 
-        .next-button-custom .carousel-control-next-icon {
-            filter: invert(1);
+        #hero .col-md-12 {
+            order: 1;
         }
+    }
 
-        .carousel-control-next .bi-chevron-right {
-            font-size: 2rem;
-        }
+    .carousel-item:hover h5 {
+        color: #e28f1c;
+    }
 
-        @media (max-width: 767px) {
-            .next-button-custom {
-                position: relative;
-                top: 100%;
-                left: 50%;
-                transform: translateX(-50%) translateY(20px);
-                margin-top: 20px;
-            }
-        }
+    #customCarousel .carousel-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+        opacity: 0;
+        transform: translateX(100%);
+    }
 
-        @media (max-width: 768px) {
-            #hero .row {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
+    #customCarousel .carousel-item.active {
+        opacity: 1;
+        transform: translateX(0);
+    }
 
-            #hero .col-lg-6 {
-                order: 2;
-                margin-top: 40px;
-            }
+    #customCarousel .carousel-item-next {
+        transform: translateX(100%);
+    }
 
-            #hero .col-md-12 {
-                order: 1;
-            }
-        }
+    #customCarousel .carousel-item-prev {
+        transform: translateX(-100%);
+    }
 
-        .carousel-item:hover h5 {
-            color: #e28f1c;
-        }
+    .carousel-item.starting-next {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
 
-        #customCarousel .carousel-item {
-            display: flex;
-            justify-content: center;
+    .carousel-item.starting-prev {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    .img-carousel {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .icon-card {
+        margin: 0 30px;
+        background-color: #d3d3d3;
+        padding: 20px;
+        border-radius: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 300px;
+        height: 80px;
+    }
+
+    .icon-card {
+        margin: 10px;
+    }
+
+    .img-carousel {
+        max-width: 100%;
+        height: auto;
+    }
+
+    @media (max-width: 576px) {
+        .carousel-item .d-flex {
+            flex-direction: column;
             align-items: center;
-            transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
-            opacity: 0;
-            transform: translateX(100%);
-        }
-
-        #customCarousel .carousel-item.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        #customCarousel .carousel-item-next {
-            transform: translateX(100%);
-        }
-
-        #customCarousel .carousel-item-prev {
-            transform: translateX(-100%);
-        }
-
-        .carousel-item.starting-next {
-            transform: translateX(-100%);
-            opacity: 0;
-        }
-
-        .carousel-item.starting-prev {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-
-        .img-carousel {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
         }
 
         .icon-card {
-            margin: 0 30px;
-            background-color: #d3d3d3;
-            padding: 20px;
-            border-radius: 30px;
-            display: flex;
+            margin: 10px 0;
+        }
+    }
+
+    @media (min-width: 577px) and (max-width: 992px) {
+        .carousel-item .d-flex {
+            flex-direction: row;
+            flex-wrap: wrap;
             justify-content: center;
-            align-items: center;
-            width: 300px;
-            height: 80px;
         }
 
         .icon-card {
             margin: 10px;
         }
+    }
 
-        .img-carousel {
-            max-width: 100%;
-            height: auto;
+    @media (min-width: 993px) {
+        .carousel-item .d-flex {
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+    }
+
+    .card-item-video iframe {
+        border-radius: 30px;
+        overflow: hidden;
+    }
+
+    @media (max-width: 1280px) and (max-height: 1024px) {
+        .img-custom {
+            margin-left: -200px;
+        }
+    }
+
+    @media (max-width: 1366px) and (max-height: 768px) {
+        .img-custom {
+            margin-left: -200px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        #hero {
+            padding: 30px 0;
         }
 
-        @media (max-width: 576px) {
-            .carousel-item .d-flex {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .icon-card {
-                margin: 10px 0;
-            }
+        #hero h1 {
+            font-size: 1.5rem !important;
+            text-align: center;
         }
 
-        @media (min-width: 577px) and (max-width: 992px) {
-            .carousel-item .d-flex {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .icon-card {
-                margin: 10px;
-            }
+        #hero p {
+            font-size: 0.9rem !important;
+            text-align: center;
         }
 
-        @media (min-width: 993px) {
-            .carousel-item .d-flex {
-                flex-direction: row;
-                justify-content: space-evenly;
-            }
+        #hero .appointment-btn-topo {
+            width: 100%;
+            text-align: center;
+            margin: 20px auto;
         }
 
         .card-item-video iframe {
-            border-radius: 30px;
-            overflow: hidden;
+            height: 200px !important;
         }
 
-        @media (max-width: 1280px) and (max-height: 1024px) {
-            .img-custom {
-                margin-left: -200px;
-            }
+        .col-md-6.d-flex.flex-column.justify-content-center {
+            padding-left: 15px !important;
+            margin-top: 30px;
+            text-align: center;
         }
 
-        @media (max-width: 1366px) and (max-height: 768px) {
-            .img-custom {
-                margin-left: -200px;
-            }
+        .icon-card {
+            width: 100% !important;
+            margin: 10px 0 !important;
         }
 
-        @media (max-width: 767px) {
-            #hero {
-                padding: 30px 0;
-            }
-
-            #hero h1 {
-                font-size: 1.5rem !important;
-                text-align: center;
-            }
-
-            #hero p {
-                font-size: 0.9rem !important;
-                text-align: center;
-            }
-
-            #hero .appointment-btn-topo {
-                width: 100%;
-                text-align: center;
-                margin: 20px auto;
-            }
-
-            .card-item-video iframe {
-                height: 200px !important;
-            }
-
-            .col-md-6.d-flex.flex-column.justify-content-center {
-                padding-left: 15px !important;
-                margin-top: 30px;
-                text-align: center;
-            }
-
-            .icon-card {
-                width: 100% !important;
-                margin: 10px 0 !important;
-            }
-
-            .carousel-item .d-flex {
-                flex-wrap: wrap;
-            }
-
-            .faq-section .col-md-4 {
-                text-align: center;
-                margin-bottom: 30px;
-            }
-
-            .accordion-button {
-                font-size: 0.9rem;
-                padding: 0.8rem;
-            }
-
-            .img-custom {
-                width: 100%;
-                margin-left: 0 !important;
-                margin-top: 20px;
-            }
-
-            .stats-item {
-                margin-bottom: 20px;
-                text-align: center;
-            }
-
-            .d-flex.flex-column.flex-md-row {
-                padding: 15px !important;
-            }
-
-            .d-flex.flex-column.justify-content-center.align-items-start p-3 {
-                text-align: center !important;
-            }
-
-            h3,
-            h1 {
-                text-align: center;
-            }
-
-            .logo-m {
-                margin-left: 0 !important;
-            }
-
-            .navbar {
-                padding: 10px;
-            }
-
-            .btn-custom,
-            .btn-orange {
-                width: 100%;
-                margin: 10px 0;
-            }
+        .carousel-item .d-flex {
+            flex-wrap: wrap;
         }
 
-        @media (max-width: 375px) {
-            #hero h1 {
-                font-size: 1.3rem !important;
-            }
-
-            .icon-card {
-                height: 60px;
-            }
-
-            .card-item-video iframe {
-                height: 160px !important;
-            }
+        .faq-section .col-md-4 {
+            text-align: center;
+            margin-bottom: 30px;
         }
 
         .accordion-button {
-            color: #002471;
-            font-weight: 500;
-            box-shadow: none !important;
-            border-radius: 8px !important;
-            padding: 1rem;
+            font-size: 0.9rem;
+            padding: 0.8rem;
         }
 
-        .accordion-button:not(.collapsed) {
-            background-color: #f8f9fa;
-            color: #002471;
-        }
-
-        .accordion-button::after {
-            content: '+';
-            background-image: none;
-            font-size: 1.5rem;
-            font-weight: 300;
-            color: #002471;
-        }
-
-        .accordion-button:not(.collapsed)::after {
-            content: '-';
-            transform: none;
-        }
-
-        .accordion-item {
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .navbar-toggler {
-            border: none;
-            padding: 0.25rem 0.75rem;
-            font-size: 1.25rem;
-            background: transparent;
-        }
-
-        .offcanvas {
-            max-width: 300px;
-        }
-
-        .offcanvas-title {
-            color: #002471;
-            font-weight: bold;
-        }
-
-        .offcanvas .nav-link {
-            padding: 0.5rem 1rem;
-            color: #002471;
-        }
-
-        .offcanvas .nav-link:hover {
-            background-color: #f8f9fa;
-        }
-
-        .offcanvas .btn-primary {
-            background-color: #002471;
-            border: none;
-        }
-
-        .offcanvas .btn-primary:hover {
-            background-color: #001d5a;
-        }
-
-        @media (max-width: 375px) {
-            .button-text {
-                font-size: 1.3rem !important;
-            }
-
-            .button-text-p {
-                font-size: 0.85rem !important;
-            }
-
-            .n-laranja {
-                font-size: 0.85rem !important;
-            }
-        }
-
-        @media (min-width: 376px) and (max-width: 767px) {
-            .button-text {
-                font-size: 1.5rem !important;
-            }
-
-            .button-text-p {
-                font-size: 0.9rem !important;
-            }
-
-            .n-laranja {
-                font-size: 0.9rem !important;
-            }
-        }
-
-        @media (min-width: 768px) and (max-width: 991px) {
-            .button-text {
-                font-size: 1.8rem !important;
-            }
-
-            .button-text-p {
-                font-size: 1.1rem !important;
-            }
-
-            .n-laranja {
-                font-size: 1.1rem !important;
-            }
-        }
-
-        @media (min-width: 768px) and (max-width: 1024px) {
-            .logo-m {
-                max-width: 180px;
-            }
-
-            #hero h1 {
-                font-size: 2rem !important;
-            }
-
-            #hero p {
-                font-size: 1.1rem !important;
-            }
-
-            .icon-card {
-                width: 250px;
-                height: 70px;
-                margin: 10px;
-            }
-
-            .card-item-video iframe {
-                height: 400px !important;
-            }
-
-            .img-custom {
-                max-width: 90%;
-                margin-left: -50px;
-            }
-
-            .btn-custom,
-            .btn-orange {
-                padding: 8px 15px;
-                font-size: 0.9rem;
-            }
-
-            .col-md-6 {
-                padding: 15px;
-            }
-
-            .section-title h2 {
-                font-size: 2.5rem !important;
-            }
-
-            .section-title h3 {
-                font-size: 1.8rem !important;
-            }
-
-            .accordion-button {
-                font-size: 1rem;
-                padding: 15px;
-            }
-
-            .separador-interno-50 {
-                padding: 30px 0;
-            }
-        }
-
-        @media (min-width: 768px) and (max-width: 991px) {
-            .d-flex.justify-content-center.align-items-start.position-relative img {
-                position: relative;
-                right: 0;
-                bottom: 0;
-                max-width: 100%;
-            }
-
-            .col-md-6.d-flex.flex-column.justify-content-center {
-                padding-left: 30px !important;
-            }
-
-            #customCarousel .carousel-item .d-flex {
-                flex-wrap: wrap;
-            }
-        }
-
-        /* Ajustes gerais para dispositivos móveis */
-        @media (max-width: 767px) {
-
-            /* Ajustes de texto */
-            h1 {
-                font-size: 1.8rem !important;
-            }
-
-            h2 {
-                font-size: 1.5rem !important;
-            }
-
-            h3 {
-                font-size: 1.3rem !important;
-            }
-
-            p {
-                font-size: 1rem !important;
-            }
-
-            /* Ajustes de layout */
-            .container {
-                padding: 0 15px;
-            }
-
-            /* Ajustes da seção hero */
-            #hero {
-                padding: 20px 0;
-                text-align: center;
-            }
-
-            #hero img {
-                max-width: 100%;
-                margin-top: 20px;
-            }
-
-            /* Ajustes dos cards e carrossel */
-            .icon-card {
-                width: 100% !important;
-                margin: 10px 0 !important;
-                height: auto !important;
-                padding: 15px !important;
-            }
-
-            .carousel-item .d-flex {
-                flex-direction: column !important;
-            }
-
-            /* Ajustes dos vídeos */
-            .card-item-video iframe {
-                height: 200px !important;
-            }
-        }
-
-        /* Ajustes específicos para tablets */
-        @media (min-width: 768px) and (max-width: 991px) {
-
-            /* Ajustes de layout */
-            .container {
-                padding: 0 20px;
-            }
-
-            /* Ajustes dos cards */
-            .icon-card {
-                width: 45% !important;
-                margin: 10px !important;
-            }
-
-            /* Ajustes da seção de vídeos */
-            .card-item-video iframe {
-                height: 300px !important;
-            }
-
-            /* Ajustes de texto */
-            .col-md-6 {
-                padding: 20px !important;
-            }
-        }
-
-        /* Ajustes de navegação */
-        @media (max-width: 991px) {
-            .navbar-mobile {
-                position: fixed;
-                overflow: hidden;
-                top: 0;
-                right: 0;
-                left: 0;
-                bottom: 0;
-                background: rgba(0, 0, 0, 0.9);
-                transition: 0.3s;
-                z-index: 999;
-            }
-
-            .navbar-mobile .mobile-nav-toggle {
-                position: absolute;
-                top: 15px;
-                right: 15px;
-            }
-
-            .navbar-mobile ul {
-                display: block;
-                position: absolute;
-                top: 55px;
-                right: 15px;
-                bottom: 15px;
-                left: 15px;
-                padding: 10px 0;
-                background-color: #fff;
-                overflow-y: auto;
-                transition: 0.3s;
-            }
-        }
-
-        /* Ajustes de botões */
-        @media (max-width: 767px) {
-
-            .btn-custom,
-            .btn-orange {
-                width: 100%;
-                margin: 10px 0;
-                padding: 10px;
-                font-size: 14px;
-            }
-        }
-
-        /* Ajustes de espaçamento */
-        @media (max-width: 767px) {
-            .separador-interno-50 {
-                padding: 30px 0;
-            }
-
-            .section-title {
-                margin-bottom: 20px;
-            }
-        }
-
-        @media (max-width: 767px) {
-            footer {
-                padding: 40px 0 !important;
-            }
-
-            footer .container {
-                padding: 0 20px;
-            }
-
-            footer h2 {
-                margin-top: 20px;
-            }
-
-            footer .btn-orange {
-                margin: 0 auto;
-                max-width: 300px;
-                display: block;
-            }
-        }
-
-        @media (min-width: 768px) and (max-width: 991px) {
-            footer {
-                padding: 60px 0 !important;
-            }
-
-            footer .img-fluid {
-                max-width: 130% !important;
-                margin: -5% 0 -20% -20% !important;
-            }
-
-            footer h2 {
-                font-size: 2rem !important;
-            }
-
-            footer h3 {
-                font-size: 1.3rem !important;
-            }
-        }
-
-        .swiper {
+        .img-custom {
             width: 100%;
-            height: 100%;
+            margin-left: 0 !important;
+            margin-top: 20px;
         }
 
-        .swiper-slide {
+        .stats-item {
+            margin-bottom: 20px;
             text-align: center;
-            font-size: 18px;
-            background: transparent;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
-        .swiper-slide .card-item-video {
+        .d-flex.flex-column.flex-md-row {
+            padding: 15px !important;
+        }
+
+        .d-flex.flex-column.justify-content-center.align-items-start p-3 {
+            text-align: center !important;
+        }
+
+        h3,
+        h1 {
+            text-align: center;
+        }
+
+        .logo-m {
+            margin-left: 0 !important;
+        }
+
+        .navbar {
+            padding: 10px;
+        }
+
+        .btn-custom,
+        .btn-orange {
             width: 100%;
-            height: 100%;
+            margin: 10px 0;
+        }
+    }
+
+    @media (max-width: 375px) {
+        #hero h1 {
+            font-size: 1.3rem !important;
         }
 
+        .icon-card {
+            height: 60px;
+        }
+
+        .card-item-video iframe {
+            height: 160px !important;
+        }
+    }
+
+    .accordion-button {
+        color: #002471;
+        font-weight: 500;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        padding: 1rem;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: #f8f9fa;
+        color: #002471;
+        box-shadow: none !important;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none !important;
+        border-color: rgba(0, 0, 0, .125);
+    }
+
+    .accordion-button::after {
+        content: '+';
+        background-image: none;
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: #002471;
+    }
+
+    .accordion-button:not(.collapsed)::after {
+        content: '-';
+        transform: none;
+    }
+
+    .accordion-item {
+        border-radius: 8px;
+        box-shadow: none !important;
+    }
+
+    .navbar-toggler {
+        border: none;
+        padding: 0.25rem 0.75rem;
+        font-size: 1.25rem;
+        background: transparent;
+    }
+
+    .offcanvas {
+        max-width: 300px;
+    }
+
+    .offcanvas-title {
+        color: #002471;
+        font-weight: bold;
+    }
+
+    .offcanvas .nav-link {
+        padding: 0.5rem 1rem;
+        color: #002471;
+    }
+
+    .offcanvas .nav-link:hover {
+        background-color: #f8f9fa;
+    }
+
+    .offcanvas .btn-primary {
+        background-color: #002471;
+        border: none;
+    }
+
+    .offcanvas .btn-primary:hover {
+        background-color: #001d5a;
+    }
+
+    @media (max-width: 375px) {
+        .button-text {
+            font-size: 1.3rem !important;
+        }
+
+        .button-text-p {
+            font-size: 0.85rem !important;
+        }
+
+        .n-laranja {
+            font-size: 0.85rem !important;
+        }
+    }
+
+    @media (min-width: 376px) and (max-width: 767px) {
+        .button-text {
+            font-size: 1.5rem !important;
+        }
+
+        .button-text-p {
+            font-size: 0.9rem !important;
+        }
+
+        .n-laranja {
+            font-size: 0.9rem !important;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 991px) {
+        .button-text {
+            font-size: 1.8rem !important;
+        }
+
+        .button-text-p {
+            font-size: 1.1rem !important;
+        }
+
+        .n-laranja {
+            font-size: 1.1rem !important;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .logo-m {
+            max-width: 180px;
+        }
+
+        #hero h1 {
+            font-size: 2rem !important;
+        }
+
+        #hero p {
+            font-size: 1.1rem !important;
+        }
+
+        .icon-card {
+            width: 250px;
+            height: 70px;
+            margin: 10px;
+        }
+
+        .card-item-video iframe {
+            height: 400px !important;
+        }
+
+        .img-custom {
+            max-width: 90%;
+            margin-left: -50px;
+        }
+
+        .btn-custom,
+        .btn-orange {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        .col-md-6 {
+            padding: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem !important;
+        }
+
+        .section-title h3 {
+            font-size: 1.8rem !important;
+        }
+
+        .accordion-button {
+            font-size: 1rem;
+            padding: 15px;
+        }
+
+        .separador-interno-50 {
+            padding: 30px 0;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 991px) {
+        .d-flex.justify-content-center.align-items-start.position-relative img {
+            position: relative;
+            right: 0;
+            bottom: 0;
+            max-width: 100%;
+        }
+
+        .col-md-6.d-flex.flex-column.justify-content-center {
+            padding-left: 30px !important;
+        }
+
+        #customCarousel .carousel-item .d-flex {
+            flex-wrap: wrap;
+        }
+    }
+
+    /* Ajustes gerais para dispositivos móveis */
+    @media (max-width: 767px) {
+
+        /* Ajustes de texto */
+        h1 {
+            font-size: 1.8rem !important;
+        }
+
+        h2 {
+            font-size: 1.5rem !important;
+        }
+
+        h3 {
+            font-size: 1.3rem !important;
+        }
+
+        p {
+            font-size: 1rem !important;
+        }
+
+        /* Ajustes de layout */
+        .container {
+            padding: 0 15px;
+        }
+
+        /* Ajustes da seção hero */
+        #hero {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        #hero img {
+            max-width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Ajustes dos cards e carrossel */
+        .icon-card {
+            width: 100% !important;
+            margin: 10px 0 !important;
+            height: auto !important;
+            padding: 15px !important;
+        }
+
+        .carousel-item .d-flex {
+            flex-direction: column !important;
+        }
+
+        /* Ajustes dos vídeos */
+        .card-item-video iframe {
+            height: 200px !important;
+        }
+    }
+
+    /* Ajustes específicos para tablets */
+    @media (min-width: 768px) and (max-width: 991px) {
+
+        /* Ajustes de layout */
+        .container {
+            padding: 0 20px;
+        }
+
+        /* Ajustes dos cards */
+        .icon-card {
+            width: 45% !important;
+            margin: 10px !important;
+        }
+
+        /* Ajustes da seção de vídeos */
+        .card-item-video iframe {
+            height: 300px !important;
+        }
+
+        /* Ajustes de texto */
+        .col-md-6 {
+            padding: 20px !important;
+        }
+    }
+
+    /* Ajustes de navegação */
+    @media (max-width: 991px) {
+        .navbar-mobile {
+            position: fixed;
+            overflow: hidden;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            transition: 0.3s;
+            z-index: 999;
+        }
+
+        .navbar-mobile .mobile-nav-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .navbar-mobile ul {
+            display: block;
+            position: absolute;
+            top: 55px;
+            right: 15px;
+            bottom: 15px;
+            left: 15px;
+            padding: 10px 0;
+            background-color: #fff;
+            overflow-y: auto;
+            transition: 0.3s;
+        }
+    }
+
+    /* Ajustes de botões */
+    @media (max-width: 767px) {
+
+        .btn-custom,
+        .btn-orange {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 14px;
+        }
+    }
+
+    /* Ajustes de espaçamento */
+    @media (max-width: 767px) {
+        .separador-interno-50 {
+            padding: 30px 0;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        footer {
+            padding: 40px 0 !important;
+        }
+
+        footer .container {
+            padding: 0 20px;
+        }
+
+        footer h2 {
+            margin-top: 20px;
+        }
+
+        footer .btn-orange {
+            margin: 0 auto;
+            max-width: 300px;
+            display: block;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 991px) {
+        footer {
+            padding: 60px 0 !important;
+        }
+
+        footer .img-fluid {
+            max-width: 130% !important;
+            margin: -5% 0 -20% -20% !important;
+        }
+
+        footer h2 {
+            font-size: 2rem !important;
+        }
+
+        footer h3 {
+            font-size: 1.3rem !important;
+        }
+    }
+
+    .swiper {
+        width: 100%;
+        height: 100%;
+    }
+
+    .swiper-slide {
+        text-align: center;
+        font-size: 18px;
+        background: transparent;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .swiper-slide .card-item-video {
+        width: 100%;
+        height: 100%;
+    }
+
+    .swiper-slide iframe {
+        border-radius: 30px;
+        width: 100%;
+        height: 555px;
+    }
+
+    @media (max-width: 767px) {
         .swiper-slide iframe {
-            border-radius: 30px;
-            width: 100%;
-            height: 555px;
+            height: 400px !important;
+            width: 90% !important;
+            margin: 0 auto;
+            display: block;
         }
+    }
+
+    @media (max-width: 768px) {
+        .icon-card {
+            width: 200px;
+            height: auto;
+            margin: 10px auto;
+        }
+
+        .carousel-item .d-flex {
+            justify-content: center !important;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .mobile-text {
+            color: #002471 !important;
+        }
+    }
+
+    .carousel-item {
+        transition: all 0.3s ease;
+        transform-origin: center;
+    }
+
+    .carousel-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .carousel-item .icon-animation {
+        transition: all 0.3s ease;
+    }
+
+    .carousel-item:hover .icon-animation {
+        transform: scale(1.2) translateY(-10px);
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+    }
+
+    .accordion-button:hover {
+        background-color: #d3d3d3 !important;
+    }
+
+    .accordion-button:not(.collapsed),
+    .accordion-button:not(.collapsed)+.accordion-collapse {
+        background-color: #d3d3d3 !important;
+    }
+
+    .accordion-item:has(.accordion-button:not(.collapsed)) {
+        background-color: #d3d3d3 !important;
+    }
+
+    .bg-custom {
+        background-color: #002471;
+    }
+
+    .position-absolute {
+        top: 100%;
+    }
+
+    .btn-custom {
+        position: relative;
+    }
+
+    /* Garante que o conteúdo expandido fique por cima */
+    .collapse.position-absolute {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Ajuste para mobile */
+    @media (max-width: 768px) {
+        .collapse.position-absolute {
+            width: calc(100% - 16px) !important;
+            left: 8px !important;
+        }
+    }
     </style>
 
     <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
@@ -1080,7 +1196,7 @@
                                 <span class="highlight" style="color: #e28f1c;">experiência</span> simples e fácil.
                             </h1>
 
-                            <div class="mt-4">
+                            <div class="mt-4 position-relative">
                                 <!-- Botões com ícones -->
                                 <a href="#info-financeiro"
                                     class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
@@ -1094,10 +1210,11 @@
                                         </div>
                                         <span class="bi bi-chevron-right"></span>
                                     </div>
-                                    <div class="collapse" id="info-financeiro">
-                                        <p class="text-white">O controle financeiro simplificado ajuda a gerenciar suas
-                                            finanças de forma
-                                            rápida e eficiente.</p>
+                                    <div class="collapse position-absolute" id="info-financeiro"
+                                        style="z-index: 1000; width: 100%; left: 0;">
+                                        <p class="text-white bg-custom p-3 rounded">O controle financeiro simplificado
+                                            ajuda a gerenciar suas
+                                            finanças de forma rápida e eficiente.</p>
                                     </div>
                                 </a>
 
@@ -1113,10 +1230,11 @@
                                         </div>
                                         <span class="bi bi-chevron-right"></span>
                                     </div>
-                                    <div id="info-estoque" class="collapse">
-                                        <p class="text-white">Gerencie seu estoque de forma intuitiva e tenha mais
-                                            controle sobre os
-                                            produtos.</p>
+                                    <div class="collapse position-absolute" id="info-estoque"
+                                        style="z-index: 1000; width: 100%; left: 0;">
+                                        <p class="text-white bg-custom p-3 rounded">Gerencie seu estoque de forma
+                                            intuitiva e tenha mais
+                                            controle sobre os produtos.</p>
                                     </div>
                                 </a>
 
@@ -1131,10 +1249,11 @@
                                         </div>
                                         <span class="bi bi-chevron-right"></span>
                                     </div>
-                                    <div id="info-processos" class="collapse">
-                                        <p class="text-white">Automatize seus processos para melhorar a eficiência e
-                                            reduzir erros
-                                            operacionais.</p>
+                                    <div class="collapse position-absolute" id="info-processos"
+                                        style="z-index: 1000; width: 100%; left: 0;">
+                                        <p class="text-white bg-custom p-3 rounded">Automatize seus processos para
+                                            melhorar a eficiência e
+                                            reduzir erros operacionais.</p>
                                     </div>
                                 </a>
 
@@ -1150,10 +1269,11 @@
                                         </div>
                                         <span class="bi bi-chevron-right"></span>
                                     </div>
-                                    <div id="info-pdv" class="collapse">
-                                        <p class="text-white">Com um PDV inteligente, suas vendas ficam mais rápidas e
-                                            precisas, garantindo
-                                            uma experiência mais ágil.</p>
+                                    <div class="collapse position-absolute" id="info-pdv"
+                                        style="z-index: 1000; width: 100%; left: 0;">
+                                        <p class="text-white bg-custom p-3 rounded">Com um PDV inteligente, suas vendas
+                                            ficam mais rápidas e
+                                            precisas, garantindo uma experiência mais ágil.</p>
                                     </div>
                                 </a>
 
@@ -1164,41 +1284,41 @@
 
                             <!-- Adicionando JavaScript para fazer o toggle dos collapses -->
                             <script>
-                                // Seleciona todos os collapses
-                                const collapses = document.querySelectorAll('.collapse');
+                            // Seleciona todos os collapses
+                            const collapses = document.querySelectorAll('.collapse');
 
-                                collapses.forEach(collapse => {
-                                    collapse.addEventListener('show.bs.collapse', function() {
-                                        // Muda o ícone para baixo quando o conteúdo abre
-                                        const button = collapse.previousElementSibling;
-                                        if (button) {
-                                            const icon = button.querySelector('span.bi');
-                                            icon.classList.remove('bi-chevron-right');
-                                            icon.classList.add('bi-chevron-up');
-                                        }
+                            collapses.forEach(collapse => {
+                                collapse.addEventListener('show.bs.collapse', function() {
+                                    // Muda o ícone para baixo quando o conteúdo abre
+                                    const button = collapse.previousElementSibling;
+                                    if (button) {
+                                        const icon = button.querySelector('span.bi');
+                                        icon.classList.remove('bi-chevron-right');
+                                        icon.classList.add('bi-chevron-up');
+                                    }
 
-                                        // Esconde outros collapses abertos
-                                        collapses.forEach(otherCollapse => {
-                                            if (otherCollapse !== collapse) {
-                                                const collapseInstance = bootstrap.Collapse
-                                                    .getInstance(otherCollapse);
-                                                if (collapseInstance) {
-                                                    collapseInstance.hide();
-                                                }
+                                    // Esconde outros collapses abertos
+                                    collapses.forEach(otherCollapse => {
+                                        if (otherCollapse !== collapse) {
+                                            const collapseInstance = bootstrap.Collapse
+                                                .getInstance(otherCollapse);
+                                            if (collapseInstance) {
+                                                collapseInstance.hide();
                                             }
-                                        });
-                                    });
-
-                                    collapse.addEventListener('hidden.bs.collapse', function() {
-                                        // Muda o ícone para direita quando o conteúdo fecha
-                                        const button = collapse.previousElementSibling;
-                                        if (button) {
-                                            const icon = button.querySelector('span.bi');
-                                            icon.classList.remove('bi-chevron-up');
-                                            icon.classList.add('bi-chevron-right');
                                         }
                                     });
                                 });
+
+                                collapse.addEventListener('hidden.bs.collapse', function() {
+                                    // Muda o ícone para direita quando o conteúdo fecha
+                                    const button = collapse.previousElementSibling;
+                                    if (button) {
+                                        const icon = button.querySelector('span.bi');
+                                        icon.classList.remove('bi-chevron-up');
+                                        icon.classList.add('bi-chevron-right');
+                                    }
+                                });
+                            });
                             </script>
 
                         </div>
@@ -1230,7 +1350,7 @@
                 <div class="carousel-inner">
                     <!-- Primeiro Slide -->
                     <div class="carousel-item active"
-                        style="background-color: #002471; color: white; border-radius: 15px;">
+                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
                             style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
                             <div>
@@ -1238,46 +1358,52 @@
                                 <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.
                                 </p>
                                 <img src="./assets/icones/icones neos/bater-papo.png" alt="Imagem 4"
-                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px;">
                                 <span></span>
                             </div>
                         </div>
                     </div>
+
                     <!-- Segundo Slide -->
-                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                    <div class="carousel-item"
+                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
                             style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
                             <div>
                                 <h5>Treinamento:</h5>
                                 <p>Comece a usar em minutos, sem complicações.</p>
                                 <img src="./assets/icones/icones neos/cronometro.png" alt="Imagem 4"
-                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px;">
                                 <span></span>
                             </div>
                         </div>
                     </div>
+
                     <!-- Terceiro Slide -->
-                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                    <div class="carousel-item"
+                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
                             style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
                             <div>
                                 <h5>Software web:</h5>
                                 <p>Acesse de qualquer lugar com total segurança.</p>
-                                <img src="./assets/icones/icones neos/nuvem.png" alt="Imagem 4"
+                                <img src="./assets/icones/icones neos/nuvem.png" alt="Imagem 4" class="icon-animation"
                                     style="width: 50px; height: 50px; margin-right: 8px;">
                                 <span></span>
                             </div>
                         </div>
                     </div>
+
                     <!-- Quinto Slide -->
 
-                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                    <div class="carousel-item"
+                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
                             style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
                             <div>
                                 <h5>Custo-benefício incomparável:</h5>
                                 <p>Invista menos e obtenha mais resultados.</p>
-                                <img src="./assets/icones/icones neos/grafico.png" alt="Imagem 4"
+                                <img src="./assets/icones/icones neos/grafico.png" alt="Imagem 4" class="icon-animation"
                                     style="width: 50px; height: 50px; margin-right: 8px;">
                                 <span></span>
                             </div>
@@ -1285,14 +1411,15 @@
                     </div>
 
                     <!-- sexto Slide -->
-                    <div class="carousel-item" style="background-color: #002471; color: white; border-radius: 15px;">
+                    <div class="carousel-item"
+                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
                             style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
                             <div>
                                 <h5>Design intuitivo:</h5>
                                 <p>Interface fácil para qualquer nível de usuário.</p>
                                 <img src="./assets/icones/icones neos/usabilidade.png" alt="Imagem 4"
-                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px;">
                                 <span></span>
                             </div>
                         </div>
@@ -1336,25 +1463,25 @@
 
             <div style="background-image: linear-gradient(to bottom, #012B85  56%, white 30%);">
                 <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
-                    <div class="container" style="margin-top: 100px; ">
+                    <div class="container" style="margin-top: 100px;">
                         <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
                             <div class="carousel-inner">
                                 <!-- Grupo 1 -->
                                 <div class="carousel-item active">
-                                    <div class="d-flex justify-content-center w-100">
+                                    <div class="d-flex justify-content-center w-100 flex-wrap">
                                         <div class="icon-card">
                                             <img src="./assets/icones/icones neos/grafico.png"
                                                 alt="Ícone de gráfico estatístico" class="img-fluid img-carousel">
                                         </div>
-                                        <div class="icon-card">
+                                        <div class="icon-card d-none d-md-block">
                                             <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2"
                                                 class="img-fluid img-carousel">
                                         </div>
-                                        <div class="icon-card">
+                                        <div class="icon-card d-none d-md-block">
                                             <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3"
                                                 class="img-fluid img-carousel">
                                         </div>
-                                        <div class="icon-card">
+                                        <div class="icon-card d-none d-md-block">
                                             <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 4"
                                                 class="img-fluid img-carousel">
                                         </div>
@@ -1362,20 +1489,20 @@
                                 </div>
                                 <!-- Grupo 2 -->
                                 <div class="carousel-item">
-                                    <div class="d-flex justify-content-center w-100">
+                                    <div class="d-flex justify-content-center w-100 flex-wrap">
                                         <div class="icon-card">
                                             <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5"
                                                 class="img-fluid img-carousel">
                                         </div>
-                                        <div class="icon-card">
+                                        <div class="icon-card d-none d-md-block">
                                             <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6"
                                                 class="img-fluid img-carousel">
                                         </div>
-                                        <div class="icon-card">
+                                        <div class="icon-card d-none d-md-block">
                                             <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 7"
                                                 class="img-fluid img-carousel">
                                         </div>
-                                        <div class="icon-card">
+                                        <div class="icon-card d-none d-md-block">
                                             <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 8"
                                                 class="img-fluid img-carousel">
                                         </div>
@@ -1396,40 +1523,32 @@
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
                                             <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/NSfs0slr2hI"
-                                                frameborder="0"
-                                                allow="autoplay; encrypted-media"
-                                                allowfullscreen></iframe>
+                                                src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
+                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
                                         </div>
                                     </div>
                                     <!-- Slide 2 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
                                             <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/BrSgVlmFvCk"
-                                                frameborder="0"
-                                                allow="autoplay; encrypted-media"
-                                                allowfullscreen></iframe>
+                                                src="https://www.youtube.com/embed/BrSgVlmFvCk" frameborder="0"
+                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
                                         </div>
                                     </div>
                                     <!-- Slide 3 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
                                             <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/v7ClxDD_w7w"
-                                                frameborder="0"
-                                                allow="autoplay; encrypted-media"
-                                                allowfullscreen></iframe>
+                                                src="https://www.youtube.com/embed/v7ClxDD_w7w" frameborder="0"
+                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
                                         </div>
                                     </div>
                                     <!-- Slide 4 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
                                             <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/NSfs0slr2hI"
-                                                frameborder="0"
-                                                allow="autoplay; encrypted-media"
-                                                allowfullscreen></iframe>
+                                                src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
+                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
                                         </div>
                                     </div>
                                 </div>
@@ -1438,8 +1557,8 @@
                         </div>
 
                         <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
-                            <h1 class="text-white" style="font-size: 32px;">Resultados comprovados</h1>
-                            <h1 class="text-white" style="font-size: 32px;">por nossos clientes</h1>
+                            <h1 class="text-white mobile-text" style="font-size: 32px;">Resultados comprovados</h1>
+                            <h1 class="text-white mobile-text" style="font-size: 32px;">por nossos clientes</h1>
                             <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos
                                 segmentos já confiaram
                                 no Easyren. Veja como</h2>
@@ -1488,11 +1607,11 @@
                     <!-- Coluna da esquerda -->
                     <div class="col-md-4">
                         <h3 style="color: #FFA500;">Quer saber mais?</h3>
-                        <h2 style="color: #002471; font-size: 2.5rem; font-weight: bold;">Um espaço para<br>tirar suas
+                        <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button class="btn btn-secondary rounded-pill px-4 py-2 mt-4"
-                            style="background-color: #E8E8E8; color: #FFA500; border: none;">
+                        <button class="btn btn-secondary rounded-pill px-5 py-3 mt-4 fs-5"
+                            style="background-color: #E8E8E8; color: #FFA500; border: 2px solid #000; min-width: 200px;">
                             Mais dúvidas
                         </button>
                     </div>
@@ -1501,25 +1620,28 @@
                     <div class="col-md-8">
                         <div class="accordion" id="faqAccordion">
                             <!-- Item 1 -->
-                            <div class="accordion-item border-0 mb-3">
+                            <div class="accordion-item mb-3"
+                                style="border: 2px solid #E8E8E8; border-radius: 30px; overflow: hidden;">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        data-bs-toggle="collapse" data-bs-target="#faq1"
+                                        style="border-radius: 30px; box-shadow: none !important;">
                                         O Easyren é fácil de usar para quem nunca teve contato com sistemas de gestão?
                                     </button>
                                 </h2>
                                 <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
+                                    <div class="accordion-body" style="border-radius: 0 0 15px 15px;">
                                         Sim, o Easyren foi desenvolvido pensando em usuários iniciantes.
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Item 2 -->
-                            <div class="accordion-item border-0 mb-3">
+                            <div class="accordion-item mb-3"
+                                style="border: 2px solid #E8E8E8; border-radius: 30px; overflow: hidden;">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        data-bs-toggle="collapse" data-bs-target="#faq2" style="border-radius: 30px;">
                                         O sistema funciona em dispositivos móveis?
                                     </button>
                                 </h2>
@@ -1531,10 +1653,11 @@
                             </div>
 
                             <!-- Item 3 -->
-                            <div class="accordion-item border-0 mb-3">
+                            <div class="accordion-item mb-3"
+                                style="border: 2px solid #E8E8E8; border-radius: 30px; overflow: hidden;">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        data-bs-toggle="collapse" data-bs-target="#faq3" style="border-radius: 30px;">
                                         O Easyren atende diferentes tipos de negócios?
                                     </button>
                                 </h2>
@@ -1546,10 +1669,11 @@
                             </div>
 
                             <!-- Item 4 -->
-                            <div class="accordion-item border-0 mb-3">
+                            <div class="accordion-item mb-3"
+                                style="border: 2px solid #E8E8E8; border-radius: 30px; overflow: hidden;">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        data-bs-toggle="collapse" data-bs-target="#faq4" style="border-radius: 30px;">
                                         Preciso cadastrar um cartão de crédito para o teste gratuito?
                                     </button>
                                 </h2>
@@ -1561,10 +1685,11 @@
                             </div>
 
                             <!-- Item 5 -->
-                            <div class="accordion-item border-0 mb-3">
+                            <div class="accordion-item mb-3"
+                                style="border: 2px solid #E8E8E8; border-radius: 30px; overflow: hidden;">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        data-bs-toggle="collapse" data-bs-target="#faq5" style="border-radius: 30px;">
                                         O suporte é rápido e atende via WhatsApp ou apenas por e-mail?
                                     </button>
                                 </h2>
@@ -1624,67 +1749,66 @@
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
         <!-- Consolidar todo JavaScript inline em um único bloco -->
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                // Máscara para telefone
-                var telefoneInput = document.getElementById('telefone');
-                var telefoneMask = IMask(telefoneInput, {
-                    mask: '(00) 00000-0000'
+        document.addEventListener('DOMContentLoaded', function() {
+            // Máscara para telefone
+            var telefoneInput = document.getElementById('telefone');
+            var telefoneMask = IMask(telefoneInput, {
+                mask: '(00) 00000-0000'
+            });
+
+            // Função toggle text
+            window.toggleText = function(card) {
+                var listaOculta = card.querySelector('.lista-escondida');
+                var listaOculta2 = card.querySelector('.lista-oculta');
+
+                if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
+                    listaOculta.style.display = "block";
+                    listaOculta2.style.display = "none";
+                } else {
+                    listaOculta.style.display = "none";
+                    listaOculta2.style.display = "block";
+                }
+            }
+
+            // Configuração do carrossel customizado
+            const carousel = document.querySelector('#customCarousel');
+            if (carousel) {
+                const items = carousel.querySelectorAll('.carousel-item');
+
+                carousel.addEventListener('slide.bs.carousel', function(e) {
+                    const activeIndex = e.from;
+                    const nextIndex = e.to;
+                    items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
+                        'starting-prev');
                 });
 
-                // Função toggle text
-                window.toggleText = function(card) {
-                    var listaOculta = card.querySelector('.lista-escondida');
-                    var listaOculta2 = card.querySelector('.lista-oculta');
-
-                    if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
-                        listaOculta.style.display = "block";
-                        listaOculta2.style.display = "none";
-                    } else {
-                        listaOculta.style.display = "none";
-                        listaOculta2.style.display = "block";
-                    }
-                }
-
-                // Configuração do carrossel customizado
-                const carousel = document.querySelector('#customCarousel');
-                if (carousel) {
-                    const items = carousel.querySelectorAll('.carousel-item');
-
-                    carousel.addEventListener('slide.bs.carousel', function(e) {
-                        const activeIndex = e.from;
-                        const nextIndex = e.to;
-                        items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
-                            'starting-prev');
+                carousel.addEventListener('slid.bs.carousel', function() {
+                    items.forEach((item) => {
+                        item.classList.remove('starting-next', 'starting-prev');
                     });
+                });
+            }
+        });
 
-                    carousel.addEventListener('slid.bs.carousel', function() {
-                        items.forEach((item) => {
-                            item.classList.remove('starting-next', 'starting-prev');
-                        });
-                    });
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+                // quando a largura da tela for >= 768px
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30
                 }
-            });
-
-            var swiper = new Swiper(".mySwiper", {
-                slidesPerView: 2,
-                spaceBetween: 30,
-                pagination: {
-                    el: ".swiper-pagination",
-                    clickable: true,
-                },
-                breakpoints: {
-                    // when window width is <= 768px
-                    768: {
-                        slidesPerView: 1,
-                        spaceBetween: 20
-                    },
-                    // when window width is > 768px
-                    769: {
-                        slidesPerView: 2,
-                        spaceBetween: 30
-                    }
-                }
-            });
+            }
+        });
         </script>
 
 

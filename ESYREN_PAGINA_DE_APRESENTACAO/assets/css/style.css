@@ -13,10 +13,25 @@
   src: url('../fonts/HelveticaNeueLight.otf') format('opentype');
 }
 
+/* Variáveis CSS */
+:root {
+    --primary-color: #001E6C;
+    --secondary-color: #00134D;
+    --accent-color: #e28f1c;
+    --text-color: #002471;
+    --white: #ffffff;
+}
+
+/* Reset e Estilos Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
-  font-family: "Open Sans", sans-serif;
-  color: #444444;
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-color);
 }
 
 a {
@@ -107,10 +122,10 @@ section {
   z-index: 997;
   padding: 60px 0 0 0;
   width: auto;
-  height: 73vh;
-  background-size: cover;
-  margin-bottom: -150px;
-  background: #012f91 url(../imagens/topo-img.png) no-repeat 85% center;
+  height: 100vh;
+  background: #012f91 url(../imagens/topo-img.png) no-repeat 95% center;
+  background-size: contain;
+  margin-bottom: -100px;
 }
 
 @media (max-width: 768px) {
@@ -139,8 +154,8 @@ section {
 
 @media (max-width: 576px) {
   #header {
-    background-size: 150%;
-    padding-bottom: 60%;
+    background-size: 120%;
+    padding-bottom: 45%;
   }
 
   #header #text-home {
@@ -1491,4 +1506,59 @@ section {
 .background-section.loading {
   background-image: none;
   background-color: #f5f5f5;
+}
+
+/* Botões */
+.btn-custom {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn-orange {
+    background-color: var(--accent-color);
+    color: var(--white);
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: background-color 0.3s ease;
+}
+
+/* Media Queries Consolidadas */
+@media (max-width: 767px) {
+    .mobile-text {
+        color: var(--text-color) !important;
+    }
+
+    .icon-card {
+        width: 100% !important;
+        margin: 10px 0 !important;
+        height: auto !important;
+        padding: 15px !important;
+    }
+
+    #hero h1 {
+        font-size: 1.5rem !important;
+        text-align: center;
+    }
+}
+
+/* Carrossel e Swiper */
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
