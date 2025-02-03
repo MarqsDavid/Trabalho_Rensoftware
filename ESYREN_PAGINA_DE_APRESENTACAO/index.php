@@ -384,6 +384,12 @@
             }
         }
 
+        @media (max-width: 1440px) and (max-height: 900px) {
+            .img-custom {
+                margin-left: -200px;
+            }
+        }
+
         @media (max-width: 767px) {
             #hero {
                 padding: 30px 0;
@@ -1124,19 +1130,24 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 3px; /* Reduzido de 5px */
-            margin-top: 8px; /* Reduzido de 10px */
+            padding: 3px;
+            /* Reduzido de 5px */
+            margin-top: 8px;
+            /* Reduzido de 10px */
         }
 
         .nav-arrow {
-            width: 30px; /* Reduzido de 40px */
-            height: 30px; /* Reduzido de 40px */
+            width: 30px;
+            /* Reduzido de 40px */
+            height: 30px;
+            /* Reduzido de 40px */
             background-color: #002471;
             color: white;
             border: none;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 16px; /* Reduzido de 20px */
+            font-size: 16px;
+            /* Reduzido de 20px */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1152,8 +1163,10 @@
 
         .nav-lines-container {
             position: relative;
-            width: 80px; /* Reduzido de 120px */
-            margin: 0 8px; /* Reduzido de 10px */
+            width: 80px;
+            /* Reduzido de 120px */
+            margin: 0 8px;
+            /* Reduzido de 10px */
             height: 2px;
             background-color: #002471;
             overflow: hidden;
@@ -1163,11 +1176,13 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 16px; /* Reduzido de 20px - Largura do corte */
+            width: 16px;
+            /* Reduzido de 20px - Largura do corte */
             height: 100%;
             background-color: white;
             transition: transform 0.3s ease-out;
-            transform: translateX(calc(var(--slide-position, 0) * 16px)); /* Ajustado para o novo tamanho */
+            transform: translateX(calc(var(--slide-position, 0) * 16px));
+            /* Ajustado para o novo tamanho */
         }
 
         /* Animação para a direita */
@@ -1254,8 +1269,8 @@
                             </p>
 
                         </div>
-                        <div id="botao-home">
-                            <a href="#" class="appointment-btn-topo scrollto btn btn-lg btn-light mt-3"
+                        <div>
+                            <a href="#" id="botao-home" class=" scrollto btn btn-lg btn-light mt-3"
                                 data-bs-toggle="modal" data-bs-target="#formularioModal">
                                 Explore o Easyren gratuitamente
                             </a>
@@ -1465,7 +1480,7 @@
                                 </div>
 
                             </div>
-                            
+
                             <!-- Navegação customizada -->
                             <div class="nav-container">
                                 <button class="nav-arrow swiper-button-prev">&#8249;</button>
