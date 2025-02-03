@@ -1124,19 +1124,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 5px;
-            margin-top: 10px;
+            padding: 3px; /* Reduzido de 5px */
+            margin-top: 8px; /* Reduzido de 10px */
         }
 
         .nav-arrow {
-            width: 40px;
-            height: 40px;
+            width: 30px; /* Reduzido de 40px */
+            height: 30px; /* Reduzido de 40px */
             background-color: #002471;
             color: white;
             border: none;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 20px;
+            font-size: 16px; /* Reduzido de 20px */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1152,8 +1152,8 @@
 
         .nav-lines-container {
             position: relative;
-            width: 120px;
-            margin: 0 10px;
+            width: 80px; /* Reduzido de 120px */
+            margin: 0 8px; /* Reduzido de 10px */
             height: 2px;
             background-color: #002471;
             overflow: hidden;
@@ -1163,11 +1163,11 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 20px; /* Largura do corte */
+            width: 16px; /* Reduzido de 20px - Largura do corte */
             height: 100%;
             background-color: white;
             transition: transform 0.3s ease-out;
-            transform: translateX(calc(var(--slide-position, 0) * 20px)); /* Posição baseada no slide atual */
+            transform: translateX(calc(var(--slide-position, 0) * 16px)); /* Ajustado para o novo tamanho */
         }
 
         /* Animação para a direita */
@@ -2165,7 +2165,7 @@
                         const position = this.activeIndex;
                         const maxPosition = 5; // Número de posições na linha
                         const currentPosition = Math.min(position, maxPosition);
-                        overlay.style.transform = `translateX(${currentPosition * 20}px)`;
+                        overlay.style.transform = `translateX(${currentPosition * 16}px)`;
                     }
                 }
             });
