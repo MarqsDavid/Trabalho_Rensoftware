@@ -145,6 +145,14 @@ section {
     background-size: contain;
     background-position: bottom center;
     margin-bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centraliza os elementos horizontalmente */
+    justify-content: center;
+    /* Centraliza verticalmente */
+    text-align: center;
   }
 
   #header #text-home {
@@ -155,8 +163,16 @@ section {
 
   #header #botao-home {
     font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    /* Faz o botão ter o tamanho do conteúdo */
+    margin: 0 auto;
+    /* Centraliza horizontalmente */
   }
 }
+
 
 @media (max-width: 576px) {
   #header {
@@ -223,6 +239,7 @@ section {
   font-weight: bold;
   width: auto;
   box-sizing: border-box;
+  
 }
 
 .appointment-btn-topo:hover {
@@ -1519,16 +1536,28 @@ section {
 
 .background-section {
   background-image: url('../imagens/banerinteiro.png');
-  background-position: center;
+  background-position: center top; /* Ajuste conforme necessário */
   background-repeat: no-repeat;
   background-size: cover;
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-
-  content-visibility: auto;
-  contain: paint;
 }
+@media (max-width: 1280px) and (max-height: 1024px) {
+  .background-section {
+    background-position: -10px center; /* Move 10px para a esquerda */
+  }
+}
+
+@media (max-width: 1366px) and (max-height: 768px) {
+  .background-section {
+    background-position: -8px center; /* Move 8px para a esquerda */
+  }
+}
+
+@media (max-width: 1440px) and (max-height: 900px) {
+  .background-section {
+    background-position: -12px center; /* Move 12px para a esquerda */
+  }
+}
+
 
 .background-section.loading {
   background-image: none;

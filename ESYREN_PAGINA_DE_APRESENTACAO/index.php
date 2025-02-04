@@ -50,7 +50,7 @@
     <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
     <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
@@ -80,19 +80,29 @@
             height: 250px !important;
         }
 
+        /* Base Styles */
         .highlight {
             color: orange;
             font-weight: bold;
         }
 
+        /* Button Styles */
         .btn-custom {
             background-color: #001E6C;
             color: white;
             border-radius: 30px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
         }
 
         .btn-custom:hover {
             background-color: #00134D;
+            color: white !important;
+        }
+
+        .btn-custom:hover .toggle-icon {
+            color: #FFA500 !important;
         }
 
         .btn-orange {
@@ -104,6 +114,158 @@
 
         .btn-orange:hover {
             background-color: #FF8C00;
+        }
+
+        /* Carousel Styles */
+        .carousel-item-next,
+        .carousel-item-prev,
+        .carousel-item.active {
+            transition: transform 2s ease-in-out !important;
+        }
+
+        .carousel-item-next {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .carousel-item-prev {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .carousel-item.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Navigation Styles */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+            margin-top: 8px;
+        }
+
+        .nav-arrow {
+            width: 30px;
+            height: 30px;
+            background-color: #002471;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: static !important;
+            margin: 0 !important;
+            transform: none !important;
+            z-index: 2;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 767px) {
+
+            /* Typography */
+            h1 {
+                font-size: 1.8rem !important;
+            }
+
+            h2 {
+                font-size: 1.5rem !important;
+            }
+
+            h3 {
+                font-size: 1.3rem !important;
+            }
+
+            p {
+                font-size: 1rem !important;
+            }
+
+            /* Layout */
+            .container {
+                padding: 0 15px;
+            }
+
+            /* Buttons */
+            .btn-custom,
+            .btn-orange {
+                width: 100%;
+                margin: 10px 0;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            /* Hero Section */
+            #hero {
+                padding: 20px 0;
+                text-align: center;
+            }
+
+            #hero img {
+                max-width: 100%;
+                margin-top: 20px;
+            }
+
+            #hero h1 {
+                font-size: 1.5rem !important;
+                text-align: center;
+            }
+
+            #hero p {
+                font-size: 0.9rem !important;
+                text-align: center;
+            }
+
+            /* Cards */
+            .icon-card {
+                width: 100% !important;
+                margin: 10px 0 !important;
+                height: auto !important;
+                padding: 15px !important;
+            }
+
+            /* Navigation */
+            .navbar-mobile {
+                position: fixed;
+                overflow: hidden;
+                top: 0;
+                right: 0;
+                left: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.9);
+                transition: 0.3s;
+                z-index: 999;
+            }
+
+            /* Footer */
+            footer {
+                padding: 40px 0 !important;
+            }
+
+            footer .container {
+                padding: 0 20px;
+            }
+
+            footer h2 {
+                margin-top: 20px;
+            }
+
+            footer .btn-orange {
+                margin: 0 auto;
+                max-width: 300px;
+                display: block;
+            }
+        }
+
+        /* Desktop-only Styles */
+        @media (min-width: 992px) {
+            .mobile-app {
+                display: none !important;
+            }
         }
 
         @media (max-width: 768px) {
@@ -192,27 +354,6 @@
                 max-width: 105%;
                 height: auto;
             }
-        }
-
-        .carousel-item-next,
-        .carousel-item-prev,
-        .carousel-item.active {
-            transition: transform 2s ease-in-out !important;
-        }
-
-        .carousel-item-next {
-            transform: translateX(-100%);
-            opacity: 0;
-        }
-
-        .carousel-item-prev {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-
-        .carousel-item.active {
-            transform: translateX(0);
-            opacity: 1;
         }
 
         .next-button-custom {
@@ -913,6 +1054,7 @@
         @media (max-width: 767px) {
             .mobile-text {
                 color: #002471 !important;
+                
             }
         }
 
@@ -1175,8 +1317,8 @@
         .nav-line-overlay {
             position: absolute;
             top: 0;
-            left: 0;
-            width: 16px;
+            left: 10px;
+            width: 10px;
             /* Reduzido de 20px - Largura do corte */
             height: 100%;
             background-color: white;
@@ -1194,6 +1336,195 @@
         .slide-left {
             transform: translateX(-10px);
         }
+
+        /* Adicionando estilos para o hover dos botões */
+        .btn-custom {
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover .toggle-icon {
+            color: #FFA500 !important;
+            /* Cor amarela */
+        }
+
+        .btn-custom:hover {
+            color: white !important;
+            /* Cor amarela */
+        }
+
+        /* Estilos específicos para a navegação customizada */
+        #customNav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+            margin-top: 8px;
+        }
+
+        #customNav .nav-arrow {
+            width: 30px;
+            height: 30px;
+            background-color: #002471;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        #customNav .nav-arrow:hover {
+            background-color: #001a52;
+        }
+
+        #customNav .nav-lines-container {
+            position: relative;
+            width: 80px;
+            margin: 0 8px;
+            height: 2px;
+            background-color: #002471;
+            overflow: hidden;
+        }
+
+        #customNav .nav-line-overlay {
+            position: absolute;
+            top: 0;
+            left: 10px;
+            width: 10px;
+            height: 100%;
+            background-color: white;
+            transition: transform 0.3s ease-out;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            #customNav {
+                padding: 2px;
+                margin-top: 6px;
+            }
+
+            #customNav .nav-arrow {
+                width: 25px;
+                height: 25px;
+                font-size: 14px;
+            }
+
+            #customNav .nav-lines-container {
+                width: 60px;
+                margin: 0 6px;
+            }
+        }
+
+        @media (max-width: 1280px) and (max-height: 1024px) {
+            .col-md-6.d-flex.flex-column.justify-content-center {
+                padding-left: 60px !important;
+                margin-top: 30px !important;
+                /* Reduzido de 60px para 30px */
+            }
+        }
+
+        @media (max-width: 1366px) and (max-height: 768px) {
+            .col-md-6.d-flex.flex-column.justify-content-center {
+                padding-left: 60px !important;
+                margin-top: 30px !important;
+                /* Reduzido de 60px para 30px */
+            }
+        }
+
+        @media (max-width: 1440px) and (max-height: 900px) {
+            .col-md-6.d-flex.flex-column.justify-content-center {
+                padding-left: 60px !important;
+                margin-top: 30px !important;
+                /* Reduzido de 60px para 30px */
+            }
+        }
+
+        @media (max-width: 767px) {
+            .d-flex.flex-column.justify-content-center.align-items-start.p-3 {
+                text-align: center !important;
+                align-items: center !important;
+                padding: 20px !important;
+            }
+
+            .d-flex.flex-column.justify-content-center.align-items-start.p-3 h3 {
+                font-size: 1.5rem !important;
+                text-align: center !important;
+                margin-bottom: 15px !important;
+            }
+
+            .d-flex.flex-column.justify-content-center.align-items-start.p-3 h1 {
+                font-size: 2rem !important;
+                text-align: center !important;
+                margin-bottom: 25px !important;
+            }
+
+            .d-flex.flex-column.justify-content-center.align-items-start.p-3 .appointment-btn-topo {
+                margin: 0 auto !important;
+                display: block !important;
+                width: 80% !important;
+                max-width: 300px !important;
+                text-align: center !important;
+                font-size: 14px !important;
+            }
+
+            .d-flex.justify-content-center.align-items-start.position-relative img {
+                width: 100% !important;
+                margin-top: 30px !important;
+            }
+        }
+
+        @media (max-width: 1440px) and (max-height: 900px) {
+            .container .row .col-md-7 img {
+                transform: translateY(0px);
+            }
+        }
+
+        @media (max-width: 1366px) and (max-height: 768px) {
+            .container .row .col-md-7 img {
+                transform: translateY(30px);
+            }
+        }
+
+        @media (max-width: 1280px) and (max-height: 1024px) {
+            .container .row .col-md-7 img {
+                transform: translateY(25px);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .col-md-6.d-flex.flex-column.justify-content-center {
+                padding-left: 15px !important;
+                text-align: center;
+                order: 2; /* Move o texto para depois da navegação */
+            }
+
+            #ocultar-nav2 {
+                order: 1; /* Move a navegação para antes do texto */
+                margin-bottom: 20px; /* Adiciona espaço entre a navegação e o texto */
+            }
+
+            .nav-container {
+                justify-content: center;
+                margin: 20px 0;
+            }
+
+            /* Centraliza os textos em dispositivos móveis */
+            .mobile-text, h2 {
+                text-align: center;
+            }
+
+            /* Centraliza o botão em dispositivos móveis */
+            .mt-5.d-flex.justify-content-start {
+                justify-content: center !important;
+            }
+        }
+
+        /* Por padrão, ocultar o elemento */
+
+
     </style>
 
     <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
@@ -1337,9 +1668,6 @@
                     </div>
 
                 </div>
-
-
-            </div>
             </div>
         </section>
         <!-- End Principais Segmentos Section -->
@@ -1482,12 +1810,12 @@
                             </div>
 
                             <!-- Navegação customizada -->
-                            <div class="nav-container">
-                                <button class="nav-arrow swiper-button-prev">&#8249;</button>
+                            <div class="nav-container" id="customNav">
+                                <button class="nav-arrow" id="prevButton">&#8249;</button>
                                 <div class="nav-lines-container">
                                     <div class="nav-line-overlay"></div>
                                 </div>
-                                <button class="nav-arrow swiper-button-next">&#8250;</button>
+                                <button class="nav-arrow" id="nextButton">&#8250;</button>
                             </div>
                         </div>
 
@@ -1648,7 +1976,7 @@
 
         </section>
 
-        <section class="background-section separador-interno-50">
+        <section class="background-section separador-interno-50" style="height: 80vh;">
             <div class="section-title mb-4 text-start" style="margin-left: 20%;">
                 <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
                 <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
@@ -1770,7 +2098,7 @@
                 </div>
             </div>
 
-            <div style="background-image: linear-gradient(to bottom, #012B85  56%, white 30%);">
+            <div style="background-image: linear-gradient(to bottom, #012B85  54%, white 30%);">
                 <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
                     <div class="container" style="margin-top: 100px;">
                         <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
@@ -1860,11 +2188,13 @@
                                                 allow="autoplay; encrypted-media" allowfullscreen></iframe>
                                         </div>
                                     </div>
+
+
                                 </div>
-                                <div class="swiper-pagination"></div>
+
+
                             </div>
                         </div>
-
                         <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
                             <h1 class="text-white mobile-text" style="font-size: 32px;">Resultados comprovados</h1>
                             <h1 class="text-white mobile-text" style="font-size: 32px;">por nossos clientes</h1>
@@ -1873,6 +2203,15 @@
                                 no Easyren. Veja como</h2>
                             <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
                                 <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="nav-container" id="videoNav">
+                                <button class="nav-arrow" id="videoPrevButton">&#8249;</button>
+                                <div class="nav-lines-container">
+                                    <div class="nav-line-overlay"></div>
+                                </div>
+                                <button class="nav-arrow" id="videoNextButton">&#8250;</button>
                             </div>
                         </div>
                     </div>
@@ -2058,46 +2397,46 @@
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
         <!-- Consolidar todo JavaScript inline em um único bloco -->
         <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                // Máscara para telefone
-                var telefoneInput = document.getElementById('telefone');
-                var telefoneMask = IMask(telefoneInput, {
-                    mask: '(00) 00000-0000'
-                });
+            // document.addEventListener('DOMContentLoaded', function() {
+            //     // Máscara para telefone
+            //     var telefoneInput = document.getElementById('telefone');
+            //     var telefoneMask = IMask(telefoneInput, {
+            //         mask: '(00) 00000-0000'
+            //     });
 
-                // Função toggle text
-                window.toggleText = function(card) {
-                    var listaOculta = card.querySelector('.lista-escondida');
-                    var listaOculta2 = card.querySelector('.lista-oculta');
+            //     // Função toggle text
+            //     window.toggleText = function(card) {
+            //         var listaOculta = card.querySelector('.lista-escondida');
+            //         var listaOculta2 = card.querySelector('.lista-oculta');
 
-                    if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
-                        listaOculta.style.display = "block";
-                        listaOculta2.style.display = "none";
-                    } else {
-                        listaOculta.style.display = "none";
-                        listaOculta2.style.display = "block";
-                    }
-                }
+            //         if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
+            //             listaOculta.style.display = "block";
+            //             listaOculta2.style.display = "none";
+            //         } else {
+            //             listaOculta.style.display = "none";
+            //             listaOculta2.style.display = "block";
+            //         }
+            //     }
 
-                // Configuração do carrossel customizado
-                const carousel = document.querySelector('#customCarousel');
-                if (carousel) {
-                    const items = carousel.querySelectorAll('.carousel-item');
+            //     // Configuração do carrossel customizado
+            //     const carousel = document.querySelector('#customCarousel');
+            //     if (carousel) {
+            //         const items = carousel.querySelectorAll('.carousel-item');
 
-                    carousel.addEventListener('slide.bs.carousel', function(e) {
-                        const activeIndex = e.from;
-                        const nextIndex = e.to;
-                        items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
-                            'starting-prev');
-                    });
+            //         carousel.addEventListener('slide.bs.carousel', function(e) {
+            //             const activeIndex = e.from;
+            //             const nextIndex = e.to;
+            //             items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
+            //                 'starting-prev');
+            //         });
 
-                    carousel.addEventListener('slid.bs.carousel', function() {
-                        items.forEach((item) => {
-                            item.classList.remove('starting-next', 'starting-prev');
-                        });
-                    });
-                }
-            });
+            //         carousel.addEventListener('slid.bs.carousel', function() {
+            //             items.forEach((item) => {
+            //                 item.classList.remove('starting-next', 'starting-prev');
+            //             });
+            //         });
+            //     }
+            // });
 
             var swiper = new Swiper(".mySwiper", {
                 slidesPerView: 1,
@@ -2182,6 +2521,124 @@
                         const currentPosition = Math.min(position, maxPosition);
                         overlay.style.transform = `translateX(${currentPosition * 16}px)`;
                     }
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                // Elementos
+                const customNav = document.getElementById('customNav');
+                const prevButton = document.getElementById('prevButton');
+                const nextButton = document.getElementById('nextButton');
+                const lineOverlay = customNav.querySelector('.nav-line-overlay');
+
+                // Variáveis de controle
+                let currentPosition = 0;
+                const maxPositions = 3; // Número total de posições
+
+                // Função para atualizar a posição do overlay
+                function updateOverlayPosition(position) {
+                    lineOverlay.style.transform = `translateX(${position * 16}px)`;
+                }
+
+                // Event listeners para os botões
+                prevButton.addEventListener('click', function() {
+                    if (currentPosition > 0) {
+                        currentPosition--;
+                        updateOverlayPosition(currentPosition);
+                        // Aqui você pode adicionar a lógica para mudar o slide do Swiper
+                        swiperRodape.slidePrev();
+                    }
+                });
+
+                nextButton.addEventListener('click', function() {
+                    if (currentPosition < maxPositions - 1) {
+                        currentPosition++;
+                        updateOverlayPosition(currentPosition);
+                        // Aqui você pode adicionar a lógica para mudar o slide do Swiper
+                        swiperRodape.slideNext();
+                    }
+                });
+
+                // Integração com o Swiper (assumindo que você está usando o Swiper)
+                if (typeof swiperRodape !== 'undefined') {
+                    swiperRodape.on('slideChange', function() {
+                        currentPosition = Math.min(this.activeIndex, maxPositions - 1);
+                        updateOverlayPosition(currentPosition);
+                    });
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                // Código existente para customNav
+                const customNav = document.getElementById('customNav');
+                const prevButton = document.getElementById('prevButton');
+                const nextButton = document.getElementById('nextButton');
+                const lineOverlay = customNav.querySelector('.nav-line-overlay');
+
+                let currentPosition = 0;
+                const maxPositions = 4;
+
+                function updateOverlayPosition(position) {
+                    lineOverlay.style.transform = `translateX(${position * 16}px)`;
+                }
+
+                prevButton.addEventListener('click', function() {
+                    if (currentPosition > 0) {
+                        currentPosition--;
+                        updateOverlayPosition(currentPosition);
+                        swiperRodape.slidePrev();
+                    }
+                });
+
+                nextButton.addEventListener('click', function() {
+                    if (currentPosition < maxPositions - 1) {
+                        currentPosition++;
+                        updateOverlayPosition(currentPosition);
+                        swiperRodape.slideNext();
+                    }
+                });
+
+                if (typeof swiperRodape !== 'undefined') {
+                    swiperRodape.on('slideChange', function() {
+                        currentPosition = Math.min(this.activeIndex, maxPositions - 1);
+                        updateOverlayPosition(currentPosition);
+                    });
+                }
+
+                // Novo código para videoNav
+                const videoNav = document.getElementById('videoNav');
+                const videoPrevButton = document.getElementById('videoPrevButton');
+                const videoNextButton = document.getElementById('videoNextButton');
+                const videoLineOverlay = videoNav.querySelector('.nav-line-overlay');
+
+                let videoCurrentPosition = 0;
+                const videoMaxPositions = 3;
+
+                function updateVideoOverlayPosition(position) {
+                    videoLineOverlay.style.transform = `translateX(${position * 16}px)`;
+                }
+
+                videoPrevButton.addEventListener('click', function() {
+                    if (videoCurrentPosition > 0) {
+                        videoCurrentPosition--;
+                        updateVideoOverlayPosition(videoCurrentPosition);
+                        swiper.slidePrev();
+                    }
+                });
+
+                videoNextButton.addEventListener('click', function() {
+                    if (videoCurrentPosition < videoMaxPositions - 1) {
+                        videoCurrentPosition++;
+                        updateVideoOverlayPosition(videoCurrentPosition);
+                        swiper.slideNext();
+                    }
+                });
+
+                if (typeof swiper !== 'undefined') {
+                    swiper.on('slideChange', function() {
+                        videoCurrentPosition = Math.min(this.activeIndex, videoMaxPositions - 1);
+                        updateVideoOverlayPosition(videoCurrentPosition);
+                    });
                 }
             });
         </script>
