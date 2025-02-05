@@ -508,9 +508,27 @@
             }
         }
 
-        .card-item-video iframe {
+        .card-item-video {
+            position: relative;
+            width: 100%;
             border-radius: 30px;
             overflow: hidden;
+        }
+
+        .card-item-video img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .card-item-video iframe {
+            position: relative;
+            z-index: 1;
         }
 
         @media (max-width: 1280px) and (max-height: 1024px) {
@@ -555,6 +573,7 @@
             .card-item-video iframe {
                 height: 200px !important;
             }
+
 
             .col-md-6.d-flex.flex-column.justify-content-center {
                 padding-left: 15px !important;
@@ -618,6 +637,17 @@
                 width: 100%;
                 margin: 10px 0;
             }
+
+            .card-item-video img {
+                position: absolute;
+                top: 0;
+                left: 50px;
+                width: 75%;
+                height: 100%;
+                object-fit: inherit;
+                cursor: pointer;
+                z-index: 2;
+            }
         }
 
         @media (max-width: 375px) {
@@ -632,6 +662,7 @@
             .card-item-video iframe {
                 height: 160px !important;
             }
+
         }
 
         .accordion-button {
@@ -1033,7 +1064,7 @@
         @media (max-width: 767px) {
             .swiper-slide iframe {
                 height: 400px !important;
-                width: 90% !important;
+                width: 70% !important;
                 margin: 0 auto;
                 display: block;
             }
@@ -1054,7 +1085,7 @@
         @media (max-width: 767px) {
             .mobile-text {
                 color: #002471 !important;
-                
+
             }
         }
 
@@ -1498,13 +1529,10 @@
             .col-md-6.d-flex.flex-column.justify-content-center {
                 padding-left: 15px !important;
                 text-align: center;
-                order: 2; /* Move o texto para depois da navegação */
+                order: 2;
+                /* Move o texto para depois da navegação */
             }
 
-            #ocultar-nav2 {
-                order: 1; /* Move a navegação para antes do texto */
-                margin-bottom: 20px; /* Adiciona espaço entre a navegação e o texto */
-            }
 
             .nav-container {
                 justify-content: center;
@@ -1512,7 +1540,8 @@
             }
 
             /* Centraliza os textos em dispositivos móveis */
-            .mobile-text, h2 {
+            .mobile-text,
+            h2 {
                 text-align: center;
             }
 
@@ -1523,8 +1552,161 @@
         }
 
         /* Por padrão, ocultar o elemento */
+        /* Ajustes responsivos para a seção do carrossel */
+        @media (max-width: 767px) {
+
+            /* Ajustes do container principal */
+            .background-section {
+                height: auto !important;
+                padding: 40px 0;
+            }
+
+            /* Ajustes do título */
+            .section-title {
+                text-align: center !important;
+                margin-left: 0 !important;
+                padding: 0 20px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem !important;
+            }
+
+            .section-title h3 {
+                font-size: 1.5rem !important;
+            }
+
+            /* Ajustes do carrossel */
+            #carouselExampleSlidesOnly {
+                max-width: 90% !important;
+                margin: 30px auto !important;
+            }
+
+            /* Ajustes dos slides */
+            .carousel-item {
+                min-height: 280px;
+            }
+
+            .carousel-item .d-flex {
+                padding: 20px;
+            }
+
+            /* Ajustes do conteúdo dos slides */
+            .carousel-item h5 {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+
+            .carousel-item p {
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+                padding: 0 10px;
+            }
+
+            .carousel-item .icon-animation {
+                width: 40px !important;
+                height: 40px !important;
+            }
+
+            /* Ajuste do botão "Teste gratuitamente" */
+            .mt-5.d-flex.justify-content-start {
+                margin-left: 0 !important;
+                justify-content: center !important;
+                padding: 0 20px;
+            }
+
+            .btn-orange {
+                width: 100%;
+                max-width: 300px;
+                margin: 20px auto;
+            }
+        }
+
+        /* Ajustes para tablets */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .background-section {
+                height: auto !important;
+                padding: 60px 0;
+            }
+
+            .section-title {
+                margin-left: 10% !important;
+            }
+
+            #carouselExampleSlidesOnly {
+                margin: 40px auto 0 10% !important;
+            }
+
+            .mt-5.d-flex.justify-content-start {
+                margin-left: 15% !important;
+            }
+        }
+
+        /* Ajustes para telas muito pequenas */
+        @media (max-width: 375px) {
+            .section-title h2 {
+                font-size: 1.8rem !important;
+            }
+
+            .section-title h3 {
+                font-size: 1.3rem !important;
+            }
+
+            .carousel-item {
+                min-height: 300px;
+            }
+
+            .carousel-item h5 {
+                font-size: 1.1rem;
+            }
+
+            .carousel-item p {
+                font-size: 0.85rem;
+            }
+        }
 
 
+        #carouselHove:hover {
+            transform: scale(1.1);
+            transition: 500ms linear;
+        }
+
+        /* Estilo para o GIF */
+        .gif-cliente {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 3;
+            /* Acima da imagem estática */
+            pointer-events: none;
+            /* Permite que o clique passe através do GIF */
+        }
+
+        /* Mostrar GIF no hover */
+        .card-item-video:hover .gif-cliente {
+            opacity: 1;
+        }
+
+        /* Quando o vídeo estiver ativo, esconder o GIF */
+        .card-item-video.video-active .gif-cliente {
+            display: none;
+        }
+
+        /* Ajuste para dispositivos móveis */
+        @media (max-width: 767px) {
+            .gif-cliente {
+                left: 50px;
+                width: 75%;
+            }
+        }
+
+        .gif-cliente {
+            border-radius: 30px;
+        }
     </style>
 
     <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
@@ -1588,8 +1770,7 @@
             <div class="container">
                 <div class="row align-items-center">
                     <!-- Texto -->
-                    <div class="col-lg-6 col-md-12 text-start animate__animated animate__fadeInLeft"
-                        style="margin-top: 130px;">
+                    <div id="title-home" class="col-lg-6 col-md-12 text-start animate__animated animate__fadeInLeft">
                         <div id="text-home">
                             <h1 class="text-white estilo-banner-t">
                                 Soluções inteligentes para gestão empresarial, ao seu alcance.
@@ -1791,8 +1972,8 @@
                                     </div>
                                 </div>
 
-                                <div class="swiper-slide">
-                                    <div class="stats-item">
+                                <div class="swiper-slide ">
+                                    <div class="stats-item ">
                                         <img src="assets/img/imgfront/icones-segmentos/icone08.png" alt="" class="img-fluid ocultarimg">
                                         <p class="text-center original-text">Perfumarias</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
@@ -1800,6 +1981,18 @@
                                                 <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
                                                     title="Vestuário">Perfumarias
                                             </h4>
+                                            <li>Venda simples e rápida</li>
+                                            <li>Catálogo de Produtos ONLINE</li>
+                                            <li>Imagens do produto na venda</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide ">
+                                    <div class="stats-item ">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid ocultarimg">
+                                        <p class="text-center original-text">Veja todos os segmentos atendidos</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+
                                             <li>Venda simples e rápida</li>
                                             <li>Catálogo de Produtos ONLINE</li>
                                             <li>Imagens do produto na venda</li>
@@ -1984,7 +2177,7 @@
 
             <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
                 style="max-width: 500px; margin: 50px auto 0 20%; position: relative;">
-                <div class="carousel-inner">
+                <div class="carousel-inner" id="carouselHove">
                     <!-- Primeiro Slide -->
                     <div class="carousel-item active"
                         style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
@@ -2062,7 +2255,6 @@
                         </div>
                     </div>
                 </div>
-
                 <!-- Botões de navegação -->
                 <button class="carousel-control-next next-button-custom" type="button"
                     data-bs-target="#carouselExampleSlidesOnly" data-bs-slide="next">
@@ -2160,39 +2352,36 @@
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
                                             <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
-                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                                                src="assets/video/cliente01.mp4" frameborder="0"
+                                                allow="encrypted-media" allowfullscreen
+                                                data-src="assets/video/cliente01.mp4"></iframe>
+                                            <img src="./assets/imagens/cliente.png" alt="">
+                                            <img class="gif-cliente" src="./assets/gif/cliente01.gif" alt="GIF animado">
                                         </div>
                                     </div>
                                     <!-- Slide 2 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
                                             <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/BrSgVlmFvCk" frameborder="0"
-                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                                                src="assets/video/cliente02.mp4" frameborder="0"
+                                                allow="encrypted-media" allowfullscreen
+                                                data-src="assets/video/cliente02.mp4"></iframe>
+                                            <img src="./assets/imagens/cliente2.png" alt="">
+                                            <img class="gif-cliente" src="./assets/gif/cliente02.gif" alt="GIF animado">
                                         </div>
                                     </div>
                                     <!-- Slide 3 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
                                             <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/v7ClxDD_w7w" frameborder="0"
-                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                                                src="assets/video/cliente03.mp4" frameborder="0"
+                                                allow="encrypted-media" allowfullscreen
+                                                data-src="assets/video/cliente03.mp4"></iframe>
+                                            <img src="./assets/imagens/cliente3.png" alt="">
+                                            <img class="gif-cliente" src="./assets/gif/cliente03.gif" alt="GIF animado">
                                         </div>
                                     </div>
-                                    <!-- Slide 4 -->
-                                    <div class="swiper-slide">
-                                        <div class="card-item-video">
-                                            <iframe width="100%" height="555px"
-                                                src="https://www.youtube.com/embed/NSfs0slr2hI" frameborder="0"
-                                                allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                                        </div>
-                                    </div>
-
-
                                 </div>
-
-
                             </div>
                         </div>
                         <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
@@ -2397,6 +2586,9 @@
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
         <!-- Consolidar todo JavaScript inline em um único bloco -->
         <script>
+            // slide cards
+
+
             // document.addEventListener('DOMContentLoaded', function() {
             //     // Máscara para telefone
             //     var telefoneInput = document.getElementById('telefone');
@@ -2533,7 +2725,7 @@
 
                 // Variáveis de controle
                 let currentPosition = 0;
-                const maxPositions = 3; // Número total de posições
+                const maxPositions = 5; // Número total de posições
 
                 // Função para atualizar a posição do overlay
                 function updateOverlayPosition(position) {
@@ -2640,6 +2832,32 @@
                         updateVideoOverlayPosition(videoCurrentPosition);
                     });
                 }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const videoContainers = document.querySelectorAll('.card-item-video');
+
+                videoContainers.forEach(container => {
+                    const thumbnail = container.querySelector('img:not(.gif-cliente)'); // Exclui o GIF da seleção
+                    const iframe = container.querySelector('iframe');
+
+                    // Remove o src inicial do iframe e guarda no data-src
+                    const videoSrc = iframe.src;
+                    iframe.removeAttribute('src');
+
+                    if (thumbnail && iframe) {
+                        thumbnail.addEventListener('click', function() {
+                            // Remove a thumbnail ao clicar
+                            thumbnail.style.display = 'none';
+
+                            // Adiciona classe para controlar o GIF
+                            container.classList.add('video-active');
+
+                            // Adiciona o src com autoplay quando clicar
+                            iframe.src = videoSrc + '?autoplay=1';
+                        });
+                    }
+                });
             });
         </script>
 
