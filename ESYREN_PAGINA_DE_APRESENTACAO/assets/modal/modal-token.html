@@ -1,0 +1,56 @@
+<div class="modal fade" id="modalToken"  data-bs-backdrop="static" data-bs-keyboard="false"  tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" >
+  <div class="modal-dialog" style=" max-width: 650px;">
+    <div class="modal-content">
+      
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="modal-header">
+          
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <tbody>
+              <form action="php/functions.php" role="form" method="POST" class="cadtoken p-5" id="cadastroToken" enctype="multipart/form-data">
+
+              <input type="hidden" name="action" value="recuperarToken">
+              <input type="hidden" name="cpf3" id="cpf3" value="">
+              <input type="hidden" name="token_app" value="pidcVHuKvq2DHJWwvN9hs">
+              <input type="hidden" name="Content-Type" value="application/x-www-form-urlencoded">
+                
+                      <div class="mb-3 text-center">
+                          <h5>
+                              <img src="assets/img/validar-token.png" class="img-fluid" title="Token icone" alt="Validar Token"> 
+                          </h5>
+                          <label for="exampleInputEmail1" class="form-label form-cadastro-texto">Enviamos um código token para o seu <strong>WhatsApp</strong> <br>Basta clicar no botão <strong>Validar Token </strong>e seu ambiente 
+                            <strong>EasyRen</strong> será criado</label>
+                          <input type="text" class="form-control form-cadastro input-token text-center" style="border-color:#c7c7c7;" id="tokenValidacao" name="tokenValidacao" placeholder="Código Token" required>
+                      </div>
+
+                      <div class="d-grid gap-2 mb-3">
+                          <div class="row justify-content-center">
+                              <div class="col-md-12 text-center">
+                                  <button type="submit" id="btnEnviarToken" class="btn appointment-btn main-btn mb-3 mt-3 ms-0">
+                                  <img class="preloader img-fluid d-none me-1" src="assets/img/preloader.gif" title="Preloader" alt="Preloader" width="25">Validar Token</button>
+                              </div>
+                          </div>
+                      </div>
+
+                      <div class="alert alert-success alert-dismissible mt-2 d-none mensagem-token fade show" role="alert">
+                          <span></span>
+                          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+      
+                      <div class="alert alert-danger-token text-center mt-2 d-none mensagem-token fade show " role="alert">
+                          <span></span>
+                          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                            
+                </form>
+            </tbody>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

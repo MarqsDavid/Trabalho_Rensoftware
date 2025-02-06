@@ -684,27 +684,27 @@
             border-color: rgba(0, 0, 0, .125);
         }
 
+        /* Estilo para o ícone de mais (+) quando fechado */
         .accordion-button::after {
-            display: none;
+            content: '+' !important;
+            font-size: 24px !important;
+            font-weight: 300 !important;
+            background-image: none !important;
+            color: #002471 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 24px !important;
+            height: 24px !important;
+            transition: transform 0.2s ease-in-out !important;
         }
 
-        .accordion-button::before {
-            content: '+';
-            position: absolute;
-            right: 20px;
-            font-size: 24px;
-            font-weight: bold;
-            color: #002471;
-            transition: transform 0.2s ease-in-out;
-        }
-
-        .accordion-button:not(.collapsed)::before {
-            content: '×';
-            transform: rotate(0deg);
-        }
-
-        .accordion-button {
-            padding-right: 50px;
+        /* Estilo para o ícone de x (×) quando aberto */
+        .accordion-button:not(.collapsed)::after {
+            content: '×' !important;
+            font-size: 28px !important;
+            background-image: none !important;
+            transform: rotate(0deg) !important;
         }
 
         .accordion-item {
@@ -1042,7 +1042,7 @@
         }
 
         .swiper-slide {
-            text-align: center;
+                text-align: center;
             font-size: 18px;
             background: transparent;
             display: flex;
@@ -1299,10 +1299,10 @@
             width: 200px;
         }
 
-        .nav-container {
+            .nav-container {
             display: flex;
             align-items: center;
-            justify-content: center;
+                justify-content: center;
             padding: 3px;
             /* Reduzido de 5px */
             margin-top: 8px;
@@ -1715,8 +1715,12 @@
 <div id="preloader"></div>
 
 <body>
+    <!-- Modal  -->
 
-    <header id="header" style="padding-top: 20px;">
+    <?php include "./assets/modal/modal-cadastro.html"; ?>
+    <?php include "./assets/modal/modal-termos-uso.html"; ?>
+    <?php include "./assets/modal/modal-token.html"; ?>
+    <header id="header" style="padding-top: 90px;">
         <div class="container d-flex align-items-center">
             <!-- Logo -->
             <a href="#" class="logo me-auto">
@@ -1734,13 +1738,14 @@
             <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
                 <ul>
                     <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
-                    <li><a class="nav-link scrollto" href="#precos" style="font-size: 1.5rem;">Contato</a></li>
+                    <li><a class="nav-link scrollto" href="#" style="font-size: 1.5rem;">Contato</a></li>
                 </ul>
             </nav>
 
             <!-- Botão Entrar para desktop -->
             <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
-                class="appointment-btn-topo scrollto d-none d-lg-block">Entrar</a>
+                class="appointment-btn-topo scrollto d-none d-lg-block ms-5">Entrar</a>
+
         </div>
 
         <!-- Sidebar para mobile -->
@@ -1794,27 +1799,16 @@
     </header>
 
 
-    <!-- End Hero Section -->
-
     <main id="main">
-        <!-- ======= Why Us Section ======= -->
+
         <section id="why-us" class="why-us">
             <div class="container">
-                <!-- Conteúdo da seção -->
+
             </div>
         </section>
-        <!-- End Why Us Section -->
 
-        <!-- ======= Home Session ======= -->
-        <section id="services" class="services separador-interno-80">
-            <div class="container">
-                <!-- Conteúdo da seção -->
-            </div>
-        </section>
-        <!-- End Home Session -->
 
-        <!-- ======= Principais Segmentos Section ======= -->
-        <section id="" class="bg-categorias separador-interno-50">
+        <section id="" class="bg-categorias separador-interno-50" style="margin-top: 100px;">
             <div class="container" id="" style="max-width: 1140px;">
                 <div class="d-flex justify-content-center mb-4">
                     <span>
@@ -1836,7 +1830,7 @@
                         style="width: 100%; text-align: left;">
                         <h3 style="color: #ebebeb;">Ferramentas versáteis e intuitivas que tornam a gestão mais</h3>
                         <h1 style="color: #e28f1c;">Simples e eficiente.</h1>
-                        <a href="#" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
+                        <a href="#" id="botao-home" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
                             data-bs-target="#formularioModal"
                             style="width: auto; padding: 10px 20px; text-align: left;">Teste
                             gratuitamente</a>
@@ -1851,7 +1845,7 @@
                 </div>
             </div>
         </section>
-        <!-- End Principais Segmentos Section -->
+
         <section class="bg-categorias separador-interno-50">
             <div class="container">
                 <div class="col-md-12">
@@ -2148,19 +2142,25 @@
                                 </a>
 
                                 <div class="mt-5">
-                                    <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                                    <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
 
-                    <div
-                        style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-                        <h3><span style="color: #e28f1c; font-weight: bold;">Soluções pensadas</span>
-                            <span style="color: #002471; font-weight: bold;">para cada necessidade</span>
+                    <div style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <h3>
+                            <span style="color: #e28f1c; font-weight: bold;">
+                                Soluções pensadas
+                            </span>
+                            <span style="color: #002471; font-weight: bold;">
+                                para cada necessidade
+                            </span>
                         </h3>
-                        <h1 style="font-size: 4rem; color: #002471; font-weight: bold;">do seu negócio</h1>
+                        <h1 style="font-size: 4rem; color: #002471; font-weight: bold;">
+                            do seu negócio
+                        </h1>
                     </div>
 
 
@@ -2266,7 +2266,7 @@
 
             <!-- Botão Teste Gratuitamente mais à direita -->
             <div class="mt-5 d-flex justify-content-start" style="margin-left: 25%;">
-                <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
             </div>
         </section>
 
@@ -2391,7 +2391,7 @@
                                 segmentos já confiaram
                                 no Easyren. Veja como</h2>
                             <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
-                                <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                                <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -2447,8 +2447,7 @@
                         <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button class="btn btn-secondary rounded-pill px-5 py-3 mt-4 fs-5"
-                            style="background-color: #E8E8E8; color: #FFA500; border: 2px solid #000; min-width: 200px;">
+                        <button id="botao-mais-duvidas" class="btn btn-secondary rounded-pill px-5 py-3 mt-4 fs-5">
                             Mais dúvidas
                         </button>
                     </div>
@@ -2467,8 +2466,8 @@
                                     </button>
                                 </h2>
                                 <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body" style="border-radius: 0 0 15px 15px;">
-                                        Sim, o Easyren foi desenvolvido pensando em usuários iniciantes.
+                                    <div class="accordion-body" style="border-radius: 0 0 15px 15px; color: #002471;">
+                                        Sim, o Easyren foi desenvolvido para ser intuitivo e simples, ideal para quem está começando.
                                     </div>
                                 </div>
                             </div>
@@ -2483,8 +2482,8 @@
                                     </button>
                                 </h2>
                                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
-                                        Sim, o Easyren é totalmente responsivo e funciona em qualquer dispositivo.
+                                    <div class="accordion-body" style="color: #002471;">
+                                        Sim, o Easyren pode ser usado em notebooks e tablets. Basta estar conectado à internet.
                                     </div>
                                 </div>
                             </div>
@@ -2499,8 +2498,8 @@
                                     </button>
                                 </h2>
                                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
-                                        Sim, nossa plataforma é versátil e atende diversos segmentos.
+                                    <div class="accordion-body" style="color: #002471;">
+                                        Sim, ele foi desenvolvido para atender segmentos como moda, farmácias e muito mais. Confira a sessão de segmentos nesta página.
                                     </div>
                                 </div>
                             </div>
@@ -2515,8 +2514,8 @@
                                     </button>
                                 </h2>
                                 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
-                                        Não, o teste gratuito não requer cartão de crédito.
+                                    <div class="accordion-body" style="color: #002471;">
+                                        Não, o teste não exige cartão de crédito.
                                     </div>
                                 </div>
                             </div>
@@ -2531,8 +2530,8 @@
                                     </button>
                                 </h2>
                                 <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body">
-                                        Oferecemos suporte via WhatsApp e e-mail para sua conveniência.
+                                    <div class="accordion-body" style="color: #002471;">
+                                        Oferecemos suporte via WhatsApp, garantindo agilidade, além de outros canais.
                                     </div>
                                 </div>
                             </div>
@@ -2564,7 +2563,7 @@
 
                         <!-- Botão de teste gratuito -->
                         <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
-                            <a href="#" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                            <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
                         </div>
                     </div>
                 </div>
@@ -2586,50 +2585,6 @@
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
         <!-- Consolidar todo JavaScript inline em um único bloco -->
         <script>
-            // slide cards
-
-
-            // document.addEventListener('DOMContentLoaded', function() {
-            //     // Máscara para telefone
-            //     var telefoneInput = document.getElementById('telefone');
-            //     var telefoneMask = IMask(telefoneInput, {
-            //         mask: '(00) 00000-0000'
-            //     });
-
-            //     // Função toggle text
-            //     window.toggleText = function(card) {
-            //         var listaOculta = card.querySelector('.lista-escondida');
-            //         var listaOculta2 = card.querySelector('.lista-oculta');
-
-            //         if (listaOculta.style.display === "none" || listaOculta.style.display === "") {
-            //             listaOculta.style.display = "block";
-            //             listaOculta2.style.display = "none";
-            //         } else {
-            //             listaOculta.style.display = "none";
-            //             listaOculta2.style.display = "block";
-            //         }
-            //     }
-
-            //     // Configuração do carrossel customizado
-            //     const carousel = document.querySelector('#customCarousel');
-            //     if (carousel) {
-            //         const items = carousel.querySelectorAll('.carousel-item');
-
-            //         carousel.addEventListener('slide.bs.carousel', function(e) {
-            //             const activeIndex = e.from;
-            //             const nextIndex = e.to;
-            //             items[activeIndex].classList.add(nextIndex > activeIndex ? 'starting-next' :
-            //                 'starting-prev');
-            //         });
-
-            //         carousel.addEventListener('slid.bs.carousel', function() {
-            //             items.forEach((item) => {
-            //                 item.classList.remove('starting-next', 'starting-prev');
-            //             });
-            //         });
-            //     }
-            // });
-
             var swiper = new Swiper(".mySwiper", {
                 slidesPerView: 1,
                 spaceBetween: 30,
@@ -2859,6 +2814,45 @@
                     }
                 });
             });
+
+            let etapaAtual = 1;
+            const totalEtapas = 3;
+
+            document.getElementById('btnEnviarToken').addEventListener('click', function() {
+                if (etapaAtual === 1) {
+                    var nome = document.getElementById('nome').value;
+                    var email = document.getElementById('email').value;
+
+                    if (nome && email) {
+                        navegarEtapa(etapaAtual + 1);
+                    } else {
+                        alert('Por favor, preencha todos os campos.');
+                    }
+                } else if (etapaAtual === 2) {
+                    navegarEtapa(etapaAtual + 1);
+                }
+            });
+
+            function navegarEtapa(etapa) {
+                if (etapa > totalEtapas || etapa < 1) return;
+
+                document.getElementById('etapa1').style.display = 'none';
+                document.getElementById('etapa2').style.display = 'none';
+                document.getElementById('etapa3').style.display = 'none';
+
+
+                document.getElementById(`etapa${etapa}`).style.display = 'inline-grid';
+
+                etapaAtual = etapa;
+
+                if (etapaAtual === totalEtapas) {
+                    document.getElementById('btnEnviarToken').style.display = 'none';
+                    document.getElementById('btnEnviarFinal').style.display = 'inline';
+                } else {
+                    document.getElementById('btnEnviarToken').style.display = 'inline';
+                    document.getElementById('btnEnviarFinal').style.display = 'none';
+                }
+            }
         </script>
 
 
