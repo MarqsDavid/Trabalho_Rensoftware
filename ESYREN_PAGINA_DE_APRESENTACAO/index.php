@@ -2974,7 +2974,7 @@
                 const videoLineOverlay = videoNav.querySelector('.nav-line-overlay');
 
                 let videoCurrentPosition = 0;
-                const videoMaxPositions = 3;
+                const videoMaxPositions = window.innerWidth <= 767 ? 3 : 2;
 
                 function updateVideoOverlayPosition(position) {
                     videoLineOverlay.style.transform = `translateX(${position * 16}px)`;
@@ -3002,6 +3002,16 @@
                         updateVideoOverlayPosition(videoCurrentPosition);
                     });
                 }
+
+                // Adiciona listener para atualizar quando a tela é redimensionada
+                window.addEventListener('resize', function() {
+                    videoCurrentPosition = 0;
+                    updateVideoOverlayPosition(0);
+                    const newMaxPositions = window.innerWidth <= 767 ? 3 : 2;
+                    if (newMaxPositions !== videoMaxPositions) {
+                        videoMaxPositions = newMaxPositions;
+                    }
+                });
             });
 
             document.addEventListener('DOMContentLoaded', function() {
