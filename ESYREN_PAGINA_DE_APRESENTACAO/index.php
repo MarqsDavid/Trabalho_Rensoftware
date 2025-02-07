@@ -1135,8 +1135,7 @@
         .btn-custom.active {
             background-color: #002471;
             color: white;
-            border-radius: 30px 30px 0 0;
-            /* Aumentado o arredondamento superior quando ativo */
+            border-radius: 30px 30px 0 0; /* Bordas superiores arredondadas */
             z-index: 3;
             position: relative;
         }
@@ -1148,7 +1147,7 @@
             background-color: #002471;
             color: white;
             padding: 0;
-            border-radius: 0 0 30px 30px;
+            border-radius: 0 0 30px 30px; /* Bordas inferiores mais arredondadas */
             transition: all 0.8s ease-in-out;
             opacity: 0;
             visibility: hidden;
@@ -1157,21 +1156,18 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             max-height: 0;
             overflow: hidden;
-            margin-top: -40px;
+            margin-top: -25px;
         }
 
-
-
-        .btn-custom.active+.info-extra {
+        .btn-custom.active + .info-extra {
             opacity: 1;
             visibility: visible;
-            transform: translateY(-20px);
-            margin-top: -40px;
+            transform: translateY(0);
+            margin-top: -25px;
             padding: 20px;
             max-height: 300px;
+            border-radius: 0 0 30px 30px; /* Mantém as bordas inferiores arredondadas quando visível */
         }
-
-
 
         .toggle-icon {
             transition: transform 0.8s ease-in-out;
@@ -1749,8 +1745,7 @@
         .btn-custom.active {
             background-color: #002471;
             color: white;
-            border-radius: 30px 30px 0 0;
-            /* Aumentado o arredondamento superior quando ativo */
+            border-radius: 30px 30px 0 0; /* Bordas superiores arredondadas */
             z-index: 3;
             position: relative;
         }
@@ -1762,7 +1757,7 @@
             background-color: #002471;
             color: white;
             padding: 0;
-            border-radius: 0 0 30px 30px;
+            border-radius: 0 0 30px 30px; /* Bordas inferiores mais arredondadas */
             transition: all 0.8s ease-in-out;
             opacity: 0;
             visibility: hidden;
@@ -1771,16 +1766,17 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             max-height: 0;
             overflow: hidden;
-            margin-top: -40px;
+            margin-top: -25px;
         }
 
-        .btn-custom.active+.info-extra {
+        .btn-custom.active + .info-extra {
             opacity: 1;
             visibility: visible;
-            transform: translateY(-20px);
-            margin-top: -40px;
+            transform: translateY(0);
+            margin-top: -25px;
             padding: 20px;
             max-height: 300px;
+            border-radius: 0 0 30px 30px; /* Mantém as bordas inferiores arredondadas quando visível */
         }
 
         .toggle-icon {
@@ -1878,8 +1874,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 80px;
-            height: 80px;
+            width: 60px; /* Reduzido de 80px */
+            height: 60px; /* Reduzido de 80px */
             background-color: rgba(255, 255, 255, 0.8);
             border-radius: 50%;
             display: flex;
@@ -1891,9 +1887,8 @@
 
         .play-icon i {
             color: #002471;
-            font-size: 40px;
+            font-size: 30px; /* Reduzido de 40px */
             margin-left: 5px;
-            /* Pequeno ajuste para centralizar visualmente o ícone */
         }
 
         /* Efeito hover no ícone */
@@ -2546,7 +2541,7 @@
                                                 src="assets/video/cliente01.mp4" frameborder="0"
                                                 allow="encrypted-media" allowfullscreen
                                                 data-src="assets/video/cliente01.mp4"></iframe>
-                                            <img src="./assets/imagens/cliente.png" alt="">
+                                            <img src="./assets/imagens/cliente.png" alt="" class="thumbnail">
                                             <img class="gif-cliente" src="./assets/gif/cliente01.gif" alt="GIF animado">
                                         </div>
                                     </div>
@@ -2560,7 +2555,7 @@
                                                 src="assets/video/cliente02.mp4" frameborder="0"
                                                 allow="encrypted-media" allowfullscreen
                                                 data-src="assets/video/cliente02.mp4"></iframe>
-                                            <img src="./assets/imagens/cliente2.png" alt="">
+                                            <img src="./assets/imagens/cliente2.png" alt="" class="thumbnail">
                                             <img class="gif-cliente" src="./assets/gif/cliente02.gif" alt="GIF animado">
                                         </div>
                                     </div>
@@ -2574,7 +2569,7 @@
                                                 src="assets/video/cliente03.mp4" frameborder="0"
                                                 allow="encrypted-media" allowfullscreen
                                                 data-src="assets/video/cliente03.mp4"></iframe>
-                                            <img src="./assets/imagens/cliente3.png" alt="">
+                                            <img src="./assets/imagens/cliente3.png" alt="" class="thumbnail">
                                             <img class="gif-cliente" src="./assets/gif/cliente03.gif" alt="GIF animado">
                                         </div>
                                     </div>
@@ -3019,7 +3014,7 @@
 
                 videoContainers.forEach(container => {
                     const playIcon = container.querySelector('.play-icon');
-                    const thumbnail = container.querySelector('img:not(.gif-cliente)'); // Exclui o GIF da seleção
+                    const thumbnail = container.querySelector('.thumbnail');
                     const iframe = container.querySelector('iframe');
                     const gif = container.querySelector('.gif-cliente');
 
@@ -3027,7 +3022,8 @@
                     const videoSrc = iframe.src;
                     iframe.removeAttribute('src');
 
-                    playIcon.addEventListener('click', function() {
+                    // Função para iniciar o vídeo
+                    function playVideo() {
                         // Remove a thumbnail e o GIF
                         thumbnail.style.display = 'none';
                         gif.style.display = 'none';
@@ -3040,7 +3036,11 @@
 
                         // Adiciona o src com autoplay quando clicar
                         iframe.src = videoSrc + '?autoplay=1';
-                    });
+                    }
+
+                    // Adiciona os event listeners para o ícone de play e para a thumbnail
+                    playIcon.addEventListener('click', playVideo);
+                    thumbnail.addEventListener('click', playVideo);
                 });
             });
 
