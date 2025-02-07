@@ -1042,7 +1042,7 @@
         }
 
         .swiper-slide {
-                text-align: center;
+            text-align: center;
             font-size: 18px;
             background: transparent;
             display: flex;
@@ -1126,6 +1126,65 @@
 
         .btn-custom {
             position: relative;
+            transition: all 0.8s ease-in-out;
+            /* Aumentado para 0.8s e adicionado ease-in-out */
+            border: 1px solid #dee2e6;
+            width: 100%;
+        }
+
+        .btn-custom.active {
+            background-color: #002471;
+            color: white;
+            border-radius: 30px 30px 0 0;
+            /* Aumentado o arredondamento superior quando ativo */
+            z-index: 3;
+            position: relative;
+        }
+
+        .info-extra {
+            position: absolute;
+            left: 0;
+            right: 0;
+            background-color: #002471;
+            color: white;
+            padding: 0;
+            border-radius: 0 0 30px 30px;
+            transition: all 0.8s ease-in-out;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-height: 0;
+            overflow: hidden;
+            margin-top: -40px;
+        }
+
+
+
+        .btn-custom.active+.info-extra {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-20px);
+            margin-top: -40px;
+            padding: 20px;
+            max-height: 300px;
+        }
+
+
+
+        .toggle-icon {
+            transition: transform 0.8s ease-in-out;
+            /* Aumentado para 0.8s e adicionado ease-in-out */
+        }
+
+        .btn-custom.active .toggle-icon {
+            transform: rotate(90deg);
+        }
+
+        /* Ajuste para garantir que os botões não ativos fiquem abaixo */
+        .button-container:not(:has(.btn-custom.active)) {
+            z-index: 1;
         }
 
         /* Garante que o conteúdo expandido fique por cima */
@@ -1198,40 +1257,6 @@
             display: none;
         }
 
-        .info-extra {
-            transition: all 0.3s ease-out;
-            background-color: #001a52;
-            border-radius: 8px;
-            padding: 0 15px;
-        }
-
-        .toggle-icon {
-            transition: transform 0.3s ease-out;
-        }
-
-        .btn-custom.active {
-            background-color: #001a52;
-            color: white;
-        }
-
-        .btn-custom.active .toggle-icon {
-            transform: rotate(-90deg);
-        }
-
-        .btn-custom:not(.active) .info-extra {
-            max-height: 0 !important;
-            opacity: 0;
-            padding-top: 0;
-            padding-bottom: 0;
-        }
-
-        .btn-custom.active .info-extra {
-            max-height: 200px;
-            opacity: 1;
-            padding-top: 15px;
-            padding-bottom: 15px;
-        }
-
         .stats-item {
             padding: 0 20px 10px 20px;
             border-radius: 20px;
@@ -1299,10 +1324,10 @@
             width: 200px;
         }
 
-            .nav-container {
+        .nav-container {
             display: flex;
             align-items: center;
-                justify-content: center;
+            justify-content: center;
             padding: 3px;
             /* Reduzido de 5px */
             margin-top: 8px;
@@ -1707,6 +1732,180 @@
         .gif-cliente {
             border-radius: 30px;
         }
+
+        .button-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .btn-custom {
+            position: relative;
+            transition: all 0.8s ease-in-out;
+            /* Aumentado para 0.8s e adicionado ease-in-out */
+            border: 1px solid #dee2e6;
+            width: 100%;
+        }
+
+        .btn-custom.active {
+            background-color: #002471;
+            color: white;
+            border-radius: 30px 30px 0 0;
+            /* Aumentado o arredondamento superior quando ativo */
+            z-index: 3;
+            position: relative;
+        }
+
+        .info-extra {
+            position: absolute;
+            left: 0;
+            right: 0;
+            background-color: #002471;
+            color: white;
+            padding: 0;
+            border-radius: 0 0 30px 30px;
+            transition: all 0.8s ease-in-out;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-height: 0;
+            overflow: hidden;
+            margin-top: -40px;
+        }
+
+        .btn-custom.active+.info-extra {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-20px);
+            margin-top: -40px;
+            padding: 20px;
+            max-height: 300px;
+        }
+
+        .toggle-icon {
+            transition: transform 0.8s ease-in-out;
+            /* Aumentado para 0.8s e adicionado ease-in-out */
+        }
+
+        .btn-custom.active .toggle-icon {
+            transform: rotate(90deg);
+        }
+
+        /* Ajuste para garantir que os botões não ativos fiquem abaixo */
+        .button-container:not(:has(.btn-custom.active)) {
+            z-index: 1;
+        }
+
+        /* Ajuste para rotação do ícone */
+        .toggle-icon {
+            transition: transform 0.8s ease-in-out;
+        }
+
+        /* Rotaciona 270 graus quando ativo (aponta para cima) */
+        .btn-custom.active .toggle-icon {
+            transform: rotate(270deg) !important;
+        }
+
+        /* Ajustes para dispositivos móveis */
+        @media (max-width: 767px) {
+            .button-container {
+                width: 100%;
+            }
+
+            .btn-custom {
+                margin-left: 0 !important;
+                /* Remove margem lateral em mobile */
+                width: 100%;
+            }
+
+            .info-extra {
+                left: 0 !important;
+                /* Remove offset lateral */
+                right: 0 !important;
+                /* Remove offset lateral */
+                width: 100%;
+                /* Ocupa largura total */
+                margin: -40px auto 0;
+                /* Centraliza e mantém espaçamento vertical */
+                text-align: center;
+                /* Centraliza o texto */
+            }
+
+            .info-extra img {
+                margin: 0 auto 10px;
+                /* Centraliza a imagem */
+                display: block;
+                /* Permite centralização */
+            }
+
+            .info-extra h4,
+            .info-extra p {
+                text-align: center;
+                /* Centraliza textos */
+            }
+
+            .d-flex.align-items-center {
+                justify-content: center;
+                /* Centraliza conteúdo do botão */
+            }
+        }
+
+        /* Opção muito lenta (2 segundos) */
+        .carousel-item {
+            transition: transform 2s ease-in-out !important;
+        }
+
+        /* Opção super lenta (2.5 segundos) */
+        .carousel-item {
+            transition: transform 2.5s ease-in-out !important;
+        }
+
+        /* Opção extremamente lenta (3 segundos) */
+        .carousel-item {
+            transition: transform 3s ease-in-out !important;
+        }
+
+        /* Estilo para o container do vídeo */
+        .card-item-video {
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Estilo para o ícone de play */
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 4;
+            transition: all 0.3s ease;
+        }
+
+        .play-icon i {
+            color: #002471;
+            font-size: 40px;
+            margin-left: 5px;
+            /* Pequeno ajuste para centralizar visualmente o ícone */
+        }
+
+        /* Efeito hover no ícone */
+        .card-item-video:hover .play-icon {
+            background-color: rgba(255, 255, 255, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Ocultar o ícone quando o vídeo estiver ativo */
+        .card-item-video.video-active .play-icon {
+            display: none;
+        }
     </style>
 
     <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
@@ -2058,88 +2257,77 @@
                             </h1>
 
                             <div class="mt-4 position-relative">
-                                <!-- Botões com ícones -->
-                                <a href="#" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" onclick="toggleInfo(this, event)">
-                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1"
-                                                style="width: 30px; height: 30px; margin-right: 8px;">
-                                            <span>Controle financeiro simplificado:</span>
+                                <!-- Botão 1 -->
+                                <div class="button-container">
+                                    <button class="btn btn-custom mb-4" onclick="toggleInfo(this, event)">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center">
+                                                <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 30px; height: 30px; margin-right: 8px;">
+                                                <span>Controle financeiro simplificado</span>
+                                            </div>
+                                            <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
-                                        <span class="bi bi-chevron-right toggle-icon"></span>
+                                    </button>
+                                    <div class="info-extra">
+                                        <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c;">Controle financeiro simplificado</h4>
+                                        <p>Gerencie suas finanças com facilidade, acompanhe receitas e despesas em tempo real.</p>
                                     </div>
-                                    <div class="info-extra" style="display: none; overflow: hidden; max-height: 0; text-align: center;">
-                                        <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1"
-                                            style="width: 40px; height: 40px; display: block; margin: 0 auto 8px;">
-                                        <span style="display: block; font-weight: bold; color: #FFA500;">Controle financeiro simplificado:</span>
-                                        <p class="mt-3 mb-0 text-start">
-                                            Gerencie suas finanças com facilidade, acompanhe receitas e despesas em tempo real.
-                                        </p>
-                                    </div>
+                                </div>
 
-                                </a>
-
-                                <a href="#" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                                    style="margin-left: 80px;" onclick="toggleInfo(this, event)">
-                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
-                                                style="width: 30px; height: 30px; margin-right: 8px;">
-                                            <span>Gestão de estoque intuitiva:</span>
+                                <!-- Botão 2 -->
+                                <div class="button-container">
+                                    <button class="btn btn-custom mb-4" style="margin-left: 80px;" onclick="toggleInfo(this, event)">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center">
+                                                <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 30px; height: 30px; margin-right: 8px;">
+                                                <span>Gestão de estoque intuitiva</span>
+                                            </div>
+                                            <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
-                                        <span class="bi bi-chevron-right toggle-icon"></span>
+                                    </button>
+                                    <div class="info-extra" style="left: 80px; right: -80px;"> <!-- Ajustado apenas para este elemento -->
+                                        <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c;">Gestão de estoque intuitiva</h4>
+                                        <p>Controle seu estoque de forma eficiente, com alertas automáticos e relatórios detalhados.</p>
                                     </div>
-                                    <div class="info-extra" style="display: none; overflow: hidden; max-height: 0; text-align: center;">
-                                        <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2"
-                                            style="width: 40px; height: 40px; display: block; margin: 0 auto 8px;">
-                                        <span style="display: block; font-weight: bold; color: #FFA500;">Gestão de estoque intuitiva:</span>
-                                        <p class="mt-3 mb-0 text-start">
-                                            Controle seu estoque de forma eficiente, com alertas automáticos e relatórios detalhados.
-                                        </p>
-                                    </div>
+                                </div>
 
-                                </a>
-
-                                <a href="#" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6" onclick="toggleInfo(this, event)">
-                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
-                                                style="width: 30px; height: 30px; margin-right: 8px;">
-                                            <span>Automatização de processos:</span>
+                                <!-- Botão 3 -->
+                                <div class="button-container">
+                                    <button class="btn btn-custom mb-4" onclick="toggleInfo(this, event)">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center">
+                                                <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 30px; height: 30px; margin-right: 8px;">
+                                                <span>Automatização de processos</span>
+                                            </div>
+                                            <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
-                                        <span class="bi bi-chevron-right toggle-icon"></span>
+                                    </button>
+                                    <div class="info-extra">
+                                        <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c;">Automatização de processos</h4>
+                                        <p>Automatize tarefas repetitivas, economize tempo e aumente a produtividade.</p>
                                     </div>
-                                    <div class="info-extra" style="display: none; overflow: hidden; max-height: 0; text-align: center;">
-                                        <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3"
-                                            style="width: 40px; height: 40px; display: block; margin: 0 auto 8px;">
-                                        <span style="display: block; font-weight: bold; color: #FFA500;">Automatização de processos:</span>
-                                        <p class="mt-3 mb-0 text-start">
-                                            Automatize tarefas repetitivas, economize tempo e aumente a produtividade.
-                                        </p>
-                                    </div>
+                                </div>
 
-                                </a>
-
-                                <a href="#" class="btn btn-custom w-100 mb-4 d-flex flex-column align-items-start fs-6"
-                                    style="margin-left: 80px;" onclick="toggleInfo(this, event)">
-                                    <div class="d-flex align-items-center mb-2 w-100 justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
-                                                style="width: 30px; height: 30px; margin-right: 8px;">
-                                            <span>PDV inteligente:</span>
+                                <!-- Botão 4 -->
+                                <div class="button-container">
+                                    <button class="btn btn-custom mb-4" style="margin-left: 80px;" onclick="toggleInfo(this, event)">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center">
+                                                <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 30px; height: 30px; margin-right: 8px;">
+                                                <span>PDV inteligente</span>
+                                            </div>
+                                            <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
-                                        <span class="bi bi-chevron-right toggle-icon"></span>
+                                    </button>
+                                    <div class="info-extra" style="left: 80px; right: -80px;"> <!-- Ajustado apenas para este elemento -->
+                                        <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c;">PDV inteligente</h4>
+                                        <p>Gerencie suas vendas de forma eficiente, com relatórios em tempo real e integração com o seu sistema.</p>
                                     </div>
-                                    <div class="info-extra" style="display: none; overflow: hidden; max-height: 0; text-align: center;">
-                                        <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4"
-                                            style="width: 40px; height: 40px; display: block; margin: 0 auto 8px;">
-                                        <span style="display: block; font-weight: bold; color: #FFA500;">PDV inteligente:</span>
-                                        <p class="mt-3 mb-0 text-start">
-                                            Gerencie suas vendas de forma eficiente, com relatórios em tempo real e integração com o seu sistema.
-                                        </p>
-                                    </div>
-
-                                </a>
+                                </div>
 
                                 <div class="mt-5">
                                     <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
@@ -2275,7 +2463,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <h3 class="display-4"
-                            style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 2.5rem;">
+                            style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 2.5rem; margin-top: 30px;">
                             Veja por que empresas como estas escolhem o Easyren.
                         </h3>
                     </div>
@@ -2351,6 +2539,9 @@
                                     <!-- Slide 1 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
+                                            <div class="play-icon">
+                                                <i class="bi bi-play-fill"></i>
+                                            </div>
                                             <iframe width="100%" height="555px"
                                                 src="assets/video/cliente01.mp4" frameborder="0"
                                                 allow="encrypted-media" allowfullscreen
@@ -2362,6 +2553,9 @@
                                     <!-- Slide 2 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
+                                            <div class="play-icon">
+                                                <i class="bi bi-play-fill"></i>
+                                            </div>
                                             <iframe width="100%" height="555px"
                                                 src="assets/video/cliente02.mp4" frameborder="0"
                                                 allow="encrypted-media" allowfullscreen
@@ -2373,6 +2567,9 @@
                                     <!-- Slide 3 -->
                                     <div class="swiper-slide">
                                         <div class="card-item-video">
+                                            <div class="play-icon">
+                                                <i class="bi bi-play-fill"></i>
+                                            </div>
                                             <iframe width="100%" height="555px"
                                                 src="assets/video/cliente03.mp4" frameborder="0"
                                                 allow="encrypted-media" allowfullscreen
@@ -2447,7 +2644,7 @@
                         <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button id="botao-mais-duvidas" class="btn btn-secondary rounded-pill px-5 py-3 mt-4 fs-5">
+                        <button onclick="window.location.href='./pages/sobre-sistema.html'" id="botao-mais-duvidas" class="btn btn-secondary rounded-pill px-5 py-3 mt-4 fs-5">
                             Mais dúvidas
                         </button>
                     </div>
@@ -2608,32 +2805,50 @@
             function toggleInfo(button, event) {
                 event.preventDefault();
 
-                // Remove active class from all buttons
+                // Fecha todos os outros botões ativos
                 document.querySelectorAll('.btn-custom').forEach(btn => {
                     if (btn !== button) {
                         btn.classList.remove('active');
+                        const nextInfo = btn.nextElementSibling;
+                        if (nextInfo && nextInfo.classList.contains('info-extra')) {
+                            nextInfo.style.opacity = '0';
+                            nextInfo.style.transform = 'translateY(-20px)';
+                            nextInfo.style.maxHeight = '0';
+                            nextInfo.style.padding = '0';
+
+                            // Aguarda a animação terminar antes de esconder
+                            setTimeout(() => {
+                                nextInfo.style.visibility = 'hidden';
+                            }, 800); // Mesmo tempo da transição CSS
+                        }
                     }
                 });
 
-                // Toggle active class on clicked button
+                // Toggle do botão atual
                 button.classList.toggle('active');
 
-                // Get the info-extra div
-                const infoExtra = button.querySelector('.info-extra');
+                // Toggle da info-extra
+                const infoExtra = button.nextElementSibling;
+                if (infoExtra && infoExtra.classList.contains('info-extra')) {
+                    if (button.classList.contains('active')) {
+                        infoExtra.style.visibility = 'visible';
+                        setTimeout(() => {
+                            infoExtra.style.opacity = '1';
+                            infoExtra.style.transform = 'translateY(0)';
+                            infoExtra.style.maxHeight = '300px';
+                            infoExtra.style.padding = '20px';
+                        }, 100);
+                    } else {
+                        infoExtra.style.opacity = '0';
+                        infoExtra.style.transform = 'translateY(-20px)';
+                        infoExtra.style.maxHeight = '0';
+                        infoExtra.style.padding = '0';
 
-                // Show/hide the info-extra content
-                if (button.classList.contains('active')) {
-                    infoExtra.style.display = 'block';
-                    // Use setTimeout to ensure display: block is applied before animation
-                    setTimeout(() => {
-                        infoExtra.style.maxHeight = infoExtra.scrollHeight + 'px';
-                    }, 10);
-                } else {
-                    infoExtra.style.maxHeight = '0';
-                    // Hide the element after animation completes
-                    setTimeout(() => {
-                        infoExtra.style.display = 'none';
-                    }, 300);
+                        // Aguarda a animação terminar antes de esconder
+                        setTimeout(() => {
+                            infoExtra.style.visibility = 'hidden';
+                        }, 800); // Mesmo tempo da transição CSS
+                    }
                 }
             }
 
@@ -2793,25 +3008,29 @@
                 const videoContainers = document.querySelectorAll('.card-item-video');
 
                 videoContainers.forEach(container => {
+                    const playIcon = container.querySelector('.play-icon');
                     const thumbnail = container.querySelector('img:not(.gif-cliente)'); // Exclui o GIF da seleção
                     const iframe = container.querySelector('iframe');
+                    const gif = container.querySelector('.gif-cliente');
 
                     // Remove o src inicial do iframe e guarda no data-src
                     const videoSrc = iframe.src;
                     iframe.removeAttribute('src');
 
-                    if (thumbnail && iframe) {
-                        thumbnail.addEventListener('click', function() {
-                            // Remove a thumbnail ao clicar
-                            thumbnail.style.display = 'none';
+                    playIcon.addEventListener('click', function() {
+                        // Remove a thumbnail e o GIF
+                        thumbnail.style.display = 'none';
+                        gif.style.display = 'none';
 
-                            // Adiciona classe para controlar o GIF
-                            container.classList.add('video-active');
+                        // Remove o ícone de play
+                        playIcon.style.display = 'none';
 
-                            // Adiciona o src com autoplay quando clicar
-                            iframe.src = videoSrc + '?autoplay=1';
-                        });
-                    }
+                        // Adiciona classe para controlar o estado ativo
+                        container.classList.add('video-active');
+
+                        // Adiciona o src com autoplay quando clicar
+                        iframe.src = videoSrc + '?autoplay=1';
+                    });
                 });
             });
 
@@ -2855,6 +3074,12 @@
             }
         </script>
 
+        <script>
+            const carousel = new bootstrap.Carousel(document.getElementById('carouselExampleSlidesOnly'), {
+                interval: 10000, // 10 segundos entre cada transição automática
+                pause: 'hover'
+            });
+        </script>
 
     </main>
 </body>
