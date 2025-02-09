@@ -1142,12 +1142,12 @@
 
         .info-extra {
             position: absolute;
-            left: 0;
-            right: 0;
+            left: 10%; /* Adicionado margem à esquerda */
+            right: 10%; /* Adicionado margem à direita */
             background-color: #002471;
             color: white;
             padding: 0;
-            border-radius: 0 0 30px 30px; /* Bordas inferiores mais arredondadas */
+            border-radius: 0 0 30px 30px;
             transition: all 0.8s ease-in-out;
             opacity: 0;
             visibility: hidden;
@@ -1752,13 +1752,14 @@
 
         .info-extra {
             position: absolute;
-            left: 0;
-            right: 0;
+            left: 1px; /* Adicionado margem à esquerda */
+            right: 1px; /* Adicionado margem à direita */
             background-color: #002471;
             color: white;
             padding: 0;
-            border-radius: 0 0 30px 30px; /* Bordas inferiores mais arredondadas */
+            border-radius: 0 0 30px 30px;
             transition: all 0.8s ease-in-out;
+
             opacity: 0;
             visibility: hidden;
             transform: translateY(-20px);
@@ -1900,6 +1901,50 @@
         /* Ocultar o ícone quando o vídeo estiver ativo */
         .card-item-video.video-active .play-icon {
             display: none;
+        }
+
+        /* Animação do título e ícone */
+        .info-extra h4,
+        .info-extra img {
+            opacity: 0;
+            transform: translateX(-100%);
+            transition: none; /* Remove qualquer transição existente */
+        }
+
+        /* Quando o botão está ativo, anima o título e o ícone */
+        .btn-custom.active + .info-extra h4,
+        .btn-custom.active + .info-extra img {
+            animation: slideInTitle 1.2s ease-in-out forwards;
+        }
+
+        /* Delay diferente para cada elemento */
+        .btn-custom.active + .info-extra img {
+            animation-delay: 0.3s; /* Ícone aparece primeiro */
+        }
+
+        .btn-custom.active + .info-extra h4 {
+            animation-delay: 0.5s; /* Título aparece depois */
+        }
+
+        @keyframes slideInTitle {
+            0% {
+                opacity: 0;
+                transform: translateX(-100%);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Reset da animação quando o botão é desativado */
+        .btn-custom:not(.active) + .info-extra h4,
+        .btn-custom:not(.active) + .info-extra img {
+            opacity: 0;
+            transform: translateX(-100%);
+            animation: none;
         }
     </style>
 
@@ -2281,7 +2326,7 @@
                                             <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
                                     </button>
-                                    <div class="info-extra" style="left: 80px; right: -80px;"> <!-- Ajustado apenas para este elemento -->
+                                    <div class="info-extra" style="left: 81px; right: -79px;"> <!-- Ajustado apenas para este elemento -->
                                         <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 40px; height: 40px; margin-bottom: 10px;">
                                         <h4 style="color:#e28f1c;">Gestão de estoque intuitiva</h4>
                                         <p>Controle seu estoque de forma eficiente, com alertas automáticos e relatórios detalhados.</p>
@@ -2317,7 +2362,7 @@
                                             <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
                                     </button>
-                                    <div class="info-extra" style="left: 80px; right: -80px;"> <!-- Ajustado apenas para este elemento -->
+                                    <div class="info-extra" style="left: 81px; right: -79px;"> <!-- Ajustado apenas para este elemento -->
                                         <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 40px; height: 40px; margin-bottom: 10px;">
                                         <h4 style="color:#e28f1c;">PDV inteligente</h4>
                                         <p>Gerencie suas vendas de forma eficiente, com relatórios em tempo real e integração com o seu sistema.</p>
