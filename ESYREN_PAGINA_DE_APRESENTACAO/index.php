@@ -1255,12 +1255,13 @@
 
         .stats-item {
             padding: 0 20px 10px 20px;
-            border-radius: 20px;
+            border-radius: 30px;
             background: #f1f2f4;
             position: relative;
             margin-bottom: 10px;
             text-align: center;
             transition: box-shadow 0.5s ease;
+            overflow: hidden;
         }
 
         .stats-item img {
@@ -1946,9 +1947,129 @@
             transform: translateX(-100%);
             animation: none;
         }
+
+        .swiper-slide.last-slide {
+            cursor: pointer;
+            transition: all 0.5s ease; 
+            position: relative;
+            width: 16.66%;
+            transform: translateX(0);
+        }
+
+        .swiper-slide.last-slide.expanded {
+            width: 121% !important; 
+            transition: all 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            transform: translateX(-80%);
+            z-index: 10;
+        }
+
+        .swiper-slide.last-slide .stats-item-segmentos {
+            padding: 0 5px 5px 5px; /* Reduzido ainda mais */
+            transition: padding 0.5s ease;
+            transform: translateX(0);
+        }
+
+        .swiper-slide.last-slide.expanded .stats-item-segmentos {
+            padding: 0 10px 5px 10px; /* Reduzido significativamente */
+            transition: padding 0.5s ease;
+            transform: translateX(0);
+        }
+
+        /* Ajustes adicionais para tornar o conteúdo ainda mais compacto */
+        .swiper-slide.last-slide .stats-item-segmentos .mt-3 {
+            margin-top: 0.25rem !important; /* Reduzido pela metade */
+        }
+
+        .swiper-slide.last-slide .stats-item-segmentos ul {
+            margin-bottom: 0.25rem; /* Reduzido pela metade */
+            line-height: 1.2; /* Reduz o espaço entre linhas */
+        }
+
+        .swiper-slide.last-slide .stats-item-segmentos li {
+            margin-bottom: 0.15rem; /* Reduz espaço entre itens da lista */
+            font-size: 0.9em; /* Reduz levemente o tamanho da fonte */
+        }
+
+        .swiper-slide.last-slide.expanded .stats-item-segmentos .imgtop,
+        .swiper-slide.last-slide.expanded .stats-item-segmentos .original-text-top {
+            display: none;
+        }
+
+        .swiper-slide.last-slide.expanded .stats-item-segmentos .ocultar {
+            display: flex;
+            transition: display 0s ease 0.5s;
+        }
+
+        .swiper-slide.last-slide .stats-item-segmentos .ocultar {
+            display: none;
+            transition: display 0s ease 0.5s;
+        }
+
+        /* Ajustes para animações mais suaves do Swiper */
+        .swiper-slide {
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            will-change: transform;
+        }
+
+        .swiper-wrapper {
+            transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+        }
+
+        #botao-mais-duvidas {
+            background-color: #e28f1c;
+            color: white;
+            transition: all 0.3s ease;
+            border: none; /* Remove a borda preta */
+        }
+
+        #botao-mais-duvidas:hover {
+            background-color: white !important;
+            color: #e28f1c !important;
+        }
+
+        .img-carousel {
+            width: 100px; /* Reduz a largura da imagem para 100px */
+            height: auto; /* Mantém a proporção */
+            margin: 10px; /* Adiciona um pequeno espaçamento */
+            transition: transform 0.3s ease; /* Suaviza qualquer transformação */
+        }
+
+        .img-carousel:hover {
+            transform: scale(1.05); /* Opcional: adiciona um pequeno efeito hover */
+        }
+
+        .icon-card {
+            display: flex;
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: center; /* Centraliza verticalmente */
+            padding: 10px;
+        }
+
+        /* Ajuste para imagens em dispositivos móveis */
+        @media (max-width: 767px) {
+            .img-carousel {
+                width: 150px !important; /* Aumenta a largura em dispositivos móveis */
+                height: 50px !important;
+                margin: px !important; /* Aumenta o espaçamento */
+            }
+            
+            .icon-card {
+                padding: 15px !important; /* Aumenta o padding do container */
+            }
+            
+            /* Ajusta o layout do grid para melhor visualização */
+            .carousel-item .col-6 {
+                flex: 0 0 100% !important; /* Faz cada item ocupar 100% da largura */
+                max-width: 100% !important;
+            }
+        }
+
     </style>
 
+
+
     <script src="https://www.plugchat.com.br/widget/8388f5b1-be20-484a-8722-941ecc48fe3c/plug-float.js"></script>
+
 </head>
 
 <div id="preloader"></div>
@@ -2089,6 +2210,10 @@
             <div class="container">
                 <div class="col-md-12">
                     <div class="row justify-content-center">
+                        <!-- Título adicionado -->
+                        <h1 style="color: #002471; font-size: 3rem; text-align: center; margin-bottom: 40px; font-weight: bold;">
+                            Conheça os segmentos que já atendemos:
+                        </h1>
 
                         <div class="swiper mySwiper2">
                             <div class="swiper-wrapper">
@@ -2220,16 +2345,50 @@
                                         </ul>
                                     </div>
                                 </div>
-                                <div class="swiper-slide ">
-                                    <div class="stats-item ">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Veja todos os segmentos atendidos</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
-
-                                            <li>Venda simples e rápida</li>
-                                            <li>Catálogo de Produtos ONLINE</li>
-                                            <li>Imagens do produto na venda</li>
-                                        </ul>
+                                <div class="swiper-slide last-slide">
+                                    <div class="stats-item-segmentos" style="background-color: #F1F2F4; border-radius: 30px !important;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid imgtop">
+                                        <p class="text-center original-text original-text-top">Veja todos os segmentos atendidos</p>
+                                        
+                                        <div class="row ocultar animate__fadeIn">
+                                            <div class="col-md-2 text-center mt-3">
+                                                <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid">
+                                                <p class="text-center original-text">Veja todos os segmentos atendidos</p>
+                                            </div>
+                                            <div class="col-md-3 text-start">
+                                                <ul class="mt-3">
+                                                    <li>Acessórios automotivos</li>
+                                                    <li>Armarinhos em geral</li>
+                                                    <li>Artigos de festa</li>
+                                                    <li>Loja de presentes</li>
+                                                    <li>Artigos vestuário e acessórios</li>
+                                                    <li>Assistência técnica</li>
+                                                    <li>Auto elétrica</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-3 text-start">
+                                                <ul class="mt-3">
+                                                    <li>Auto peças</li>
+                                                    <li>Loja de caça pesca</li>
+                                                    <li>Loja de esportes</li>
+                                                    <li>Loja de aviamentos</li>
+                                                    <li>Revenda de gás</li>
+                                                    <li>Loja de eletrodomésticos</li>
+                                                    <li>Loja de enxovais</li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-3 text-start">
+                                                <ul class="mt-3">
+                                                    <li>Loja de informática</li>
+                                                    <li>Loja de ferragens e ferramentas</li>
+                                                    <li>Loja instrumentos musicais</li>
+                                                    <li>Loja de bomboniere</li>
+                                                    <li>Loja de brinquedos</li>
+                                                    <li>Loja de cosméticos</li>
+                                                    <li>Loja de lubrificantes</li>
+                                                </ul>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -2400,7 +2559,7 @@
         <section class="background-section separador-interno-50" style="height: 80vh;">
             <div class="section-title mb-4 text-start" style="margin-left: 20%;">
                 <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
-                <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
+                <h3 style="font-size: 3rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
             </div>
 
             <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
@@ -2408,9 +2567,9 @@
                 <div class="carousel-inner" id="carouselHove">
                     <!-- Primeiro Slide -->
                     <div class="carousel-item active"
-                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
+                        style="background-color: #002471; color: white; border-radius: 30px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
-                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 30px;">
                             <div>
                                 <h5>Suporte humanizado:</h5>
                                 <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.
@@ -2424,9 +2583,9 @@
 
                     <!-- Segundo Slide -->
                     <div class="carousel-item"
-                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
+                        style="background-color: #002471; color: white; border-radius: 30px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
-                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 30px;">
                             <div>
                                 <h5>Treinamento:</h5>
                                 <p>Comece a usar em minutos, sem complicações.</p>
@@ -2439,9 +2598,9 @@
 
                     <!-- Terceiro Slide -->
                     <div class="carousel-item"
-                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
+                        style="background-color: #002471; color: white; border-radius: 30px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
-                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 30px;">
                             <div>
                                 <h5>Software web:</h5>
                                 <p>Acesse de qualquer lugar com total segurança.</p>
@@ -2455,9 +2614,9 @@
                     <!-- Quinto Slide -->
 
                     <div class="carousel-item"
-                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
+                        style="background-color: #002471; color: white; border-radius: 30px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
-                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 30px;">
                             <div>
                                 <h5>Custo-benefício incomparável:</h5>
                                 <p>Invista menos e obtenha mais resultados.</p>
@@ -2470,9 +2629,9 @@
 
                     <!-- sexto Slide -->
                     <div class="carousel-item"
-                        style="background-color: #002471; color: white; border-radius: 15px; cursor: pointer;">
+                        style="background-color: #002471; color: white; border-radius: 30px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
-                            style="height: 250px; width: 100%; text-align: center; border-radius: 15px;">
+                            style="height: 250px; width: 100%; text-align: center; border-radius: 30px;">
                             <div>
                                 <h5>Design intuitivo:</h5>
                                 <p>Interface fácil para qualquer nível de usuário.</p>
@@ -2493,7 +2652,7 @@
             </div>
 
             <!-- Botão Teste Gratuitamente mais à direita -->
-            <div class="mt-5 d-flex justify-content-start" style="margin-left: 25%;">
+            <div class="mt-5 d-flex justify-content-start" style="margin-left: 28%;">
                 <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
             </div>
         </section>
@@ -2525,43 +2684,63 @@
                             <div class="carousel-inner">
                                 <!-- Grupo 1 -->
                                 <div class="carousel-item active">
-                                    <div class="d-flex justify-content-center w-100 flex-wrap">
-                                        <div class="icon-card">
-                                            <img src="./assets/icones/icones neos/grafico.png"
-                                                alt="Ícone de gráfico estatístico" class="img-fluid img-carousel">
-                                        </div>
-                                        <div class="icon-card d-none d-md-block">
-                                            <img src="./assets/icones/icones neos/cabide.png" alt="Ícone 2"
-                                                class="img-fluid img-carousel">
-                                        </div>
-                                        <div class="icon-card d-none d-md-block">
-                                            <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 3"
-                                                class="img-fluid img-carousel">
-                                        </div>
-                                        <div class="icon-card d-none d-md-block">
-                                            <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 4"
-                                                class="img-fluid img-carousel">
+                                    <div class="d-flex justify-content-center align-items-center w-100">
+                                        <div class="row justify-content-center align-items-center w-100">
+                                            <div class="col-6 col-md-3">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/central do ipone.png"
+                                                        alt="Ícone de gráfico estatístico" class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3 d-none d-md-block">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/couro norte.png" alt="Ícone 2"
+                                                        class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3 d-none d-md-block">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/div construções_.png" alt="Ícone 3"
+                                                        class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3 d-none d-md-block">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/print.png" alt="Ícone 4"
+                                                        class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- Grupo 2 -->
                                 <div class="carousel-item">
-                                    <div class="d-flex justify-content-center w-100 flex-wrap">
-                                        <div class="icon-card">
-                                            <img src="./assets/icones/icones neos/nota fiscal_.png" alt="Ícone 5"
-                                                class="img-fluid img-carousel">
-                                        </div>
-                                        <div class="icon-card d-none d-md-block">
-                                            <img src="./assets/icones/icones neos/pdv.png" alt="Ícone 6"
-                                                class="img-fluid img-carousel">
-                                        </div>
-                                        <div class="icon-card d-none d-md-block">
-                                            <img src="./assets/icones/icones neos/procesos.png" alt="Ícone 7"
-                                                class="img-fluid img-carousel">
-                                        </div>
-                                        <div class="icon-card d-none d-md-block">
-                                            <img src="./assets/icones/icones neos/cabide 2.png" alt="Ícone 8"
-                                                class="img-fluid img-carousel">
+                                    <div class="d-flex justify-content-center align-items-center w-100">
+                                        <div class="row justify-content-center align-items-center w-100">
+                                            <div class="col-6 col-md-3">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/prisma.png" alt="Ícone 5"
+                                                        class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3 d-none d-md-block">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/central do ipone.png" alt="Ícone 6"
+                                                        class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3 d-none d-md-block">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/couro norte.png" alt="Ícone 7"
+                                                        class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-md-3 d-none d-md-block">
+                                                <div class="icon-card">
+                                                    <img src="./assets/icones/div construções_.png" alt="Ícone 8"
+                                                        class="img-fluid img-carousel">
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -2684,7 +2863,7 @@
                         <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button onclick="window.location.href='./pages/sobre-sistema.html'" id="botao-mais-duvidas" class="btn btn-secondary rounded-pill px-5 py-3 mt-4 fs-5">
+                        <button onclick="window.location.href='./pages/sobre-sistema.html'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-3 mt-4 fs-5" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
                             Mais dúvidas
                         </button>
                     </div>
@@ -2704,7 +2883,8 @@
                                 </h2>
                                 <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="border-radius: 0 0 15px 15px; color: #002471;">
-                                        Sim, o Easyren foi desenvolvido para ser intuitivo e simples, ideal para quem está começando.
+                                    Sim, o Easyren foi desenvolvido para ser intuitivo e simples, ideal para quem está começando.
+
                                     </div>
                                 </div>
                             </div>
@@ -2715,12 +2895,13 @@
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#faq2" style="border-radius: 30px;">
-                                        O sistema funciona em dispositivos móveis?
+                                        Preciso de treinamento para começar a usar o Easyren?
                                     </button>
                                 </h2>
                                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                        Sim, o Easyren pode ser usado em notebooks e tablets. Basta estar conectado à internet.
+                                    Oferecemos treinamento completo, através do qual você já começa a operar seu sistema no primeiro dia de uso.
+ 
                                     </div>
                                 </div>
                             </div>
@@ -2731,12 +2912,13 @@
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#faq3" style="border-radius: 30px;">
-                                        O Easyren atende diferentes tipos de negócios?
+                                        O sistema funciona em dispositivos móveis?
+
                                     </button>
                                 </h2>
                                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                        Sim, ele foi desenvolvido para atender segmentos como moda, farmácias e muito mais. Confira a sessão de segmentos nesta página.
+                                    Sim, O Easyren pode ser usado em notebooks e tablets. Basta estar conectado à internet. 
                                     </div>
                                 </div>
                             </div>
@@ -2747,12 +2929,14 @@
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#faq4" style="border-radius: 30px;">
-                                        Preciso cadastrar um cartão de crédito para o teste gratuito?
+                                        Posso acessar o Easyren de qualquer lugar?
+
                                     </button>
                                 </h2>
                                 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                        Não, o teste não exige cartão de crédito.
+                                    Sim, o Easyren é 100% web, permitindo acesso a qualquer hora e de qualquer lugar.
+
                                     </div>
                                 </div>
                             </div>
@@ -2763,12 +2947,13 @@
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed bg-white" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#faq5" style="border-radius: 30px;">
-                                        O suporte é rápido e atende via WhatsApp ou apenas por e-mail?
+                                        O Easyren é seguro para armazenar os dados da minha empresa?
+
                                     </button>
                                 </h2>
                                 <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                        Oferecemos suporte via WhatsApp, garantindo agilidade, além de outros canais.
+                                    Sim, seus dados são armazenados em nuvem com toda a segurança para não violação dos dados, ao contrário de um sistema desktop onde os dados são armazenados na própria máquina.
                                     </div>
                                 </div>
                             </div>
@@ -2895,7 +3080,9 @@
             var swiperRodape = new Swiper(".mySwiper2", {
                 slidesPerView: 5,
                 spaceBetween: 10,
-                speed: 300,
+                speed: 1500, // Aumentado para 1.5 segundos
+                effect: 'slide',
+                loop: false,
                 navigation: {
                     nextEl: '.swiper-button-next',
                     prevEl: '.swiper-button-prev',
@@ -2910,18 +3097,23 @@
                         spaceBetween: 20
                     },
                     1024: {
+                        slidesPerView: 4,
+                        spaceBetween: 20
+                    },
+                    1025: {
                         slidesPerView: 5,
                         spaceBetween: 20
                     }
                 },
+                // Adiciona easing personalizado mais suave
                 on: {
                     slideChange: function() {
                         const overlay = document.querySelector('.nav-line-overlay');
                         const totalSlides = this.slides.length;
                         const position = this.activeIndex;
-                        const maxPosition = 5; // Número de posições na linha
+                        const maxPosition = 5;
                         const currentPosition = Math.min(position, maxPosition);
-                        overlay.style.transform = `translateX(${currentPosition * 16}px)`;
+                        overlay.style.transform = `translateX(${currentPosition * 20}px)`;
                     }
                 }
             });
@@ -2932,14 +3124,22 @@
                 const prevButton = document.getElementById('prevButton');
                 const nextButton = document.getElementById('nextButton');
                 const lineOverlay = customNav.querySelector('.nav-line-overlay');
+                const lastSlide = document.querySelector('.swiper-slide.last-slide');
 
                 // Variáveis de controle
                 let currentPosition = 0;
-                const maxPositions = 5; // Número total de posições
+                const maxPositions = 6; // Mantido em 6 conforme solicitado
 
                 // Função para atualizar a posição do overlay
                 function updateOverlayPosition(position) {
                     lineOverlay.style.transform = `translateX(${position * 16}px)`;
+                    
+                    // Expande o último slide quando atingir a última posição
+                    if (position === maxPositions - 1) {
+                        lastSlide.classList.add('expanded');
+                    } else {
+                        lastSlide.classList.remove('expanded');
+                    }
                 }
 
                 // Event listeners para os botões
@@ -2968,6 +3168,15 @@
                         updateOverlayPosition(currentPosition);
                     });
                 }
+
+                // Mantém o comportamento de clique direto no último slide
+                lastSlide.addEventListener('click', function() {
+                    if (lastSlide.classList.contains('expanded')) {
+                        lastSlide.classList.remove('expanded');
+                    } else {
+                        lastSlide.classList.add('expanded');
+                    }
+                });
             });
 
             document.addEventListener('DOMContentLoaded', function() {
@@ -3133,6 +3342,61 @@
             const carousel = new bootstrap.Carousel(document.getElementById('carouselExampleSlidesOnly'), {
                 interval: 10000, // 10 segundos entre cada transição automática
                 pause: 'hover'
+            });
+        </script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const lastSlide = document.querySelector('.swiper-slide.last-slide');
+                
+                lastSlide.addEventListener('click', function() {
+                    if (lastSlide.classList.contains('expanded')) {
+                        lastSlide.classList.remove('expanded');
+                    } else {
+                        lastSlide.classList.add('expanded');
+                    }
+                });
+            });
+
+            var swiperRodape = new Swiper(".mySwiper2", {
+                slidesPerView: 5,
+                spaceBetween: 10,
+                speed: 1500, // Aumentado para 1.5 segundos
+                effect: 'slide',
+                loop: false,
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                breakpoints: {
+                    320: {
+                        slidesPerView: 2,
+                        spaceBetween: 10
+                    },
+                    768: {
+                        slidesPerView: 3,
+                        spaceBetween: 20
+                    },
+                    1024: {
+                        slidesPerView: 4,
+                        spaceBetween: 20
+                    },
+                    1025: {
+                        slidesPerView: 5,
+                        spaceBetween: 20
+                    }
+                },
+                // Adiciona easing personalizado mais suave
+                on: {
+                    slideChange: function() {
+                        const overlay = document.querySelector('.nav-line-overlay');
+                        const totalSlides = this.slides.length;
+                        const position = this.activeIndex;
+                        const maxPosition = 5;
+                        const currentPosition = Math.min(position, maxPosition);
+                        overlay.style.transform = `translateX(${currentPosition * 20}px)`;
+                    }
+                }
             });
         </script>
 
