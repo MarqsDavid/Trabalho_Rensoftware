@@ -1963,6 +1963,23 @@
             z-index: 10;
         }
 
+        @media (max-width: 1280px) and (max-height: 1024px) {
+            .swiper-slide.last-slide.expanded {
+                width: 100% !important;
+            }
+        }
+
+        @media (max-width: 1366px) and (max-height: 768px) {
+            .swiper-slide.last-slide.expanded {
+                width: 100% !important;
+            }
+        }
+
+        @media (max-width: 1440px) and (max-height: 900px) {
+            .swiper-slide.last-slide.expanded {
+                width: 100% !important;
+            }
+        }
         .swiper-slide.last-slide .stats-item-segmentos {
             padding: 0 5px 5px 5px; /* Reduzido ainda mais */
             transition: padding 0.5s ease;
