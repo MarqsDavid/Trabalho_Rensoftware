@@ -322,7 +322,9 @@
             .d-flex.flex-column {
                 flex-direction: column !important;
             }
-
+.stats-item-segmentos{
+    margin-right: 380px;
+}
             .d-flex.flex-column .p-3 {
                 text-align: center;
             }
@@ -1977,7 +1979,7 @@
 
         @media (max-width: 1440px) and (max-height: 900px) {
             .swiper-slide.last-slide.expanded {
-                width: 100% !important;
+                width: 117% !important;
             }
         }
         .swiper-slide.last-slide .stats-item-segmentos {
@@ -2081,6 +2083,140 @@
             }
         }
 
+       
+        @media (max-width: 768px) {
+          #header {
+            height: auto;
+            min-height: 0vh; /* Reduzido de 100vh para 80vh */
+            padding: 20px 0; /* Reduzido de 30px para 20px */
+          }
+          
+          #hero #title-home {
+            margin-top: 30px; /* Reduzido de 60px */
+            margin-left: 0;
+          }
+          
+          .estilo-banner-t {
+            margin-top: 0.5rem !important; /* Reduzido de 1rem */
+          }
+          
+          .estilo-banner-p {
+            margin-top: 2rem !important; /* Reduzido de 5rem */
+            margin-bottom: 2rem !important; /* Reduzido de 5rem */
+          }
+        }
+
+        @media (max-width: 767px) {
+            .col-md-6.d-flex.flex-column.justify-content-center {
+                padding-left: 15px !important;
+                text-align: center;
+                order: 2;
+            }
+        }
+
+        /* Ajustes para navegação customizada */
+        #customNav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        #customNav .nav-lines-container {
+            position: relative;
+            width: 80px;
+            height: 2px;
+            background-color: #002471;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+
+        #customNav .nav-line-overlay {
+            position: absolute;
+            top: 0;
+            left: 5px;
+            width: 7px;
+            height: 100%;
+            background-color: white;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+  
+
+        #customNav .nav-arrow {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background-color: #002471;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        #customNav .nav-arrow:hover {
+            background-color: #e28f1c;
+        }
+
+        #customNav .nav-arrow:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #customNav, #videoNav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#customNav .nav-lines-container,
+#videoNav .nav-lines-container {
+    position: relative;
+    width: 80px;
+    height: 2px;
+    background-color: #002471;
+    margin: 0 10px;
+    overflow: hidden;
+}
+
+#customNav .nav-line-overlay,
+#videoNav .nav-line-overlay {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    width: 7px;
+    height: 100%;
+    background-color: white;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#customNav .nav-arrow,
+#videoNav .nav-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background-color: #002471;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+#customNav .nav-arrow:hover,
+#videoNav .nav-arrow:hover {
+    background-color: #e28f1c;
+}
+
+#customNav .nav-arrow:disabled,
+#videoNav .nav-arrow:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
     </style>
 
 
@@ -2174,6 +2310,7 @@
             </div>
         </div>
     </header>
+
 
 
     <main id="main">
@@ -2779,8 +2916,10 @@
                                                 <i class="bi bi-play-fill"></i>
                                             </div>
                                             <iframe width="100%" height="555px"
-                                                src="assets/video/cliente01.mp4" frameborder="0"
-                                                allow="encrypted-media" allowfullscreen
+                                                src="" 
+                                                frameborder="0"
+                                                allow="encrypted-media; autoplay"
+                                                allowfullscreen
                                                 data-src="assets/video/cliente01.mp4"></iframe>
                                             <img src="./assets/imagens/cliente.png" alt="" class="thumbnail">
                                             <img class="gif-cliente" src="./assets/gif/cliente01.gif" alt="GIF animado">
@@ -2793,8 +2932,10 @@
                                                 <i class="bi bi-play-fill"></i>
                                             </div>
                                             <iframe width="100%" height="555px"
-                                                src="assets/video/cliente02.mp4" frameborder="0"
-                                                allow="encrypted-media" allowfullscreen
+                                                src=""
+                                                frameborder="0"
+                                                allow="encrypted-media; autoplay"
+                                                allowfullscreen
                                                 data-src="assets/video/cliente02.mp4"></iframe>
                                             <img src="./assets/imagens/cliente2.png" alt="" class="thumbnail">
                                             <img class="gif-cliente" src="./assets/gif/cliente02.gif" alt="GIF animado">
@@ -2807,8 +2948,10 @@
                                                 <i class="bi bi-play-fill"></i>
                                             </div>
                                             <iframe width="100%" height="555px"
-                                                src="assets/video/cliente03.mp4" frameborder="0"
-                                                allow="encrypted-media" allowfullscreen
+                                                src=""
+                                                frameborder="0"
+                                                allow="encrypted-media; autoplay"
+                                                allowfullscreen
                                                 data-src="assets/video/cliente03.mp4"></iframe>
                                             <img src="./assets/imagens/cliente3.png" alt="" class="thumbnail">
                                             <img class="gif-cliente" src="./assets/gif/cliente03.gif" alt="GIF animado">
@@ -2880,7 +3023,7 @@
                         <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button onclick="window.location.href='./pages/sobre-sistema.html'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-3 mt-4 fs-5" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
+                        <button onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-3 mt-4 fs-5" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
                             Mais dúvidas
                         </button>
                     </div>
@@ -3041,6 +3184,14 @@
                         slidesPerView: 2,
                         spaceBetween: 30
                     }
+                },
+                on: {
+                    slideChange: function() {
+                        // Reseta todos os vídeos quando o slide muda
+                        document.querySelectorAll('.card-item-video').forEach(container => {
+                            resetVideo(container);
+                        });
+                    }
                 }
             });
 
@@ -3136,64 +3287,56 @@
             });
 
             document.addEventListener('DOMContentLoaded', function() {
-                // Elementos
                 const customNav = document.getElementById('customNav');
                 const prevButton = document.getElementById('prevButton');
                 const nextButton = document.getElementById('nextButton');
                 const lineOverlay = customNav.querySelector('.nav-line-overlay');
                 const lastSlide = document.querySelector('.swiper-slide.last-slide');
 
-                // Variáveis de controle
                 let currentPosition = 0;
-                const maxPositions = 6; // Mantido em 6 conforme solicitado
+                const maxPositions = 6;
+                const slideWidth = 16; // Largura de cada posição do overlay em pixels
 
-                // Função para atualizar a posição do overlay
-                function updateOverlayPosition(position) {
-                    lineOverlay.style.transform = `translateX(${position * 16}px)`;
-                    
-                    // Expande o último slide quando atingir a última posição
-                    if (position === maxPositions - 1) {
+                function updateNavigation() {
+                    // Atualiza estado dos botões
+                    prevButton.disabled = currentPosition === 0;
+                    nextButton.disabled = currentPosition === maxPositions - 1;
+
+                    // Atualiza posição do overlay
+                    lineOverlay.style.transform = `translateX(${currentPosition * slideWidth}px)`;
+
+                    // Controla expansão do último slide
+                    if (currentPosition === maxPositions - 1) {
                         lastSlide.classList.add('expanded');
                     } else {
                         lastSlide.classList.remove('expanded');
                     }
                 }
 
-                // Event listeners para os botões
-                prevButton.addEventListener('click', function() {
+                prevButton.addEventListener('click', () => {
                     if (currentPosition > 0) {
                         currentPosition--;
-                        updateOverlayPosition(currentPosition);
-                        // Aqui você pode adicionar a lógica para mudar o slide do Swiper
                         swiperRodape.slidePrev();
+                        updateNavigation();
                     }
                 });
 
-                nextButton.addEventListener('click', function() {
+                nextButton.addEventListener('click', () => {
                     if (currentPosition < maxPositions - 1) {
                         currentPosition++;
-                        updateOverlayPosition(currentPosition);
-                        // Aqui você pode adicionar a lógica para mudar o slide do Swiper
                         swiperRodape.slideNext();
+                        updateNavigation();
                     }
                 });
 
-                // Integração com o Swiper (assumindo que você está usando o Swiper)
-                if (typeof swiperRodape !== 'undefined') {
-                    swiperRodape.on('slideChange', function() {
-                        currentPosition = Math.min(this.activeIndex, maxPositions - 1);
-                        updateOverlayPosition(currentPosition);
-                    });
-                }
-
-                // Mantém o comportamento de clique direto no último slide
-                lastSlide.addEventListener('click', function() {
-                    if (lastSlide.classList.contains('expanded')) {
-                        lastSlide.classList.remove('expanded');
-                    } else {
-                        lastSlide.classList.add('expanded');
-                    }
+                // Integração com o Swiper
+                swiperRodape.on('slideChange', function() {
+                    currentPosition = Math.min(this.activeIndex, maxPositions - 1);
+                    updateNavigation();
                 });
+
+                // Inicialização
+                updateNavigation();
             });
 
             document.addEventListener('DOMContentLoaded', function() {
@@ -3290,7 +3433,7 @@
                     const gif = container.querySelector('.gif-cliente');
 
                     // Remove o src inicial do iframe e guarda no data-src
-                    const videoSrc = iframe.src;
+                    const videoSrc = iframe.getAttribute('data-src');
                     iframe.removeAttribute('src');
 
                     // Função para iniciar o vídeo
@@ -3309,9 +3452,51 @@
                         iframe.src = videoSrc + '?autoplay=1';
                     }
 
+                    // Função para resetar o vídeo
+                    function resetVideo(container) {
+                        const playIcon = container.querySelector('.play-icon');
+                        const thumbnail = container.querySelector('.thumbnail');
+                        const iframe = container.querySelector('iframe');
+                        const gif = container.querySelector('.gif-cliente');
+
+                        // Mostra a thumbnail e o GIF
+                        if (thumbnail) thumbnail.style.display = 'block';
+                        if (gif) gif.style.display = 'block';
+
+                        // Mostra o ícone de play
+                        if (playIcon) playIcon.style.display = 'flex';
+
+                        // Remove classe de estado ativo
+                        container.classList.remove('video-active');
+
+                        // Remove o src do iframe para parar o vídeo
+                        if (iframe) iframe.src = '';
+                    }
+
                     // Adiciona os event listeners para o ícone de play e para a thumbnail
-                    playIcon.addEventListener('click', playVideo);
-                    thumbnail.addEventListener('click', playVideo);
+                    playIcon.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        playVideo();
+                    });
+                    
+                    thumbnail.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        playVideo();
+                    });
+
+                    // Adiciona listener para clicar fora do vídeo
+                    document.addEventListener('click', function(e) {
+                        if (!container.contains(e.target) && container.classList.contains('video-active')) {
+                            resetVideo(container);
+                        }
+                    });
+
+                    // Adiciona listener para tecla ESC
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && container.classList.contains('video-active')) {
+                            resetVideo(container);
+                        }
+                    });
                 });
             });
 

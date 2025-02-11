@@ -186,11 +186,37 @@
             font-size: 0.8em;
             color: #6c757d;
         }
+
+        #botao-home {
+
+            background: #e28f1c;
+            color: #fff;
+            border-radius: 50px;
+            padding: 8px 25px;
+            white-space: nowrap;
+            transition: 0.3s;
+            font-size: 18px;
+            display: inline-block;
+            font-family: "Montserrat", sans-serif;
+            font-weight: bold;
+            width: auto;
+            box-sizing: border-box;
+        }
+
+        #botao-home:hover {
+            background: #fff;
+            color: #e28f1c;
+        }
+
+
+        
     </style>
 </head>
 
 <body>
-
+    <?php include "../assets/modal/modal-cadastro.html"; ?>
+    <?php include "../assets/modal/modal-termos-uso.html"; ?>
+    <?php include "../assets/modal/modal-token.html"; ?>
     <div class="container mt-5 mb-5">
         <div class="row">
             <!-- Sidebar -->
@@ -320,6 +346,14 @@
                             </div>
                         </div>
                     </div>
+                    <div class="d-flex justify-content-center" style="padding-top: 190px;">
+                        <a href="#" id="botao-home" class="scrollto btn btn-lg btn-light" data-bs-toggle="modal"
+                            data-bs-target="#formularioModal">
+                            Explore o Easyren gratuitamente
+                        </a>
+                    </div>
+
+
                 </div>
 
                 <div id="funcionalidades" class="content-section" style="display: none;">
@@ -438,6 +472,13 @@
                                 </div>
                             </div>
                         </div>
+
+                    </div>
+                    <div class="d-flex justify-content-center" style="padding-top: 133px;">
+                        <a href="#" id="botao-home" class="scrollto btn btn-lg btn-light" data-bs-toggle="modal"
+                            data-bs-target="#formularioModal">
+                            Explore o Easyren gratuitamente
+                        </a>
                     </div>
                 </div>
 
@@ -492,6 +533,13 @@
                                 </div>
                             </div>
                         </div>
+
+                    </div>
+                    <div class="d-flex justify-content-center" style="padding-top: 330px;">
+                        <a href="#" id="botao-home" class="scrollto btn btn-lg btn-light" data-bs-toggle="modal"
+                            data-bs-target="#formularioModal">
+                            Explore o Easyren gratuitamente
+                        </a>
                     </div>
                 </div>
 
@@ -579,6 +627,12 @@
                             </div>
                         </div>
                     </div>
+                    <div class="d-flex justify-content-center" style="padding-top: 190px;">
+                        <a href="#" id="botao-home" class="scrollto btn btn-lg btn-light" data-bs-toggle="modal"
+                            data-bs-target="#formularioModal">
+                            Explore o Easyren gratuitamente
+                        </a>
+                    </div>
                 </div>
 
                 <div id="diferenciais" class="content-section" style="display: none;">
@@ -600,6 +654,12 @@
                             </div>
                         </div>
                     </div>
+                    <div class="d-flex justify-content-center" style="padding-top: 470px;">
+                        <a href="#" id="botao-home" class="scrollto btn btn-lg btn-light" data-bs-toggle="modal"
+                            data-bs-target="#formularioModal">
+                            Explore o Easyren gratuitamente
+                        </a>
+                    </div>
                 </div>
 
                 <div id="integracoes-expansao" class="content-section" style="display: none;">
@@ -612,11 +672,11 @@
                                     data-bs-target="#int1"
                                     style="border-radius: 30px; box-shadow: none !important; color: #002471; background-color: #f2f2f2;">
                                     O Easyren integra com outros sistemas ou plataformas, como lojas virtuais?
-                                </button>
                             </h2>
                             <div id="int1" class="accordion-collapse collapse" data-bs-parent="#integracoesAccordion">
                                 <div class="accordion-body">
-                                    Não. No momento não temos integração com sistemas ou plataformas como lojas virtuais
+                                    Não. No momento não temos integração com sistemas ou plataformas como lojas
+                                    virtuais.
                                 </div>
                             </div>
                         </div>
@@ -625,16 +685,23 @@
                             style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#int1"
+                                    data-bs-target="#int2"
                                     style="border-radius: 30px; box-shadow: none !important; color: #002471; background-color: #f2f2f2;">
                                     O sistema funciona para empresas com mais de uma filial?
+
                                 </button>
                             </h2>
-                            <div id="int1" class="accordion-collapse collapse" data-bs-parent="#integracoesAccordion">
+                            <div id="int2" class="accordion-collapse collapse" data-bs-parent="#integracoesAccordion">
                                 <div class="accordion-body">
                                     No momento não.
                                 </div>
                             </div>
+                        </div>
+                        <div class="d-flex justify-content-center" style="padding-top: 400px;">
+                            <a href="#" id="botao-home" class="scrollto btn btn-lg btn-light" data-bs-toggle="modal"
+                                data-bs-target="#formularioModal">
+                                Explore o Easyren gratuitamente
+                            </a>
                         </div>
                     </div>
                 </div>
