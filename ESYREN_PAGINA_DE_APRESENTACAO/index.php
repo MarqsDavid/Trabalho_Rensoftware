@@ -322,9 +322,9 @@
             .d-flex.flex-column {
                 flex-direction: column !important;
             }
-.stats-item-segmentos{
-    margin-right: 380px;
-}
+
+
+
             .d-flex.flex-column .p-3 {
                 text-align: center;
             }
@@ -1137,15 +1137,18 @@
         .btn-custom.active {
             background-color: #002471;
             color: white;
-            border-radius: 30px 30px 0 0; /* Bordas superiores arredondadas */
+            border-radius: 30px 30px 0 0;
+            /* Bordas superiores arredondadas */
             z-index: 3;
             position: relative;
         }
 
         .info-extra {
             position: absolute;
-            left: 10%; /* Adicionado margem à esquerda */
-            right: 10%; /* Adicionado margem à direita */
+            left: 10%;
+            /* Adicionado margem à esquerda */
+            right: 10%;
+            /* Adicionado margem à direita */
             background-color: #002471;
             color: white;
             padding: 0;
@@ -1161,14 +1164,15 @@
             margin-top: -25px;
         }
 
-        .btn-custom.active + .info-extra {
+        .btn-custom.active+.info-extra {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
             margin-top: -25px;
             padding: 20px;
             max-height: 300px;
-            border-radius: 0 0 30px 30px; /* Mantém as bordas inferiores arredondadas quando visível */
+            border-radius: 0 0 30px 30px;
+            /* Mantém as bordas inferiores arredondadas quando visível */
         }
 
         .toggle-icon {
@@ -1748,15 +1752,18 @@
         .btn-custom.active {
             background-color: #002471;
             color: white;
-            border-radius: 30px 30px 0 0; /* Bordas superiores arredondadas */
+            border-radius: 30px 30px 0 0;
+            /* Bordas superiores arredondadas */
             z-index: 3;
             position: relative;
         }
 
         .info-extra {
             position: absolute;
-            left: 1px; /* Adicionado margem à esquerda */
-            right: 1px; /* Adicionado margem à direita */
+            left: 1px;
+            /* Adicionado margem à esquerda */
+            right: 1px;
+            /* Adicionado margem à direita */
             background-color: #002471;
             color: white;
             padding: 0;
@@ -1773,14 +1780,15 @@
             margin-top: -25px;
         }
 
-        .btn-custom.active + .info-extra {
+        .btn-custom.active+.info-extra {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
             margin-top: -25px;
             padding: 20px;
             max-height: 300px;
-            border-radius: 0 0 30px 30px; /* Mantém as bordas inferiores arredondadas quando visível */
+            border-radius: 0 0 30px 30px;
+            /* Mantém as bordas inferiores arredondadas quando visível */
         }
 
         .toggle-icon {
@@ -1878,8 +1886,10 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 60px; /* Reduzido de 80px */
-            height: 60px; /* Reduzido de 80px */
+            width: 60px;
+            /* Reduzido de 80px */
+            height: 60px;
+            /* Reduzido de 80px */
             background-color: rgba(255, 255, 255, 0.8);
             border-radius: 50%;
             display: flex;
@@ -1891,7 +1901,8 @@
 
         .play-icon i {
             color: #002471;
-            font-size: 30px; /* Reduzido de 40px */
+            font-size: 30px;
+            /* Reduzido de 40px */
             margin-left: 5px;
         }
 
@@ -1911,22 +1922,25 @@
         .info-extra img {
             opacity: 0;
             transform: translateX(-100%);
-            transition: none; /* Remove qualquer transição existente */
+            transition: none;
+            /* Remove qualquer transição existente */
         }
 
         /* Quando o botão está ativo, anima o título e o ícone */
-        .btn-custom.active + .info-extra h4,
-        .btn-custom.active + .info-extra img {
+        .btn-custom.active+.info-extra h4,
+        .btn-custom.active+.info-extra img {
             animation: slideInTitle 1.2s ease-in-out forwards;
         }
 
         /* Delay diferente para cada elemento */
-        .btn-custom.active + .info-extra img {
-            animation-delay: 0.3s; /* Ícone aparece primeiro */
+        .btn-custom.active+.info-extra img {
+            animation-delay: 0.3s;
+            /* Ícone aparece primeiro */
         }
 
-        .btn-custom.active + .info-extra h4 {
-            animation-delay: 0.5s; /* Título aparece depois */
+        .btn-custom.active+.info-extra h4 {
+            animation-delay: 0.5s;
+            /* Título aparece depois */
         }
 
         @keyframes slideInTitle {
@@ -1935,6 +1949,7 @@
                 transform: translateX(-100%);
                 filter: blur(4px);
             }
+
             100% {
                 opacity: 1;
                 transform: translateX(0);
@@ -1943,8 +1958,8 @@
         }
 
         /* Reset da animação quando o botão é desativado */
-        .btn-custom:not(.active) + .info-extra h4,
-        .btn-custom:not(.active) + .info-extra img {
+        .btn-custom:not(.active)+.info-extra h4,
+        .btn-custom:not(.active)+.info-extra img {
             opacity: 0;
             transform: translateX(-100%);
             animation: none;
@@ -1952,14 +1967,14 @@
 
         .swiper-slide.last-slide {
             cursor: pointer;
-            transition: all 0.5s ease; 
+            transition: all 0.5s ease;
             position: relative;
             width: 16.66%;
             transform: translateX(0);
         }
 
         .swiper-slide.last-slide.expanded {
-            width: 121% !important; 
+            width: 121% !important;
             transition: all 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
             transform: translateX(-80%);
             z-index: 10;
@@ -1971,42 +1986,58 @@
             }
         }
 
-        @media (max-width: 1366px) and (max-height: 768px) {
+        @media (main-width: 1366px) and (max-height: 768px) {
             .swiper-slide.last-slide.expanded {
                 width: 100% !important;
             }
         }
 
-        @media (max-width: 1440px) and (max-height: 900px) {
+        @media (width: 1440px) and (max-height: 900px) {
             .swiper-slide.last-slide.expanded {
                 width: 117% !important;
             }
         }
+
+        @media (max-width: 767px) {
+            .swiper-slide.last-slide.expanded {
+                margin-left: 110px;
+            }
+        }
+
+
         .swiper-slide.last-slide .stats-item-segmentos {
-            padding: 0 5px 5px 5px; /* Reduzido ainda mais */
+            padding: 0 5px 5px 5px;
+            /* Reduzido ainda mais */
             transition: padding 0.5s ease;
             transform: translateX(0);
         }
 
         .swiper-slide.last-slide.expanded .stats-item-segmentos {
-            padding: 0 10px 5px 10px; /* Reduzido significativamente */
+            padding: 0 10px 5px 10px;
+
+            /* Reduzido significativamente */
             transition: padding 0.5s ease;
             transform: translateX(0);
         }
 
         /* Ajustes adicionais para tornar o conteúdo ainda mais compacto */
         .swiper-slide.last-slide .stats-item-segmentos .mt-3 {
-            margin-top: 0.25rem !important; /* Reduzido pela metade */
+            margin-top: 0.25rem !important;
+            /* Reduzido pela metade */
         }
 
         .swiper-slide.last-slide .stats-item-segmentos ul {
-            margin-bottom: 0.25rem; /* Reduzido pela metade */
-            line-height: 1.2; /* Reduz o espaço entre linhas */
+            margin-bottom: 0.25rem;
+            /* Reduzido pela metade */
+            line-height: 1.2;
+            /* Reduz o espaço entre linhas */
         }
 
         .swiper-slide.last-slide .stats-item-segmentos li {
-            margin-bottom: 0.15rem; /* Reduz espaço entre itens da lista */
-            font-size: 0.9em; /* Reduz levemente o tamanho da fonte */
+            margin-bottom: 0.15rem;
+            /* Reduz espaço entre itens da lista */
+            font-size: 0.9em;
+            /* Reduz levemente o tamanho da fonte */
         }
 
         .swiper-slide.last-slide.expanded .stats-item-segmentos .imgtop,
@@ -2038,7 +2069,8 @@
             background-color: #e28f1c;
             color: white;
             transition: all 0.3s ease;
-            border: none; /* Remove a borda preta */
+            border: none;
+            /* Remove a borda preta */
         }
 
         #botao-mais-duvidas:hover {
@@ -2047,63 +2079,80 @@
         }
 
         .img-carousel {
-            width: 100px; /* Reduz a largura da imagem para 100px */
-            height: auto; /* Mantém a proporção */
-            margin: 10px; /* Adiciona um pequeno espaçamento */
-            transition: transform 0.3s ease; /* Suaviza qualquer transformação */
+            width: 100px;
+            /* Reduz a largura da imagem para 100px */
+            height: auto;
+            /* Mantém a proporção */
+            margin: 10px;
+            /* Adiciona um pequeno espaçamento */
+            transition: transform 0.3s ease;
+            /* Suaviza qualquer transformação */
         }
 
         .img-carousel:hover {
-            transform: scale(1.05); /* Opcional: adiciona um pequeno efeito hover */
+            transform: scale(1.05);
+            /* Opcional: adiciona um pequeno efeito hover */
         }
 
         .icon-card {
             display: flex;
-            justify-content: center; /* Centraliza horizontalmente */
-            align-items: center; /* Centraliza verticalmente */
+            justify-content: center;
+            /* Centraliza horizontalmente */
+            align-items: center;
+            /* Centraliza verticalmente */
             padding: 10px;
         }
 
         /* Ajuste para imagens em dispositivos móveis */
         @media (max-width: 767px) {
             .img-carousel {
-                width: 150px !important; /* Aumenta a largura em dispositivos móveis */
+                width: 150px !important;
+                /* Aumenta a largura em dispositivos móveis */
                 height: 50px !important;
-                margin: px !important; /* Aumenta o espaçamento */
+                margin: px !important;
+                /* Aumenta o espaçamento */
             }
-            
+
             .icon-card {
-                padding: 15px !important; /* Aumenta o padding do container */
+                padding: 15px !important;
+                /* Aumenta o padding do container */
             }
-            
+
             /* Ajusta o layout do grid para melhor visualização */
             .carousel-item .col-6 {
-                flex: 0 0 100% !important; /* Faz cada item ocupar 100% da largura */
+                flex: 0 0 100% !important;
+                /* Faz cada item ocupar 100% da largura */
                 max-width: 100% !important;
             }
         }
 
-       
+
         @media (max-width: 768px) {
-          #header {
-            height: auto;
-            min-height: 0vh; /* Reduzido de 100vh para 80vh */
-            padding: 20px 0; /* Reduzido de 30px para 20px */
-          }
-          
-          #hero #title-home {
-            margin-top: 30px; /* Reduzido de 60px */
-            margin-left: 0;
-          }
-          
-          .estilo-banner-t {
-            margin-top: 0.5rem !important; /* Reduzido de 1rem */
-          }
-          
-          .estilo-banner-p {
-            margin-top: 2rem !important; /* Reduzido de 5rem */
-            margin-bottom: 2rem !important; /* Reduzido de 5rem */
-          }
+            #header {
+                height: auto;
+                min-height: 0vh;
+                /* Reduzido de 100vh para 80vh */
+                padding: 20px 0;
+                /* Reduzido de 30px para 20px */
+            }
+
+            #hero #title-home {
+                margin-top: 30px;
+                /* Reduzido de 60px */
+                margin-left: 0;
+            }
+
+            .estilo-banner-t {
+                margin-top: 0.5rem !important;
+                /* Reduzido de 1rem */
+            }
+
+            .estilo-banner-p {
+                margin-top: 2rem !important;
+                /* Reduzido de 5rem */
+                margin-bottom: 2rem !important;
+                /* Reduzido de 5rem */
+            }
         }
 
         @media (max-width: 767px) {
@@ -2141,7 +2190,7 @@
             transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-  
+
 
         #customNav .nav-arrow {
             width: 30px;
@@ -2165,58 +2214,98 @@
             background-color: #cccccc;
             cursor: not-allowed;
         }
-        #customNav, #videoNav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-}
 
-#customNav .nav-lines-container,
-#videoNav .nav-lines-container {
-    position: relative;
-    width: 80px;
-    height: 2px;
-    background-color: #002471;
-    margin: 0 10px;
-    overflow: hidden;
-}
+        #customNav,
+        #videoNav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
 
-#customNav .nav-line-overlay,
-#videoNav .nav-line-overlay {
-    position: absolute;
-    top: 0;
-    left: 5px;
-    width: 7px;
-    height: 100%;
-    background-color: white;
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-#customNav .nav-arrow,
-#videoNav .nav-arrow {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: none;
-    background-color: #002471;
-    color: white;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.3s ease;
-}
+        #customNav .nav-lines-container,
+        #videoNav .nav-lines-container {
+            position: relative;
+            width: 80px;
+            height: 2px;
+            background-color: #002471;
+            margin: 0 10px;
+            overflow: hidden;
+        }
 
-#customNav .nav-arrow:hover,
-#videoNav .nav-arrow:hover {
-    background-color: #e28f1c;
-}
+        #customNav .nav-line-overlay,
+        #videoNav .nav-line-overlay {
+            position: absolute;
+            top: 0;
+            left: 5px;
+            width: 7px;
+            height: 100%;
+            background-color: white;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-#customNav .nav-arrow:disabled,
-#videoNav .nav-arrow:disabled {
-    background-color: #cccccc;
-    cursor: not-allowed;
-}
+        #customNav .nav-arrow,
+        #videoNav .nav-arrow {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background-color: #002471;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        #customNav .nav-arrow:hover,
+        #videoNav .nav-arrow:hover {
+            background-color: #e28f1c;
+        }
+
+        #customNav .nav-arrow:disabled,
+        #videoNav .nav-arrow:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .config-input {
+            border-color: #c7c7c7;
+            font-size: 15px;
+            display: initial !important;
+            padding: 18px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            border: 1px solid #0072d6;
+            padding: 0 40px;
+            font-size: 15px;
+            line-height: 48px;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            z-index: 5;
+            -webkit-transition: all 0.3s ease-out 0s;
+            -moz-transition: all 0.3s ease-out 0s;
+            -ms-transition: all 0.3s ease-out 0s;
+            -o-transition: all 0.3s ease-out 0s;
+            transition: all 0.3s ease-out 0s;
+            -webkit-box-shadow: 0px 5px 8px 0px rgb(28 85 224 / 55%);
+            -moz-box-shadow: 0px 5px 8px 0px rgba(28, 85, 224, 0.55);
+            box-shadow: 0px 5px 8px 0px rgb(28 85 224 / 55%);
+            background-color: #0072d6;
+            text-transform: uppercase;
+        }
     </style>
 
 
@@ -2394,8 +2483,8 @@
                                         <p class="text-center original-text">Quiosque</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
-                                                    title="Vestuário"> Quiosque
+                                                <img src="assets/img/imgfront/icones-segmentos/quiosque.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                    title="Quiosque"> Quiosque
                                             </h4>
                                             <li>PDV Android Compacto</li>
                                             <li>Fluxo de caixa simples</li>
@@ -2410,8 +2499,8 @@
                                         <p class="text-center original-text">Oficinas</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
-                                                    title="Vestuário"> Oficinas
+                                                <img src="assets/img/imgfront/icones-segmentos/oficina.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                    title="Oficinas"> Oficinas
                                             </h4>
                                             <li>Ordem de Serviço</li>
                                             <li>Estoque Flutuante</li>
@@ -2426,8 +2515,8 @@
                                         <p class="text-center original-text">Lojas de enxovais</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
-                                                    title="Vestuário"> Lojas de enxovais
+                                                <img src="assets/img/imgfront/icones-segmentos/travesseiros.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                    title="Lojas de enxovais"> Lojas de enxovais
                                             </h4>
                                             <li>Grade de Produtos</li>
                                             <li>Catálogo de Produtos ONLINE</li>
@@ -2442,8 +2531,8 @@
                                         <p class="text-center original-text">Lojas para presentes</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
-                                                    title="Vestuário">Lojas para presentes
+                                                <img src="assets/img/imgfront/icones-segmentos/surpresa.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                    title="Lojas para presentes">Lojas para presentes
                                             </h4>
                                             <li>Venda simples e rápida</li>
                                             <li>Catálogo de Produtos ONLINE</li>
@@ -2458,7 +2547,7 @@
                                         <p class="text-center original-text">Papelarias</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/papelaria.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
                                                     title="Vestuário">Papelarias
                                             </h4>
                                             <li>Catálogo de Produtos ONLINE</li>
@@ -2474,8 +2563,8 @@
                                         <p class="text-center original-text">Lojas de esportes</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
-                                                    title="Vestuário">Lojas de esportes
+                                                <img src="assets/img/imgfront/icones-segmentos/esportes.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                    title="esportes">Lojas de esportes
                                             </h4>
                                             <li>Grade de Produtos</li>
                                             <li>Catálogo de Produtos ONLINE</li>
@@ -2490,8 +2579,8 @@
                                         <p class="text-center original-text">Perfumarias</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
-                                                    title="Vestuário">Perfumarias
+                                                <img src="assets/img/imgfront/icones-segmentos/perfumaria.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                    title="perfumaria">Perfumarias
                                             </h4>
                                             <li>Venda simples e rápida</li>
                                             <li>Catálogo de Produtos ONLINE</li>
@@ -2503,7 +2592,7 @@
                                     <div class="stats-item-segmentos" style="background-color: #F1F2F4; border-radius: 30px !important;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid imgtop">
                                         <p class="text-center original-text original-text-top">Veja todos os segmentos atendidos</p>
-                                        
+
                                         <div class="row ocultar animate__fadeIn">
                                             <div class="col-md-2 text-center mt-3">
                                                 <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid">
@@ -2916,7 +3005,7 @@
                                                 <i class="bi bi-play-fill"></i>
                                             </div>
                                             <iframe width="100%" height="555px"
-                                                src="" 
+                                                src=""
                                                 frameborder="0"
                                                 allow="encrypted-media; autoplay"
                                                 allowfullscreen
@@ -3043,7 +3132,7 @@
                                 </h2>
                                 <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="border-radius: 0 0 15px 15px; color: #002471;">
-                                    Sim, o Easyren foi desenvolvido para ser intuitivo e simples, ideal para quem está começando.
+                                        Sim, o Easyren foi desenvolvido para ser intuitivo e simples, ideal para quem está começando.
 
                                     </div>
                                 </div>
@@ -3060,8 +3149,8 @@
                                 </h2>
                                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                    Oferecemos treinamento completo, através do qual você já começa a operar seu sistema no primeiro dia de uso.
- 
+                                        Oferecemos treinamento completo, através do qual você já começa a operar seu sistema no primeiro dia de uso.
+
                                     </div>
                                 </div>
                             </div>
@@ -3078,7 +3167,7 @@
                                 </h2>
                                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                    Sim, O Easyren pode ser usado em notebooks e tablets. Basta estar conectado à internet. 
+                                        Sim, O Easyren pode ser usado em notebooks e tablets. Basta estar conectado à internet.
                                     </div>
                                 </div>
                             </div>
@@ -3095,7 +3184,7 @@
                                 </h2>
                                 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                    Sim, o Easyren é 100% web, permitindo acesso a qualquer hora e de qualquer lugar.
+                                        Sim, o Easyren é 100% web, permitindo acesso a qualquer hora e de qualquer lugar.
 
                                     </div>
                                 </div>
@@ -3113,7 +3202,7 @@
                                 </h2>
                                 <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body" style="color: #002471;">
-                                    Sim, seus dados são armazenados em nuvem com toda a segurança para não violação dos dados, ao contrário de um sistema desktop onde os dados são armazenados na própria máquina.
+                                        Sim, seus dados são armazenados em nuvem com toda a segurança para não violação dos dados, ao contrário de um sistema desktop onde os dados são armazenados na própria máquina.
                                     </div>
                                 </div>
                             </div>
@@ -3294,18 +3383,14 @@
                 const lastSlide = document.querySelector('.swiper-slide.last-slide');
 
                 let currentPosition = 0;
-                const maxPositions = 6;
-                const slideWidth = 16; // Largura de cada posição do overlay em pixels
+                const maxPositions = window.innerWidth <= 767 ? 9 : 6; // Alterado para 9 em mobile
+                const slideWidth = 16;
 
                 function updateNavigation() {
-                    // Atualiza estado dos botões
                     prevButton.disabled = currentPosition === 0;
                     nextButton.disabled = currentPosition === maxPositions - 1;
-
-                    // Atualiza posição do overlay
                     lineOverlay.style.transform = `translateX(${currentPosition * slideWidth}px)`;
 
-                    // Controla expansão do último slide
                     if (currentPosition === maxPositions - 1) {
                         lastSlide.classList.add('expanded');
                     } else {
@@ -3333,6 +3418,15 @@
                 swiperRodape.on('slideChange', function() {
                     currentPosition = Math.min(this.activeIndex, maxPositions - 1);
                     updateNavigation();
+                });
+
+                // Adiciona listener para atualizar quando a tela é redimensionada
+                window.addEventListener('resize', function() {
+                    const newMaxPositions = window.innerWidth <= 767 ? 9 : 6;
+                    if (newMaxPositions !== maxPositions) {
+                        currentPosition = Math.min(currentPosition, newMaxPositions - 1);
+                        updateNavigation();
+                    }
                 });
 
                 // Inicialização
@@ -3425,6 +3519,7 @@
 
             document.addEventListener('DOMContentLoaded', function() {
                 const videoContainers = document.querySelectorAll('.card-item-video');
+                let currentlyPlaying = null;
 
                 videoContainers.forEach(container => {
                     const playIcon = container.querySelector('.play-icon');
@@ -3438,6 +3533,11 @@
 
                     // Função para iniciar o vídeo
                     function playVideo() {
+                        // Se houver um vídeo em reprodução, pare-o primeiro
+                        if (currentlyPlaying && currentlyPlaying !== container) {
+                            resetVideo(currentlyPlaying);
+                        }
+
                         // Remove a thumbnail e o GIF
                         thumbnail.style.display = 'none';
                         gif.style.display = 'none';
@@ -3450,6 +3550,9 @@
 
                         // Adiciona o src com autoplay quando clicar
                         iframe.src = videoSrc + '?autoplay=1';
+
+                        // Atualiza o vídeo atual em reprodução
+                        currentlyPlaying = container;
                     }
 
                     // Função para resetar o vídeo
@@ -3471,6 +3574,11 @@
 
                         // Remove o src do iframe para parar o vídeo
                         if (iframe) iframe.src = '';
+
+                        // Limpa o vídeo atual se for o mesmo
+                        if (currentlyPlaying === container) {
+                            currentlyPlaying = null;
+                        }
                     }
 
                     // Adiciona os event listeners para o ícone de play e para a thumbnail
@@ -3478,7 +3586,7 @@
                         e.stopPropagation();
                         playVideo();
                     });
-                    
+
                     thumbnail.addEventListener('click', function(e) {
                         e.stopPropagation();
                         playVideo();
@@ -3550,7 +3658,7 @@
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const lastSlide = document.querySelector('.swiper-slide.last-slide');
-                
+
                 lastSlide.addEventListener('click', function() {
                     if (lastSlide.classList.contains('expanded')) {
                         lastSlide.classList.remove('expanded');

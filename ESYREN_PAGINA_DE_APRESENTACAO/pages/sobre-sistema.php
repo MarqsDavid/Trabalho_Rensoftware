@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.png">
     <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <!-- Bootstrap 5 CSS -->
-
+    <link href="../assets/css/style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -208,8 +208,42 @@
             color: #e28f1c;
         }
 
+        .config-input {
+            border-color: #c7c7c7;
+            font-size: 15px;
+            display: initial !important;
+            padding: 18px;
+        }
 
-        
+        .main-btn {
+            display: inline-block;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            border: 1px solid #0072d6;
+            padding: 0 40px;
+            font-size: 15px;
+            line-height: 48px;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            z-index: 5;
+            -webkit-transition: all 0.3s ease-out 0s;
+            -moz-transition: all 0.3s ease-out 0s;
+            -ms-transition: all 0.3s ease-out 0s;
+            -o-transition: all 0.3s ease-out 0s;
+            transition: all 0.3s ease-out 0s;
+            -webkit-box-shadow: 0px 5px 8px 0px rgb(28 85 224 / 55%);
+            -moz-box-shadow: 0px 5px 8px 0px rgba(28, 85, 224, 0.55);
+            box-shadow: 0px 5px 8px 0px rgb(28 85 224 / 55%);
+            background-color: #0072d6;
+            text-transform: uppercase;
+        }
     </style>
 </head>
 
@@ -716,11 +750,11 @@
 
     <!-- Adicionar antes do fechamento do body -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const buttons = document.querySelectorAll('.sidebar-btn');
 
             buttons.forEach(button => {
-                button.addEventListener('click', function () {
+                button.addEventListener('click', function() {
                     // Remove a classe active de todos os botões
                     buttons.forEach(btn => {
                         btn.removeAttribute('id');
@@ -743,7 +777,7 @@
             const searchInput = document.getElementById('searchInput');
             const searchResults = document.getElementById('searchResults');
 
-            searchInput.addEventListener('input', function () {
+            searchInput.addEventListener('input', function() {
                 const searchTerm = this.value.toLowerCase();
 
                 if (searchTerm === '') {
@@ -789,7 +823,7 @@
             });
 
             // Lidar com cliques nos resultados
-            searchResults.addEventListener('click', function (e) {
+            searchResults.addEventListener('click', function(e) {
                 const resultItem = e.target.closest('.search-result-item');
                 if (!resultItem) return;
 
@@ -819,7 +853,10 @@
                 }
 
                 // Rolar até o elemento
-                accordionButton.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                accordionButton.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
 
                 // Limpar a pesquisa
                 searchResults.style.display = 'none';
@@ -827,7 +864,7 @@
             });
 
             // Fechar resultados quando clicar fora
-            document.addEventListener('click', function (e) {
+            document.addEventListener('click', function(e) {
                 if (!searchResults.contains(e.target) && e.target !== searchInput) {
                     searchResults.style.display = 'none';
                 }
