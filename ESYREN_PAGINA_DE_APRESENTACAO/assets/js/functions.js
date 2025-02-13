@@ -65,7 +65,7 @@ $('#meuModal').on('shown.bs.modal', function () {
                 $('#formularioModal').modal('hide');
                 $("#modalToken").modal('show');
 
-                var cpfcnpj = $("#cpfcnpj2").val();
+                var cpfcnpj = $("#cnpjCpf").val();
                 $("#cpf3").val(cpfcnpj);
               }, "4000");
 
@@ -135,7 +135,8 @@ $(".cadtoken").submit(function (event) {
 
             $(".preloader").addClass("d-none");
 
-            setTimeout(() => { window.location.replace("https://app.easyren.com.br/Autenticacao/IdentificaEmpresaViaParametro?cpf="+ cpfLimpo); }, 5000);
+            //setTimeout(() => { window.location.replace("https://app.easyren.com.br/Autenticacao/IdentificaEmpresaViaParametro?cpf="+ cpfLimpo); }, 5000);
+            setTimeout(() => { window.location.replace("https://easyren.com.br/obrigado.php?cpf="+ cpfLimpo); }, 2000);
 
         } else {
             $(".mensagem-token.alert-danger-token span").html(response.message ?? "<i class='bi bi-x-circle-fill'></i> Erro ao enviar!");           

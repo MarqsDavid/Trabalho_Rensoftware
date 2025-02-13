@@ -643,8 +643,8 @@
             .card-item-video img {
                 position: absolute;
                 top: 0;
-                left: 50px;
-                width: 75%;
+                left: 70px;
+                width: 66%;
                 height: 100%;
                 object-fit: inherit;
                 cursor: pointer;
@@ -1060,13 +1060,13 @@
         .swiper-slide iframe {
             border-radius: 30px;
             width: 100%;
-            height: 555px;
+            height: 540px;
         }
 
         @media (max-width: 767px) {
             .swiper-slide iframe {
-                height: 400px !important;
-                width: 70% !important;
+                height: 410px !important;
+                width: 60% !important;
                 margin: 0 auto;
                 display: block;
             }
@@ -2339,8 +2339,8 @@
             <!-- Menu para desktop -->
             <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
                 <ul>
-                    <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
-                    <li><a class="nav-link scrollto" href="#" style="font-size: 1.5rem;">Contato</a></li>
+                    <!-- <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li> -->
+                    <li><a class="nav-link scrollto" href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a></li>
                 </ul>
             </nav>
 
@@ -2358,11 +2358,11 @@
             </div>
             <div class="offcanvas-body">
                 <ul class="navbar-nav">
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link active" href="#" style="font-size: 1.5rem;">Planos</a>
-                    </li>
+                    </li> -->
                     <li class="nav-item">
-                        <a class="nav-link" href="#precos" style="font-size: 1.5rem;">Contato</a>
+                        <a class="nav-link" href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a>
                     </li>
                     <li class="nav-item mt-3">
                         <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
@@ -2389,7 +2389,7 @@
 
                         </div>
                         <div>
-                            <a href="#" id="botao-home" class=" scrollto btn btn-lg btn-light mt-3"
+                            <a href="#" id="botao-home" class=" "
                                 data-bs-toggle="modal" data-bs-target="#formularioModal">
                                 Explore o Easyren gratuitamente
                             </a>

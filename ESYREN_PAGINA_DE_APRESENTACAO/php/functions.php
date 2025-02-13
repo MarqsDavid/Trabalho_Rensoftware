@@ -12,10 +12,10 @@ if (strpos($origin, $urlServidor) < 0)
     return retorno(400, 'Acesso não permitido de origem externa.');
 }
 
-if ('pidcVHuKvq2DHJWwvN9hs' != $_POST['token_app'])
-{
-    return retorno(400, 'Acesso não permitido.');
-}
+// if ('pidcVHuKvq2DHJWwvN9hs' != $_POST['token_app'])
+// {
+//     return retorno(400, 'Acesso não permitido.');
+// }
 
 if (!function_exists($_POST['action']))
 {
@@ -61,7 +61,7 @@ function listaCidades($post = null)
 
     $url = URL_AMBIENTE . "/api/cidade";
     $header = [
-        "token_app: A4fol741q9u8g5l6nxl65",
+        "token: 2JFv0Q6hRg5rFs4v2tYp",
         "codigo_uf: {$post['search']}",
     ];
     $retorno = solicitaApi($url, [], $header, 'GET');
@@ -136,91 +136,24 @@ function pegarIp($urlServidor){
 
 function contato($post)
 {
-
-
     $estados = array(1 => "AC",2 => "AL",3 => "AP",4 => "AM",5 => "BA",6 => "CE",7 => "DF",8 => "ES",
         9 => "GO",10 => "MA",11 => "MT",12 => "MS",13 => "MG",14 => "PA",15 => "PB",16 => "PR", 17 => "PE",
         18 => "PI",19 => "RJ",20 => "RS",21 => "RN",22 => "RO",23 => "RR",24 => "SC",25 => "SP",26 => "SE",27 => "TO"
     );
 
-    // foreach ($estados as $value => $estado) {
-    //     $post["codigo_estado"] = $estado;
-    // }
-
-    // $post["city"] = $post["codigo_cidade"];
-    // $post["state"] = $post["codigo_estado"];
-
-
-    $cidade = $post['codigo_cidade'];
-
-    if ($cidade == 'Selecione' || NULL) {
-      
-        $code = 203;
-        $message = "Cidade não selecionadada";
-    
-        header('Content-Type: application/json');
-        echo json_encode(['code' => $code, 'message' => $message]);
-        exit;
-    
-    }
-
-    $celular = $post['telefone'];
-
-    function verificaCelular(string $celular): bool {
-
-        $celular = preg_replace('/[^0-9]/', '', $celular);
-    
-        if (strlen($celular) !== 11) { 
-            return false;
-        }
-
-        $ddd = substr($celular, 0, 2);
-        $numero = substr($celular, 2);
-    
-        if (!preg_match('/^[1-9][0-9]$/', $ddd)) {
-            return false;
-        }
-    
-        if (!preg_match('/^9[0-9]{8}$/', $numero)) {
-            return false;
-        }
-    
-        return true;
-    }
-
-    // validar telefone
-    if(!verificaCelular($celular)){
-   
-        $code = 203;
-        $message = "O número informado não é um celular válido!";
-    
-        header('Content-Type: application/json');
-        echo json_encode(['code' => $code, 'message' => $message]);
-        exit;
-    
-    }
-
-    $estadoSelecionado =  $post["codigo_estado"]; 
-
-    foreach ($estados as $codigo => $sigla) {
-        if ($codigo == $estadoSelecionado) {
-             $sigla;
-            break; 
-        }
+    foreach ($estados as $value => $estado) {
+        $post["codigo_estado"] = $estado;
+        $estadoCodigo = $value;
     }
 
     $post["city"] = $post["codigo_cidade"];
-    // $post["state"] = $post["codigo_estado"];
-    $post["state"] = $sigla;
+    $post["state"] = $post["codigo_estado"];
 
     list($idcode, $namecity) = explode(',', $post["codigo_cidade"]);
 
     $post["citycode"] = $idcode;
     $post["cityname"] = $namecity;
-    $post["statecode"] = $estadoSelecionado;
-
-
-
+    $post["statecode"] = $estadoCodigo;
 
     $header = array(
         "Content-Type:application/x-www-form-urlencoded",
@@ -232,8 +165,8 @@ function contato($post)
     //$url = URL_API_SERVICO . "/leadSite/gravarMensagem";
     //$url = URL_API_SERVICO . "/easyRen/cadastrarLeadDemo";
     // $url = 'http://222.222.1.23:8081/leadSite/gravarMensagem';
-    $url = 'http://222.222.1.23:8081/easyRen/cadastrarLeadDemo';
-    // $url = 'https://ambiente.servico.rensoftware.com.br/easyRen/cadastrarLeadDemo';
+    // $url = 'http://222.222.1.23:8081/easyRen/cadastrarLeadDemo';
+    $url = 'https://ambiente.servico.rensoftware.com.br/easyRen/cadastrarLeadDemo';
     // $url = 'http://222.222.1.23:8081/easyRen/cadastrarIndicacaoProspect';
     $ret = json_decode(solicitaApi($url, $post, $header, 'POST'), false);
 
@@ -250,23 +183,20 @@ function gerarLead($post)
         "token_app:pidcVHuKvq2DHJWwvN9hs"
     );
 
-
     $post["cidade_codigo"] = "8";
     
-
     if (empty($post["cnpj_cpf"])) {
         $post["cnpj_cpf"] = "000.000.000-00";
     }
 
     unset($post["validar"]);
-
     
     $post = http_build_query($post);
 
     //$url = URL_API_SERVICO . "/leadSite/gravarMensagem";
     // $url = 'http://222.222.1.23:8081/leadSite/gravarMensagem';
-    $url = 'http://222.222.1.23:8081/easyRen/cadastrarIndicacaoProspect';
-    // $url = 'https://ambiente.servico.rensoftware.com.br/easyRen/cadastrarIndicacaoProspect';
+    // $url = 'http://222.222.1.23:8081/easyRen/cadastrarIndicacaoProspect';
+    $url = 'https://ambiente.servico.rensoftware.com.br/easyRen/cadastrarIndicacaoProspect';
     $ret = json_decode(solicitaApi($url, $post, $header, 'POST'), false);
 
     return retorno($ret->status, $ret->msg);
@@ -275,7 +205,6 @@ function gerarLead($post)
 
 function recuperarToken($post)
 {
-
     $header = array(
         "Content-Type:application/x-www-form-urlencoded",
         "token_app:pidcVHuKvq2DHJWwvN9hs"
@@ -288,8 +217,8 @@ function recuperarToken($post)
     //$url = URL_API_SERVICO . "/leadSite/gravarMensagem";
     // $url = 'http://222.222.1.23:8081/leadSite/gravarMensagem';
      //$url = 'http://222.222.1.23:8081/easyRen/validarToken';
-    $url = 'http://222.222.1.23:8081/easyRen/validarToken';
-    // $url = 'https://ambiente.servico.rensoftware.com.br/easyRen/validarToken';
+    // $url = 'http://222.222.1.23:8081/easyRen/validarToken';
+    $url = 'https://ambiente.servico.rensoftware.com.br/easyRen/validarToken';
     $ret = json_decode(solicitaApi($url, $post, $header, 'POST'), false);
     
     return retorno($ret->status, $ret->msg);
@@ -316,9 +245,31 @@ function solicitaApi($url, $data, $header = null, $tipoRequisicao = 'POST')
     curl_setopt_array($curl, $options);
     $response = curl_exec($curl);
     $err = curl_error($curl);
-    curl_close($curl);
+    curl_close($curl);  
+    
+    $response = tratarJsonRetorno($response);
 
     return ($err) ? $err : $response;
+}
+
+function tratarJsonRetorno($response){
+    if($response != null){
+
+        if (strpos($response, '[') !== false) {
+            $arrayResponse = explode('[',$response);        
+            $response = count($arrayResponse) > 1 ? $arrayResponse[1] : $response;
+            $arrayResponse = explode(']',$response);   
+            $response = count($arrayResponse) > 1 ? $arrayResponse[0] : $response;
+            $response = "[{$response}]";
+        }else{
+            $arrayResponse = explode('{',$response);        
+            $response = count($arrayResponse) > 1 ? $arrayResponse[1] : $response;
+            $arrayResponse = explode('}',$response);   
+            $response = count($arrayResponse) > 1 ? $arrayResponse[0] : $response;
+            $response = "{{$response}}";
+        }             
+    } 
+    return $response;
 }
 
 function retorno($code = 200, $message = '', $data = [], $paginacao = null)
