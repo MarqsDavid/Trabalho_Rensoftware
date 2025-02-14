@@ -2306,6 +2306,61 @@
             background-color: #0072d6;
             text-transform: uppercase;
         }
+
+        /* Ajustes específicos para resoluções 1333x768 e 1366x768 */
+        @media (max-width: 1366px) and (max-height: 768px) {
+            #header {
+                padding-top: 60px; /* Reduzido de 90px */
+            }
+
+            .logo-m {
+                max-width: 180px; /* Reduz o tamanho do logo */
+            }
+
+            #hero #title-home {
+                margin-top: 20px;
+            }
+
+            .estilo-banner-t {
+                font-size: 2.2rem; /* Reduz o tamanho do título */
+                line-height: 1.3;
+            }
+
+            .estilo-banner-p {
+                font-size: 1.1rem; /* Reduz o tamanho do parágrafo */
+                margin-top: 2rem !important;
+                margin-bottom: 2rem !important;
+            }
+
+            #botao-home {
+                padding: 10px 20px; /* Reduz o padding do botão */
+                font-size: 1rem;
+            }
+
+            .appointment-btn-topo {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+
+            .nav-link {
+                font-size: 1.2rem !important; /* Reduz o tamanho da fonte do menu */
+            }
+        }
+
+        /* Ajuste específico para 1333x768 */
+        @media (max-width: 1333px) and (max-height: 768px) {
+            #header {
+                padding-top: 55px; /* Ligeiramente menor que 1366x768 */
+            }
+
+            .logo-m {
+                max-width: 170px; /* Ligeiramente menor */
+            }
+
+            .estilo-banner-t {
+                font-size: 2.1rem; /* Ligeiramente menor */
+            }
+        }
     </style>
 
 
@@ -2339,7 +2394,7 @@
             <!-- Menu para desktop -->
             <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
                 <ul>
-                    <!-- <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li> -->
+                    <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
                     <li><a class="nav-link scrollto" href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a></li>
                 </ul>
             </nav>
@@ -2358,9 +2413,9 @@
             </div>
             <div class="offcanvas-body">
                 <ul class="navbar-nav">
-                    <!-- <li class="nav-item">
+                    <li class="nav-item">
                         <a class="nav-link active" href="#" style="font-size: 1.5rem;">Planos</a>
-                    </li> -->
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link" href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a>
                     </li>
@@ -2932,24 +2987,24 @@
                                             <div class="col-6 col-md-3">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/central do ipone.png"
-                                                        alt="Ícone de gráfico estatístico" class="img-fluid img-carousel">
+                                                        alt="" class="img-fluid img-carousel">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
-                                                    <img src="./assets/icones/couro norte.png" alt="Ícone 2"
+                                                    <img src="./assets/icones/couro norte.png" alt=""
                                                         class="img-fluid img-carousel">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
-                                                    <img src="./assets/icones/div construções_.png" alt="Ícone 3"
+                                                    <img src="./assets/icones/div construções_.png" alt=""
                                                         class="img-fluid img-carousel">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
-                                                    <img src="./assets/icones/print.png" alt="Ícone 4"
+                                                    <img src="./assets/icones/print.png" alt=""
                                                         class="img-fluid img-carousel">
                                                 </div>
                                             </div>
@@ -2962,25 +3017,25 @@
                                         <div class="row justify-content-center align-items-center w-100">
                                             <div class="col-6 col-md-3">
                                                 <div class="icon-card">
-                                                    <img src="./assets/icones/prisma.png" alt="Ícone 5"
+                                                    <img src="./assets/icones/prisma.png" alt=""
                                                         class="img-fluid img-carousel">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
-                                                    <img src="./assets/icones/central do ipone.png" alt="Ícone 6"
+                                                    <img src="./assets/icones/central do ipone.png" alt=""
                                                         class="img-fluid img-carousel">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
-                                                    <img src="./assets/icones/couro norte.png" alt="Ícone 7"
+                                                    <img src="./assets/icones/couro norte.png" alt=""
                                                         class="img-fluid img-carousel">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
-                                                    <img src="./assets/icones/div construções_.png" alt="Ícone 8"
+                                                    <img src="./assets/icones/div construções_.png" alt=""
                                                         class="img-fluid img-carousel">
                                                 </div>
                                             </div>
