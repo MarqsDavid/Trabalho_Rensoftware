@@ -1,0 +1,117 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<?php $help = new conversaoHelper(); ?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Pagina Listar</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="/Gestor/paginalead/novo/<?php echo date('Y'); ?>/191" class="btn btn-success"><i
+                        class="mdi mdi-table-edit"></i> Criar Novo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="input-group footable-filtering-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Código, Nome, Email ou CPF/CNPJ..."
+                                value="<?php echo $filtro['nome']; ?>" maxlength="75" placeholder="" name="nome"
+                                autocomplete="off">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                    Pesquisar</button>
+                            </div>
+                            <div class="input-group-append">
+                                <a href="/Gestor/parceiros/index/<?php echo date('Y'); ?>/136"
+                                    class="btn btn-block btn-outline-secondary"><span
+                                        class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="form-group">
+                        <br><strong>Situação</strong><br>
+                        <input class="with-gap" name="ativo" type="radio" value="1" id="selecionaAtivoSim"
+                            <?php echo (isset($filtroparceiro['ativo']) && $filtroparceiro['ativo'] == 1 || !isset($filtroparceiro['ativo'])) ? 'checked' : '' ?>>
+                        <label for="selecionaAtivoSim">Ativo</label>
+
+                        <input class="with-gap" name="ativo" type="radio" value="0" id="selecionaAtivoNao"
+                            <?php echo (isset($filtroparceiro['ativo']) && $filtroparceiro['ativo'] == 0) ? 'checked' : '' ?>>
+                        <label for="selecionaAtivoNao">Inativo</label>
+                    </div> -->
+
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th class="hidden-xs-only">E-mail</th>
+                                    <th class="hidden-xs-only">Telefone</th>
+                                    <th class="hidden-xs-only">Celular</th>
+                                    <th></th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_visualizar['dados'] as $teste): ?>
+                                <tr>
+                                    <td><?php echo $teste['codigo']; ?></td>
+                                    <td><?php echo $teste['nome']; ?></td>
+                                    <td class="hidden-xs-only"><?php echo $teste['email']; ?></td>
+                                    <td class="hidden-xs-only"><?php echo $teste['Celular']; ?></td>
+                                    <td class="hidden-xs-only"><?php echo $help->soNumero($teste['fone']); ?></td>
+                                    </td>
+                                    <td class="text-right">
+                                        <a href="/Gestor/paginateste2/editar/<?php echo date('Y');?>/192/codigo/<?php echo $teste['codigo']; ?>"
+                                            class="btn btn-outline-secondary btn-sm"><i class="fas fa-edit"></i></a>
+                                        <button
+                                            onclick="GestaoAcaoConfirma('deletar','/Gestor/paginateste2/deletar/<?php echo date(Y);?>/192/codigo/<?php echo $teste[codigo];?>',false)"
+                                            class="btn btn-outline-secondary btn-sm" type="button"
+                                            title="Excluir este registro"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_visualizar['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    /**/
+    jQuery(function ($) {
+        /**/
+        $(".ios").iosCheckbox();
+        /**/
+    });
+</script>

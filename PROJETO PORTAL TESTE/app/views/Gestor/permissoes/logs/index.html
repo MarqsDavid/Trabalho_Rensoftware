@@ -1,0 +1,153 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+
+    $dados = $view_lista['dados'][0]['codigo_usuario'];
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0">Logs permissões <?php echo $dados; ?></h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/permissoes/index_action');?>" class="btn btn-success">
+                    <i class="mdi mdi-reply"></i> Voltar 
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <label for="" class="small">Pesquisa</label>
+                            <div class="input-group footable-filtering-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Pagina ou Acão" value="<?php echo $filtro['filtro'];?>" maxlength="75" placeholder="" name="filtro" autocomplete="off">
+
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info">
+                                            <span class="fas fa-search"></span>
+                                            Pesquisar
+                                        </button>
+                                    </div>
+                                    <div class="input-group-append">
+                                        <a href="/Gestor/permissoes/logs/<?php echo date('Y'); ?>/133/codigo/<?php echo $dados; ?>" class="btn btn-block btn-outline-secondary">
+                                            <span class="mdi mdi-format-list-bulleted"></span> Listar todos
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th class="text-center">Data</th>
+                                    <th>Pagina / Ação</th>
+                                    <th class="">Ação Realizada</th>
+                                    <th>Responsavel</th>
+                                    <!-- <th>Descrição</th> -->
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($view_lista['dados'] as $item) : ?>
+                                    <tr>
+                                        <td><?php echo $item['id'];?></td>
+                                        <td class="text-center" width="150px">
+                                            <?php 
+                                            echo date('d/m/Y', strtotime($item['data'])); 
+                                            ?><br>
+                                            <strong>
+                                                <?php 
+                                            echo date('H:i:s', strtotime($item['data'])); 
+                                            ?> 
+                                            </strong>
+                                        </td>
+                                        <td style="min-width: 200px;"><?php echo !empty($item['nome_pagina']) ? $item['nome_pagina'] : $item['nome_acoes'] . " - Ação" ; ?></td>
+                                        <td style="min-width: 40px;"><?php echo $item['acao'];?></td>
+                                        <td style="min-width: 40px;"><?php echo $item['usuario_responsavel'];?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_lista['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<textarea style="position: absolute; left: 999rem;" id="txtCopy"></textarea>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+const ano = new Date().getFullYear();
+
+function copyHashUser(codigo)
+{
+    let url = `/Gestor/permissoes/buscaHashUsuario/${ano}/133/codigo/${codigo}`;
+    let idCampo = "#txtCopy";
+    $(idCampo).val();
+
+    httpClient(url, "POST").then((response) => 
+    {
+        let obj = JSON.parse(response);
+
+        if (obj.status)
+        {
+            $(idCampo).val(obj.info);
+
+            let el = document.querySelector(idCampo);
+            el.select();
+            document.execCommand("copy");
+
+            notifica("success", "Sucesso", "Informação copiada com sucesso", 4000);
+            return;
+        }
+
+        notifica("error", "Atenção", "Falha ao tentar copiar informação", 4000);
+    });
+}
+
+function copyEmailUser(strMail)
+{
+    let idCampo = "#txtCopy";
+    $(idCampo).val(strMail);
+    
+    let el = document.querySelector(idCampo);
+    el.select();
+    document.execCommand("copy");
+    
+    notifica("success", "Sucesso", "Informação copiada com sucesso", 4000);
+}
+</script>

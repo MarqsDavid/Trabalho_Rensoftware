@@ -1,0 +1,328 @@
+<?php include_once "inc/header.html"; ?>
+<link href="/public/css/listaDupla.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Gerenciar permissões de usuários</strong>
+    </div>
+    <br>
+     <?php $parametroGet = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]); ?>
+      <?php if(isset($parametroGet['grupo'])): ?>
+          <div class="alert alert-info" role="alert">
+              Permissões do grupo: <strong><?php echo $view_grupo[0]['nome'] ?></strong>
+          </div>
+      <?php else: ?>
+          <div class="alert alert-info" role="alert">
+              Permissões do usuário: <strong><?php echo $view_usuario[0]['nomefuncionario'] ?></strong>
+          </div>
+      <?php endif; ?>
+
+    <hr>
+
+      <?php
+
+        $param = '';
+
+        if($this->GetParam('origemRequest')){
+
+            $param = 'origemRequest/listaUsuario';
+
+        }
+
+      ?>
+
+   <form name="formPermissao" id="formPermissao"  class="form-horizontal crudd" action="/usuarioPermissoes/update/<?php echo date('Y') ?>/7/<?php echo $param ?>" method="post">
+
+    <div class="row">
+      <div class="col-md-12">
+       <ul class="nav nav-tabs" role="tablist" id="myTab">
+        <li class="paginas active"><a href="#paginas" role="tab" data-toggle="tab">Permissão de Página</a></li>
+         <li class="acao"><a href="#acao" role="tab" data-toggle="tab">Permissão de Ação</a></li>
+         
+       <li class="pull-right">                        
+               <div class="btn-group">
+               <?php
+                if($this->getParam('origemRequest') == 'listaUsuario'){
+                   $linkVoltar = $this->getEstadoUrl('/usuario/index_action');
+                   }
+                else{
+                   $linkVoltar = $this->getEstadoUrl('/usuarioPermissoes/index_action');
+                   }
+                ?>
+               <a href="<?php echo $linkVoltar; ?>" class="btn btn-default"><span class="bt-ivert-y glyphicon glyphicon-share-alt"></span> Voltar</a>
+               <a href="#modalSalvar" data-toggle="modal" data-target="#modalSalvar" class="btn btn-success"><span class="glyphicon glyphicon-share-alt"></span> Salvar</a>
+           </div>
+       </li>
+      </ul>
+              
+          <div class="tab-content">
+        <!-- Tab panes -->
+       <div class="tab-pane paginas active" id="paginas">
+        <div class="row">
+        <br>
+
+        <div class="dual-list list-left col-md-5">
+        <h4>Páginas não permitidas</h4>
+
+            <div class="well text-right">
+                <div class="row">
+                    <div class="col-md-10">
+                        <div class="input-group">
+                            <span class="input-group-addon glyphicon glyphicon-search"></span>
+                            <input type="text" name="SearchDualList" class="form-control" placeholder="Buscar" onkeyup="listaDupla('paginas')"/>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="btn-group" onclick='listaDupla("paginas")'>
+                            <a class="btn btn-default selector" title="select all"><i class="glyphicon glyphicon-unchecked"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-group" onclick='listaDupla("paginas")'>
+
+                    <?php foreach ($view_paginasNaoPermitidas as $paginaNaoPermitida): ?>
+
+                        <li class="list-group-item"><?php echo $paginaNaoPermitida['icone'].$paginaNaoPermitida['nome'] ?>
+                            <input type="hidden" value="<?php echo $paginaNaoPermitida['codigo'] ?>" name="paginas[]" class="inputOculto">
+                            <input type="hidden" value="<?php echo $paginaNaoPermitida['codigo'] ?>" name="paginasParcial[]" class="parcial">
+                        </li>
+
+                    <?php endforeach ?>
+                </ul>
+            </div>
+        </div>
+
+        <div class="list-arrows col-md-2 text-center">
+            <a class="btn btn-default btn-sm move-left">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+            </a>
+
+            <a class="btn btn-default btn-sm move-right">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+            </a>
+        </div>
+
+        <div class="dual-list list-right col-md-5">
+        <h4>Páginas permitidas</h4>
+            <div class="well">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="btn-group" onclick='listaDupla("paginas")'>
+                            <a class="btn btn-default selector" title="select all"><i class="glyphicon glyphicon-unchecked"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="input-group">
+                            <input type="text" name="SearchDualList" class="form-control" placeholder="Search" onkeyup="listaDupla('paginas')"/>
+                            <span class="input-group-addon glyphicon glyphicon-search"></span>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-group" onclick='listaDupla("paginas")'>
+
+                    <?php foreach ($view_paginasPermitidas as $paginaPermitida): ?>
+
+                        <li class="list-group-item"><?php echo $paginaPermitida['icone'].$paginaPermitida['nome'] ?>
+                            <input type="hidden" value="<?php echo $paginaPermitida['codigo'] ?>" name="paginasAtiva[]" class="inputOculto">
+                            <input type="hidden" value="<?php echo $paginaPermitida['codigo'] ?>" name="paginasParcial[]" class="parcial">
+                            <div class="pull-right">
+                                <?php if(isset($parametroGet['grupo'])): ?>
+                                <a href="#" data-toggle="tooltippg<?php echo $this->criptografaParametro($paginaPermitida['codigo']) ?>" title="sem informaçao" onmouseover='mostraLogPermissao("<?php echo $this->criptografaParametro($view_grupo[0]['codigo']) ?>", "<?php echo $this->criptografaParametro($paginaPermitida['codigo']) ?>", "pg")'><span class="glyphicon glyphicon-info-sign text-muted" aria-hidden="true"></span></a>
+                                <?php else: ?>
+                                    <a href="#" data-toggle="tooltippp<?php echo $this->criptografaParametro($paginaPermitida['codigo']) ?>" title="sem informaçao" onmouseover='mostraLogPermissao("<?php echo $this->criptografaParametro($view_usuario[0]['codigoUsuario']) ?>", "<?php echo $this->criptografaParametro($paginaPermitida['codigo']) ?>", "pp")'><span class="glyphicon glyphicon-info-sign text-muted" aria-hidden="true"></span></a>
+                                  <?php endif; ?>
+                            </div>
+                        </li>
+
+                    <?php endforeach ?>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+       </div>
+
+       <div class="tab-pane acao" id="acao">
+       <div class="row">
+        <br>
+
+        <div class="dual-list list-left col-md-5">
+        <h4>Ações não permitidas</h4>
+            <div class="well text-right">
+                <div class="row">
+                    <div class="col-md-10">
+                        <div class="input-group">
+                            <span class="input-group-addon glyphicon glyphicon-search"></span>
+                            <input type="text" name="SearchDualList" class="form-control" placeholder="Buscar" onkeyup="listaDupla('paginas')"/>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="btn-group" onclick='listaDupla("paginas")'>
+                            <a class="btn btn-default selector" title="select all"><i class="glyphicon glyphicon-unchecked"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-group" onclick='listaDupla("acao")'>
+
+                    <?php foreach ($view_acoesNaoPermitidas as $acaoNaoPermitida): ?>
+
+                        <li class="list-group-item"><?php echo $acaoNaoPermitida['nome'] ?>
+                            <input type="hidden" name="acao[]" value="<?php echo $acaoNaoPermitida['codigo'] ?>" class="inputOculto">
+                            <input type="hidden" value="<?php echo $acaoNaoPermitida['codigo'] ?>" name="acaoParcial[]" class="parcial">
+                        </li>
+
+                    <?php endforeach ?>
+                </ul>
+            </div>
+        </div>
+
+        <div class="list-arrows col-md-2 text-center">
+            <a class="btn btn-default btn-sm move-left">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+            </a>
+
+            <a class="btn btn-default btn-sm move-right">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+            </a>
+        </div>
+
+        <div class="dual-list list-right col-md-5">
+        <h4>Ações permitidas</h4>
+            <div class="well">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="btn-group" onclick='listaDupla("paginas")'>
+                            <a class="btn btn-default selector" title="select all"><i class="glyphicon glyphicon-unchecked"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="input-group">
+                            <input type="text" name="SearchDualList" class="form-control" placeholder="Buscar" onkeyup="listaDupla('paginas')"/>
+                            <span class="input-group-addon glyphicon glyphicon-search"></span>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-group" onclick='listaDupla("acao")'>
+                    <?php foreach ($view_acoesPermitidas as $acaoPermitida): ?>
+
+                        <li class="list-group-item"><?php echo $acaoPermitida['nome'] ?>
+                            <input type="hidden" value="<?php echo $acaoPermitida['codigo'] ?>" name="acaoAtiva[]" class="inputOculto"/>
+                            <input type="hidden" value="<?php echo $acaoPermitida['codigo'] ?>" name="acaoParcial[]" class="parcial">
+
+                            <div class="pull-right">
+                                <?php if(isset($parametroGet['grupo'])): ?>
+                                <a href="#" data-toggle="tooltipag<?php echo $this->criptografaParametro($acaoPermitida['codigo']) ?>" title="sem informaçao" onmouseover='mostraLogPermissao("<?php echo $this->criptografaParametro($view_grupo[0]['codigo']) ?>", "<?php echo $this->criptografaParametro($acaoPermitida['codigo']) ?>", "ag")'><span class="glyphicon glyphicon-info-sign text-muted" aria-hidden="true"></span></a>
+                                <?php else: ?>
+                                <a href="#" data-toggle="tooltippa<?php echo $this->criptografaParametro($acaoPermitida['codigo']) ?>" title="sem informaçao" onmouseover='mostraLogPermissao("<?php echo $this->criptografaParametro($view_usuario[0]['codigoUsuario']) ?>", "<?php echo $this->criptografaParametro($acaoPermitida['codigo']) ?>", "pa")'><span class="glyphicon glyphicon-info-sign text-muted" aria-hidden="true"></span></a>
+                                <?php endif; ?>
+                            </div>
+                        </li>
+
+                    <?php endforeach ?>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+       </div>
+
+       </div>
+
+       <!-- Modal confirmação-->
+       <div class="modal fade" id="modalSalvar" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="myModalLabel">Confirmação</h4>
+            </div>
+            <div class="modal-body">
+                <div class="alert" style="display: none;"></div> 
+                <h4 class="alert-heading control-label">Deseja realmente salvar as alterações?</h4>
+            </div>
+            <div class="modal-footer">
+                <span class="loand"><img src="/public/img/loading.gif" width="30" height="30"> Aguarde... </span>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary bt-submit" onclick='removeInput()'>Salvar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+          <?php if(isset($parametroGet['grupo'])): ?>
+          <input type="hidden" name="grupo" value="<?php echo $view_grupo[0]['codigo'] ?>">
+          <?php else: ?>
+          <input type="hidden" name="usuario" value="<?php echo $view_usuario[0]['codigoUsuario'] ?>">
+          <?php endif; ?>
+
+   </div>
+
+ </div>
+
+ </form>
+
+</div>
+</div>  
+
+
+</div>     
+
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script> 
+
+<script type="text/javascript">
+  $('#datatable').dataTable({
+    "aaSorting": [],
+    "iDisplayLength": 25,
+    "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+    "sPaginationType": "full_numbers",
+    "oLanguage": {
+      "sPaginationType": "full_numbers",          
+      "sProcessing":   "Processando...",
+      "sLengthMenu":   "Mostrar _MENU_ registros",
+      "sZeroRecords":  "Não foram encontrados resultados",
+      "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+      "sInfoEmpty":    "0 a 0 de 0 registros",
+      "sInfoFiltered": "(total _MAX_)",
+      "sInfoPostFix":  "",
+      "sSearch":       "Buscar:",
+      "sUrl":          "",
+      "oPaginate": {
+        "sFirst":    "<<",
+        "sPrevious": "Anterior",
+        "sNext":     "Seguinte",
+        "sLast":     ">>"
+      }
+    }
+  });
+</script>
+
+<script type="text/javascript">
+
+  $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+    e.target // activated tab
+    e.relatedTarget // previous tab
+    
+  });
+
+</script>
+
+<script>
+    function mostraLogPermissao(codigoUsuario, codigoPagina, tipoPermissao){
+
+        $.getJSON('/ajax/getLogConfiguracaoPermissao/codigoUsuario/'+codigoUsuario+'/codigoPagina/'+codigoPagina+'/tipoPermissao/'+tipoPermissao, function( data ) {
+
+            $('[data-toggle="tooltip'+tipoPermissao+codigoPagina+'"]').attr('title', data.log_edicao).tooltip('show');
+        });
+    }
+</script>
+
+<script src="/public/js/listaDupla.js?v2.0.2.3"></script>

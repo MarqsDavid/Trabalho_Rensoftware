@@ -1,0 +1,212 @@
+<?php 
+    include_once "app/views/inc/header.html";
+    
+    $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+?>
+
+<div class="tab-pane active" id="A">
+
+    <?php include_once "inc/sidebarLeft.html"; ?>
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <h2>Resumo Financeiro Revendas</h2>
+        <div class="col-xs-12 col-sm-12 box-heading">
+
+            <div class="pull-right" style="padding-top: 5px; width:25%;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <a href="<?php echo $this->getEstadoUrl('/unidade/relatorioResumoFinanceiro'); ?>&print=true"
+                            target="_blank" class="btn btn-default pull-right">
+                            <span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir
+                        </a>
+
+                        <a href="<?php echo $this->getEstadoUrl('/unidade/index_action'); ?>"
+                            class="btn btn-default pull-right" style="margin-right: 6px;">
+                            <span class="bt-ivert-y glyphicon glyphicon-share-alt text-info" aria-hidden="true"></span>
+                            Voltar
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <strong><span class="glyphicon glyphicon-list"></span> Relatório </strong>
+
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <form class="form-inline" action="" method="get">
+                    <div class="form-group">
+                        <div class="input-group col-md-6" style="padding-left: 0px;">
+                            <select name="mesFiltro" class="form-control selectpicker" data-live-search="true">
+                                <?php $conversao = new conversaoHelper(); ?>
+                                <?php foreach($conversao->getMes() as $key => $valor): ?>
+                                <option value="<?php echo $key+1; ?>" <?php $this->selected($filtro['mesFiltro'],
+                                    $key+1) ?>>
+                                    <?php echo ucfirst($valor); ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+
+                            <select name="anoFiltro" class="form-control selectpicker">
+                                <?php foreach($this->listaAnoFiltro(5,'desc') as $anos): ?>
+                                <option value="<?php echo $anos; ?>" <?php
+                                    if($anos==$filtro['anoFiltro']){echo 'selected' ;} ?>>
+                                    <?php echo $anos; ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" type="submit" id="submit"><span
+                                        class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-12">
+                <hr>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading" style="border-color: #ddd;">
+                        <strong>Financeiro Revendas</strong>
+                    </div>
+                    <div class="panel-body" style="padding: 0 15px 0 15px !important;">
+                        <table class="table table-striped table-hover" style="margin-bottom: 0 !important;">
+                            <thead>
+                                <tr>
+                                    <th>Revenda</th>
+                                    <th style="text-align: right; width: 185px;">Total SCE</th>
+                                    <th style="text-align: right; width: 185px;">Total EasyRen</th>
+                                    <th style="text-align: right; width: 125px;">Total Boletos</th>
+                                    <th style="text-align: right; width: 125px;">Valor Comissão</th>
+                                    <th style="text-align: right; width: 125px;">Débito Licença</th>
+                                    <th style="text-align: right; width: 125px;">Comissão</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <?php 
+                                    foreach($view_resumoFinanceiro as $lista): 
+
+                                    $totalComissaoSCE[] = $lista['valorComissaoSCE'];
+                                    $totalBoletosSCE[] = $lista['totalBoletosSCE'];
+                                    $totalComissaoEasyRen[] = $lista['valorComissaoEasyRen'];
+                                    $totalBoletosEasyRen[] = $lista['totalBoletosEasyren'];
+                                    $totalBoletos[] = $lista['valorBoletos'];
+                                    $totalComissao[] = $lista['valorComissao'];
+                                    $totalDebitos[] = $lista['debito'];
+                                    $totalSaldoComissa[] = $lista['valorComissao']-$lista['debito'];
+                                ?>
+
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            <?php echo $lista["nomeRevenda"]; ?>
+                                        </strong> <br />
+
+                                        <?php 
+                                        echo "CNPJ: {$lista['cnpjRevenda']} <br/>"; 
+                                        echo "{$lista['nomeCidadeUnidade']} - {$lista['siglaUfUnidade']}";
+                                    ?>
+                                    </td>
+                                    <td style="text-align: right">
+                                        <div>
+                                            Boletos: R$ <?php echo number_format($lista['totalBoletosSCE'] , 2, ',', '.'); ?>
+                                        </div>
+
+                                        <div style="border-top: 0.3rem solid #dedede; margin-top: 0.4rem;">
+                                            Comissão: R$ <?php echo number_format($lista['valorComissaoSCE'] , 2, ',', '.'); ?>
+                                        </div>
+                                    </td>
+                                    <td style="text-align: right">
+                                        <div>
+                                            Boletos: R$ <?php echo number_format($lista['totalBoletosEasyren'] , 2, ',', '.'); ?>
+                                        </div>
+                                        
+                                        <div style="border-top: 0.3rem solid #dedede; margin-top: 0.4rem;">
+                                            Comissão: R$ <?php echo number_format($lista['valorComissaoEasyRen'] , 2, ',', '.'); ?>
+                                        </div>
+                                    </td>
+                                    <td style="text-align: right">R$
+                                        <?php echo number_format($lista['valorBoletos'] , 2, ',', '.'); ?>
+                                    </td>
+                                    <td style="text-align: right">R$
+                                        <?php echo number_format($lista['valorComissao'] , 2, ',', '.'); ?>
+                                    </td>
+                                    <td style="text-align: right">R$
+                                        <?php echo number_format($lista['debito'] , 2, ',', '.'); ?>
+                                    </td>
+                                    <td style="text-align: right">R$
+                                        <?php echo number_format($lista['valorComissao']-$lista['debito'] , 2, ',', '.'); ?>
+                                    </td>
+                                </tr>
+
+                                <?php endforeach; ?>
+
+                                <tr>
+                                    <td>
+                                        <strong>Total</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <div>
+                                            Boletos: R$ <strong> <?php echo number_format(array_sum($totalBoletosSCE) , 2, ',', '.'); ?></strong>
+                                        </div>
+
+                                        <div style="border-top: 0.3rem solid #dedede; margin-top: 0.4rem;">
+                                            Comissão: R$ <strong> <?php echo number_format(array_sum($totalComissaoSCE) , 2, ',', '.'); ?></strong>
+                                        </div>
+                                    </td>
+                                     <td class="text-right">
+                                        <div>
+                                            Boletos: R$ <strong> <?php echo number_format(array_sum($totalBoletosEasyRen) , 2, ',', '.'); ?></strong>
+                                        </div>
+
+                                        <div style="border-top: 0.3rem solid #dedede; margin-top: 0.4rem;">
+                                            Comissão: R$ <strong> <?php echo number_format(array_sum($totalComissaoEasyRen) , 2, ',', '.'); ?></strong>
+                                        </div>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>R$ <?php echo number_format(array_sum($totalBoletos) , 2, ',', '.'); ?></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>R$ <?php echo number_format(array_sum($totalComissao) , 2, ',', '.'); ?></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>R$ <?php echo number_format(array_sum($totalDebitos) , 2, ',', '.'); ?></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong>R$ <?php echo number_format(array_sum($totalSaldoComissa) , 2, ',', '.'); ?></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>

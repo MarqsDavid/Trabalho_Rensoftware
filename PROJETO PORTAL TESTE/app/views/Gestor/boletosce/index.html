@@ -1,0 +1,645 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $conversor = new conversaoHelper();
+
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+    $filtro["ano"] = !empty($filtro["ano"]) ? $filtro["ano"] : date("Y");
+    $filtro["mes"] = !empty($filtro["mes"]) ? $filtro["mes"] : date("m");
+    $filtro['boleto']  = !isset($filtro['boleto']) ? 2 : $filtro['boleto'];
+
+    if ($filtro["mes"] < 10)
+    {
+        $filtro["mes"] = "0" . $filtro["mes"];
+    }
+
+    $listaMeses = $conversor->getMes();
+?>
+
+<style>
+    .card-group .card {
+        cursor: unset;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-12 col-md-6 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0">
+            Gestão de Boletos SCE Integrado SCEin
+        </h3>
+
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active"> Lista</li>
+        </ol>
+    </div>
+
+    <div class="col-12 col-md-6">
+        <div class="d-flex m-t-10 justify-content-end">
+
+            <?php if ($view_filas_disparo_email> 0) : ?>
+            <div class="d-flex m-t-10 justify-content-end">
+                <span class="">
+                    <img src="/public/img/loading.gif" width="20"> Lista de e-mails sendo enviada
+                </span>
+                &nbsp;&nbsp;
+                <button type="button" onclick="window.location.reload()" class="btn btn-outline-secondary">
+                    <i class="fas fa-sync-alt"></i>
+                    Atualizar
+                </button>
+            </div>
+            <?php elseif ($view_quantidadeListaEmailBoletos > 0) : ?>
+            <button type="button" class="btn btn-outline-secondary" onclick="enviarEmailComBoletoParaClienteModal('<?php echo $view_quantidadeListaEmailBoletos; ?>')" title="Cliente a serem notificado por email <?php echo $view_quantidadeListaEmailBoletos; ?>">
+                <i class="fas fa-envelope"></i>
+                Enviar email com boleto para cliente (<?php echo $view_quantidadeListaEmailBoletos; ?>)
+            </button>
+            <?php endif; ?>
+
+            <!-- <a href="<?php echo $urlReturn; ?>" class="btn btn-success ml-2">
+                <i class="mdi mdi-reply"></i>
+                Voltar
+            </a> -->
+        </div>
+    </div>
+</div>
+
+<div class="card-group">
+    <div class="card card-filtro card-filtro-ativa" id="situacao1">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Títulos Gerados</h5>
+            <h3 class="font-bold m-b-0">
+                <span class="font-light"></span>
+                <span class="text-info">
+                    <span id="lblRecebidas">
+                        <?php echo $view_quantidadeBoletos; ?>
+                    </span>
+                </span>
+            </h3>
+        </div>
+    </div>
+    <div class="card card-filtro card-filtro-ativa" id="situacao2">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500"> Total </h5>
+            <h3 class="font-bold m-b-0">
+                <span class="font-light"></span>
+                <span class="text-info">
+                    <span>R$</span>
+                    <span id="lblRecebidasHoje">
+                        <?php echo $conversor->MoedaPadraoBR($view_totalBoletos); ?>
+                    </span>
+                </span>
+            </h3>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="" id="formFiltroHistoricoRemessasTitulos">
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <label for="tipo_boleto" class="small">Tipo Boleto</label>
+                            <select name="tipo_boleto" id="tipo_boleto" class="form-control">
+                                <option value="A" <?php if($filtro['tipo_boleto'] == 'A') echo 'selected' ?>>Mensalidade</option>
+                                <option value="M" <?php if($filtro['tipo_boleto'] == 'M') echo 'selected' ?>>Lançamento manual</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-sm-2">
+                            <label for="ano" class="small">Ano</label>
+                            <select name="ano" id="ano" class="form-control">
+                                <?php
+                                    $direferenca = (date("Y") - $view_anoPrimeiroRegistro);
+                                    $listaAnosAnteriores = $this->listaAnoFiltro($direferenca, "desc");
+                                    $listaAnos = array_merge([date("Y") + 1], $listaAnosAnteriores);
+
+                                    foreach ($listaAnos as $ano) :
+                                ?>
+                                <option value="<?php echo $ano; ?>" <?php echo ($ano==$filtro["ano"]) ? 'selected' : ''
+                                    ; ?>>
+                                    <?php echo $ano; ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-sm-2">
+                            <label for="mes" class="small">Mês</label>
+                            <select name="mes" id="mes" class="form-control">
+                                <?php foreach ($listaMeses as $index => $mes) : ?>
+                                <option value="<?php echo ($index + 1); ?>" <?php echo (($index + 1)==$filtro["mes"]) ? 'selected' : '' ; ?>>
+                                    <?php echo ucfirst($mes); ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="Filtro" class="small">Pesquisa</label>
+                            <div class="input-group footable-filtering-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" value="<?php echo $filtro['nome'];?>"
+                                        maxlength="80" placeholder="Código do cliente, Nome ou CPF/CNPJ..." name="nome"
+                                        id="Filtro" autocomplete="off">
+
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                            Pesquisar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-8">
+                            <strong>Situação boleto</strong><br>
+
+                            <input class="with-gap" name="boleto" type="radio" value="2" id="comBoletoId" <?php echo ($filtro['boleto']==2) ? 'checked' : '' ?>>
+                            <label for="comBoletoId">Sem boleto</label>
+                            <input class="with-gap" name="boleto" type="radio" value="1" id="semBoletoId" <?php echo ($filtro['boleto']==1) ? 'checked' : '' ?>>
+                            <label for="semBoletoId">Com boleto</label>
+                            <input class="with-gap" name="boleto" type="radio" value="0" id="todosBoletoId" <?php echo (empty($filtro['boleto']) || $filtro['boleto']==0) ? 'checked' : '' ?>>
+                            <label for="todosBoletoId">Todos</label>
+                        </div>
+
+                        <?php if ($filtro['boleto'] == 2 && count($view_boletos["dados"]) > 0 && $filtro['tipo_boleto'] == 'A'): ?>
+
+                        <div class="form-group col-md-4">
+                            <button type="button" class="btn btn-outline-secondary btn-block mt-2" id="btnGerarBoletosCorrecao">
+                                <i class="fas fa-exclamation-triangle text-danger"></i>
+                                Gerar boleto de títulos com pendências
+                            </button>
+                        </div>
+
+                        <?php endif; ?>
+
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Código</th>
+                                    <th>Cliente</th>
+                                    <th>Nosso Número</th>
+                                    <th>Emissão</th>
+                                    <th>Vencimento</th>
+                                    <th class="text-right">Valor</th>
+                                    <th> &nbsp; </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <?php foreach($view_boletos["dados"] as $item) : ?>
+
+                                <tr>
+                                    <td class="text-center">
+                                        <?php echo $item['codigo']; ?>
+                                    </td>
+                                    <td>
+                                        <a href="/Gestor/clientes/editar/<?php echo date('Y'); ?>/124/codigo/<?php echo $item['clienteCodigo']; ?>/tab/finan"
+                                            target="_blank">
+                                            <?php echo "{$item['clienteCodigo']} - {$item['clienteNome']}"; ?>
+                                            <br />
+                                            <small>
+                                                <?php echo "{$item['clienteRazao']}"; ?>
+                                                <br />
+                                                <?php echo (strlen($item['clienteCnpjCpf']) < 14) ? "CPF: {$item['clienteCnpjCpf']}" : "CNPJ: {$item['clienteCnpjCpf']}"; ?>
+                                            </small>
+                                        </a>
+
+                                        <?php if (!empty($item["msg_retorno_geracao_boleto"])) : ?>
+                                        <br />
+                                        <small>
+                                            <span class="text-danger">
+                                                <i class="fa fa-exclamation-triangle"></i>
+                                            </span>
+                                            <?php echo addslashes(substr($item[msg_retorno_geracao_boleto], 0, 80)); ?>...
+                                        </small>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $item['nosso_numero']; ?>
+
+                                        <?php if (strtotime($item["data_cad"]) > 0) : ?>
+                                            <p class="small mb-0 border-top" data-toggle="tooltip" data-placement="top" title="Data da sincronização"> 
+                                                Sincronização: <strong><?php echo $conversor->ConvDate($item["data_cad"]); ?></strong>
+                                            </p>
+                                        <?php endif; ?>
+
+                                        <?php if (strtotime($item["pagamento"]) > 0) : ?>
+                                            <p class="small mb-0" data-toggle="tooltip" data-placement="top" title="Data do pagamento"> 
+                                                Pagamento...: <strong><?php echo $conversor->ConvDate($item["pagamento"]); ?></strong>
+                                            </p>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $conversor->ConvDate($item['data_emissao']); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $conversor->ConvDate($item['data_vencimento']); ?>
+                                    </td>
+                                    <td class="text-right">
+                                        R$ <?php echo $conversor->MoedaPadraoBR($item['valor']); ?>
+                                    </td>
+                                    <td width="100" class="text-center">
+
+                                        <?php if (!empty($item["msg_retorno_geracao_boleto"])) : ?>
+
+                                        <button type="button" class="btn btn-sm btn-outline-secondary text-danger mb-2 btn-block"
+                                            onclick="apresentaErroBoletoModal('<?php echo addslashes($item[msg_retorno_geracao_boleto]); ?>', '<?php echo $item[codigo]; ?>')">
+                                            <i class="fa fa-exclamation-triangle"></i>
+                                            Falha
+                                        </button>
+
+                                        <?php endif; ?>
+                                        <?php if (!empty($item['boleto']) && intval($item['nosso_numero']) > 0 && $item["tem_boleto"] == 1): ?>
+
+                                        <a href="<?php echo $item['boleto']; ?>" target="_blank"
+                                            class="btn btn-sm btn-outline-secondary" title="Imprimir boleto">
+                                            <i class="fa fa-print"></i>
+                                        </a>
+
+                                        <button id="btnGerarBoletoPorCodigo" onclick='enviarEmailComBoletoPorCodigoModal("<?php echo $item[codigo_lancamento]; ?>","<?php echo $item[clienteCodigo]; ?>","<?php echo $item[email]; ?>","<?php echo $item[clienteCnpjCpf]; ?>")' class="btn btn-sm btn-outline-secondary"
+                                            title="Enviar email"><i class="fa fa-envelope"></i></button>                                        
+
+                                        <?php else: ?>
+                                              <?php if ($item['origem'] != 'A'): ?>
+                                               <button id="btnGerarBoletoPorCodigo" onclick='gerarBoletoPorCodigo("<?php echo $item[codigo]; ?>")' class="btn btn-sm btn-outline-secondary btn-block"
+                                               title="Gerar boleto para esta cobrança">Gerar boleto</button>                                                
+                                                <?php endif; ?>
+                                        <?php endif; ?>
+
+                                    </td>
+                                </tr>
+
+                                <?php endforeach; ?>
+
+                            </tbody>
+
+                            <?php if(count($view_boletos['dados']) < 1) : ?>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="9" class="text-center">
+                                        Nenhum registro encontrado
+                                    </td>
+                                </tr>
+                            </tfoot>
+                            <?php endif; ?>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_boletos['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalCorrecaoBoletos" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modalCorrecaoBoletos"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalCorrecaoBoletos">Gerar boleto de títulos com pendências</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>
+                    Deseja gerar boletos de títulos com pendências?<br />
+                    <strong>
+                        Referência: <span id="mesRefer"></span>/<span id="anoRefer"></span>
+                    </strong>
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <div class="pull-right loand" style="display: block;"> &nbsp;&nbsp;<img src="/public/img/loading.gif"
+                        width="25"></div>
+                <button style="background: #1c55e0;" type="button" class="btn btn-primary"
+                    id="btnConfirmaGeracaoBoletosCorrecao">Ok</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalGeraBoletoPorCodigo" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modalGeraBoletoPorCodigo"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalCorrecaoBoletos">Gerar boleto do título</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>
+                    Deseja confirmar a geração do boleto?<br />                   
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <div class="pull-right loand" style="display: block;"> &nbsp;&nbsp;<img src="/public/img/loading.gif"
+                        width="25"></div>
+                <button style="background: #1c55e0;" type="button" class="btn btn-primary"
+                    id="btnConfirmaGeracaoBoletoPorCodigo">Ok</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalErroBoletoMensagem" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modalErroBoletoMensagem" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalErroBoletoMensagemTitulo">Erro na geração do boleto</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p id="error"></p>
+                <div id="errorJson" style="background: aliceblue; border-radius: 0.4rem; display: none;">
+                    <pre style="height: 180px"><code></code></pre>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalConfirmaEnvioEmail" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="modalConfirmaEnvioEmail" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalConfirmaEnvioEmailTitulo">Enviar email com boleto para cliente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>
+                    Enviar email com boleto para cliente?<br />
+                    <strong>
+                        Lista de email a serem enviada: <span id="totalEmailLista"></span>
+                    </strong>
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <div class="pull-right loand" style="display: block;"> &nbsp;&nbsp;<img src="/public/img/loading.gif"
+                        width="25"></div>
+                <button style="background: #1c55e0;" type="button" class="btn btn-primary"
+                    id="btnModalConfirmaEnvioEmailTitulo">Ok</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalConfirmaEnvioEmailPorCodigo" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="modalConfirmaEnvioEmailPorCodigo" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalConfirmaEnvioEmailTitulo">Enviar email com boleto para cliente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">              
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <input type="text" name="emailEnviaBoletoPorCodigo" id="emailEnviaBoletoPorCodigo" class="form-control">
+                        <input type="hidden" name="codigoLancamentoEnviaBoletoPorCodigo" id="codigoLancamentoEnviaBoletoPorCodigo">
+                        <input type="hidden" name="codigoClienteEnviaBoletoPorCodigo" id="codigoClienteEnviaBoletoPorCodigo">
+                        <input type="hidden" name="cnpjClienteEnviaBoletoPorCodigo" id="cnpjClienteEnviaBoletoPorCodigo">
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="pull-right loand" style="display: block;"> &nbsp;&nbsp;<img src="/public/img/loading.gif"
+                        width="25"></div>
+                <button style="background: #1c55e0;" type="button" class="btn btn-primary"
+                    id="btnModalConfirmaEnvioEmailBoletoPorCodigo">Ok</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>SetTopicoMqtt("<?php echo base64_encode($this->auth->userData('codigo') . '/boletosce'); ?>");</script>
+<script src="/public/js/modulo/Gestor/boletosce/mqttBoletosce.js?v2.0.2.3"></script>
+<script src="/public/js/mqtt/mqttws31.js?v2.0.2.3"></script>
+<script>
+    $("#btnGerarBoletosCorrecao").click(function ()
+    {
+        let mes = parseInt($("#mes").val());
+        
+        if (mes < 10)
+        {
+            mes = "0" + mes;
+        }
+
+        $("#modalCorrecaoBoletos span#mesRefer").html(mes);
+        $("#modalCorrecaoBoletos span#anoRefer").html($("#ano").val());
+        $("#modalCorrecaoBoletos").modal("show");
+    });
+
+    $("#btnConfirmaGeracaoBoletosCorrecao").click(function ()
+    {
+        $(".loand").show();
+        $("#btnConfirmaGeracaoBoletosCorrecao").attr("disabled", true);
+        $("#btnConfirmaGeracaoBoletosCorrecao").text("Aguarde");
+
+        let objetoEnvio = {
+            mes: $("#mes").val(),
+            ano: $("#ano").val(),
+            tipo: $("#tipo_boleto").val()
+        };
+
+        editarAjaxResponsabilidade('/Gestor/boletosce/gerarBoletosPeriodo/<?php echo date(Y);?>/174', objetoEnvio)
+            .done(function (response)
+            {
+                if (response.length >= 20)
+                {
+                    let obj = JSON.parse(response);
+                    notifica(obj.tipo, obj.msg, obj.texto, obj.tempo, obj.redirect);
+                    
+                    $(".loand").hide();
+                    $("#btnConfirmaGeracaoBoletosCorrecao").attr("disabled", false);
+                    $("#btnConfirmaGeracaoBoletosCorrecao").text("Ok");
+                    $("#modalCorrecaoBoletos").modal("hide");
+                }
+            });
+    });
+
+    function gerarBoletoPorCodigo(codigoTitulo)
+    {
+        codigoTituloManualGerarBoleto = codigoTitulo;        
+        $("#modalGeraBoletoPorCodigo").modal("show");
+    }
+
+    $("#btnConfirmaGeracaoBoletoPorCodigo").click(function ()
+    {
+        $(".loand").show();
+        $("#btnConfirmaGeracaoBoletoPorCodigo").attr("disabled", true);
+        $("#btnConfirmaGeracaoBoletoPorCodigo").text("Aguarde");
+
+        let objetoEnvio = {
+            codigoTitulo: codigoTituloManualGerarBoleto
+        };
+
+        editarAjaxResponsabilidade('/Gestor/boletosce/gerarBoletosPorCodigo/<?php echo date(Y);?>/174', objetoEnvio)
+            .done(function (response)
+            {
+                if (response.length >= 10)
+                {
+                    let obj = JSON.parse(response);
+                    notifica(obj.tipo, obj.msg, obj.texto, obj.tempo, obj.redirect);
+
+                    $(".loand").hide();
+                    $("#btnConfirmaGeracaoBoletoPorCodigo").attr("disabled", false);
+                    $("#btnConfirmaGeracaoBoletoPorCodigo").text("Ok");
+                    $("#modalGeraBoletoPorCodigo").modal("hide");
+                }
+            });
+    });
+
+    $("#btnModalConfirmaEnvioEmailTitulo").click(function ()
+    {
+        $(".loand").show();
+        $("#btnModalConfirmaEnvioEmailTitulo").attr("disabled", true);
+        $("#btnModalConfirmaEnvioEmailTitulo").text("Aguarde");
+
+        let objetoEnvio = {
+            mes: $("#mes").val(),
+            ano: $("#ano").val(),
+            tipo: $("#tipo_boleto").val()
+        };
+
+        editarAjaxResponsabilidade('/Gestor/boletosce/enviarListaEmail/<?php echo date(Y);?>/174', objetoEnvio)
+            .done(function (response)
+            {
+                if (response.length >= 10)
+                {
+                    let obj = JSON.parse(response);
+                    notifica(obj.tipo, obj.msg, obj.texto, obj.tempo, obj.redirect);
+
+                    $(".loand").hide();
+                    $("#btnModalConfirmaEnvioEmailTitulo").attr("disabled", false);
+                    $("#btnModalConfirmaEnvioEmailTitulo").text("Ok");
+                    $("#modalConfirmaEnvioEmail").modal("hide");
+                }
+            });
+    });
+
+    function enviarEmailComBoletoParaClienteModal(totalEmailASerDisparado)
+    {
+        $("#modalConfirmaEnvioEmail span#totalEmailLista").html(totalEmailASerDisparado);
+        $("#modalConfirmaEnvioEmail").modal("show");
+    }
+
+    function apresentaErroBoletoModal(mensagem, codigo = null)
+    {
+        $("#modalErroBoletoMensagem #errorJson").css("display", "none");
+
+        if (mensagem.search("(999)") && codigo > 0)
+        {
+            let form = new FormData();
+            form.append("codigo", codigo);
+
+            httpClient("/Gestor/boletosce/consultaJsonEnviadoApiCobranca/<?php echo date(Y); ?>/174", "POST", form)
+            .then(response => 
+            {
+                if (response.length)
+                {
+                    response = JSON.parse(response)[0];
+                    
+                    if (response.json[0] == "{")
+                    {
+                        let html = `{`;
+                        let jSon = response.json.substr(1, (response.json.length - 2));
+                        
+                        jSon.split('","').forEach(item => 
+                        {
+                            html += `\n"${item}",`;
+                        });
+
+                        html += `\n}`;
+                        html = html.replaceAll('""', '"');
+
+                        $("#modalErroBoletoMensagem #errorJson").css("display", "block");
+                        $("#modalErroBoletoMensagem #errorJson > pre > code").text(html);
+                    }
+                }
+            });
+        }
+
+        $("#modalErroBoletoMensagem p#error").html(mensagem);
+        $("#modalErroBoletoMensagem").modal("show");
+    }
+
+    function enviarEmailComBoletoPorCodigoModal(codigoLancamento, codigoCliente, email, cnpj)
+    {
+        $("#emailEnviaBoletoPorCodigo").val(email);
+        $("#codigoLancamentoEnviaBoletoPorCodigo").val(codigoLancamento);
+        $("#codigoClienteEnviaBoletoPorCodigo").val(codigoCliente);
+        $("#cnpjClienteEnviaBoletoPorCodigo").val(cnpj);
+        $("#modalConfirmaEnvioEmailPorCodigo").modal("show");
+    }
+
+    $("#btnModalConfirmaEnvioEmailBoletoPorCodigo").click(function ()
+    {
+        $(".loand").show();
+        $("#btnModalConfirmaEnvioEmailBoletoPorCodigo").attr("disabled", true);
+        $("#btnModalConfirmaEnvioEmailBoletoPorCodigo").text("Aguarde");
+
+        let objetoEnvio = {
+            email: $("#emailEnviaBoletoPorCodigo").val(),
+            codigoLancamento: $("#codigoLancamentoEnviaBoletoPorCodigo").val(),
+            codigoCliente: $("#codigoClienteEnviaBoletoPorCodigo").val(),
+            cnpj: $("#cnpjClienteEnviaBoletoPorCodigo").val()
+        };
+
+        editarAjaxResponsabilidade('/Gestor/boletosce/enviarEmailBoletoPorCodigoTitulo/<?php echo date(Y);?>/174', objetoEnvio)
+            .done(function (response)
+            {
+                let obj = JSON.parse(response);
+                notifica(obj.tipo, obj.msg, obj.texto, obj.tempo, obj.redirect);
+
+                $(".loand").hide();
+                $("#btnModalConfirmaEnvioEmailBoletoPorCodigo").attr("disabled", false);
+                $("#btnModalConfirmaEnvioEmailBoletoPorCodigo").text("Ok");
+                $("#modalConfirmaEnvioEmailPorCodigo").modal("hide");
+            });
+    });
+</script>

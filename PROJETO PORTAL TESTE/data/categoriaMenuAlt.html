@@ -1,0 +1,228 @@
+<?php include_once "inc/header.html"; ?>
+<link href="/public/css/layout-colorpicker.css?v.2.49" type="text/css" rel="stylesheet" />
+<link href="/public/css/listaDupla.css?v.2.49" type="text/css" rel="stylesheet" />
+
+<div class="tab-pane active" id="A">
+
+  
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Alterar Categoria</strong>
+
+    </div>
+    <br>
+
+  <?php foreach ($view_listaCategoriaMenu as $lista ){?>        
+
+<form name="formCategoriaMenuAlt" id="formCategoriaMenuAlt" class="form-horizontal crudd" action="/categoriaMenu/alterar/<?php echo date('Y') ?>/65/cod/<?php echo $lista['codigo'] ?>" method="post">
+
+<fieldset>
+
+<!-- Text input-->
+<div class="form-group">
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Nome *</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md" value="<?php echo $lista['nome'] ?>">
+  <span class="help-block"> </span>  
+  </div>
+  
+  <div class="col-md-2">
+  <label class="control-label" for="corhex">Cor da categoria *</label>  
+  <input class="form-control" type="text" id="corhex" name="corhex" value="<?php echo $lista['cor'] ?>">
+  
+  <span class="help-block"> </span>  
+  </div>
+ 
+  <div class="col-md-1">
+  <label class="control-label">&nbsp;</label>  
+  <div id="colorSelector">
+  <div style="background-color: <?php echo $lista['cor'] ?>;"></div>
+  </div>
+  <span class="help-block"> </span>  
+  </div>
+</div>
+
+<hr>
+
+
+
+  <div class="row">
+
+        <div class="dual-list list-left col-md-5">
+            <h4>Páginas não vinculada</h4>
+            <div class="well text-right">
+                <div class="row">
+                    <div class="col-md-10">
+                        <div class="input-group">
+                            <span class="input-group-addon glyphicon glyphicon-search"></span>
+                            <input type="text" name="SearchDualList" class="form-control" placeholder="search" />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="btn-group">
+                            <a class="btn btn-default selector" title="select all"><i class="glyphicon glyphicon-unchecked"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-group" style="text-align: left;">
+                    <?php foreach ($view_listaPaginasNVinculada as $paginasNVinculada): ?>
+                      <li class="list-group-item"><?php echo $paginasNVinculada['icone'].$paginasNVinculada['nome'] ?><input type="hidden" value="<?php echo $paginasNVinculada['codigo'] ?>" name="paginasNVinculada[]" class="inputOculto"></li>
+                    <?php endforeach ?>
+                </ul>
+            </div>
+        </div>
+
+        <div class="list-arrows col-md-2 text-center">
+            <a class="btn btn-default btn-sm move-left">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+            </a>
+
+            <a class="btn btn-default btn-sm move-right">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+            </a>
+        </div>
+
+        <div class="dual-list list-right col-md-5">
+            <h4>Páginas vinculada</h4>
+            <div class="well">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="btn-group">
+                            <a class="btn btn-default selector" title="select all"><i class="glyphicon glyphicon-unchecked"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="input-group">
+                            <input type="text" name="SearchDualList" class="form-control" placeholder="search" />
+                            <span class="input-group-addon glyphicon glyphicon-search"></span>
+                        </div>
+                    </div>
+                </div>
+                <ul class="list-group" id="sortable">
+                    <?php foreach ($view_listaPaginasVinculada as $paginasVinculada): ?>
+                      <li class="list-group-item"><span class="glyphicon glyphicon-resize-vertical" aria-hidden="true"></span><?php echo $paginasVinculada['icone'].$paginasVinculada['nome'] ?><input type="hidden" value="<?php echo $paginasVinculada['codigo'] ?>" name="paginasVinculada[]" class="inputOculto"></li>
+                    <?php endforeach ?>
+                </ul>
+            </div>
+        </div>
+
+  </div>
+
+
+
+
+</fieldset> 
+
+<div id="help-block" class="text-danger"></div>
+
+<div class="modal-footer">
+    <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+      </span>
+      
+      <input class="btn btn-success" type="submit" value="Salvar">
+      <a href="/categoriaMenu/index/<?php echo date('Y');?>/65" class="btn btn-primary">Sair</a>
+</div>        
+    
+
+</form>
+<?php } ?>          
+
+    
+</div>
+
+</div>
+
+
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+
+<script type="text/javascript">
+         
+
+            $('body').on('click', '.list-group .list-group-item', function () {
+                $(this).toggleClass('active');
+            });
+            $('.list-arrows a').click(function () {
+                var $a = $(this), actives = '', activesI = '';
+                if ($a.hasClass('move-left')) {
+                    actives = $('.list-right ul li.active');
+                    actives.clone().appendTo('.list-left ul');
+
+                    activesI = $('.list-left ul li.active input');
+                    $.each( activesI, function( keyActieI, valActiveI ){
+                      activesI.attr('name', 'paginasNVinculada[]');
+                    });
+
+                    actives.remove();
+                } else if ($a.hasClass('move-right')) {
+                    actives = $('.list-left ul li.active');
+                    actives.clone().appendTo('.list-right ul');
+                    
+                    activesI = $('.list-right ul li.active input');
+                    $.each( activesI, function( keyActieI, valActiveI ){
+                      activesI.attr('name', 'paginasVinculada[]');
+                    });
+                    
+                    actives.remove();
+                }
+            });
+            
+            $('.dual-list .selector').click(function () {
+                var $checkBox = $(this);
+                if (!$checkBox.hasClass('selected')) {
+                    $checkBox.addClass('selected').closest('.well').find('ul li:not(.active)').addClass('active');
+                    $checkBox.children('i').removeClass('glyphicon-unchecked').addClass('glyphicon-check');
+                } else {
+                    $checkBox.removeClass('selected').closest('.well').find('ul li.active').removeClass('active');
+                    $checkBox.children('i').removeClass('glyphicon-check').addClass('glyphicon-unchecked');
+                }
+            });
+            $('[name="SearchDualList"]').keyup(function (e) {
+                var code = e.keyCode || e.which;
+                if (code == '9') return;
+                if (code == '27') $(this).val(null);
+                var $rows = $(this).closest('.dual-list').find('.list-group li');
+                var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+                $rows.show().filter(function () {
+                    var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+                    return !~text.indexOf(val);
+                }).hide();
+            });
+            
+       
+</script>
+
+<script type="text/javascript" src="/public/js/colorpicker.js?v.2.49"></script>
+<script type="text/javascript">
+  $('#colorSelector').ColorPicker({
+  color: '#000000',
+  onShow: function (colpkr) {
+    $(colpkr).fadeIn(500);
+    return false;
+  },
+  onHide: function (colpkr) {
+    $(colpkr).fadeOut(500);
+    return false;
+  },
+  onChange: function (hsb, hex, rgb) {
+    $('#colorSelector div').css('backgroundColor', '#' + hex);
+    $('#corhex').val('#'+hex);
+  }
+});
+</script>
+
+<script src="/public/js/jquery-ui.js?v.2.49"></script>
+<script>
+  $(function() {
+    $( "#sortable" ).sortable({
+      placeholder: "ui-state-highlight"
+    });
+    $( "#sortable" ).disableSelection();
+  });
+</script>
+

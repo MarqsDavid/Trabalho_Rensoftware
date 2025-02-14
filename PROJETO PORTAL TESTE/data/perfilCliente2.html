@@ -1,0 +1,227 @@
+<hr>
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+
+    <ul class="nav nav-tabs" role="tablist" id="myTab">
+        <li class="<?php if($this->getParam('tab') == 'financeiro' || !$this->getParam('tab')){echo 'active';} ?>"><a href="#financeiro" role="tab" data-toggle="tab">Lançamentos Financeiros</a></li>
+        <li class="<?php if($this->getParam('tab') == 'cadastro'){echo 'active';} ?>"><a href="#cadastro" role="tab" data-toggle="tab">Dados cadastrais</a></li>
+        <li class="<?php if($this->getParam('tab') == 'aplicativo'){echo 'active';} ?>"><a href="#aplicativo" role="tab" data-toggle="tab">Aplicativos e licenças</a></li>
+    </ul>
+
+    <div class="tab-content">
+
+        <div class="tab-pane <?php if($this->getParam('tab') == 'financeiro' || !$this->getParam('tab')){echo 'active';} ?>" id="financeiro">
+
+            <div class="row">
+
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label" for="nome"></label>
+                        <select name="listaAno" id="listaAno" class="form-control">
+                            <?php for($i = 2015; $i <= date(Y); $i++){ ?>
+                            <?php
+                            if($this->getParam('ano')){
+                            $selected = $this->getParam('ano');
+                            }else{
+                            $selected = date('Y');
+                            }
+                            ?>
+                            <option value="<?php echo $i; ?>" <?php if($i == $selected){echo 'selected';} ?>><?php echo $i; ?></option>
+                            <?php } ?>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+            <br>
+
+            <div class="row">
+                <div class="col-md-12">
+
+                            <!-- Table -->
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Mês</th>
+                                    <th>Data Lançamento</th>
+                                    <th>Vencimento</th>
+                                    <th>Tipo de lançamento</th>
+                                    <th>Valor</th>
+                                    <th>Situação</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach($view_financeiro AS $titulo){ ?>
+                                <tr>
+                                    <td><?php echo $titulo['codigo_lancamento'] ?></td>
+                                    <?php setlocale(LC_ALL, 'pt_BR'); ?>
+                                    <td><?php echo substr(strtoupper(strftime('%B', strtotime( $titulo['data_emissao'] ))), 0, 3) ?></td>
+                                    <td><?php echo $this->converteData->ConvDate($titulo['data_emissao']) ?></td>
+                                    <td><?php echo $this->converteData->ConvDate($titulo['data_vencimento']) ?></td>
+                                    <td>Mensalidade</td>
+                                    <td>R$ <?php echo number_format($titulo['valor'] , 2, ',', '.'); ?></td>
+                                    <td>
+                                        <?php
+                               if($titulo['situacao'] == 1){echo '<strong>Aguardando pagamento</strong>';}
+                                        if($titulo['situacao'] == 2){echo '<strong class="text-success">Quitado</strong>';}
+                                        ?>
+                                    </td>
+                                    <td>
+                                        <?php if($titulo['situacao'] != 2){ ?>
+                                        <a href="/perfilEmpresa/downloadBoleto/<?php echo date('Y') ?>/58/arquivo/<?php echo $this->criptografaParametro($titulo['boleto']) ?>" target="_blank" class="btn btn-info btn-xs"><span class="glyphicon glyphicon-check" aria-hidden="true"></span> Exibir Boleto</a></td>
+                                    <?php } ?>
+                                </tr>
+                                <?php } ?>
+                                <?php if($view_financeiro[0] == ''){ ?>
+                                <tr><td colspan="8" class="text-center"><span>Não existem lançamentos para o ano selecionado!</span></td></tr>
+                                <?php } ?>
+                                </tbody>
+                            </table>
+
+                </div>
+            </div>
+
+
+
+        </div>
+
+        <div class="tab-pane <?php if($this->getParam('tab') == 'cadastro'){echo 'active';} ?>" id="cadastro">
+            <?php foreach ($view_perfilEmpresa as $lista): ?>
+
+            <!-- Text input-->
+            <div class="form-group">
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Nome Razão</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['razao'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Nome Fantasia</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['nome'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="nome">Pessoa</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php if ($lista['tipo_pessoa'] == 1) echo "Jurídico"; else echo "Fisica" ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="nome">CNPJ</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['cnpjCpf'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Endereço</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['endereco'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Bairro</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['bairro'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="nome">CEP</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['cep'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="nome">Cidade</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['cidade'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-1">
+                    <label class="control-label" for="nome">UF</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['uf'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="control-label" for="nome">Telefone</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['fone'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Celular</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['celular'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Email</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['email'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+
+                <?php if ($lista['unidade']): ?>
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Revenda</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['unidade'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+                <?php endif ?>
+
+                <?php if ($lista['contabilidade']): ?>
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Contabilidade</label>
+                    <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['contabilidade'] ?>" disabled>
+                    <span class="help-block"> </span>
+                </div>
+                <?php endif ?>
+
+            </div>
+
+            <?php endforeach ?>
+        </div>
+
+        <div class="tab-pane <?php if($this->getParam('tab') == 'aplicativo'){echo 'active';} ?>" id="aplicativo">
+            <br>
+            <!-- Table -->
+            <table class="table table-striped table-bordered">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th>Aplicativo</th>
+                    <th>Licenças <span class="fs1 text-info" aria-hidden="true" data-icon=""></span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($view_aplicativos as $app): ?>
+                <tr>
+                    <td style="width:4%">
+                        <?php
+
+                   $bucketLocal = model::configuracao()['bucketLocal'];
+                   $bucket      = model::configuracao()['bucketAction'];
+
+                   if ($app['imagem'] == "" || $app['imagem'] == null) {
+                      $img = $bucketLocal['imgPadrao'];
+                   }else if($app['imagem'] != "") {
+                     $img = $this->protocolo().$bucket['bucketIcone'].".".$bucket['urlPublica']."/".$bucket['pastaIcone']."/".$app['imagem'];
+                        }
+                        ?>
+
+                        <img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;">
+                    </td>
+                    <td style="vertical-align: middle"><strong class="text-muted"><?php echo $app['nome'] ?></strong></td>
+                    <td style="vertical-align: middle"><strong><?php echo $app['quantidade_maquinas'] ?></strong></td>
+                </tr>
+                <?php endforeach ?>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</div>

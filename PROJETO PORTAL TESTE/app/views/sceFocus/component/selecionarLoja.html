@@ -1,0 +1,50 @@
+<nav style="background-color: #fff; box-shadow: none">
+    <div class="container" style="color: #000;">
+        <div class="row">
+            <form id="formRequestEmpresa" method="POST"
+                action="/SceFocus/atualizaTokenBusca/<?php echo date('Y'); ?>/155" style="padding-top: 9px;">
+                <select name="token" class="selectMaterialize browser-default corSelect" id="selectMaterialize"
+                    onchange="carregafiontroEmpresa()">
+                    <?php foreach($view_tokenList as $token ): ?>
+                    <option value="<?php echo $token['token'] ?>"
+                        <?php echo ($_SESSION['token_select_empresa'] == $token['token'] ? 'selected':'') ?>>
+                        <?php echo $token['nome'] ?> - <?php echo $token['cnpjCpf'] ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </form>
+        </div>
+    </div>
+</nav>
+
+
+
+<?php 
+$gestorsession = new GestorSession();
+if( $gestorsession->has('senhaAtualizadaFocusSucesso') ){ ?>
+    <div class="container">
+        <div class="row" style="margin-bottom: 0;">
+            <div id="alert-msg" style="text-align: center;"><br>
+                <div class="alert-success">
+                    <?php echo $gestorsession->get('senhaAtualizadaFocusSucesso'); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php
+$gestorsession->destroy('senhaAtualizadaFocusSucesso');
+} ?>
+
+<?php
+if( $gestorsession->has('senhaAtualizadaFocusErro') ){ ?>
+    <div class="container">
+        <div class="row" style="margin-bottom: 0;">
+            <div id="alert-msg" style="text-align: center;"><br>
+                <div class="alert">
+                    <?php echo $gestorsession->get('senhaAtualizadaFocusErro'); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php
+$gestorsession->destroy('senhaAtualizadaFocusErro');
+} ?>

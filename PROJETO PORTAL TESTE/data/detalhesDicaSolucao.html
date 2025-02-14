@@ -1,0 +1,125 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <h4 class="text-primary"><span class="fs1" aria-hidden="true" data-icon="t"></span> Dicas e soluções de problemas</h4>
+    </div>
+    <br>
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="well">
+
+          <?php foreach ($view_autor as $autor): ?>
+          <strong><?php if ($autor['autor_ou_editor'] == 1): echo "Autor:"; else: echo "Editado por:";?>
+            
+          <?php endif ?>
+          </strong> <?php echo $autor['nomeFuncionario'] ?> <small><strong>em</strong> <?php echo $this->converteData->ConvDateTime($autor['data']); ?></small><br> 
+          <?php endforeach ?>
+
+          <div class="pull-right">
+            <a href="/dicasSolucao/index/<?php echo date('Y') ?>/60" class="btn btn-default"><span class="bt-ivert-y glyphicon glyphicon-share-alt"></span> Pesquisar outras dicas e soluções</a>
+
+            <!--<a href="#" class="btn btn-default" onclick="window.print();"><span class="fs1" aria-hidden="true" data-icon=""></span> Imprimir</a>-->
+
+              <div class="btn-group">
+                  <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      <span class="social_share" aria-hidden="true" data-icon=""></span> Compartilhar
+                  </button>
+                  <ul class="dropdown-menu">
+                      <li><a href="#" onclick="compartilharPorEmail('Dicas e soluções de situações Rensoftware')">Enviar por email</a></li>
+                      <li><a href="#" onclick="compartilharPorPdf('Dicas e soluções de situações Rensoftware')">Gerar PDF</a></li>
+                  </ul>
+              </div>
+
+          <?php if ($view_dicas[0]['editar_publico'] == 1 || $view_autor[0]['codigo_funcionario'] == $_SESSION['dataEntidade'][0]['codigoFuncionario'] || $this->VerificaAction(31) == true): ?>
+            <a href="/dicasSolucao/editar/<?php echo date(Y) ?>/60/id/<?php echo $this->criptografaParametro($view_dicas[0]['codigo']) ?>" class="btn btn-default">Editar</a>
+          <?php endif ?>
+              <?php if( $this->getParam('codAtend') ){
+                $codDS = $this->getParam('id');
+                $codAten = $this->getParam('codAtend');
+              }
+              else{
+              $codDS = $this->getParam('id');
+              $codAten = 0;
+              }
+              ?>
+
+              <a href="#" class="btn btn-success" onclick="setLike(1, '<?php echo $codDS ?>', '<?php echo $codAten ?>')">
+                  <span class="glyphicon glyphicon-thumbs-up"></span>
+                  Resolveu <span class="badge" style="background: #333333"><?php if($view_listaRDS['totalResolvido'] > 0){echo $view_listaRDS['totalResolvido'];} ?></span>
+              </a>
+              <a href="#" class="btn btn-danger" onclick="setLike(-1, '<?php echo $codDS ?>', '<?php echo $codAten ?>')">
+                  <span class="glyphicon glyphicon-thumbs-down"></span>
+                  Não resolveu <span class="badge" style="background: #333333"><?php if($view_listaRDS['totalNResolvido'] > 0){echo $view_listaRDS['totalNResolvido'];} ?></span>
+              </a>
+
+          </div>
+         
+          <hr>
+          <font>Categoria:</font>
+          <?php foreach ($view_dicas as $dica): ?>
+           
+            <?php if (!in_array($dica['categoria'], $inicio)): ?>
+               <span class="label label-info"><?php echo $dica['categoria'] ?></span>
+            <?php endif ?>
+         
+          <?php
+          $inicio[] = $dica['categoria'];
+          endforeach ?>
+          <br>
+          <font>Aplicativos relacionados:</font>
+          <?php foreach ($view_dicas as $dica): ?>
+           
+            <?php if (!in_array($dica['aplicativo'], $inicio)): ?>
+               <span class="label label-primary"><?php echo $dica['aplicativo'] ?></span>
+            <?php endif ?>
+         
+          <?php
+          $inicio[] = $dica['aplicativo'];
+          endforeach ?>
+
+        </div>
+      </div>
+    </div>
+
+    <div id="printable">
+
+      <div class="row">
+      <div class="col-md-12">
+      <h4><strong class="text-danger"><span class="fs1" aria-hidden="true" data-icon="t"></span> Situação</strong></h4>
+        <?php echo $view_dicas[0]['problema'] ?>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+      <div class="col-md-12">
+      <h4><strong class="text-success"><span class="fs1" aria-hidden="true" data-icon=""></span> Solução</strong></h4>
+        <?php echo $view_dicas[0]['solucaoProblema'] ?>
+      </div>
+    </div>
+    </div>
+
+  </div>
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script>
+
+    function setLike(tipo, codDS ,codAten){
+
+        var ar = [tipo, codDS, codAten];
+
+        consultaRead('/dicasSolucao/like/<?php echo date(Y) ?>/60', ar);
+         recarregaPagina();
+
+    }
+
+</script>

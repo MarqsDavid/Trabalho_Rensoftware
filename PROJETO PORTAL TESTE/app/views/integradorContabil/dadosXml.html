@@ -1,0 +1,266 @@
+<?php 
+    include_once "app/views/inc/header.html"; 
+    $filtrosPesquisa = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+
+    if (empty($filtrosPesquisa["mesReferencia"]))
+    {
+        $filtrosPesquisa["mesReferencia"] = date("m");
+    }
+
+    if (empty($filtrosPesquisa["anoReferencia"]))
+    {
+        $filtrosPesquisa["anoReferencia"] = date("Y");
+    }
+
+    $conversao = new conversaoHelper();
+    $listaMes = array_map(function ($item) { return ucfirst($item); }, $conversao->getMes());
+
+    $listaAno = [];
+    $anoInicialFiltro = empty($view_anoInicialFiltro) ? date("Y") : $view_anoInicialFiltro;
+
+    for ($i = date("Y"); $i >= $anoInicialFiltro; $i--)
+    {
+        array_push($listaAno, intval($i));
+    }
+?>
+
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Integrador Contábil</strong> -
+            <?php echo $view_perfilEmpresa[0]['contabilidade']; ?>
+
+            <div class="pull-right" style="width: 50%; padding-top: 5px;">
+                <a href="<?php echo $this->getEstadoUrl('/iContabil/index_action'); ?>"
+                    class="btn btn-default pull-right" style="margin-right: 6px;">
+                    <span class="bt-ivert-y glyphicon glyphicon-share-alt text-info" aria-hidden="true"></span> Voltar
+                </a>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <?php include_once "cabecalhoDadosEmpresa.html"; ?>
+        </div>
+        <hr style="margin: 0;" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="tab-content">
+                    <div class="tab-pane active" id="fiscal">
+                        <br />
+                        <form action="" method="get">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label for="tipoXml">Mês referência</label>
+                                    <select name="mesReferencia" class="form-control selectpicker" id="mesReferencia">
+                                        <option value="<?php echo date('m') ?>">
+                                            <?php echo ucfirst($listaMes[date('m') - 1]); ?>
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <label for="anoReferencia">Ano referência</label>
+                                    <select name="anoReferencia" class="form-control selectpicker" id="anoReferencia">
+                                        <?php foreach ($listaAno as $index => $item) : ?>
+                                        <option value="<?php echo $item; ?>" <?php $this->selected($item, $filtrosPesquisa["anoReferencia"]); ?> >
+                                            <?php echo $item; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="tipoXml">Tipo de arquivo</label>
+                                    <select name="tipoArquivoXml[]" class="form-control selectpicker" id="tipoXml"
+                                        multiple>
+                                        <option value="-1" <?php echo (in_array('-1',
+                                            $filtrosPesquisa['tipoArquivoXml']) ||
+                                            empty($filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Todos
+                                        </option>
+
+                                        <optgroup label="NFe">
+                                            <option value="63" <?php echo (in_array(63,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Entrada
+                                            </option>
+                                            <option value="67" <?php echo (in_array(67,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Entrada
+                                                Devolução Cliente</option>
+                                            <option data-divider="true">divider</option>
+                                            <option value="60" <?php echo (in_array(60,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Saída
+                                            </option>
+                                            <option value="61" <?php echo (in_array(61,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Saída
+                                                Complementar</option>
+                                            <option value="55" <?php echo (in_array(55,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Saída
+                                                Cancelamento</option>
+                                            <option value="56" <?php echo (in_array(56,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Saída CCe
+                                            </option>
+                                            <option value="68" <?php echo (in_array(68,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Saída
+                                                Devolução Fornecedor</option>
+                                        </optgroup>
+
+                                        <optgroup label="NFCe">
+                                            <option value="59" <?php echo (in_array(59,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Saída
+                                            </option>
+                                            <option value="69" <?php echo (in_array(69,
+                                                $filtrosPesquisa['tipoArquivoXml'])) ? 'selected' : '' ?> >Saída
+                                                Cancelamento</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="buscarString">Pesquisa</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="buscarString" id="buscarString"
+                                            placeholder="Chave, CNPJ/CPF, Nome destinatário"
+                                            value="<?php echo $filtrosPesquisa['buscarString']; ?>" />
+
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-primary" type="submit" id="submit"><span
+                                                    class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                                Buscar</button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <?php include_once "grid/arquivosXml.html"; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade in" id="modalProgressoProcessoDownload" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <span class="load"><img src="/public/img/loading.gif" height="45"> Aguarde...</span>
+                <div class="msgLoad" style="margin-top: 15px"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script>SetTopicoMqtt("<?php echo base64_encode($this->auth->userData('codigo') . '/icontabil'); ?>");</script>
+<script src="/public/js/mqtt/mqttws31.js?v2.0.2.3"></script>
+<script src="/public/js/modulo/icontabil/mqttIContabil.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    $('#detalhe-cliente').popover(
+        {
+            html: true,
+            content: function ()
+            {
+                return $('#my-popover-container').html();
+            },
+            template: '<div class="popover my-popover" role="tooltip"><div class="arrow"></div><div class="popover-content"></div></div>'
+        }
+    );
+
+    $('.selectpicker').selectpicker();
+
+    $('#entradaSaida').on('change', function ()
+    {
+        var tipo = this.value;
+
+        if (tipo != "")
+        {
+            consultaPopula('tipoXml', '/iContabil/listaTipoArquivoXml/<?php echo date(Y) ?>/11', tipo);
+        }
+    });
+</script>
+<script>
+    const anoAtual = "<?php echo date('Y'); ?>";
+    const mesAtual = "<?php echo date('m'); ?>";
+    const mesFiltro = "<?php echo $filtrosPesquisa['mesReferencia']; ?>";
+    const anoFiltro = "<?php echo $filtrosPesquisa['anoReferencia']; ?>";
+    const listaMes = '<?php echo json_encode($listaMes); ?>';
+
+    $('#formDownloadTodos').on('submit', function ()
+    {
+        $("#texto-default-btn-download").hide()
+        $("#loading-btn-download").show()
+        $('#btnBaixaTodos').attr('disabled', true);
+    });
+
+    function resetaBtn()
+    {
+        $("#texto-default-btn-download").show()
+        $("#loading-btn-download").hide()
+        $('#btnBaixaTodos').attr('disabled', false);
+    }
+
+    function populaMesesConsulta(limit = 0)
+    {
+        let lista = JSON.parse(listaMes);
+        let html = ``;
+
+        lista.forEach((item, index) => 
+        {
+            if ((limit == 0) || (index < limit))
+            {
+                let value = (index < 10) ? `0${index + 1}` : (index + 1);
+                html += `<option value="${value}" ${(mesFiltro == value) ? 'selected' : ''}> ${item} </option>`;
+            }
+        });
+
+        $("#mesReferencia").html(html);
+        $("#mesReferencia").selectpicker("refresh");
+    }
+
+    $("#anoReferencia").change(function ()
+    {
+        let val = $(this).val();
+
+        if (anoAtual == val)
+        {
+            let mes = $("#mesReferencia").val();
+
+            if (mesAtual < mes)
+            {
+                populaMesesConsulta(mesAtual);
+                return;
+            }
+        }
+        else
+        {
+            populaMesesConsulta();
+        }       
+    });
+
+    if (anoAtual == anoFiltro)
+    {
+        populaMesesConsulta(mesAtual);
+    }
+    else
+    {
+        populaMesesConsulta();
+    }
+
+
+    if ("<?php echo empty($view_emDownloadFila) ? null : true; ?>")
+    {
+        $('#modalProgressoProcessoDownload').modal('show');
+    }
+</script>
+
+<?php include_once "rodapeIcontabil.html"; ?>

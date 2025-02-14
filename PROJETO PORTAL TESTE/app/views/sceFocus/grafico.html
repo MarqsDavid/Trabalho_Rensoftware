@@ -1,0 +1,170 @@
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);?>
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <?php include_once "app/views/sceFocus/component/headerCss.html"; ?>
+    <link type="text/css" rel="stylesheet" href="/public/publicSceFocus/css/grafico.css?v2.0.2.3" />
+    <link type="text/css" rel="stylesheet" href="/public/publicSceFocus/css/main.css?v2.0.2.3" media="all" />
+</head>
+
+<body
+    style="display: flex; min-height: 100%; flex-direction: column; background-color: #eef5f9; overflow-x: hidden !important">
+
+    <?php include_once "app/views/sceFocus/component/navBar.html"; ?>
+    <?php include_once "app/views/sceFocus/component/selecionarLoja.html"; ?>
+
+    <div class="container">
+        <div class="row">
+            <div class="center"
+                style="padding: 4px;height: 40px; background: #fff; margin-bottom: -21px; margin-top: 18px; border-radius: 4px; ">
+                <span style="color: #333; font-size: 1.3em;"> Gráfico</span>
+            </div>
+        </div>
+    </div><br>
+
+    <div style="background-color: #eef5f9; flex: 1 0 auto;">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div style="background-color: #fff; border-radius: 5px; padding: 0 22px; margin-top: -12px;">
+
+                    <form id="formRequest" style="margin-top: 12px; margin-bottom: -30px;">
+                        <div class="row">
+                            <div class="col s12 m12 l3" style="margin-top: 12px;">
+                                <label style="font-size: 1em">Ano</label>
+                                <?php
+                                    $data = [];
+                                    $anoAtual = (date('Y') - 4);
+                                    for( $i = date('Y'); $i > $anoAtual; $i-- ){
+                                        $data[] = $i;
+                                    }
+                                ?>
+                                <select class="selectMaterialize browser-default selectCuston" name="ano"
+                                    onchange="carregaFiltro(this)">
+                                    <?php foreach($data as $keyAno => $valAno): ?>
+                                    <option value="<?php echo $valAno; ?>"
+                                        <?php echo ($filtro['ano'] == $valAno ? 'selected': '' ) ?>>
+                                        <?php echo $valAno; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                        </div>
+                    </form>
+                    <div class="graficosChart">
+                        <div class="row">
+
+                            <div class="col s12 m12 l12">
+                                <canvas id="myChart1"></canvas>
+                            </div><br>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <?php include_once "app/views/sceFocus/component/foot.html"; ?>
+    <?php include_once "app/views/sceFocus/component/footerJs.html"; ?>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0?v2.0.2.3"></script>
+    <script>
+
+        let ano = new Date().getFullYear();
+        var ctx2 = document.getElementById('myChart1').getContext('2d');
+
+        var parametro = window.location.search;
+        $.get("/SceFocus/graficosValores/" + ano + "/155" + parametro, data => {
+            var valores = JSON.parse(data);
+            var labelsChart = objKey(valores.receber);
+            var dataReceber = objVal(valores.receber);
+            var dataPagar = objVal(valores.pagar);
+
+            var dataOpt = {
+                type: 'bar',
+                data: {
+                    labels: labelsChart,
+                    datasets: [{
+                        data: dataReceber,
+                        label: "Recebimento",
+                        backgroundColor: "#4ab858",
+                        borderColor: "#4ab858",
+                        fill: false
+                    }, {
+                        data: dataPagar,
+                        label: "Pagamento",
+                        backgroundColor: "#dc3545",
+                        borderColor: "#dc3545",
+                        fill: false
+                    }]
+                },
+                options: {
+                    title: {
+                        display: true,
+                        text: 'Recebimentos X Pagamentos'
+                    },
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true,
+                                callback: function (value, index, values) {
+                                    return number_format(value);
+                                }
+                            }
+                        }]
+                    },
+                    tooltips: {
+                        callbacks: {
+                            label: function (tooltipItem, chart) {
+                                var datasetLabel = chart.datasets[tooltipItem.datasetIndex].label || '';
+                                return datasetLabel + ': R$ ' + number_format(tooltipItem.yLabel, 2, ',', '.');
+                            }
+                        }
+                    }
+                }
+            }
+            // dataOpt.type = 'horizontalBar';
+            var chart = new Chart(ctx2, dataOpt);
+        });
+
+        function objVal(params = {}) {
+            return Object.values(params) || [];
+        }
+
+        function objKey(params = {}) {
+            return Object.keys(params) || [];
+        }
+
+        function number_format(number, decimals, dec_point, thousands_sep) {
+            // *     example: number_format(1234.56, 2, ',', ' ');
+            number = (number + '').replace(',', '').replace(' ', '');
+            var n = !isFinite(+number) ? 0 : +number,
+                prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
+                sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
+                dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
+                s = '',
+                toFixedFix = function (n, prec) {
+                    var k = Math.pow(10, prec);
+                    return '' + Math.round(n * k) / k;
+                };
+            // Fix for IE parseFloat(0.55).toFixed(0) = 0;
+            s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+            if (s[0].length > 3) {
+                s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
+            }
+            if ((s[1] || '').length < prec) {
+                s[1] = s[1] || '';
+                s[1] += new Array(prec - s[1].length + 1).join('0');
+            }
+            return s.join(dec);
+        }
+    </script>
+</body>
+
+</html>

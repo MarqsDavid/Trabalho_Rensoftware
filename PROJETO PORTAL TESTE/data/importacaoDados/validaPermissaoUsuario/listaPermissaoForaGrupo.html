@@ -1,0 +1,82 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Consultar usuários com permissões fora do grupo</strong>
+        </div>
+        <br/>
+        <ul class="nav nav-tabs">
+            <li><a href="/importador/analisaPermissaoUsuario/<?php echo date('Y') ?>/46">Permissões apenas da matriz</a></li>
+            <li class="active"><a href="/importador/corrigirPermissaoUsuarioDiferenteGrupo/<?php echo date('Y') ?>/46">Permissões diferente do grupo</a></li>
+        </ul>
+
+        <?php if(count($view_permissaoPagina) > 0 || count($view_permissaoAcao) > 0): ?>
+        <br/>
+        <div class="row">
+            <div class="col-md-12">
+                <a href="#" class="btn btn-success" onclick='acaoConfirma("mudaStatus","/importador/corrigirPermissaoUsuarioDiferenteGrupo/<?php echo date(Y) ?>/46",null,"recarregaPagina")'>Aplicar correções necessárias</a>
+            </div>
+        </div>
+        <br/>
+        <?php endif; ?>
+
+        <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover" width="100%">
+            <thead>
+            <tr>
+                <td colspan="3" class="text-center"><strong>Permissão de página</strong></td>
+            </tr>
+            <tr>
+                <th>Grupo de usuário</th>
+                <th class="text-right">Permissões de página indevidas</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <?php if(count($view_permissaoPagina) > 0): ?>
+            <?php foreach ($view_permissaoPagina as $pagina){ ?>
+            <tr>
+                <td><?php echo $pagina['grupo']; ?></td>
+                <td class="text-right"><?php echo $pagina['permissoesIndevidas']; ?></td>
+            </tr>
+            <?php } ?>
+            <?php else: ?>
+            <tr>
+                <td colspan="3" class="text-center text-success"><strong>Não existem usuários com permissões de páginas indevidas</strong></td>
+            </tr>
+            <?php endif; ?>
+            </tbody>
+        </table><!--fim da tabela de dados-->
+
+        <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover" width="100%">
+            <thead>
+            <tr>
+                <td colspan="3" class="text-center"><strong>Permissão de ação</strong></td>
+            </tr>
+            <tr>
+                <th>Grupo de usuário</th>
+                <th class="text-right">Permissões de ações indevidas</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <?php if(count($view_permissaoAcao) > 0): ?>
+            <?php foreach ($view_permissaoAcao as $acao){ ?>
+            <tr>
+                <td><?php echo $acao['grupo']; ?></td>
+                <td class="text-right"><?php echo $acao['permissoesIndevidas']; ?></td>
+            </tr>
+            <?php } ?>
+            <?php else: ?>
+            <tr>
+                <td colspan="3" class="text-center text-success"><strong>Não existem usuários com permissões de ações indevidas</strong></td>
+            </tr>
+            <?php endif; ?>
+            </tbody>
+        </table><!--fim da tabela de dados-->
+
+    </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>

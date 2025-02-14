@@ -1,0 +1,202 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Tipos de Documentos </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="" class="btn btn-success" data-toggle="modal" data-target="#modalAdicionarTipoDocumento">
+                    <i class="mdi mdi-table-edit"></i>
+                    Adicionar Novo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Descrição</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <?php foreach ($view_tiposDocumentos as $tipo) : ?> 
+
+                                <tr>
+                                    <td width="80px"><?php echo $tipo['codigo']; ?></td>
+                                    <td><?php echo $tipo['nome']; ?></td>
+                                    <td width="100px" class="text-center">
+
+                                        <button class="btn btn-outline-secondary btn-sm btn_alterar_upload_aquivo"
+                                            type="button" data-codigo="<?php echo $tipo[codigo]; ?>"
+                                            data-nome="<?php echo $tipo[nome]; ?>" title="Alterar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+
+                                        <button class="btn btn-outline-secondary btn-sm btn_excluir_arquivo"
+                                            type="button" data-codigo="<?php echo $tipo[codigo]; ?>" title="Excluir">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+
+                                    </td>
+                                </tr>
+
+                                <?php endforeach; ?>
+
+                                <?php if (count($view_tiposDocumentos) < 1) : ?>
+                                <tr>
+                                    <td colspan="3" class="text-center">
+                                        Nenhum registro encontrado!
+                                    </td>
+                                </tr>
+                                <?php endif; ?>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal - Cadastro -->
+<form action="/Gestor/tiposDocumentosFuncionario/gravar/<?php echo date('Y');?>/158" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalAdicionarTipoDocumento" tabindex="-1" role="dialog"
+        aria-labelledby="modalAdicionarTipoDocumento" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAdicionarTipoDocumentoTitle">Novo Tipo de Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="col-md-12">
+                        <label for="tNome">Descrição *</label>
+                        <input type="text" id="tNome" name="nome" class="form-control" autocomplete="off"
+                            placeholder="">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Cadastro -->
+
+<!-- Modal - Edição -->
+<form action="/Gestor/tiposDocumentosFuncionario/atualizar/<?php echo date('Y');?>/158" method="post"
+    class="GestorCrudd">
+    <div class="modal fade" id="modalAdicionarTipoDocumentoEdit" tabindex="-1" role="dialog"
+        aria-labelledby="modalAdicionarTipoDocumentoEdit" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAdicionarTipoDocumentoEditTtitle">Atualizar Tipo de Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="col-md-12">
+                        <label for="tNomeEdit">Descrição *</label>
+                        <input type="hidden" name="codigo" />
+                        <input type="text" id="tNomeEdit" name="nome" class="form-control" autocomplete="off"
+                            placeholder="">
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Edição -->
+
+<!-- Modal - Edição -->
+<form action="/Gestor/tiposDocumentosFuncionario/deletar/<?php echo date('Y');?>/158" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalDeletarTipoDocumento" tabindex="-1" role="dialog"
+        aria-labelledby="modalDeletarTipoDocumento" aria-hidden="true">
+
+        <input type="hidden" name="codigo" value="" />
+
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDeletarTipoDocumentoTitle">Excluir Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <h5>Deseja mesmo excluir o documento?</h5>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Sim</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Edição -->
+
+<?php 
+    include_once "app/views/Gestor/inc/footer.html"; 
+?>
+
+<script>
+    const ano = new Date().getFullYear();
+
+    $('.btn_alterar_upload_aquivo').click(function ()
+    {
+        let codigo = $(this).data('codigo');
+        let nome_arquivo = $(this).data('nome');
+
+        $('#modalAdicionarTipoDocumentoEdit input[name="codigo"]').val(codigo);
+        $('#modalAdicionarTipoDocumentoEdit input[name="nome"]').val(nome_arquivo);
+
+        $('#modalAdicionarTipoDocumentoEdit').modal({ show: true });
+    });
+
+
+    $('.btn_excluir_arquivo').click(function ()
+    {
+        $('#modalDeletarTipoDocumento input[name="codigo"]').val($(this).data('codigo'));
+
+        $('#modalDeletarTipoDocumento').modal('show');
+    });
+</script>

@@ -1,0 +1,318 @@
+<?php 
+    include_once "app/views/Gestor/inc/headerRelatorios.html";
+    $conversor = new conversaoHelper();
+
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+    $arrayStatusAdendo = [
+        '1' => '<span class="badge badge-primary">Criado</span>',
+        '2' => '<span class="badge badge-success">Aprovado</span>',
+        '3' => '<span class="badge badge-danger">Pendência</span>',
+        '4' => '<span class="badge badge-info">Revisão</span>',
+    ];
+
+    function CalculaPercentual($mAntesAdendo, $mAposAdendo)
+    {
+        try 
+        {
+            $valor = $mAposAdendo - $mAntesAdendo;
+            $valor = $valor / $mAposAdendo;
+            $valor = $valor * 100;
+            return $valor;
+        } 
+        catch(\Exception $e) 
+        {
+            return 0;
+        }
+    }
+
+    function CabecalhoTabela($v)
+    {
+        return '
+            <tr class="destaque-fundo">
+                <th>' . $v['codigoRevenda'] . '</th>
+                <th colspan="10">' . $v['nomeRevenda'] . '</th>
+            </tr>
+
+            <tr class="destaque-fundo">
+                <th>Código</th>
+                <th class="d-print-none">Data</th>
+                <th class="controla_largura" style="width: 136px;">Cliente</th>
+                <th>Tipo</th>
+                <th style="max-width: 130px;">Consultor<span class="ml-1">(a)</span></th>
+                <th style="min-width: 125px;" class="text-right">Treinamento</th>
+                <th title="Aplicativos novos" class="text-center">
+                    <span class="d-block d-sm-none sml_text">
+                        Aplicativos novos
+                    </span>
+
+                    <span class="d-none d-sm-block">
+                        Aplicativos
+                        <div class="sml_text">
+                            Novos
+                        </div>
+                    </span>
+                </th>
+                <th style="min-width: 125px;" title="Recorrência anterior" class="text-right">
+                    Recorrência
+                    <div class="sml_text">
+                        Antes do adendo 
+                    </div>
+                </th>
+                <th style="min-width: 125px;" title="Recorrência atual" class="text-right">
+                    Recorrência
+                    <div class="sml_text">
+                        Depois do adendo
+                    </div>
+                </th>
+                <th class="text-center" style="min-width: 125px;" >
+                    <span class="d-none d-sm-block">
+                        Resultado
+                    </span>
+
+                    <span class="d-block d-sm-none">%</span>
+                </th>
+                <!-- <th class="text-center">Status</th> -->
+                <th class="text-center">Saldo</th>
+            </tr>
+        ';
+    }
+
+    function RodapeTabela($t, $c)
+    {
+        return '
+            <tr class="t_border">
+                <th class="d-print-none"> &nbsp; </th>
+                <th colspan="4" style="border-left: none"> Total </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['Adesao']) . ' </th>
+                <th class="text-center"> ' . $t['quantidadeApp'] . ' </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['MensalidadeAnterior']) . ' </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['MensalidadeAtual']) . ' </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['somaAlteracaoValor']) . ' </th>
+                <th class="text-right" style="border-right: none"> &nbsp; </th>
+            </tr>
+        ';  
+    }
+
+    function RodapeFimTabela($t, $c)
+    {
+        return '
+        <tr class="destaque-fundo">
+                <th class="d-print-none"> &nbsp; </th>
+                <th colspan="4"> Total Geral </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['Adesao']) . ' </th>
+                <th class="text-center"> ' . $t['quantidadeApp'] . ' </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['MensalidadeAnterior']) . ' </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['MensalidadeAtual']) . ' </th>
+                <th class="text-right"> R$ ' . $c->MoedaPadraoBR($t['somaAlteracaoValor']) . ' </th>
+                <th class="text-right" style="border-right: none"> &nbsp; </th>
+            </tr>
+        ';
+    }
+?>
+
+<style>
+    .destaque-fundo {
+        background-color: #7f7c7c !important;
+        color: #FFF !important;
+    }
+
+    .destaque-fundo td,
+    .destaque-fundo th {
+        border: 1px solid #fff !important;
+    }
+
+    .destaque-fundo svg path {
+        fill: #fff;
+
+    }
+
+    .t_border th {
+        border: 1px solid #ccc;
+    }
+
+    .sml_text {
+        font-size: 6.5pt;
+    }
+</style>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-acaoes-consultores">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 title">
+                        <h3 class="m-b-0 m-t-0"> Relatório Lista de Adendo
+
+                            <span style="display: block; font-size: 11pt;">
+                                <?php echo "{$filtro['dataInicial']} a {$filtro['dataFinal']}"; ?>
+                            </span>
+                        </h3>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <!-- button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx" id="excel">Excel</button -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+
+                            <tbody>
+
+                                <?php if (count($view_listaAdendo) < 1) : ?>
+
+                                <tr>
+                                    <td colspan="10">Nenhum registro encontrado</td>
+                                </tr>
+
+                                <?php else: ?>
+
+                                <?php 
+                                    
+                                    $statusVez = $view_listaAdendo[0]['codigoRevenda'];
+                                    $somaAlteracaoValor = 0;
+
+                                    foreach ($view_listaAdendo as $key => $lista) :
+
+                                    if ($statusVez != $lista['codigoRevenda'] || $key == 0) 
+                                    {
+                                        if ($key > 0) 
+                                        {
+                                            echo RodapeTabela($total, $conversor);
+                                        }
+
+                                        echo CabecalhoTabela($lista);
+                                        $statusVez = $lista['codigoRevenda'];
+
+                                        unset($total);
+                                    }
+                                    
+                                    $percentual = CalculaPercentual($lista['MensalidadeAntesAdendo'], $lista['MensalidadeAposAdendo']);
+                                    $somaAlteracaoValor = $lista['MensalidadeAposAdendo'] - $lista['MensalidadeAntesAdendo'];
+                                    $quantidadeAplicativo = $lista['quantidadeItensNovos'] - $lista['quantidadeItensAntigos'];
+
+                                    if ($quantidadeAplicativo < 0) 
+                                    {
+                                        $quantidadeAplicativo = 0;
+                                    }
+
+                                    $total["MensalidadeAnterior"] += $lista['MensalidadeAntesAdendo'];
+                                    $total["MensalidadeAtual"] += $lista['MensalidadeAposAdendo'];
+                                    $total["Adesao"] += $lista['adendoAdesao'];
+                                    $total["quantidadeApp"] += $quantidadeAplicativo;
+                                    $total["somaAlteracaoValor"] += $somaAlteracaoValor;
+
+                                    $totalGeral['MensalidadeAnterior'] += $lista['MensalidadeAntesAdendo'];
+                                    $totalGeral['MensalidadeAtual'] += $lista['MensalidadeAposAdendo'];
+                                    $totalGeral['Adesao'] +=  $lista['adendoAdesao']; 
+                                    $totalGeral['quantidadeApp'] += $quantidadeAplicativo;                                  
+                                    $totalGeral['somaAlteracaoValor'] += $somaAlteracaoValor;                                  
+                                    ?>
+
+                                <tr>
+                                    <td><?php echo $lista['codigoAdendo']; ?></td>
+                                    <td class="d-print-none">
+                                        <?php echo $this->converteData->ConvDate($lista['dataAdendo']); ?></td>
+                                    <td>
+                                        <?php echo $lista['nome']; ?>
+                                        
+                                        <br />
+
+                                        <small>
+                                            <?php echo $lista['cnpjCpf']; ?>
+                                        </small>
+                                    </td>
+                                    <td><?php echo $lista['descricaoTipoAdendo']; ?></td>
+                                    <td>
+                                        
+                                        <?php if (!is_null($lista['codigoFuncionario'])) : ?>                                
+                                            <?php echo "{$lista['codigoFuncionario']} - {$lista['nomeFuncionario']}"; ?>
+                                        <?php endif; ?>
+
+                                    </td>
+                                    <td class="text-right">R$
+                                        <?php echo $conversor->MoedaPadraoBR($lista['adendoAdesao']); ?></td>
+                                    <td class="text-center"><?php echo $quantidadeAplicativo; ?></td>
+                                    <td class="text-right">R$
+                                        <?php echo $conversor->MoedaPadraoBR($lista['MensalidadeAntesAdendo']); ?></td>
+                                    <td class="text-right">R$
+                                        <?php echo $conversor->MoedaPadraoBR($lista['MensalidadeAposAdendo']); ?></td>
+                                    <td class="text-center">
+                                        
+                                        <div>
+                                            R$ <?php echo $conversor->MoedaPadraoBR($somaAlteracaoValor); ?> 
+                                        </div>
+                                        <div>
+                                            <span style="border-top: 1px solid #5c5f63;"><?php echo $conversor->MoedaPadraoBR($percentual); ?> %</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+
+                                        <?php 
+                                            if ($percentual == 0) 
+                                            {
+                                                echo '<span class="badge badge-dark">Neutro</span>'; 
+                                            } 
+                                            elseif ($percentual > 0)
+                                            {
+                                                echo '<span class="badge badge-success">Positivo</span>'; 
+                                            }
+                                            else 
+                                            {
+                                                echo '<span class="badge badge-danger">Negativo</span>'; 
+                                            }
+
+                                            // echo $arrayStatusAdendo[$lista['status_adendo']]; 
+                                        ?>
+
+                                    </td>
+                                </tr>
+
+                                <?php
+
+                                if ($key == count($view_listaAdendo) - 1) 
+                                {
+                                    echo RodapeTabela($total, $conversor);
+
+                                    if (empty($filtro['revenda'])) 
+                                    {
+                                        echo RodapeFimTabela($totalGeral, $conversor);
+                                    } 
+                                }
+
+                                ?>
+
+                                <?php endforeach; ?>
+                                <?php endif; ?>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    let ano = new Date().getFullYear();
+</script>

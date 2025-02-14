@@ -1,0 +1,2 @@
+Escrever aqui intens relacionados a versão do sistema e quais as dependencias para sempre que houver dúvidas a gente ter onde consultar;
+ex:casos em que é necessário ter o registro zero na tabela para poder funcionar a consulta com INNER JOIN

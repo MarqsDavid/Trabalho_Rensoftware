@@ -1,0 +1,204 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<style> .removeCorElementoDesabilitado{ background-color:#fff !important;} </style>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Novo Ticket</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Cadastro</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/atendimentoTicket/index_action');?>" class="btn btn-success"><i class="mdi mdi-reply"></i>  Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="/Gestor/atendimentoTicket/cadastrar/<?php echo date('Y');?>/180" method="post" class="GestorCrudd">
+                    <div class="row">
+                        <div class="form-group col-md-3">
+                            <label id="assunto" for="">Assunto*</label>
+                            <div class="input-group">
+                                <input type="text" name="assunto" class="form-control" autocomplete="off">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group col-md-3">
+                            <label for="">Prioridade</label>
+                            <select name="prioridade" class="form-control" id="prioridade">
+                                <option>Escolha uma opção</option>
+                                <option value="1">Baixa</option>
+                                <option value="2">Média</option>
+                                <option value="3">Alta</option>
+                              </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Informação</label>
+                            <input type="text" name="informacao" class="form-control" autocomplete="off">
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="">Tipo</label>
+                            <select name="tipo" class="form-control" id="tipo">
+                                <option>Escolha uma opção</option>
+                                <option value="1">Problema com conexao de internet</option>
+                                <option value="2">Login usuario(Adicionar/remover)</option>
+                                <option value="3">Problemas com telefonia</option>
+                                <option value="4">Instalaçao de softwares</option>
+                                <option value="5">Instalaçao de equipamentos</option>
+                                <option value="6">Configuração de impressora</option>
+                                <option value="7">Manutençao de equipamentos </option>
+                                <option value="8">Manutençao de software </option>
+                                <option value="9">solicitação de compras</option>
+                                <option value="10">Outros</option>
+                            </select>
+                        </div>
+
+                
+                        <div class="form-group col-md-6">
+                            <label for="">Solicitante*</label>
+                            <div class="input-group" data-toggle="modal" data-target=".bd-example-modal-lg-pessoa">
+                                <input type="text" name="solicitante" id="SolicitanteSelecionaNome" class="form-control removeCorElementoDesabilitado" readonly autocomplete="off">
+                                <!-- <input type="hidden" name="tipoPessoa" id="pessoaSelecionaTipoPessoa" class="form-control" readonly autocomplete="off"> -->
+                                <input type="hidden" name="codigoUsuario" id="codigoUsuarioSelecionaUsuario" class="form-control" readonly autocomplete="off">
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-info" data-toggle="modal" data-target=".bd-example-modal-lg-pessoa"><i class="fas fa-search"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        
+                        <div class="form-group col-md-12 btn-acoes-form">
+                            <button type="submit" class="btn btn-info btn-salvar"><i class="mdi mdi-account-check"></i>
+                                Salvar</button>
+                            <a href="<?php echo $this->getEstadoUrl('/atendimentoTicket/index_action');?>" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para operações -->
+<!-- Este modal serve para adicionar uma Pessoa -->
+<div class="modal fade bd-example-modal-lg-pessoa" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Buscar Solicitante</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="height: 400px;">
+                <div class="input-group">
+                    <input type="text" class="form-control col-md-12" placeholder="Digite o nome para buscar o Solicitante e pressione Enter." id="idPesquisarSolicitante" name="PesquisaSolicitante" autofocus="" autocomplete="off" value="">
+                    <div class="input-group-append">
+                        <button type="button" title="Pesquisar" class="btn btn-secondary" id="idPesquisarSolicitanteClick"><i class="fas fa-search"></i></span></button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive" style="height: 346px;max-height: 346px; overflow: scroll;">
+
+                    <table class="display nowrap table table-hover table-striped" id="tabelaVisibleMostrar" hidden="hidden" cellspacing="0" tableexport-key="tableexport-1">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th >Email</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaKitPopula"></tbody>
+                    </table>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- FIM - Modal para operações -->
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+<script>
+    $('.datepickerRetroativo').datepicker({
+        format: 'dd/mm/yyyy',
+        language: 'pt-BR',
+        autoclose: true,
+        startDate: '0'
+    });
+
+    let ano = new Date().getFullYear();
+    $('.money').mask('000.000.000,00', {reverse: true});
+    $('.porcento').mask('00,00', {reverse: true});
+
+    
+
+    // Aqui vamos realizar as buscas para alimetar os campos relicionados a usuarios, nesse primeiro caso vamos realizar a busca de Usuarios Solicitantes
+    /**/ $('#idPesquisarSolicitante').on('keyup',function(e){    
+    /**/     if (e.which == 13) {
+    /**/         let valorCampo = $(this).val();
+    /**/        if(valorCampo.length > 2){
+    /**/             buscarPessoa(valorCampo);
+    /**/        }
+    /**/     }
+    /**/ });
+
+    /**/ $("#idPesquisarSolicitanteClick").click( function() {
+    /**/     let valorCampo = $("#idPesquisarSolicitante").val();
+    /**/     if( valorCampo.length > 2 ) {
+    /**/         buscarPessoa(valorCampo);
+    /**/     } 
+    /**/ });
+
+    /**/ function buscarPessoa(valorCampo)
+    /**/ {
+    /**/     $('#tabelaKitPopula').empty();
+    /**/     let retornaPessoa = editarAjaxResponsabilidade('/Gestor/atendimentoTicket/buscarUsuarioFunction/<?php echo date(Y);?>/180',valorCampo);
+    /**/     retornaPessoa.done(function(data) {
+    /**/         let valorRetorno = JSON.parse(data);
+    /**/         if( valorRetorno.length > 0 ) {
+    /**/             $('#tabelaVisibleMostrar').removeAttr('hidden'); 
+    /**/             for (let i = 0; valorRetorno.length > i; i++ ) {
+    /**/                 $('#tabelaKitPopula').append("<tr attr-codigo='"+valorRetorno[i].codigo+"' onclick=selecionaLinha(this); style='cursor: pointer;'><td>"+valorRetorno[i].codigo+"</td><td>"+valorRetorno[i].nome+"</td><td  style='width: 173px;'>"+valorRetorno[i].email+"</td></tr>");
+    /**/             }
+    /**/         }
+    /**/     });
+    /**/ }
+    /**/ function selecionaLinha(elem)
+    /**/ {
+    /**/     var codigo = $(elem).attr('attr-codigo');
+    /**/     let retornaPessoaSelect = editarAjaxResponsabilidade('/Gestor/atendimentoTicket/selecionarUsuario/<?php echo date(Y);?>/180/codigo/'+codigo);
+    /**/     
+    /**/     retornaPessoaSelect.done(function(data) {
+    /**/           
+    /**/         let valorRetorno = JSON.parse(data);
+    /**/         $('#SolicitanteSelecionaNome').val(valorRetorno.nome);
+    /**/         $('#pessoaSelecionaTipoPessoa').val(valorRetorno.tipo);
+    /**/        $('#codigoUtilizanteSelecionarPessoaTipo').val(valorRetorno.codigo);
+    /**/
+    /**/         $('#utilizanteSelecionarPessoa').val(valorRetorno.nome);
+    /**/         $('#utilizanteSelecionarPessoaTipo').val(valorRetorno.tipo);
+    /**/         $('#codigoUsuarioSelecionaUsuario').val(valorRetorno.codigo);
+
+    /**/         $('#tabelaKitPopula').empty();
+    /**/         $('#tabelaVisibleMostrar').prop('hidden','hidden');
+    /**/         $('#idPesquisarSolicitante').val('');
+    /**/         $('.bd-example-modal-lg-pessoa').modal('hide');
+    /**/     });
+    /**/ }
+    // FIM - Aqui vamos realizar as buscas para alimetar os campos relicionados a pessoas, nesse primeiro caso vamos realizar a busca de pessoas
+</script>
+
+
+
+
+

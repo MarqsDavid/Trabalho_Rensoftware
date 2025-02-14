@@ -1,0 +1,118 @@
+/**
+ * Este estilo é feito na página de Contas a Pagar 
+ */
+
+.card-filtro-ativa {
+  border-top: solid 4px #1c55e0 !important;
+  opacity: 1;
+}
+
+.card-filtro-ativa-green {
+  border-top: solid 4px #5cb85c !important;
+  opacity: 1;
+}
+
+.card-filtro-ativa-lilas {
+  border-top: solid 4px #c7016f !important;
+  opacity: 1;
+}
+
+.card-filtro-opaco {
+  opacity: 0.55;
+}
+
+.card-filtro:hover {
+  border-top: solid 4px #1c55e0;
+  cursor: pointer;
+}
+
+.card-filtro-green:hover {
+  border-top: solid 4px #5cb85c;
+  cursor: pointer;
+}
+
+.card-filtro-lilas:hover {
+  border-top: solid 4px #c7016f;
+  cursor: pointer;
+}
+
+.card-relatorio {
+  cursor: pointer;
+}
+
+.label-tipo-filtro-data {
+  width: 100%;
+  margin-left: 17px;
+  margin-bottom: 5px;
+  color: #455a64;
+  font-weight: 600;
+}
+
+.select2
+  > .select2-container
+  > .select2-container--default
+  > .select2-container--below
+  > .select2-container--open
+  > .select2-container--focus {
+  width: 100% !important;
+}
+
+.dropdown.show .dropdown-menu > * {
+  cursor: pointer !important;
+  color: #444 !important;
+  font-size: 12.5px !important;
+  font-weight: 100 !important;
+}
+
+.dropdown.show .dropdown-menu .dropdown-user > * {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+.label_strong {
+  color: #333;
+  font-weight: 400;
+  font-size: 80%;
+}
+
+.rd_filtro {
+  font-size: 10pt !important;
+}
+
+.tag_label_card {
+  top: -5px;
+  right: 0px;
+  position: absolute;
+  display: inline-block;
+}
+
+.bg-blue {
+  background-color: #1c55e0;
+}
+
+.bg-green {
+  background-color: #5cb85c;
+}
+
+.bg-lilas {
+  background-color: #c7016f;
+}
+
+.bg-yellow {
+  background-color: #f0b400;
+}
+
+.tag_label_card_badge {
+  font-weight: 600;
+  font-size: 8.5pt;
+  border-radius: 0px 0px 0px 4px;
+}
+
+.lista_submenu_pagina li a:hover {
+  color: #1c55e0 !important;
+}
+
+.lista_submenu_pagina li.barra_separacao::after {
+  content: "/";
+  display: inline-block;
+}

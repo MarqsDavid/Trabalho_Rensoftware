@@ -1,0 +1,151 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Páginas do sistema</strong>
+     
+     <div class="pull-right">
+       <span class="label label-default" style="background-Color:<?php echo $this->descriptografaParametro($this->getParam('cor')) ?>"><?php echo $this->getParam('status') ?></span>
+     </div>
+    </div>
+    <br>
+
+    <form name="formFichaRepresentante" id="formFichaRepresentante" class="form-horizontal crud form2" action="#" method="post" param="POST,/gerenciarContatoRepresentante/gravaFichaAnalise/<?php echo date(Y) ?>/42/token/<?php echo $this->getParam('token') ?>, /principal/index/2015/1">
+
+    <div class="alert" style="display: none;"></div>
+
+    <div class="form-group">
+      <div class="col-md-6">
+        <label class="control-label" for="nome">Nome*</label>  
+        <input name="nome" type="text" class="form-control" value="<?php echo $view_contato[0]['nome']; ?>"> 
+      </div>
+
+      <div class="col-md-6">
+        <label class="control-label" for="nome">Email*</label>  
+        <input name="email" type="text" class="form-control" value="<?php echo $view_contato[0]['email']; ?>"> 
+      </div>
+
+      <div class="col-md-6">
+      <label class="control-label" for="telefone">Telefone *</label>
+      <input id="telefone" name="telefone" type="text" class="form-control input-md"  value="<?php echo $view_contato[0]['telefone']; ?>" maxlength="16" onkeypress="mascara(this,mask_telefone)">    
+      </div>
+
+      <div class="col-md-2">
+    <label class="control-label" for="estado">UF *</label>
+    <select id="estado" name="estado" class="form-control selectpicker" data-live-search="true" onchange="popuSelect()">
+
+      <option value="<?php echo $view_contato[0]['codigoUf']; ?>"><?php echo $view_contato[0]['sigla']; ?></option>
+      <?php foreach ($view_listaEstado as $listaUf) {?>
+        <option value="<?php echo $listaUf['codigo'] ?>"><?php echo $listaUf['sigla'] ?></option>
+      <?php }?>
+    </select>
+    <span class="text-success"><?php echo json_decode($view_contato[0]['dados'], true)[0]['estado'] ?></span>
+  </div>
+
+  <div class="col-md-4">
+  <label class="control-label" for="cidade">Cidade *</label>
+    <span class="carregando"><img src="/public/img/loading.gif" width="30" height="30">carregando...</span>
+    <select id="cidade" name="cidade" class="form-control selectpicker" data-live-search="true">
+     <option value="<?php echo $view_contato[0]['codigoCidade']; ?>"><?php echo $view_contato[0]['nomeCidade']; ?></option> 
+    </select>
+    <span class="text-success"><?php echo json_decode($view_contato[0]['dados'], true)[0]['cidade'] ?></span>
+    <span class="help-block"> </span>
+  </div>
+      
+      
+      </div> 
+
+      <a href="/gerenciarContatoRepresentante/restauraModelo/<?php echo date(Y) ?>/42" class="btn btn-default">Restaurar formulário</a>   
+
+      <textarea class="form-control edit" name="conteudoFicha">
+      <?php 
+      if ($_SESSION['templateFichaRepresentante']) {
+        echo $_SESSION['templateFichaRepresentante'];
+        unset($_SESSION['templateFichaRepresentante']);
+      }
+      else{
+        echo $view_modeloFicha['conteudo'];
+      }
+       ?>      
+      </textarea> 
+  
+    <div class="modal-footer">
+        
+      <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+      </span>
+     
+      <input class="btn btn-success bt-submit" type="submit" value="Salvar">
+      <a href="/gerenciarContatoGeral/index/<?php echo date(Y) ?>/33/tipo/2/tipP/2" class="btn btn-primary">Voltar</a>
+      </div> 
+
+      </form>       
+</div>
+
+</div>
+   
+<?php include_once "inc/footer.html"; ?>
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+      $('#estado').change(function(){
+        if( $(this).val() ) {
+          $('#cidade').hide();
+          $('.carregando').show();
+          $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+            
+            var options = '<option value="0">selecione a cidade</option>';
+            var options2 = '<option value="0">Nenhuma cidade encontrada</option>'; 
+            
+            if(j == null){
+              $('.carregando').hide();
+              $('#cidade').html(options2).show();
+            
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            $('#cidade').html(options);
+            $('#cidade.selectpicker').selectpicker('refresh');
+            $('.carregando').hide();
+
+            }
+          
+          });
+        } else {
+             $('#cidade').html('<option value="0">– Escolha um estado –</option>');
+        }
+      });
+    });
+</script>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    
+    $(function() {
+        
+      $('.vi').hide(); 
+      $('.edit').editable({
+        inlineMode: false,
+        borderColor: "#cccccc",
+        editorClass: "form-control",
+        height: '100%',
+        language: "pt_br",
+        buttons: ["bold", "italic", "underline", "strikeThrough", "fontSize", "color", "blockStyle", "align", "insertOrderedList", "insertUnorderedList", "outdent", "indent", "selectAll"]
+      })
+    
+    });
+    
+</script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>

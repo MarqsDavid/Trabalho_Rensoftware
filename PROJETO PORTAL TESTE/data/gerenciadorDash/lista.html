@@ -1,0 +1,205 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['filtroSolicitacao'];?>
+
+<div class="tab-pane active" id="A">
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <!--inclui as tabes de tipos de arquivos-->
+        <?php include_once "app/views/gerenciadorDash/cabecalho.html"; 
+        
+        function table_header($empresa = "", $estado = ""){
+            echo "
+            <tbody>
+                    <tr>
+                        <td colspan=9></td>
+                    </tr>
+                    <tr>
+                        <td style='font-weight:bold; background:#dfdede !important;text-transform: uppercase'; colspan=9 class=text>
+                            {$empresa} - {$estado}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan=4 class=text-center>DADOS DO CLIENTE</td>
+                        <td colspan=5 class=text-center>DADOS DO CONTRATO</td>
+                    </tr>
+                    <tr>
+                        <th>EMPRESA CLIENTE</th>
+                        <th>RAMO DE ATIVIDADE</th>
+                        <th>CIDADE</th>
+                        <th>UF</th>
+                        <th>DATA</th>
+                        <th>Nº</th>
+                        <th>LICENÇA</th>
+                        <th class='text-right'>ADESÃO</th>
+                        <th class='text-right'>RECORRÊNCIA</th>
+                    </tr>
+                <tr>";
+        }
+
+        function table_footer( $contador = 1, $var_sub_totalisenca = 0,$var_sub_totalAdesao = 0,$var_sub_totalRecorrencia = 0){
+            echo "
+                <tr style='background: #dddddd; font-weight: bold'>
+                    <td colspan=>SUB-TOTAL </td>
+                    <td colspan=5>
+                            {$contador}
+                    </td>
+                    <td>
+                        {$var_sub_totalisenca}
+                    </td>
+                    <td class=text-right>R$
+                        {$var_sub_totalAdesao}
+                    </td>
+                    <td class=text-right>R$
+                        {$var_sub_totalRecorrencia}
+                    </td>
+                </tr>
+            </tbody>
+            ";
+        }
+        ?>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="tab-content">
+                    <div class="tab-pane <?php if($this->getParam('tab') == 'fiscal' || !$this->getParam('tab')){echo 'active';} ?>" id="fiscal">
+                        <br />
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered">
+                                        <thead>
+                                        </thead>
+                                        <?php
+
+                                            $sub_totalisenca      = 0;
+                                            $sub_totalAdesao      = 0;
+                                            $sub_totalRecorrencia = 0; 
+
+                                            table_header($view_resumoHojeList[0]['revenda'],$view_resumoHojeList[0]['estado']);
+                                        ?>
+                                        
+                                        <?php
+                                            $revenda_nome = $view_resumoHojeList[0]['revenda'];
+                                            $i            = 0;
+
+                                            foreach($view_resumoHojeList as $resumoHojeList): 
+                                                
+                                                if($revenda_nome != $resumoHojeList['revenda']) {
+                                                    $revenda_nome = $resumoHojeList['revenda'];
+
+                                                    table_footer($i,$sub_totalisenca,number_format($sub_totalAdesao,2,",","."),number_format($sub_totalRecorrencia,2,",","."));
+                                                    
+                                                    table_header($revenda_nome,$resumoHojeList['estado']);
+
+                                                    $sub_totalisenca      = 0;
+                                                    $sub_totalAdesao      = 0;
+                                                    $sub_totalRecorrencia = 0; 
+                                                    $i                    = 0;
+                                                }
+                                            ?>
+                                                <td>
+                                                    <?php echo $resumoHojeList['cliente']; ?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeList['ramoAtividade']; ?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeList['cidade']; ?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeList['estado']; ?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $this->converteData->ConvDate($resumoHojeList['data_cad']); ?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeList['pedido_cod']; ?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeList['lisenca']; ?>
+                                                </td>
+                                                <td class="text-right">
+                                                    R$
+                                                    <?php echo number_format($resumoHojeList['adesao'],2,',','.'); ?>
+                                                </td>
+                                                <td class="text-right">
+                                                    R$
+                                                    <?php echo number_format($resumoHojeList['mensalidade'],2,',','.'); ?>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <?php 
+                                            $sub_totalisenca      += $resumoHojeList['lisenca'];
+                                            $sub_totalAdesao      += $resumoHojeList['adesao'];
+                                            $sub_totalRecorrencia += $resumoHojeList['mensalidade']; 
+                                            $i++;
+                                        endforeach;
+
+                                        table_footer($i,$sub_totalisenca,number_format($sub_totalAdesao,2,",","."),number_format($sub_totalRecorrencia,2,",","."));
+                                        ?>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br />
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="8" class="text-center" style="color: red">FRANQUIAS SEM RESULTADOS ATÉ O PERIODO SELECIONADO</th>
+                                            </tr>
+                                            <tr>
+                                                <th>FRANQUIA/REVENDA</th>
+                                                <th>CIDADE</th>
+                                                <th>UF</th>
+                                                <th>CILENTE</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php 
+                                            $i = 1;
+                                            foreach($view_resumoHojeListSemClientes as $resumoHojeListSemClientes){
+                                                
+                                            ?>
+                                            <tr>
+                                                <td>
+                                                  <?php echo $i;?> - <?php echo $resumoHojeListSemClientes['nomeunidade'];?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeListSemClientes['ufsigla'];?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeListSemClientes['nomecidade'];?>
+                                                </td>
+                                                <td>
+                                                    <?php echo $resumoHojeListSemClientes['clientes'];?>
+                                                </td>
+                                            </tr>
+                                            <?php
+                                            $i++;
+                                        }
+                                            ?>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+<?php include_once "app/views/gerenciadorDash/rodape.html"; ?>
+
+<script src="/public/js/modulo/gestaoProjeto/listaSolicitacao.min.js?v.2.49"></script>

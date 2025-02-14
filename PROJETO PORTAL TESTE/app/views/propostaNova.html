@@ -1,0 +1,967 @@
+<?php include_once "inc/header.html"; ?>
+
+<style>
+    .formaPagamentoInfo {
+        margin-top: -34px;
+    }
+    
+    .panel-group {
+        display: block;
+        width: 100%;
+        padding: 0px;
+        margin: 0px 0px 10px 0px;
+    }
+    
+    .panel-group .panel {
+        display: inline-block !important;
+        height: 100px;
+        width: 16.3%;
+        border-radius: 2px;
+        cursor: default;
+    }
+    
+    .panel-group .panel a {
+        text-decoration: none;
+    }
+    
+    .panel-group .panel-body {
+        padding: 12px 0px;
+    }
+    
+    .tituloPanel {
+        font-weight: 600;
+        color: #555;
+    }
+    
+    .card-filtro-opaco {
+        opacity: 0.7;
+        border: #ddd 0.5px solid;
+        background-color: rgba(238, 238, 238, 0.58);
+    }
+    
+    .card-filtro-ativa {
+        opacity: 1;
+        border: #1c55e0 0.5px solid;
+        border-top-width: 3px;
+        background-color: rgba(238, 238, 238, 0.58);
+    }
+    
+    .card-filtro-opaco:hover {
+        opacity: 0.9;
+        border: #1c55e0 0.5px solid;
+        background-color: #e4e4e4;
+    }
+    
+    .card-filtro-opaco:hover span {
+        color: #1c55e0;
+    }
+    
+    .card-filtro-ativa .tituloPanel {
+        color: #1c55e0;
+    }
+    
+    .form_busca_prospect label {
+        font-weight: 600 !important;
+        margin-bottom: 0px !important;
+    }
+    
+    .badge_btn {
+        min-width: 10px;
+        padding: 2px 5px;
+        font-size: 7pt;
+        border-radius: 50% !important;
+    }
+    
+    .badge {
+        min-width: 10px;
+        width: 100%;
+        padding: 2px 5px;
+        font-size: 7pt;
+        border-radius: 2px;
+    }
+    
+    table thead {
+        background-color: #e4e4e4;
+    }
+    
+    .btn_icons {
+        height: 28px;
+        width: 31px;
+        color: #555;
+    }
+    
+    .btn_icons:hover {
+        color: #fff;
+        border: 0.5px solid #999;
+        background-color: #aaa;
+    }
+    
+    .btn_block {
+        display: inline-block;
+        width: 49%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    
+    .bloco_content_proposta {
+        height: auto;
+        min-height: 300px;
+    }
+    
+    .bloco_content_proposta .tab-pane {
+        height: max-content;
+    }
+    
+    .bloco_planos_pagamentos {
+        overflow-y: scroll;
+        height: auto;
+        max-height: 300px;
+    }
+    
+    .bloco_planos_pagamentos_aplicados {
+        overflow-y: scroll;
+        height: auto;
+        max-height: 300px;
+    }
+    
+    .bloco_aplicativos_incluidos {
+        overflow-y: scroll;
+        height: auto;
+        max-height: 190px;
+    }
+</style>
+
+<div class="tab-pane active" id="A">
+
+    <?php include_once "inc/sidebarLeft.html"; ?>
+
+    <div class="panel-group panelResult">
+        <div class="panel card-filtro-opaco" id="panelLead">
+            <a>
+                <div class="panel-body text-center">
+                    <h5 class="tituloPanel"> Prospect </h5>
+
+                    <h3 class="text-azul">
+                        <span class="totalItens"><?php echo $this->getParam('cod') ?></span>
+                    </h3>
+                </div>
+            </a>
+        </div>
+
+        <div class="panel card-filtro-opaco" id="panelProspeccao">
+            <a>
+                <div class="panel-body text-center">
+                    <h5 class="tituloPanel"> Proposta </h5>
+
+                    <h3 class="text-azul">
+                        <span class="totalItens"><?php echo $this->getParam('codPedido') ?></span>
+                    </h3>
+                </div>
+            </a>
+        </div>
+
+        <div class="panel card-filtro-opaco" id="panelProposta">
+            <a>
+                <div class="panel-body text-center">
+                    <h5 class="tituloPanel"> Licenças </h5>
+
+                    <h3 class="text-azul">
+                        <span class="totalItens"> <span class="spanLicencas">0</span> </span>
+                    </h3>
+                </div>
+            </a>
+        </div>
+
+        <div class="panel card-filtro-opaco" id="panelPedido">
+            <a>
+                <div class="panel-body text-center">
+                    <h5 class="tituloPanel"> Valor Treinamento </h5>
+
+                    <h3 class="text-azul">
+                        <span class="totalItens"> <span class="spanAdesao">R$ 0,00</span> </span>
+                    </h3>
+                </div>
+            </a>
+        </div>
+
+        <div class="panel card-filtro-opaco" id="panelValidacaoContrato">
+            <a>
+                <div class="panel-body text-center">
+                    <h5 class="tituloPanel"> Mensalidade </h5>
+
+                    <h3 class="text-azul">
+                        <span class="totalItens"> <span class="spanMensalidade">R$ 0,00</span> </span>
+                    </h3>
+                </div>
+            </a>
+        </div>
+
+        <div class="panel card-filtro-opaco" id="panelValidacaoContrato">
+            <a>
+                <div class="panel-body text-center">
+                    <h5 class="tituloPanel"> Horas Treinamento </h5>
+
+                    <h3 class="text-azul">
+                        <span class="totalItens"> <span class="spaHorasTreinamento">0h</span> </span>
+                    </h3>
+                </div>
+            </a>
+        </div>
+    </div>
+    <!-- ./panel-group -->
+
+    <div class="alert" style="display: none;"></div>
+
+    <?php
+    
+    $gestorsessionAcesso = new GestorSession(); 
+
+    if($gestorsessionAcesso->has('validaQtdValor')){ ?>
+        <div class="alert alert-danger" role="alert">
+            <?php echo $gestorsessionAcesso->get('validaQtdValor'); ?>
+        </div>
+        <?php
+    } 
+    $gestorsessionAcesso->destroy('validaQtdValor');
+    ?>
+
+            <?php
+    $quebraUrl = explode('?', $this->getEstadoUrl('/prospects/home'));
+    $urlRetornoLead = $quebraUrl[0] . '?' . str_replace(['statusPanel=1%2C2', 'statusPanel=3'], 'statusPanel=4%2C5%2C6', $quebraUrl[1]);
+  ?>
+
+                <?php foreach ($view_listaProspect as $prospects) { ?>
+                <form name="formNovaProposta" id="formNovaProposta" class="form-horizontal crud form1 form_ambiente" action="#" param="POST,/proposta/gravar/<?php echo date('Y') ?>/25/cod/<?php echo $this->getParam('cod') ?>/codPedido/<?php echo $this->getParam('codPedido') ?>/status/<?php echo $this->getParam('status') ?> ,<?php echo $urlRetornoLead; ?>"
+                    method="post">
+
+                    <fieldset>
+                        <ul class="nav nav-tabs">
+                            <li role="presentation" class="active">
+                                <a href="#informacoesCliente" data-toggle="tab">
+                                    <span>Informações da Proposta</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content bloco_content_proposta">
+                            <div class="tab-pane active" id="informacoesCliente">
+                                <!-- Text input-->
+                                <div class="form-group">
+                                    <div class="col-md-6">
+                                        <label class="control-label" for="cliente">Cliente *</label>
+                                        <input id="cliente" name="cliente" type="text" placeholder="empresa do cliente" class="form-control input-md" value="<?php echo $prospects['prospect'] ?>" maxlength="80" autocomplete="off">
+                                        <span class="help-block"> </span>
+                                    </div>
+
+                                    <div id="result"></div>
+
+                                    <div class="col-md-3">
+                                        <label class="control-label" for="vendedor">Vendedor *</label>
+                                        <select id="vendedor" name="vendedor" class="form-control">
+                <option value="<?php echo $prospects['codFuncionario'] ?>"><?php echo $prospects['nomeVendedor'] ?>
+                </option>
+              </select>
+                                        <span class="help-block"> </span>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="control-label" for="percepcao">Percepção</label>
+                                        <select id="percepcao" name="percepcao" class="form-control">
+                <?php foreach ($view_listaPercepcaoPedido as $percepcao) : ?>
+                <option value="<?php echo $percepcao['codigo'] ?>"
+                  <?php echo ($percepcao['codigo'] == $prospects['codigo_percepcao']) ? "selected" : ""; ?>>
+                  <?php echo $percepcao['nome'] ?>
+                </option>
+                <?php endforeach; ?>
+              </select>
+                                        <span class="help-block"> </span>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="control-label" for="horasTreinamentoDiario">Horas de Treinamento Diário *</label>
+                                        <input type="number" min="1" max="8" class="form-control trei1" name="horasTreinamentoDiario" id="horasTreinamentoDiario" onblur="setVal('trei1', <?php echo $this->GetParam('codPedido')?>, <?php echo date(Y) ?> )" value="<?php echo $_SESSION['treinamento'][$this->GetParam('codPedido')]['horasTreinamentoDiario'] ?>"
+                                            maxlength="2">
+                                        <span class="help-block"> </span>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="control-label" for="horasTreinamentoTotal">Horas de Treinamento Total *</label>
+                                        <input type="number" min="15" max="99" class="form-control trei2" name="horasTreinamentoTotal" id="horasTreinamentoTotal" onblur="setVal('trei2', <?php echo $this->GetParam('codPedido')?>, <?php echo date(Y) ?>)" value="<?php echo $_SESSION['treinamento'][$this->GetParam('codPedido')]['horasTreinamentoTotal'] ?>"
+                                            maxlength="4">
+                                        <span class="help-block"> </span>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="control-label" for="dataPrevisaoFechamento">Previsão de Fechamento * </label>
+                                        <input id="dataPrevisaoFechamento" name="data_previsao_fechamento" type="text" class="form-control input-md datepicker" value="<?php echo strtotime($prospects['data_previsao_fechamento']) > 0 ? $this->converteData->ConvDate($prospects['data_previsao_fechamento']) : ''; ?>"
+                                            maxlength="10" />
+                                        <span class="help-block"> </span>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="control-label" for="dataVencimento">Validade</label>
+                                        <?php $dadosComercial = json_decode($view_listaconfiguracao[1]['parametro'], true); ?>
+                                        <input id="dataVencimento" type="text" class="form-control input-md datepicker" value="<?php echo date('d/m/Y', strtotime(" + ".$dadosComercial['comercial'][0]['diaVencimentoPro']." days ")); ?>" maxlength="10" disabled="disabled">
+                                        <span class="help-block"> </span>
+                                    </div>
+
+                                    <div class="col-md-12 pull-left" id="itensProposta" style="border-top: 0.5px solid #eee;">
+                                        <a class="btn btn-block btn-primary-ren" href="#myModalAplicativos" id="myModalAplicativosBtn" data-toggle="modal" data-target="#myModalAplicativos" onclick='Adicionar("formListaAplicativo")' style="margin-top: 8px; margin-left: 0px; max-width: 150px;">
+                                            <span class="glyphicon glyphicon-plus"></span> Aplicativos
+                                        </a>
+                                        <br />
+
+                                        <?php $bucket = model::configuracao()['bucketAction']; ?>
+                                        <!-- Início do novo carrinho -->
+                                        <?php include "carrinhoNovo.html"; ?>
+                                        <!-- Fim do novo carrinho -->
+                                    </div>
+
+                                </div>
+
+                                <div hidden class="col-md-2">
+                                    <label class="control-label" for="concorrente">Venc. mensalidade*</label>
+                                    <select id="diaVencimentoMensalidade" name="diaVencimentoMensalidade" class="form-control">
+              <option value="1" <?php $this->selected($view_listaProspect[0]['diaVencimentoMensalidade'], '1'); ?>> Dia
+                1 </option>
+              <option value="3" <?php $this->selected($view_listaProspect[0]['diaVencimentoMensalidade'], '3'); ?>> Dia
+                3 </option>
+              <option value="10" <?php $this->selected($view_listaProspect[0]['diaVencimentoMensalidade'], '10'); ?>>
+                Dia 10 </option>
+            </select>
+                                    <span class="help-block"> </span>
+                                </div>
+
+                                <div class="formaPagamentoInfo">
+                                    <!-- Início forma de pagamento novo -->
+                                    <?php include "novoFormaPagamentoAmbiente.html"; ?>
+                                </div>
+                            </div>
+                            <!-- #/formaPagamentoTab -->
+                        </div>
+                        <!-- ./tab-content -->
+
+                    </fieldset>
+
+                    <div class="modal-footer">
+                        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+      </span>
+
+                        <button class="btn btn-success btn-submit" type="submit" disabled>
+        Salvar
+      </button>
+
+                        <a href="<?php echo $this->getEstadoUrl('/prospects/home');?>" class="btn btn-default btn_sair">
+        Sair
+      </a>
+
+                        <!-- button type="reset" class="btn btn-default">
+        Limpar
+      </button -->
+
+                        <!-- button type="button" class="btn btn-default sair"
+        onclick='(location.href="/prospects/index/<?php echo date(Y); ?>/24/")'>
+        Sair
+      </button -->
+                    </div>
+
+                </form>
+
+                <?php }?>
+
+                <!-- Início lista Aplicativo -->
+                <?php include "novoModalListaAplicativo.html"; ?>
+                <!-- Início lista Aplicativo -->
+
+                <!-- Início plano pagamento personalizado -->
+                <?php include "modalPlanoPagamentoPersonalizado.html"; ?>
+                <!-- Fim plano pagamento personalizado -->
+</div>
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/gestor/assets/plugins/iosCheckbox/iosCheckbox.js?v2.0.2.3"></script>
+<script>
+    $(function ($)
+    {
+      $(".iosCheckbox").iosCheckbox();
+    });
+
+    let app1Easy = $('.appValidator:eq(0)').data('token');
+    if(app1Easy === undefined)
+    {
+        $("#mostrarSomenteAppEasyRen").change(function () {
+            if($(this).is(":checked")){
+                app1Easy = 'pidcVHuKvq2DHJWwvN9hs';
+            } else{
+                app1Easy = 0;
+            }
+            consultaPopulaSelect('sAplicativo', '/proposta/listaAPlicativos/' + ano + '/25' + '/params/' + app1Easy, 0, true);
+        });
+    }
+    else
+    {
+        $("#mostrarSomenteAppEasyRen").prop('disabled', true);
+    }
+
+</script>
+<script type="text/javascript">
+    function setVal(t, p, y) {
+
+        $.ajax({
+            url: '/proposta/setSessionTreinamento/' + y + '/25',
+            type: 'POST',
+            data: {
+                'codP': p,
+                'key': $('.' + t + '').attr('name'),
+                'val': $('.' + t + '').val()
+            },
+            cache: false,
+            beforeSend: function() {
+                $('.loading').show()
+            },
+            complete: function(msg) {
+
+            }
+        });
+
+    }
+</script>
+
+<script src="/public/js/bootstrap3-typeahead.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    $(function() {
+        $('#cliente').keypress(function() {
+            if ($(this).val()) {
+
+                $.getJSON('/ajax/prospect/?search=', {
+                    nome: $(this).val(),
+                    ajax: 'true'
+                }, function(j) {
+
+                    $('#cliente').typeahead({
+                        source: function(query, process) {
+                            return j;
+                        }
+                    });
+                });
+            }
+
+        });
+    });
+</script>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+    });
+</script>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    var datatime = new Date();
+    var curr_year = datatime.getFullYear();
+
+    function Adicionar(id) {
+        $('form').removeClass('form1 form2 form3 form4');
+        $('#' + id + '').addClass('form1');
+    };
+
+    function AtualizarItem(tip, campo, ids, url, codApp) {
+
+        AtualizaItemCarrinho(tip, campo, ids, url, codApp);
+
+    };
+
+    function Excluir(id, urlItem, keyAppItem) {
+        $('#' + id + '').attr('onclick', 'RemoverApp("POST", "' + urlItem + '", "' + keyAppItem + '")');
+    };
+</script>
+
+<script type="text/javascript">
+    function valDia(aid) {
+        var d = $('#diaVencimento' + aid + '').val();
+        if (d > 31) {
+            $('#diaVencimento' + aid + '').val(31);
+        }
+    }
+</script>
+
+<script type="text/javascript">
+    $(".focusNT").click(function() {
+        $('.sair').focus();
+    });
+
+    $(".focusNT").keydown(function() {
+        $('.sair').focus();
+    });
+</script>
+
+<script type="text/javascript">
+    function plan(id, codProposta, codPedido, user, status, cod, qtParcela) {
+
+        $('.loand').show();
+
+        $('#' + id + '').attr('param', 'POST, /proposta/planoPagamentoPersonalizado/' + curr_year + '/25/codPedido/' + codPedido + ', /proposta/novo/' + curr_year + '/25/cod/' + codProposta + '/codPedido/' + codPedido + '/user/' + user + '/status/' + status + '/planP/' + cod);
+
+        var totalPagarPlan = $('#totalAdesao').val().replace(',', '').replace('.', '');
+        var valorParcela = parseInt(totalPagarPlan) / parseInt(qtParcela);
+        var descFormaP = '';
+
+        $.getJSON('/system/lib/ajax/formaPagamento.php', {
+            ajax: 'true'
+        }, function(dataFp) {
+
+            $.each(dataFp, function(keyFp, valFp) {
+                descFormaP += '<option value="' + valFp.codigo + '">' + valFp.nome + '</option>';
+            });
+
+        });
+
+        $.ajax({
+            url: '/system/lib/json/planoPagamentoDetalhe.php?search=' + cod + '',
+            type: "GET",
+            dataType: "json",
+            cache: false,
+            success: function(data) {
+
+                $('tbody.listaPlan').append('<input type="hidden" name="plano" value="' + cod + '">');
+                $('tbody.listaPlan').append('<input type="hidden" name="totalVenda" value="' + $('#totalAdesao').val() + '">');
+
+                var montante = sumTotal('input.valueSumTotalAdesao', 0);
+
+                var parcelas = [];
+                var valParcela = [];
+
+                var total = 0;
+                var quantidadeParcela = data.length;
+                var ultimaKey;
+
+                $.each(data, function(keyR, valR) {
+
+                    valParcela.push(round(montante / quantidadeParcela, 2));
+                    total += valParcela[keyR];
+
+                    ultimaKey = keyR;
+                });
+
+                if (total > montante) {
+                    valParcela[ultimaKey] = (valParcela[ultimaKey] - (total - montante));
+                } else {
+                    valParcela[ultimaKey] = (valParcela[ultimaKey] + (montante - total));
+                }
+
+                $.each(data, function(key, val) {
+                    let vParcel = number_format(valParcela[key], 2, ',', '.');
+
+                    let htmlLinhaTabela = `<tr class="t${val.parcela}">
+                                  <th class="listaParcela text-center" style="width: 3%;">
+                                    <input type="hidden" name="parcela[]" value="${val.parcela}"> ${val.parcela} ª
+                                  </th>
+                                  <th style="width: 20%;">
+                                    <select name="formaPagamento[]" class="form-control">
+                                      <option value="${val.codigoFormaPagamento}"> ${val.descricaoFP} </option> 
+                                      ${descFormaP}
+                                    </select>
+                                    </th>
+                                    <th class="text-center" style="width: 13%;">
+                                      <input type="text" class="form-control vParcela zer${val.parcela}" name="valorParcela[]" id="valorParcela" value="${vParcel}" onkeypress="mascara(this,mask_moeda)" onblur="zero(${val.parcela})" maxlength="10">
+                                    </th>
+                                    <th class="text-center" style="width: 9%;">
+                                        <input type="text" class="form-control" name="dataVencimento[]" id="dataVencimento" value="${val.diaVencimento}" onkeypress="mascara(this,mask_data)" maxlength="10">
+                                    </th>
+                                    <th class="text-center" style="width: 3%;">
+                                      <a href="#" class="btn btn-default btn-sm cl${val.parcela}" onclick="removeParcela(${val.parcela})">
+                                        <span class="glyphicon glyphicon-trash"></span>
+                                      </a>
+                                    </th>
+                                  </tr>`;
+
+                    $('tbody.listaPlan').append(htmlLinhaTabela);
+
+                    if (data.length > key + 1) {
+                        $('.cl' + val.parcela + '').addClass('disabled');
+                        $('.cl' + val.parcela + '').attr('onclick', '');
+                    }
+
+                });
+            }
+        });
+
+        $('.infAdesao').text('Total Treinamento R$: ' + $('#totalAdesao').val());
+        $('input.totalListaCar').val($('.listaCar').size());
+        $('.loand').hide();
+        $('#planoPagamentoPersonalizado').modal('show');
+    };
+
+    function addParcela() {
+        var totalPagarPlan = $('#totalAdesao').val().replace(',', '').replace('.', '');
+        var totalParcela = $('.listaParcela').size() + 1;
+        var descFormaPAdd = '';
+
+        $.getJSON('/system/lib/ajax/formaPagamento.php', {
+            ajax: 'true'
+        }, function(dataFpAdd) {
+            var montante = sumTotal('input.valueSumTotalAdesao', 0);
+            var parcelas = [];
+            var valParcela = [];
+            var total = 0;
+            var quantidadeParcela = [0];
+            var ultimaKey;
+
+            $.each(dataFpAdd, function(keyFpAdd, valFpAdd) {
+                descFormaPAdd += '<option value="' + valFpAdd.codigo + '">' + valFpAdd.nome + '</option>';
+            });
+
+            $('.vParcela').map(function(eV, iV) {
+                quantidadeParcela.push(eV);
+            });
+
+            $(quantidadeParcela).map(function(eR, iR) {
+                valParcela.push(round(montante / quantidadeParcela.length, 2));
+
+                total += valParcela[eR];
+                ultimaKey = eR;
+            }).get();
+
+            if (total > montante) {
+                valParcela[ultimaKey] = (valParcela[ultimaKey] - (total - montante));
+            } else {
+                valParcela[ultimaKey] = (valParcela[ultimaKey] + (montante - total));
+            }
+
+            $.each($('input[class*="vParcela"]'), function(keyC, valC) {
+                var keyCC = keyC + 1;
+
+                $('input.zer' + keyCC + '').val(number_format(valParcela[keyC], 2, ',', '.'));
+            });
+
+            $('tbody.listaPlan').append('<tr class="t' + totalParcela + '"><th class="listaParcela text-center" style="width: 3%;"><input type="hidden" name="parcela[]" value="' + totalParcela + '">' + totalParcela + 'ª</th><th style="width: 20%;"><select name="formaPagamento[]" class="form-control">' + descFormaPAdd + '</select></th><th class="text-center" style="width: 13%;"><input type="text" class="form-control vParcela zer' + totalParcela + '" name="valorParcela[]" id="valorParcela" value="' + number_format(valParcela[ultimaKey], 2, ',', '.') + '" onkeypress="mascara(this,mask_moeda)" onblur="zero(' + totalParcela + ')" maxlength="10"></th><th class="text-center" style="width: 9%;"><input type="text" class="form-control" name="dataVencimento[]" id="dataVencimento"  onkeypress="mascara(this,mask_data)" maxlength="10"></th><th class="text-center" style="width: 3%;"><a href="#" class="btn btn-default btn-sm cl' + totalParcela + '" onclick="removeParcela(' + totalParcela + ')"><span class="glyphicon glyphicon-trash"></span></a></th></tr>');
+        });
+
+        var disabilit = totalParcela - 1;
+        $('.cl' + disabilit + '').addClass('disabled');
+        $('.cl' + disabilit + '').attr('onclick', '');
+    } // addParcela();
+
+    function removeParcela(key) {
+        var totalPagarPlan = $('#totalAdesao').val().replace(',', '').replace('.', '');
+        var habilitar = key - 1;
+
+        $('tr.t' + key + '').remove();
+
+        $('.cl' + habilitar + '').removeClass('disabled');
+        $('.cl' + habilitar + '').attr('onclick', 'removeParcela(' + habilitar + ')');
+
+        var montante = sumTotal('input.valueSumTotalAdesao', 0);
+        var parcelas = [];
+        var valParcela = [];
+        var total = 0;
+        var quantidadeParcela = [];
+        var ultimaKey;
+
+        $('.vParcela').map(function(eV, iV) {
+            quantidadeParcela.push(eV);
+        });
+
+        $(quantidadeParcela).map(function(eR, iR) {
+
+            valParcela.push(round(montante / quantidadeParcela.length, 2));
+            total += valParcela[eR];
+
+            ultimaKey = eR;
+
+        }).get();
+
+        if (total > montante) {
+            valParcela[ultimaKey] = (valParcela[ultimaKey] - (total - montante));
+        } else {
+            valParcela[ultimaKey] = (valParcela[ultimaKey] + (montante - total));
+        }
+
+        $.each($('input[class*="vParcela"]'), function(keyC, valC) {
+            var keyCC = keyC + 1;
+            $('input.zer' + keyCC + '').val(number_format(valParcela[keyC], 2, ',', '.'));
+        });
+    }
+</script>
+
+<script type="text/javascript">
+    let ano = new Date().getFullYear();
+
+    $('.collapse').on('show.bs.collapse', function() {
+        var id = $(this).attr('id');
+        $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+        $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+    });
+    $('.collapse').on('hide.bs.collapse', function() {
+        var id = $(this).attr('id');
+        $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+        $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+    });
+
+    $('#diaVencimentoMensalidoome').change(function() {
+        submitFormulario();
+    });
+
+    $('.formaPagamentoAtualizar').click(function() {
+        submitFormulario();
+    });
+
+    $('#myModalAplicativosBtn').click(function() {
+        submitFormulario();
+    });
+
+    /**
+     * Alterações novo modelo do processo de vendas
+     */
+
+    $('#formListaAplicativo button[type="submit"]').click(function(e) {
+        e.preventDefault();
+
+        let anoAtual = new Date().getFullYear();
+        let aplicativo = $('#formListaAplicativo select[name="codItem"]').val();
+        let statusPedido = $('#formListaAplicativo input[name="statusPedido"]').val();
+        let user = $('#formListaAplicativo input[name="userPedido"]').val();
+        let pedido = $('#formListaAplicativo input[name="codPedido"]').val();
+        let prospect = $('#formListaAplicativo input[name="codProspect"]').val();
+        let tipo = $('#formListaAplicativo').attr('method');
+        let idForm = $('#formListaAplicativo').attr('id');
+        let acao = $('#formListaAplicativo input[name="ac"]').val();
+        let plano = $('#formListaAplicativo input[name="codPlan"]').val();
+        let urlSubmit = '/proposta/carrinho/' + anoAtual + '/25/ac/' + acao + '/codProspect/' + prospect + '/codPedido/' + pedido + '/planP/' + plano + '/codItem/' + aplicativo;
+        let urlRetorno = '/proposta/novo/' + anoAtual + '/25/cod/' + prospect + '/user/' + user + '/codPedido/' + pedido + '/status/' + statusPedido;
+
+        $('#formListaAplicativo input[name="appLicenca"]').addClass(aplicativo + 'lic');
+        $('#formListaAplicativo input[name="adesao"]').addClass(aplicativo);
+        $('#formListaAplicativo span.appAdesaoUp').addClass(aplicativo + 'up');
+        $('#formListaAplicativo input[name="mensalidade"]').addClass(aplicativo + 'Add');
+        $('#formListaAplicativo input[name="diaVencimento"]').addClass(aplicativo + 'VENC');
+
+        // AdicionarApp(tipo, idForm, urlSubmit, acao, aplicativo, '');
+        AdicionarApp(tipo, idForm, urlSubmit, acao, aplicativo, urlRetorno);
+        Adicionar(idForm);
+    });
+
+    $('.modalEditarItem').click(function(e) {
+        e.preventDefault();
+
+        let codigo = $(this).data('codigo');
+        let token = $(this).data('token');
+        let nome = $(this).data('nome');
+        let licenca = $(this).data('licenca');
+        let vencimento = $(this).data('vencimento');
+        let adesao = $(this).data('adesao');
+        let mensalidade = $(this).data('mensalidade');
+
+        $('#formListaAplicativo input[name="ac"]').val('alt');
+        $('#formListaAplicativo #myModalAplicativos input[name="appLicenca"]').val(licenca);
+        $('#formListaAplicativo #myModalAplicativos input[name="adesao"]').val(adesao);
+        $('#formListaAplicativo #myModalAplicativos input[name="mensalidade"]').val(mensalidade);
+        $('#formListaAplicativo #myModalAplicativos input[name="diaVencimento"]').val(vencimento);
+        $('#formListaAplicativo input[name="keyApp"]').val(codigo);
+
+        $('#formListaAplicativo #myModalAplicativos input[name="appLicenca"]').addClass('qt' + token);
+        $('#formListaAplicativo #myModalAplicativos input[name="adesao"]').addClass('adsao' + token);
+        $('#formListaAplicativo #myModalAplicativos input[name="mensalidade"]').addClass('mensalidade' + token);
+        $('#formListaAplicativo input[name="keyApp"]').addClass('key' + token);
+
+        $('#formListaAplicativo #myModalAplicativos').modal({
+            show: true,
+        });
+
+        $('#formListaAplicativo #myModalAplicativos #sAplicativo').removeClass('selectpicker');
+
+        const tTOKEN = token;
+        setTimeout(function(token) {
+            $('#formListaAplicativo #myModalAplicativos #sAplicativo option').each(function(k, v) {
+                if (v.value == tTOKEN) {
+                    $('#formListaAplicativo #myModalAplicativos #sAplicativo option:eq(' + k + ')').attr('selected', true);
+                }
+            });
+        }, 400);
+
+        $('#formListaAplicativo #myModalAplicativos #sAplicativo').attr('disabled', true);
+
+    });
+
+    $('.btnAplicaPlanPagamento').click(function() {
+        let totalLicensas = $('.bloco_resumo_valores input[name="totalLicenca"]').val();
+        let totalAdesao = $('.bloco_resumo_valores input[name="totalAdesao"]').val();
+
+        if (totalLicensas == 0) {
+            notifica("Atenção", 'Nenhum aplicativo adicionado a prosposta, informe os aplicativos para depois aplicar o plano de pagamento do treinamento.', null, 'error', true);
+        } else if (totalAdesao != '0,00' && totalAdesao != undefined) {
+            let cdPlnPagamento = $('#planoDePagamento').val();
+            let qtd_pacelas = $('#planoDePagamento option:checked').data('qtd_parcelas');
+
+            plan('formPlanoPagamentoPer', <?php echo $this -> getParam('cod') ?>, <?php echo $this -> getParam('codPedido') ?>, <?php echo $this -> getParam('user') ?>, <?php echo $this -> getParam('status') ?>, cdPlnPagamento, qtd_pacelas);
+            Adicionar('formPlanoPagamentoPer');
+        } else {
+            notifica("Atenção", 'O valor do treinamento para a proposta é igual a 0,00. Dessa forma não há necessidade de aplicar plano de pagamento.', null, 'error', true);
+        }
+    });
+
+    $('input[name="appLicenca"]').on('blur', function() {
+        let v = $(this).val();
+
+        if (v < 1) {
+            v = 1;
+        }
+
+        $(this).val(v);
+    });
+
+    $('input[name="diaVencimento"]').on('blur', function() {
+        let v = $(this).val();
+
+        if (v < 1) {
+            v = 1;
+        } else if (v > 30) {
+            v = 30;
+        }
+
+        $(this).val(v);
+    });
+
+    $('input[name="horasTreinamentoDiario"]').on('blur', function() {
+        let v = $(this).val();
+
+        if (v < 1) {
+            v = 1;
+        } else if (v > 8) {
+            v = 8;
+        }
+
+        $(this).val(v);
+    });
+
+    $('input[name="horasTreinamentoTotal"]').on('blur', function() {
+        let v = $(this).val();
+
+        if (v < 15) {
+            v = 15;
+        } else if (v > 99) {
+            v = 99;
+        }
+
+        $(this).val(v);
+    });
+
+    $('#myModalAplicativos').on('show.bs.modal', function() {
+        let app1 = $('.appValidator:eq(0)').data('token');
+
+        if (app1 === undefined) {
+            app1 = 0;
+        }
+
+        consultaPopulaSelect('sAplicativo', '/proposta/listaAPlicativos/' + ano + '/25' + '/params/' + app1, 0, true);
+    });
+
+    $('input').on('keypress, blur, focusout', function() {
+        if ($(this).hasClass('input_danger')) {
+            if ($(this).val().length > 0) {
+                $(this).removeClass('input_danger in');
+            }
+        }
+    });
+
+    setInterval(function() {
+        carregaTotaisNoItemMenu();
+    }, 800);
+
+    function carregaTotaisNoItemMenu() {
+        let totalLicensas = $('.bloco_resumo_valores input[name="totalLicenca"]').val();
+        let totalAdesao = $('.bloco_resumo_valores input[name="totalAdesao"]').val();
+        let totalMensalidade = $('.bloco_resumo_valores input[name="totalMensalidade"]').val();
+        let totalHorasTreinamento = $('input#horasTreinamentoTotal[name="horasTreinamentoTotal"]').val();
+
+        if (totalLicensas == undefined && totalLicensas == 0) {
+            totalLicensas = '0,00';
+        }
+        if (totalAdesao == undefined && totalAdesao == '0,00') {
+            totalAdesao = '0,00';
+        }
+        if (totalMensalidade == undefined && totalMensalidade == '0,00') {
+            totalMensalidade = '0,00';
+        }
+        if (totalHorasTreinamento != undefined && totalHorasTreinamento != '0') {
+            $('.panelResult span.spaHorasTreinamento').html(totalHorasTreinamento + 'h');
+        }
+
+        $('.panelResult span.spanLicencas').html(totalLicensas);
+        $('.panelResult span.spanAdesao').html('R$ ' + totalAdesao);
+        $('.panelResult span.spanMensalidade').html('R$ ' + totalMensalidade);
+    }
+
+    function submitFormulario() {
+        let urlSend = "/proposta/atulizarCamposAjax/<?php echo date('Y') ?>/25/cod/<?php echo $this->getParam('cod') ?>/codPedido/<?php echo $this->getParam('codPedido') ?>";
+        let formulario = $('#formNovaProposta').serialize();
+
+        $.post(urlSend, {
+            formulario
+        });
+    }
+
+    function redirect(url) {
+        window.location.href = url;
+    }
+
+    let validaData = 0;
+    $('#dataPrevisaoFechamento').on('change', function() {
+        let previsao = $(this).val();
+        let vencimento = $("#dataVencimento").val();
+
+        let valid = compareDates(previsao, vencimento);
+        if (valid) {
+            $("#dataVencimento").val(previsao);
+        }
+    });
+
+    function compareDates(dateOne, dateTwo = null) {
+
+        let parts = dateOne.split('/');
+        date = new Date(parts[2], parts[1] - 1, parts[0]);
+
+        let dateT = (dateTwo !== null) ? dateTwo : (new Date()).toLocaleDateString();
+        let partsTwo = dateT.split('/');
+        let dateNow = new Date(partsTwo[2], partsTwo[1] - 1, partsTwo[0]);
+
+        return date >= dateNow ? true : false
+    }
+</script>
+
+<script>
+    $(".GestorCrudd").submit(function(event) {
+
+        /* stop form from submitting normally */
+        event.preventDefault();
+
+        /* get some values from elements on the page: */
+        var $form = $(this),
+            url = $form.attr('action'),
+            type = $form.attr('method'),
+            var modal;
+        $.ajaxSetup({
+            timeout: 0
+        });
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: new FormData(this),
+            processData: false,
+            contentType: false,
+            cache: false,
+            success: function(result) {
+                var msg = JSON.parse(result);
+            }
+        });
+    });
+</script>

@@ -1,0 +1,224 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtroDespesa = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Despesa e Receita</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="" class="btn btn-success" data-toggle="modal" data-target="#GestaoModalCadastroDespesaReceita"><i class="mdi mdi-table-edit"></i> Criar Novo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="input-group footable-filtering-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Nome..." value="<?php echo $filtroDespesa['nome'];?>" maxlength="75" placeholder="" name="nome" autocomplete="off">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span> Pesquisar</button>
+                            </div>
+                            <div class="input-group-append">
+                                <a href="/Gestor/despesaReceita/index/<?php echo date('Y'); ?>/120" class="btn btn-block btn-outline-secondary"><span class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                            </div>
+                        </div>
+                        <div class="row"><br>
+                            <div class="col-md-12" style="margin-top: 8px;">
+                                <label for="">Tipo</label>
+                                <select id="" class="form-control" name="tipo" data-live-search="true" tabindex="-1" name="" aria-hidden="true">
+                                    <option value="">Todos</option>
+                                    <option value="C" <?php echo ($filtroDespesa['tipo'] == "C") ? "selected" : ""; ;?> >Crédito</option>
+                                    <option value="D" <?php echo ($filtroDespesa['tipo'] == "D") ? "selected" : ""; ;?> >Débito</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th style="width: 72px;">Tipo</th>
+                                    <th>Centro de Custo</th>
+                                    <th>Plano de Conta Contábil</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php 
+                                    foreach($view_resultadoDespesa['dados'] as $despesa):
+                                ?>
+                                <tr>
+                                    <td><?php echo $despesa['nomeDespesa'];?></td>
+                                    <td><?php echo ($despesa['tipoDespesa'] == 'C') ? 'Crédito' : 'Débito';?></td>
+                                    <td><?php echo $despesa['nomeCentroCusto'];?></td>
+                                    <td><?php echo $despesa['numeroPlanoConta'].' '.$despesa['nomePlanoConta'];?></td>
+                                    <td class="text-right" style="width: 90px;">
+                                        <a onclick="editarDespesaReceita('/Gestor/despesaReceita/ajaxEditar/<?php echo date(Y);?>/120',<?php echo $despesa['codigoDespesa'];?>);" href="Javascript:void(0)" class="btn btn-outline-secondary btn-sm"><i class="fas fa-edit"></i></a>
+                                        <button onclick="GestaoAcaoConfirma('deletar','/Gestor/despesaReceita/deletar/<?php echo date(Y);?>/120/codigo/<?php echo $despesa[codigoDespesa]; ?>',false)" class="btn btn-outline-secondary btn-sm" type="button" title="Excluir este registro"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <?php
+                                   endforeach;
+                                ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_resultadoDespesa['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Responsável para cadastro -->
+    <!-- Modal -->
+    <form action="/Gestor/despesaReceita/cadastrar/<?php echo date('Y');?>/120" method="post" class="GestorCrudd">
+        <div class="modal fade" id="GestaoModalCadastroDespesaReceita" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Criar Despesa e Receita</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group col-md-12">
+                    <label for="">Nome *</label>
+                    <input type="text" name="nomeDespesaReceita" class="form-control" autocomplete="off">
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="">Centro de Custo *</label>
+                    <select id="codigo_centroCustoDespesaReceita" class="form-control" name="codigo_centroCustoDespesaReceita" data-live-search="true" tabindex="-1" name="" aria-hidden="true">
+                        <option value="">Selecione</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-12">
+
+                    <strong>Tipo</strong><br>
+
+                    <input class="with-gap" name="tipoDespesaReceita" type="radio" value="C" id="selecionaCredito" checked>
+                    <label for="selecionaCredito">Crédito</label>
+
+                    <input class="with-gap" name="tipoDespesaReceita" type="radio" value="D" id="selecionaDebito">
+                    <label for="selecionaDebito">Débito</label>
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info">Salvar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </form>
+<!-- FIM - Modal Responsável para cadastro -->
+
+<!-- Modal Responsável para Edição -->
+    <!-- Modal -->
+    <form action="/Gestor/despesaReceita/update/<?php echo date('Y');?>/120" method="post" class="GestorCrudd">
+        <div class="modal fade" id="GestaoModalEditarDespesaReceita" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Editar Despesa e Receita</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group col-md-12">
+                        <label for="">Nome *</label>
+                        <input type="text" name="nomeDespesaReceita" id="nomeDespesaReceita" class="form-control" autocomplete="off">
+                        <input type="hidden" id="idDespesaReceita" name="idDespesaReceita" class="form-control" autocomplete="off">
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label for="">Plano de Conta Contabil *</label>
+                        <select id="selecionaDespesaReceitaEditar" class="form-control" name="codigo_centroCustoDespesaReceita" data-live-search="true" tabindex="-1" name="" aria-hidden="true">
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group col-md-12">
+
+                        <strong>Tipo</strong><br>
+    
+                        <input class="with-gap" name="tipoDespesaReceita" type="radio" value="C" id="selecionaCreditoEditar">
+                        <label for="selecionaCreditoEditar">Crédito</label>
+    
+                        <input class="with-gap" name="tipoDespesaReceita" type="radio" value="D" id="selecionaDebitoEditar">
+                        <label for="selecionaDebitoEditar">Débito</label>
+    
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </form>
+<!-- FIM - Modal Responsável para Edição -->
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+<script>
+    // Seleciona o Despesa e Receita para cadastro de registro
+        despesaReceitaCentroCustoSelecionado('codigo_centroCustoDespesaReceita');
+    // FIM - Seleciona o Plano de Contas para cadastro de registro
+
+    function editarDespesaReceita(urlParametro = null, codigoOarametro = null){
+        let retornoCentroCusto = editarAjaxResponsabilidade(urlParametro, codigoOarametro);
+        
+        retornoCentroCusto.done(function(data) {
+            var valorRetorno = JSON.parse(data);
+            $('#idDespesaReceita').val(valorRetorno.codigo);
+            $('#nomeDespesaReceita').val(valorRetorno.nome);
+
+            if( valorRetorno.tipo == 'C' ) {
+
+                $('#selecionaCreditoEditar').prop('checked',true);
+
+            }else if( valorRetorno.tipo == 'D' ) {
+
+                $('#selecionaDebitoEditar').prop('checked',true);
+            }
+
+            despesaReceitaCentroCustoSelecionado('selecionaDespesaReceitaEditar',valorRetorno.codigo_centroCusto);
+
+            $('#GestaoModalEditarDespesaReceita').modal('show');
+        });
+    }
+
+    function despesaReceitaCentroCustoSelecionado(elemento, despesaSelecionado = null, select = true){
+        let ano = new Date().getFullYear();
+        consultaPopulaSelect(elemento, '/Gestor/despesaReceita/selecionaDespesaReceitaCentroCustoAjax/'+ano+'/120', despesaSelecionado, select);
+    }
+</script>

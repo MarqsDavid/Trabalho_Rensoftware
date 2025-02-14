@@ -1,0 +1,706 @@
+<?php include_once "inc/header.html"; ?>
+
+    <div class="tab-pane active" id="A">
+    
+    <?php include_once "inc/sidebarLeft.html"; ?>      
+    
+      <br class="visible-xs">
+      
+      <div class="col-xs-12 col-sm-12 zeroPadding">
+    <?php 
+      if($this->GetParam('tip') == 1){
+          $modulo = "do Modulo Soluções";
+        }
+        else if($this->GetParam('tip') == 2){
+          $modulo = "do Modulo Representante";
+        }
+        else if($this->GetParam('tip') == 3){
+          $modulo = "do Modulo Contato";
+        }
+        else if($this->GetParam('tip') == 4){
+          $modulo = "do Modulo Trabalhe Conosco";
+        }
+        else if($this->GetParam('tip') == 5){
+          $modulo = "do Modulo Suporte";
+        }
+    ?>
+    <h2>Atividades <?php echo $modulo ?>
+<div class="pull-right">
+        <div class="btn btn-default">
+          <span class="glyphicon glyphicon-user"></span> 
+          <?php echo base64_decode($this->GetParam('key')) ?>
+        </div>
+      </div>
+    </h2>
+      <hr>
+      <div class="row">  
+    <div class="col-sm-9 col-md-12">
+      <div class="btn-group">
+        <a href="<?php echo $this->getEstadoUrl('/gerenciarContatoGeral/index_action'); ?>" class="btn btn-default">
+          <span class="glyphicon glyphicon-inbox"></span> Caixa de Entrada
+        </a>
+        <!-- <a href="#" onclick="location.reload();" class="btn btn-primary">
+          <span class="glyphicon glyphicon-refresh"></span> Atualizar
+        </a> -->
+        <a href="#" class="btn btn-success" data-toggle="modal" data-target="#myModalNovaAtividade" onclick="NovaAtividade('<?php echo date(Y) ?>')">
+          <span class="glyphicon glyphicon-plus"></span> Nova Atividade
+        </a>
+        <?php if ($this->getParam('tip') == 2): ?>
+          <a href="/gerenciarContatoRepresentante/fichaAnalise/<?php echo date('Y') ?>/42/status/<?php echo $view_listaContatoFicha[0]['descricaoSAR'] ?>/cor/<?php echo $this->criptografaParametro($view_listaContatoFicha[0]['corSAR']) ?>/token/<?php echo $this->getParam('token') ?>" class="btn btn-primary">
+          <span class="glyphicon glyphicon-book" aria-hidden="true"></span> Ficha Representante
+        </a>
+        <?php endif ?>
+
+        <a href="#" onclick="carregaAnexo()" class="btn btn-default" title="anexar arquivos a este contato" data-toggle="modal" data-target="#myModalAnexo">
+          <span class="glyphicon glyphicon-folder-open" aria-hidden="true"></span> Anexos
+        </a>
+      </div>
+
+        <?php if ($this->getParam('tip') == 2): ?>
+          <div class="btn-group">
+        <form action="/gerenciarContatoGeral/atualizaStatusAtendimentoRevenda/<?php echo date(Y) ?>/33/token/<?php echo $this->getParam('token') ?>" method="post">
+        
+        <input type="hidden" name="atividade[codigoContato]" value="<?php echo $view_listaContatoFicha[0]['codigo'] ?>">
+        <input type="hidden" name="atividade[codigoAtividade]" value="<?php echo $view_listaContatoFicha[0]['codigoAtividade'] ?>">
+        <input type="hidden" name="atividade[emailEmitente]" value="<?php echo $view_listaContatoFicha[0]['email'] ?>">
+        <input type="hidden" name="atividade[tokenContato]" value="<?php echo $view_listaContatoFicha[0]['token'] ?>">
+
+      <select name="statusAtendimentoRevenda" class="form-control">
+       <option value="<?php echo $view_listaContatoFicha[0]['codigoSAR'] ?>" selected><?php echo $view_listaContatoFicha[0]['descricaoSAR'] ?></option>
+        <?php foreach ($view_listaStatus as $statusLista): ?>
+          <option value="<?php echo $statusLista['codigo'] ?> "><?php echo $statusLista['descricao'] ?></option>
+        <?php endforeach ?>
+      </select>
+      </div>
+
+
+      <div class="btn-group">
+      <input type="submit" value="Salvar" class="btn btn-success">
+      </form>
+      </div>
+        <?php endif ?>     
+      
+    </div>
+   </div>
+    <br>
+
+    <hr>
+    
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%" style="border:none !important;">
+    <thead>
+      <tr>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+     <?php foreach ($view_listaContato as $keyAtividadeCon => $atividadeCon) {
+
+        $j = json_decode($atividadeCon['dados'], true)[0];
+
+        $m = json_decode($atividadeCon['dados_mod'], true)[0];
+
+        if($atividadeCon['codigo_status'] == 18){
+          $respostaTitulo = "Resposta";
+          $emailOrigem    =  $atividadeCon['email_mod']; 
+        }
+        else{
+          $respostaTitulo = "";  
+        }
+
+        if($this->GetParam('tip') == 1){
+          $titulo   =  $atividadeCon['titulo'];
+          $mensagem =  $atividadeCon['descricao'];  
+        }
+        else if($this->GetParam('tip') == 2){
+          $titulo   =  $atividadeCon['titulo'];
+          $mensagem =  $atividadeCon['descricao'];   
+        }
+        else if($this->GetParam('tip') == 3){
+          $titulo   =  $j['assunto'];
+          $mensagem =  $j['mensagem'];
+        }
+        else if($this->GetParam('tip') == 4){
+          $titulo   =  $atividadeCon['titulo'];
+          $mensagem =  $atividadeCon['descricao'];   
+        }
+        else if($this->GetParam('tip') == 5){
+          $titulo   =  $j['assunto'];
+          $mensagem =  $j['mensagem'];
+        }
+
+     if($atividadeCon['codigo_status'] == 17 || $atividadeCon['codigo_status'] == 18){
+     $nome = $m['nome'];
+     $email = $j['email']; //$atividadeCon['email_mod'];
+     $cidade = $m['cidade'];
+     $estado = $m['estado'];
+     $telefone = $m['telefone'];
+     $mensagem = $atividadeCon['descricao'];
+     }else{
+     $nome = $j['nome'];
+     $email = $j['email'];
+     $cidade = $j['cidade'];
+     $estado = $j['estado'];
+     $telefone = $j['telefone'];
+     $mensagem = $mensagem;
+     }
+
+     ?>
+     <tr id="tr<?php echo $atividadeCon['codigoAtividade'] ?>">
+        <td style="border:none !important; background-color:#fff !important;">
+          <div class="eventosProspect">
+            <div class="eventoBox" style="border-color:<?php echo $atividadeCon['cor']; ?>">
+
+              <div class="row">
+                <div class="col-md-10">
+                  <h5 style="margin-top: 4px; margin-bottom: 4px;">
+                    <strong>
+                      <?php echo "<small>{$respostaTitulo}</small> {$titulo}" ; ?> 
+                      </strong>
+                  </h5>  
+                </div>
+                <div class="col-md-2">
+                    <?php if($j['anexo']){?>
+                     <a href="<?php echo $j['anexo'] ?>" title="Anexo" class="btn btn-default" target="_blank">
+                       <span class="glyphicon glyphicon-paperclip"></span>
+                     </a>
+                     <?php } ?>
+                  
+                  <div class="btn-group pull-right">
+                     <button type="button" title="Responder" class="btn btn-default" data-toggle="dropdown">
+                       <span class="bt-ivert-y glyphicon glyphicon-share-alt"></span>
+                     </button>
+                     
+                     <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+                       <span class="caret"></span>
+                       <span class="sr-only">Toggle Dropdown</span>
+                     </button>
+                     <ul class="dropdown-menu" role="menu">
+                       <?php if($atividadeCon['codigo_status'] == 16){?>
+                       <li>
+                        <a href="#tr<?php echo $atividadeCon['codigoAtividade'] ?>" title="Responder" onclick="responde(<?php echo $atividadeCon['codigoAtividade'] ?>)">
+                          <span class="bt-ivert-y glyphicon glyphicon-share-alt"></span>
+                          Responder
+                        </a>
+                      </li>
+                      <?php } ?>
+                      <?php if($atividadeCon['status_visivil'] == 0){?>
+                       <li>
+                        <a href="/gerenciarContatoGeral/marcarLido/<?php echo date('Y') ?>/33/codAtividade/<?php echo $atividadeCon['codigoAtividade'] ?>" title="Marcar como lido">
+                          <span class="glyphicon glyphicon-eye-open"></span>
+                          Marcar como lido
+                        </a>
+                      </li>
+                      <?php } ?>
+                      <?php 
+                        if($this->GetParam('tip') == 1){?>
+                          <li>
+                        <a href="#" title="Indicar" data-toggle="modal" data-target="#myModalIndicacao"
+                        onclick='Indicacao(<?php echo date('Y') ?>, <?php echo $atividadeCon['codigo'] ?>, <?php echo $atividadeCon['codigoAtividade'] ?>, "<?php echo $j['estado'] ?>", "<?php echo $j['cidade'] ?>" )'>
+                          <span class="glyphicon glyphicon-hand-left"></span>
+                          Indicação
+                        </a>
+                      </li>
+                      <?php }?> 
+                        <li>
+                          <a href="#" title="Excluir" data-toggle="modal" data-target="#myModalExcluir"
+                        onclick="ExcluirAtividade(<?php echo date('Y') ?>, <?php echo $atividadeCon['codigoAtividade'] ?>)">
+                            <span class="glyphicon glyphicon-remove"></span>
+                            Excluir
+                          </a>
+                      </li>
+                       
+                     </ul>
+                    </div>
+                    
+                </div> 
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <small class="text-muted">de:</small>
+                  <strong>
+                    <?php 
+
+                        echo $nome;
+
+                    ?>
+                    </strong>
+                    <span>
+                      <small>
+                        <?php 
+
+                            echo $email;
+
+                        ?>
+                      </small>
+                    <small>
+                    <span class="glyphicon glyphicon-map-marker"></span>
+                     <?php 
+
+                          echo $cidade.' - '.$estado.' | ';
+
+                      ?>
+                  </small>
+                  <small>
+                    <?php 
+
+                        echo  $telefone;
+
+                    ?>
+                  </small>
+                  </span>
+                </div>
+              </div>  
+              <div class="row">  
+              <div class="col-md-12">
+                <p  style="padding: 8px 0px; margin-top: 5px; border-top: solid 1px #dddddd;">
+                  <?php 
+                    if($atividadeCon['codigo_status'] == 17 || $atividadeCon['codigo_status'] == 18){
+                      echo $atividadeCon['descricao']; 
+                    }else{
+                      echo $mensagem;;
+                    }
+                  ?>
+                </p>
+                <p style="margin: 0 0 2px;">
+                  <small>
+                    <span class="glyphicon glyphicon-time text-muted"></span> 
+                      <?php echo $this->converteData->ConvDateTime($atividadeCon['data_cad']) ?>
+                  </small>
+                </p>
+               </div>       
+                
+              </div>
+
+              <div class="row">
+                <div class="col-md-12 vi l<?php echo $atividadeCon['codigoAtividade'] ?>">
+                  <form class="form-inline" action="/gerenciarContatoGeral/responder/<?php echo date('Y') ?>/33/tipoAtividade/<?php echo $this->GetParam('tip') ?>" method="POST" role="form" enctype="multipart/form-data">
+                    <input type="hidden" name="atividade[codigoContato]" value="<?php echo $atividadeCon['codigo'] ?>">
+                    <input type="hidden" name="atividade[codigoAtividade]" value="<?php echo $atividadeCon['codigoAtividade'] ?>">
+                    <input type="hidden" name="atividade[emailEmitente]" value="<?php echo $atividadeCon['email'] ?>">
+                    <input type="hidden" name="atividade[tokenContato]" value="<?php echo $atividadeCon['token'] ?>">
+                    <textarea class="form-control edit" id="tx<?php echo $atividadeCon['codigoAtividade'] ?>" name="atividade[mensagem]"></textarea>
+                      <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 5px;"><samp>Enviar</samp>
+                      </button>
+                      <button type="button" class="btn btn-default btn-sm" style="margin-top: 5px;" onclick="cancelar(<?php echo $atividadeCon['codigoAtividade'] ?>)"><samp>Cancelar</samp>
+                      </button>
+                  </form>    
+                </div>
+              </div>
+
+              </div>
+            </div>
+          </div>
+
+          </td>
+          </tr>
+          <?php } ?>
+        </tbody>
+      </table>
+
+  </div>
+</div>
+
+  <!-- Modal Validação Criar Indicação -->
+<form id="formIndicacao" class="form-horizontal" action="#" method="post">
+<div class="modal fade dif" id="myModalIndicacao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+      </div>
+      <div class="modal-body">
+      <h4 class="alert-heading">Deseja realmente criar uma nova indicação?</h4>
+        
+        <div id="infoUf"></div>
+        
+        <div class="form-group">
+          <div class="col-md-3">
+            <label class="control-label" for="estado">UF *</label>
+            <select id="estadoC" name="estadoC" class="form-control selectpicker" data-live-search="true">
+              <option value="1">AC</option>
+              <option value="2">AL</option>
+              <option value="3">AP</option>
+              <option value="4">AM</option>
+              <option value="5">BA</option>
+              <option value="6">CE</option>
+              <option value="7">DF</option>
+              <option value="8">ES</option>
+              <option value="9">GO</option>
+              <option value="10">MA</option>
+              <option value="11">MT</option>
+              <option value="12">MS</option>
+              <option value="13">MG</option>
+              <option value="14">PA</option>
+              <option value="15">PB</option>
+              <option value="16">AL</option>
+              <option value="17">PE</option>
+              <option value="18">PI</option>
+              <option value="19">RJ</option>
+              <option value="20">RS</option>
+              <option value="21">RN</option>
+              <option value="22">RO</option>
+              <option value="23">RR</option>
+              <option value="24">SC</option>
+              <option value="25">SP</option>
+              <option value="26">SE</option>
+              <option value="27">TO</option>
+            </select>
+            <span class="help-block"> </span>
+          </div>
+          
+          <div class="col-md-9">
+            <label class="control-label" for="cidade">Cidade *</label>
+            <span class="loand" style="display: none;"><img src="/public/img/loading.gif" width="30" height="30">carregando...</span>
+            <select id="cidadeC" name="cidadeC" class="form-control selectpicker" data-live-search="true">
+            
+            </select>
+            <span class="help-block"> </span>
+          </div>
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        
+        <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+        <input type="submit" class="btn btn-primary" value="Sim">
+        
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+
+<!-- Modal Validação Excluir -->
+<div class="modal fade dif" id="myModalAnexo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog" style="width: 70%; max-width:800px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Anexos do contato</h4>
+      </div>
+      <div class="modal-body">
+      <div class="row">
+       <div class="col-md-12 carregando" style="display:none;">
+            <div class="col-md-12">
+            <img src="/public/img/loading.gif" width="50" height="50"> Aguarde carregando... 
+            </div>
+            <br>
+          </div>  
+        <div class="col-md-12">
+         <form method="post" action="/gerenciarContatoRepresentante/uploadArquivo/<?php echo date('Y') ?>/42/token/<?php echo $this->getParam('token') ?>" enctype="multipart/form-data">
+          <div class="col-md-8"><input type="file" name="arquivo[]" multiple class="form-control" accept=".pdf,.rar,.zip"></div>
+          <div class="col-md-4"><button class="btn btn-success" type="submit"><span class="glyphicon glyphicon-cloud-upload" aria-hidden="true"></span> Enviar arquivo</button></div>
+        </form>
+      </div>  
+     </div> 
+  <hr>
+       <div class="col-md-12">
+         <table class="table table-striped table-bordered dataTable">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Arquivo</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="anexo"></tbody>
+        <tbody id="modeloanexo" style="display: none">
+          <tr>
+            <td><a href="/gerenciarContatoRepresentante/verAnexo/<?php echo date(Y) ?>/42/arquivo/@@arquivo@@" target="_blank"><span class="glyphicon glyphicon-paperclip" aria-hidden="true"></span></a></td>
+            <td><a href="/gerenciarContatoRepresentante/verAnexo/<?php echo date(Y) ?>/42/arquivo/@@arquivo@@" target="_blank"><strong>@@arquivo@@</strong></a></td>
+            <td><a href="/gerenciarContatoRepresentante/removeAnexo/<?php echo date(Y) ?>/42/codigo/@@codigo@@" class="btn btn-xs btn-default"><span class="glyphicon glyphicon-remove text-danger" aria-hidden="true"></span></a></td>
+          </tr>
+        </tbody>
+      </table>
+       </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal Validação Excluir -->
+<form id="formExcluir" class="form-horizontal" action="#" method="post">
+<div class="modal fade dif" id="myModalExcluir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+      </div>
+      <div class="modal-body">
+       <h4 class="alert-heading">Deseja realmente excluir?</h4>
+                            <p>esse registro não será mais visualizado no sistema!</p>
+      </div>
+      <div class="modal-footer">
+        
+        <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+        <input type="submit" class="btn btn-primary" value="Sim">
+        
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+
+<!-- Modal nova atividade -->
+<form name="formAtividade" id="formAtividade"  class="form-horizontal" action="#" method="post"  enctype="multipart/form-data">
+<div class="modal fade dif" id="myModalNovaAtividade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog" style="width: 70%; max-width:800px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Nova atividade</h4>
+      </div>
+      <div class="modal-body">
+      
+      <input type="hidden" name="novaAtividade[emailDestinatatio]" value="<?php echo base64_decode($this->GetParam('key')) ?>">
+      <input type="hidden" name="novaAtividade[tipo]" value="<?php echo $this->GetParam('tip') ?>">
+      <input type="hidden" name="novaAtividade[token]" value="<?php echo $this->GetParam('token') ?>">
+      
+     
+<div class="form-group">
+  <div class="col-md-12">
+  <label class="control-label" for="titulo">Titulo *</label>  
+  <input id="titulo" name="novaAtividade[titulo]" type="text" placeholder="titulo completo" class="form-control input-md"  maxlength="80">
+  <span class="help-block"> </span>  
+  </div>
+</div>
+
+<div class="form-group">
+  <div class="col-md-12">
+  <label class="control-label" for="titulo">Mensagem *</label>  
+  <textarea class="form-control edit" name="novaAtividade[mensagem]"></textarea>
+  <span class="help-block"> </span>  
+  </div>
+</div>
+
+<div class="form-group">
+
+<div class="col-md-12">
+  <label>
+  Enviar e-mail para: 
+  <small><?php echo base64_decode($this->GetParam('key')) ?></small> ?
+  </label> 
+  <div class="btn btn-info btn-sm" style="cursor: default;">
+    <span class="glyphicon glyphicon-envelope"></span>
+    &nbsp;<input type="checkbox" name="novaAtividade[enviarEmail]" value="1" style="cursor: pointer;"> 
+  </div>
+</div>
+
+<div class="col-md-12">
+  <label class="control-label" for="titulo">Enviar e-mail para:</label>  
+    <input type="text" name="novaAtividade[emailCC]" class="form-control" id="p"> 
+</div>
+
+
+
+</div>
+      <div class="modal-footer">
+        
+        <input class="btn btn-success" type="submit" value="Salvar">
+        <button type="reset" class="btn btn-default">Limpar</button>
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+        
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</form>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+    $('#datatable').dataTable({
+      "aaSorting": [],
+      "iDisplayLength": 25,
+      "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+      "sPaginationType": "full_numbers",
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+    });
+  </script>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+
+<script src="/public/js/froala_editor.min.js?v.2.49"></script>
+<script src="/public/js/langs/pt_br.js?v.2.49"></script>
+<script type="text/javascript">
+    
+    $(function() {
+        
+      $('.vi').hide(); 
+      $('.edit').editable({
+        inlineMode: false,
+        borderColor: "#cccccc",
+        editorClass: "form-control",
+        height: 80,
+        language: "pt_br",
+        buttons: ["bold", "italic", "underline", "strikeThrough", "fontSize", "color", "blockStyle", "align", "insertOrderedList", "insertUnorderedList", "outdent", "indent", "selectAll"]
+      })
+    
+    });
+    
+</script>
+
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+<script type="text/javascript">
+    $('.datepicker').datepicker({
+    format: "dd/mm/yyyy",
+    language: "pt-BR",
+    forceParse:true,
+    autoclose: true
+    });
+</script>
+
+<script type="text/javascript">
+  function cancelar(key){
+    $('.l'+key+'').hide();
+  };
+
+  function responde(key){
+    $('.vi').hide(); 
+    $('.l'+key+'').show();
+  };
+
+  function NovaAtividade(y){
+    
+    $('#formAtividade').attr('action','/gerenciarContatoGeral/novaAtividadeContato/'+y+'/33');
+  };
+
+  function Indicacao(y, c, a, es, cid){
+    
+    $.ajax({
+      url:  '/system/lib/ajax/cidades.php',
+      type: 'POST',
+      data: { "estadoP": es },
+      cache: false,
+      async: false,
+      success: function(result){
+        var res = result;
+        var arrayRes = res.split('/');
+        var msg      = arrayRes[1];
+        verSession(msg);
+
+         var cUf;
+         var options = '<option value="0">Selecione a Cidade</option>'; 
+          
+        $.each(JSON.parse(result), function(key, valor){
+          
+          cUf = valor.codigoUF;
+          options += '<option value="' + valor.codigo + '">' + valor.nome + '</option>';   
+        
+        });
+
+        $('#infoUf').html('<div class="alerta alert-info" role="alert"><div><strong>IMPORTANTE !</strong> <br> A cidade informada é: <strong>'+cid+' - '+es+'</strong> <br> Por favor confirme a Cidade!</div></div>'); 
+        $('#estadoC').append('<option value="'+cUf+'" selected>'+es+'</option>');
+        $('#cidadeC').html(options);
+        $('.selectpicker').selectpicker('refresh');
+
+            
+      },
+      beforeSend: function(){
+        $('.loand').show();   
+      },
+      complete: function(msg){
+        $('.loand').hide();
+      }
+      });
+
+    $('#formIndicacao').attr('action','/gerenciarContatoSolucoes/indicacaoProspect/'+y+'/43/codContato/'+c+'/codAtividade/'+a+'');
+  };
+
+  function ExcluirAtividade(y, a){
+    $('#formExcluir').attr('action','/gerenciarContatoGeral/excluirAtividade/'+y+'/33/codAtividade/'+a+'');
+  };
+</script>
+
+<script type="text/javascript">
+    $(function(){
+      $('#estadoC').change(function(){
+        if( $(this).val() ) {
+          $.getJSON('/system/lib/ajax/cidades.php?search=',{
+            estado: $(this).val(), 
+            ajax: 'true'
+          }, function(j){
+            
+            var options =  '<option value="0">selecione a cidade</option>';
+            var options2 = '<option value="0">Nenhuma cidade encontrada</option>'; 
+            
+            if(j == null){
+             $('#cidadeC').html(options2);
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            
+              $('#cidadeC').html(options);
+              $('#cidadeC.selectpicker').selectpicker('refresh');
+            }
+          
+          });
+        } else {
+             $('#cidadeC').html('<option value="0">– Escolha um estado –</option>');
+        }
+
+      });
+      
+    });
+</script>
+
+
+<link href="/public/css/bootstrap-tagsinput.css?v.2.49" rel="stylesheet">
+<script src="/public/js/bootstrap3-typeahead.js?v.2.49"></script>
+<script src="/public/js/bootstrap-tagsinput.js?v.2.49"></script>
+
+<script type="text/javascript">
+   $.get('/ajax/listaFuncionarioContato', function(data){
+        $('#p').tagsinput({
+                  tagClass: 'label label-primary',
+                  typeahead: {
+                    source: data
+                }
+            });
+      },'json');
+</script>
+
+<script type="text/javascript">
+  $('.selectpicker').selectpicker({
+                'selectedText': 'cat'
+            });
+</script>
+
+<script>
+function carregaAnexo(){
+var anexo = consultaRead('/gerenciarContatoRepresentante/consultaAnexo/<?php echo date(Y) ?>/42', '<?php echo $this->getParam('token') ?>')
+
+populaComponenteDados('anexo', anexo.responseJSON)
+}
+
+jQuery("form").bind("submit", function() {
+  $('.carregando').show();
+  $('.frmUploadAnexo').hide();
+});
+</script>
+

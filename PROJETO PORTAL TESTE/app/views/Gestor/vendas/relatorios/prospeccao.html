@@ -1,0 +1,235 @@
+<?php 
+    include_once "app/views/Gestor/inc/headerRelatorios.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+    function table_header($empresa)
+    {
+        echo "
+            <tr class='destaque-fundo'>
+                <th>Unidade</th>
+                <th colspan='6'>
+                    {$empresa['codigoUnidade']} - {$empresa['nomeUnidade']}
+                </th>
+            </tr>
+        ";
+    }
+
+    function CabecalhoConsultor($consultor)
+    {
+        echo "
+            <tr class='destaque-fundo'>
+                <th width='210'>Consultor (a)</th>
+                <th colspan='6'>
+                    {$consultor['codigoConsultor']} - {$consultor['nomeConsultor']}
+                </th>
+            </tr>
+
+            <tr class='destaque-fundo'>
+                <th>Código</th>
+                <th>Data</th>
+                <th>Cliente</th> 
+                <th width='170'>CNPJ/CPF</th> 
+                <th width='100'>Status</th> 
+                <th width='140' class='text-right'>Valor Previsto</th>
+                <th width='200'>Fechamento Previsto</th>
+            </tr>
+        ";
+    }
+
+    function TotalConsultor($contador = 1, $var_sub_valor_previsto = 0)
+    {
+        $var_sub_valor = number_format($var_sub_valor_previsto,2,',','.');
+
+        echo "
+            <tr class='ttable'> 
+                <td colspan='2'>Quantidade </td>
+                <td>{$contador}</td>
+                <td colspan='2'>Valor Previsto </td>
+                <td class='text-right'>R$ {$var_sub_valor}</td>
+                <td> &nbsp; </td>
+            </tr>
+        ";
+    }
+
+    function table_footer($contador = 1, $var_sub_valor_previsto = 0, $sufixo = '')
+    {
+        $var_sub_valor = number_format($var_sub_valor_previsto,2,',','.');
+
+        echo "
+                <tr class='destaque-fundo'>
+                    <td colspan='2'>Quantidade Total {$sufixo}</td>
+                    <td> {$contador} </td>
+                    <td colspan='2'>Valor Total {$sufixo}</td>
+                    <td class='text-right'>R$ {$var_sub_valor}</td>
+                    <td> &nbsp; </td>
+                </tr>
+            </tbody>
+        ";
+    }
+?>
+
+<style>
+    .destaque-fundo {
+        font-weight: 600;
+        background-color: #7f7c7c !important;
+        color: #FFF !important;
+    }
+
+    .destaque-fundo td,
+    .destaque-fundo th {
+        border: 1px solid #fff !important;
+    }
+
+    .destaque-fundo svg path {
+        fill: #fff;
+    }
+
+    .ttable td {
+        font-weight: 600;
+    }
+
+    .t_border th {
+        border: 1px solid #ccc;
+    }
+
+    .sml_text {
+        font-size: 6.5pt;
+    }
+</style>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-acaoes-consultores">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 title">
+                        <h3 class="m-b-0 m-t-0"> Relatório de Prospecção
+
+                            <span style="display: block; font-size: 11pt;">
+                                <?php echo "{$filtro['_de']} a {$filtro['_ate']}"; ?>
+                            </span>
+                        </h3>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <!-- button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx" id="excel">Excel</button -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <?php if(count($view_resultado) > 0) 
+                            {
+                                $totalLinhaGeral = 0;
+                                $totalValorGeral = 0;
+                                $totalValorConsultor = 0;
+                                $totalLinhaConsultor = 0;
+                                $totalLinha = 0;
+                                $totalValor = 0;
+                                $unidade0   = $view_resultado[0]['codigoUnidade'];
+                                $funcionario0   = $view_resultado[0]['codigoConsultor'];
+
+                                table_header($view_resultado[0]);
+                                CabecalhoConsultor($view_resultado[0]);
+
+                                foreach($view_resultado as $k => $res) 
+                                {
+                                    $validaImpressaoConsultorCabecalho = true;
+
+                                    if ($unidade0 != $res['codigoUnidade']) 
+                                    {   
+                                        TotalConsultor($totalLinhaConsultor, $totalValorConsultor);
+                                        
+                                        table_footer($totalLinha, $totalValor);
+                                        table_header($res);
+                                        
+                                        $validaImpressaoConsultorCabecalho = false;
+                                        $unidade0    = $res['codigoUnidade'];
+                                        $totalValor = 0;
+                                        $totalLinha = 0;
+                                    }
+
+                                    if ($funcionario0 != $res['codigoConsultor'] && $totalLinhaConsultor > 0) 
+                                    {   
+                                        if ($validaImpressaoConsultorCabecalho) 
+                                        {
+                                            TotalConsultor($totalLinhaConsultor, $totalValorConsultor);
+                                        }
+
+                                        CabecalhoConsultor($res);
+
+                                        $funcionario0    = $res['codigoConsultor'];
+                                        $totalValorConsultor = 0;
+                                        $totalLinhaConsultor = 0;
+                                    }
+                            ?>
+
+                            <tr>
+                                <td><?php echo $res['codigoPedido'] ?></td>
+                                <td><?php echo $this->converteData->ConvDate($res['dataPedido']); ?></td>
+                                <td><?php echo $res['cliente'] ?></td>
+                                <td><?php echo $res['cnpj_cpf'] ?></td>
+                                <td>
+                                    <span class="badge badge-secondary" style="display: block; width: 100%;">
+                                        <?php echo $res['statusnome'] ?>
+                                    </span>
+                                </td>
+                                <td class="text-right">R$
+                                    <?php echo number_format($res['valorPrevistoPedido'],2,',','.'); ?></td>
+                                <td><?php echo $this->converteData->ConvDate($res['dataPrevistoFechamentoPedido']); ?>
+                                </td>
+                            </tr>
+
+                            <?php
+                                    $totalLinhaGeral++;
+                                    $totalValorGeral += $res['valorPrevistoPedido'];
+                                    
+                                    $totalValorConsultor += $res['valorPrevistoPedido'];
+                                    $totalLinhaConsultor++;
+
+                                    $totalValor += $res['valorPrevistoPedido'];
+                                    $totalLinha++;
+                                } // FOREACH
+
+                                TotalConsultor($totalLinhaConsultor, $totalValorConsultor);
+                                
+                                if (empty($filtro['revendaListaProspeccao'])) 
+                                {
+                                    table_footer($totalLinha, $totalValor);
+                                    table_footer($totalLinhaGeral, $totalValorGeral, 'Geral');
+                                } 
+                                else 
+                                {
+                                    table_footer($totalLinhaConsultor, $totalValorConsultor);
+                                    table_footer($totalLinhaGeral, $totalValorGeral, 'Geral');
+                                }
+                            } else { 
+                                echo '<tr>
+                                    <td class="text-center">Nenhum registro encontrado</td>
+                                </tr>';
+                            } 
+                            ?>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

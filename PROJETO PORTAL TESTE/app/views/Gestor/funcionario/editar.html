@@ -1,0 +1,914 @@
+<?php
+  include_once "app/views/Gestor/inc/header.html";
+  $gestorSession = new GestorSession();
+  $conversor = new conversaoHelper();
+  $parametroAba = $this->GetParam("tab");
+  $codigo_funcionario = $this->GetParam("codigo");
+
+  $tipoArquivo = [
+    0 => 'Não',
+    1 => 'Sim',
+  ];
+
+  $listaMeses = $conversor->getMes(true);
+  $listaAnos = $this->listaAnoFiltro(2);
+
+  $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+                
+?>
+
+
+<style>
+    .bloco_notifica_faturar_easyren div.ios-ui-select {
+        top: 8px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Funcionários</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Edição </li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/funcionario/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="col-12">
+
+                    <div class="row">
+                        <!-- Controle de abas para o cadastro de dados do Cliente -->
+                        <div class="col-md-12">
+                            <ul class="nav nav-tabs customtab2" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link <?php echo ($parametroAba == 'dadosPessoais' || !($filtro['tipo'])) ? 'active' : '' ; ?> show abaDadosPessoais"
+                                        data-toggle="tab" href="#abaDadosPessoais" role="tab" aria-selected="true"
+                                        click="window.location.href='/tab/dadosPessoais'">
+                                        <span class="hidden-sm-up"></span> <span class="hidden-xs-down"> Dados Pessoais
+                                        </span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link <?php echo ($parametroAba == 'documentosFuncionario' || $filtro['tipo'] != '') ? 'active' : '' ; ?> abaDocumentosFuncionario"
+                                        data-toggle="tab" href="#abaDocumentosFuncionario" role="tab"
+                                        aria-selected="true">
+                                        <span class="hidden-sm-up"></span> <span class="hidden-xs-down"> Documentos
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div> <br>
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane <?php echo ($parametroAba == 'dadosPessoais' || !($filtro['tipo'])) ? 'active' : ''; ?> show"
+                            id="abaDadosPessoais" role="tabpanel">
+
+                            <form
+                                action="/Gestor/funcionario/update/<?php echo date('Y');?>/107/codigo/<?php echo $view_funcionario[0]['codigo']; ?>"
+                                method="post" class="GestorCrudd">
+
+                                <div class="row">
+
+                                    <div class="col-md-8">
+
+                                        <div class="row">
+
+                                            <div class="form-group col-md-12">
+                                                <label id="" for="">Nome*</label>
+                                                <input type="text" maxlength="60"
+                                                    value="<?php echo $view_funcionario[0]['nome']; ?>"
+                                                    class="form-control" name="nome" autocomplete="off">
+                                                <small></small>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <div style="right: 14px; top: -9px; position: absolute;">
+                                                    <label>Pessoa Jurídica?</label>
+                                                    <input type="checkbox" class="ios" id="pessoaJuridica"
+                                                        name="pessoaJuridica" <?php echo
+                                                        ($view_funcionario[0]['pessoaJuridica']=='sim'
+                                                        ? "checked=checked" : "" ); ?>>
+                                                </div>
+                                                <div class="juridicaSelecionadaSimNao">
+                                                    <label for="">
+                                                        <?php echo ($view_funcionario[0]['pessoaJuridica'] == 'sim' ? 'CNPJ*' : 'CPF*'); ?>
+                                                    </label>
+                                                    <input type="text" maxlength="60"
+                                                        value="<?php echo $view_funcionario[0]['cnpj_cpf']; ?>"
+                                                        class="form-control <?php echo ($view_funcionario[0]['pessoaJuridica'] == 'sim' ? 'cnpjChange' : 'cpfChange'); ?>"
+                                                        name="cnpj_cpf" autocomplete="off">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label id="" for="">RG</label>
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control soNumero"
+                                                        value="<?php echo $view_funcionario[0]['rg']; ?>" name="rg"
+                                                        autocomplete="off">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Nascimento</label>
+                                                <input onkeypress="mascara(this, mask_data)"
+                                                    value="<?php echo ($view_funcionario[0]['nascimento'] != '0000-00-00') ? $this->converteData->ConvDate($view_funcionario[0]['nascimento']) : ''; ?>"
+                                                    type="text" class="form-control datepicker  mascara-data"
+                                                    name="nascimento" autocomplete="off" maxlength="10">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Email*</label>
+                                                <input type="email" class="form-control"
+                                                    value="<?php echo $view_funcionario[0]['email']; ?>" name="email"
+                                                    autocomplete="off">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Telefone</label>
+                                                <input type="text" class="form-control phone_br"
+                                                    value="<?php echo $view_funcionario[0]['fone']; ?>" name="fone"
+                                                    autocomplete="off">
+                                            </div>
+                                            <div class="form-group col-md-4">
+                                                <label id="" for="">Celular</label>
+                                                <input type="text" class="form-control cell_br"
+                                                    value="<?php echo $view_funcionario[0]['celular']; ?>"
+                                                    name="celular" autocomplete="off">
+                                            </div>
+
+                                            <div class="form-group col-md-12">
+                                                <div class="separadorFormulario">
+                                                    <div class="row">
+                                                        <div
+                                                            class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                                            <strong>Endereço</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group col-md-8">
+                                                <label for="">Endereço</label>
+                                                <input type="text" class="form-control"
+                                                    value="<?php echo $view_funcionario[0]['endereco']; ?>"
+                                                    autocomplete="off" name="endereco">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Bairro</label>
+                                                <input type="text" maxlength="60"
+                                                    value="<?php echo $view_funcionario[0]['bairro']; ?>"
+                                                    class="form-control" name="bairro" autocomplete="off">
+                                                <small></small>
+                                            </div>
+
+                                            <div class="form-group col-md-4 col-lg-4">
+                                                <label for="">Estado</label>
+                                                <select class="form-control" data-live-search="true"
+                                                    id="estadoGestorCadFuncionario" tabindex="-1" aria-hidden="true">
+                                                    <option value="" selected="" disabled=""></option>
+                                                    <!-- ngRepeat: profissao in listaProfissao -->
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-4 col-lg-4">
+                                                <label for="">Cidade</label>
+                                                <select name="codigo_cidade" class="form-control"
+                                                    id="cidadeGestorCadFuncionario" tabindex="-1" aria-hidden="true">
+                                                    <option value="" selected="" disabled="">Selecione um estado.
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Cep</label>
+                                                <input type="text" maxlength="60"
+                                                    value="<?php echo $view_funcionario[0]['cep']; ?>"
+                                                    class="form-control cep" name="cep" autocomplete="off">
+                                                <small></small>
+                                            </div>
+
+                                            <div class="form-group col-md-12">
+                                                <div class="separadorFormulario">
+                                                    <div class="row">
+                                                        <div
+                                                            class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                                            <strong>Admissão</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Admissão</label>
+                                                <input type="text" onkeypress="mascara(this, mask_data)"
+                                                    value="<?php echo ($view_funcionario[0]['admissao'] != '0000-00-00') ? $this->converteData->ConvDate($view_funcionario[0]['admissao']) : ''; ?>"
+                                                    class="form-control datepicker  mascara-data" autocomplete="off"
+                                                    maxlength="10" name="admissao">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Departamento</label>
+                                                <select name="departamento[]" class="form-control selectpicker"
+                                                    id="departamentoGestorCadFuncionario" data-live-search="true"
+                                                    multiple>
+                                                    <option value="" disabled>Selecione o Departamento</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Cargo</label>
+                                                <select name="codigo_cargo" class="form-control"
+                                                    id="cargosGestorCadFuncionario" tabindex="-1" aria-hidden="true">
+                                                    <option value="" selected="" disabled="">Pesquise e pressione enter.
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Salário</label>
+                                                <input type="text" class="form-control money"
+                                                    value="<?php echo $conversor->MoedaPadraoBR($view_funcionario[0]['salario']); ?>"
+                                                    autocomplete="off" name="salario" maxlength="14">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Promoções</label>
+                                                <input type="text" class="form-control"
+                                                    value="<?php echo $view_funcionario[0]['promoces']; ?>"
+                                                    autocomplete="off" name="promoces">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Alteração Salário</label>
+                                                <input type="text" class="form-control"
+                                                    value="<?php echo $view_funcionario[0]['alt_salario']; ?>"
+                                                    autocomplete="off" name="alt_salario">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Último Cargo</label>
+                                                <input type="text" class="form-control"
+                                                    value="<?php echo $view_funcionario[0]['ultimo_cargo']; ?>"
+                                                    autocomplete="off" name="ultimo_cargo">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Salário Final</label>
+                                                <input type="text" class="form-control money"
+                                                    value="<?php echo $conversor->MoedaPadraoBR($view_funcionario[0]['ultimo_salar']); ?>"
+                                                    autocomplete="off" name="ultimo_salar" maxlength="14">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Percentual de comissão</label>
+                                                <input name="percentualComissao" type="text"
+                                                    value="<?php echo number_format($view_funcionario[0]['percentual_comissaoF'],2,',','.'); ?>"
+                                                    class="form-control percentualComissao" placeholder="00,00">
+                                            </div>
+
+                                            <div class="form-group col-md-4" style="display: inline-block">
+                                                <label for="">Vendedor</label><br>
+                                                <input class="with-gap" name="vendedor" type="radio" value="1"
+                                                    id="selecionaAtivoSim" <?php echo
+                                                    $view_funcionario[0]['vendedor']=='1' ?'checked':''; ?>>
+                                                <label for="selecionaAtivoSim" style="margin-left: -5px;">Sim</label>
+
+                                                <input class="with-gap" name="vendedor" type="radio" value="0"
+                                                    id="selecionaAtivoNao" <?php echo
+                                                    $view_funcionario[0]['vendedor']=='0' ?'checked':''; ?>>
+                                                <label for="selecionaAtivoNao">Não</label>
+                                            </div>
+
+                                            <div class="form-group col-md-12">
+                                                <div class="separadorFormulario">
+                                                    <div class="row">
+                                                        <div
+                                                            class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                                            <strong>Demissão</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Demissão</label>
+                                                <input type="text" onkeypress="mascara(this, mask_data)"
+                                                    value="<?php echo ($view_funcionario[0]['demissao'] != '0000-00-00') ? $this->converteData->ConvDate($view_funcionario[0]['demissao']) : ''; ?>"
+                                                    class="form-control datepicker  mascara-data" autocomplete="off"
+                                                    maxlength="10" name="demissao">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Motivo de Demissão</label>
+                                                <input type="text" class="form-control" autocomplete="off"
+                                                    value="<?php echo $view_funcionario[0]['motivo_demis']; ?>"
+                                                    name="motivo_demis">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Histórico Final</label>
+                                                <input type="text" class="form-control"
+                                                    value="<?php echo $view_funcionario[0]['hist_final']; ?>"
+                                                    autocomplete="off" name="hist_final">
+                                            </div>
+
+                                            <div class="form-group col-md-12">
+                                                <div class="separadorFormulario">
+                                                    <div class="row">
+                                                        <div
+                                                            class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                                            <strong>Usuário</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">E-mail</label>
+                                                <input type="text" disabled
+                                                    value="<?php echo $view_funcionario[0]['usuarioEmail']; ?>"
+                                                    class="form-control mostrarEmailUsuarioFuncionario">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Senha*</label>
+                                                <input type="password" disabled value="000000000000000000"
+                                                    class="form-control" autocomplete="off">
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="">Registrado por</label>
+                                                <input type="text" disabled
+                                                    value="<?php echo $view_funcionario[0]['funcionarioNome']; ?>"
+                                                    class="form-control" autocomplete="off">
+                                            </div>
+
+                                            <div class="form-group col-md-6 bloco_notifica_faturar_easyren">
+                                                <br />
+                                                <input type="checkbox" class="ios" id="enviaEmailFaturaPedido"
+                                                    name="notifica_faturar_easyren" <?php echo
+                                                    ($view_funcionario[0]['notifica_faturar_easyren']=='1' ) ? "checked"
+                                                    : "" ; ?>>
+                                                <label>Receber e-mail ao faturar pedido EasyRen</label>
+                                            </div>
+
+                                            <div class="form-group col-md-12">
+                                                <label for="">Observação</label>
+                                                <textarea class="form-control"
+                                                    name="observacao"><?php echo $view_funcionario[0]['observacao']; ?></textarea>
+                                            </div>
+
+                                            <div id="contatosExcluidos"></div>
+                                            <!-- ngRepeat: (key, contato) in contatos -->
+                                            <div class="form-group col-md-12 btn-acoes-form">
+                                                <button type="submit" class="btn btn-info btn-salvar"><i
+                                                        class="mdi mdi-account-check"></i>
+                                                    Salvar</button>
+                                                <a href="<?php echo $this->getEstadoUrl('/funcionario/index_action');?>"
+                                                    class="btn btn-outline-secondary">Cancelar</a>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div>
+                                            <label for="">Histórico de Observação</label>
+                                            <p class="form-control text-left" rows="20"
+                                                style="background:#fcfeff; opacity: 1; font-size: 15px;height: 472px;max-height: 475px;overflow-y: scroll;">
+
+                                                <?php if (count($view_historicoObservacao) > 0) : ?>
+                                                <?php foreach($view_historicoObservacao as $historicoObservacao): ?>
+                                                <strong style="display: block; margin-top:7px; color: #383a3c;">
+                                                    <?php echo $historicoObservacao['titulo']; ?>
+                                                </strong>
+                                                <?php echo $historicoObservacao['observacao']; ?>
+                                                <span style="display: block; font-size: .8em;"> <i
+                                                        class="far fa-clock"></i>
+                                                    <?php echo $historicoObservacao['dataCad']; ?> - <i
+                                                        class="mdi mdi-account-outline"></i>
+                                                    <?php echo $historicoObservacao['nomeUsuario']; ?>
+                                                </span> <br>
+                                                <?php endforeach; ?>
+                                                <?php endif; ?>
+
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </form>
+                        </div>
+
+
+                        
+                        <div class="tab-pane <?php echo ($parametroAba == 'documentosFuncionario' || $filtro['tipo'] != '' ) ? 'active' : ''; ?> show"
+                            id="abaDocumentosFuncionario" role="tabpanel">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <!-- <div class="text-right">
+                                        <a href="" class="btn btn-success" data-toggle="modal"
+                                            data-target="#modalRealizarUpload">
+                                            <i class="mdi mdi-table-edit"></i>
+                                            Adicionar Novo
+                                        </a>
+                                    </div> -->
+                                   
+                                 
+                                    <div class="row">
+                                        <div class="col-md-10">
+                                            
+                                            <select name="tipo" class="form-control" id="modeloSelect">
+                                                <option value="">Todos</option>
+                                                <!-- <?php foreach ($view_arquivos["dados"] as $doc) : ?>
+                                                <option value="<?php echo $doc['tipo_nome']; ?>"><?php echo $doc['tipo_nome']; ?></option>
+                                                <?php endforeach; ?> -->
+                                                <?php
+                                                
+                                                $nomesExibidos = [];
+
+                                                foreach ($view_arquivos["dados"] as $doc) {
+                                                    if (!in_array($doc['tipo_nome'], $nomesExibidos)) {
+                                                        $nomesExibidos[] = $doc['tipo_nome'];
+                                                        echo '<option value="' . $doc['tipo_nome'] . '">' . $doc['tipo_nome'] . '</option>';
+                                                    }
+                                                }
+
+                                                ?>
+                                            </select>
+                                            
+                                        </div>
+                                        
+                                        <div class="col-md-2 text-right">
+                                            <a href="" class="btn btn-success" data-toggle="modal"
+                                                data-target="#modalRealizarUpload" style="font-size:13px !important ;">
+                                                <i class="mdi mdi-table-edit"></i>
+                                                Adicionar Novo
+                                            </a>
+                                        </div>
+                                    </div>
+                                   
+
+                                    <div class="table-responsive m-t-10">
+                                        <div class="dataTables_wrapper dt-bootstrap4">
+                                            <table id="tabelaDocumentos"
+                                                class="display nowrap table table-hover table-striped table-bordered tabela"
+                                                cellspacing="0" tableexport-key="tableexport-1">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Descrição</th>
+                                                        <th>Tipo</th>
+                                                        <th>Público</th>
+                                                        <th>Competência</th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                
+                                                 
+                                                    <?php foreach ($view_arquivos["dados"] as $arq) : ?>
+
+                                                    <?php
+                                                        $anoDaVez = $anoAtual;
+
+                                                        foreach ($listaAnos as $ano) 
+                                                        {
+                                                            if ($ano == $arq["ano"])
+                                                            {
+                                                                $anoDaVez = $ano;
+                                                            }
+                                                        }
+                                                    ?>
+
+                                                    <tr>
+                                                        <td>
+                                                            <?php echo $arq['nome_arquivo']; ?>
+                                                        </td>
+                                                        <td>
+                                                            <?php echo $arq['tipo_nome']; ?>
+                                                        </td>
+                                                        <td>
+                                                            <?php echo $tipoArquivo[$arq['publico']]; ?>
+                                                        </td>
+                                                        <td>
+                                                            <?php echo strtoupper($listaMeses[$arq['mes'] - 1]) . "/" . $anoDaVez; ?>
+                                    
+                                                            <p class="small" title="Data de Registro">
+                                                                Registrado: <?php echo $conversor->ConvDate($arq['data_cadastro']); ?>
+                                                            </p>
+                                                        </td>
+                                                        <td width="120px" class="text-center">
+                                                            <a href="/Gestor/documentosFuncionario/consultaExibeArquivo/<?php echo date('Y'); ?>/156/arquivo/<?php echo $arq['codigo']; ?>"
+                                                                class="btn btn-outline-secondary btn-sm" target="_blank"
+                                                                style="color: #444;">
+                                                                <i class="fa fa-file"></i>
+                                                            </a>
+
+                                                            <button
+                                                                class="btn btn-outline-secondary btn-sm btn_alterar_upload_aquivo"
+                                                                type="button" data-codigo="<?php echo $arq[codigo]; ?>"
+                                                                data-nome_arquivo="<?php echo $arq[nome_arquivo]; ?>"
+                                                                data-url_arquivo="<?php echo $arq[url_arquivo]; ?>"
+                                                                data-funcionario="<?php echo $arq[funcionario_codigo]; ?>"
+                                                                data-descricao="<?php echo $arq[descricao]; ?>"
+                                                                data-tipo="<?php echo $arq['tipo']; ?>" title="Alterar">
+                                                                <i class="fas fa-edit"></i>
+                                                            </button>
+
+                                                            <button
+                                                                class="btn btn-outline-secondary btn-sm btn_excluir_arquivo"
+                                                                type="button" data-codigo="<?php echo $arq[codigo]; ?>"
+                                                                title="Excluir">
+                                                                <i class="fas fa-times"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+
+                                                    <?php endforeach; ?>
+
+                                                    <?php if (count($view_arquivos) < 1) : ?>
+                                                    <tr>
+                                                        <td colspan="6" class="text-center">
+                                                            Sem registro de documento(s)
+                                                        </td>
+                                                    </tr>
+                                                    <?php endif; ?>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- ./abaDocumentosFuncionario -->
+
+                    </div><!-- ./ tab-content -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal - Cadastro -->
+<form action="/Gestor/documentosFuncionario/gravar/<?php echo date('Y');?>/156" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalRealizarUpload" tabindex="-1" role="dialog" aria-labelledby="modalRealizarUpload"
+        aria-hidden="true">
+
+        <input type="hidden" name="codigo_funcionario"
+            value="<?php echo isset($codigo_funcionario) ? $codigo_funcionario : ''; ?>" />
+
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalRealizarUploadTitle">Novo Upload de Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12">
+                        <label for="tNome">Descrição do documento *</label>
+                        <input type="text" id="tNome" name="nome_arquivo" class="form-control" autocomplete="off"
+                            placeholder="">
+                    </div>
+
+                    <div class="col-sm-12 col-md-12 mt-2">
+                        <label for="modeloDocumento">Tipo de documento *</label>
+
+                        <select name="tipo" class="form-control" id="modeloDocumento">
+                            <option value="">Selecione o tipo do documento</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12 mt-2">
+                        <label for="fileUpload">Documento *</label>
+                    </div>
+
+                    <div class="input-group col-md-12">
+                        <div class="custom-file">
+                            <input type="file" name="arquivo" class="custom-file-input" id="fileUpload">
+                            <label class="custom-file-label" for="fileUpload">Selecionar documento</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group col-md-12">
+                        <label for="">Descrição </label>
+                        <textarea name="descricao" class="form-control" rows="3" maxlength="599"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Cadastro -->
+
+<!-- Modal - Edição -->
+<form action="/Gestor/documentosFuncionario/alterar/<?php echo date('Y');?>/156" method="post" class="GestorCrudd">
+
+    <div class="modal fade" id="modalRealizarUploadEdit" tabindex="-1" role="dialog"
+        aria-labelledby="modalRealizarUploadEdit" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalRealizarUploadEditTtitle">Alterar Upload de Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <input type="hidden" name="codigo" />
+                    <input type="hidden" name="url_arquivo" />
+                    <input type="hidden" name="codigo_funcionario"
+                        value="<?php echo isset($codigo_funcionario) ? $codigo_funcionario : ''; ?>" />
+
+                    <div class="col-md-12">
+                        <label for="tNomeEdit">Descrição do documento *</label>
+                        <input type="text" id="tNomeEdit" name="nome_arquivo" class="form-control" autocomplete="off"
+                            placeholder="">
+                    </div>
+            
+                    <div class="col-sm-12 col-md-12 mt-2">
+                        <label for="modeloDocumentoEdit">Tipo de documento *</label>
+
+                        <select name="tipo" class="form-control" id="modeloDocumentoEdit">
+                            <option value="">Selecione o tipo do documento</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12">
+                        <button type="button" id="btnAlterarDocumento" class="btn btn-outline-secondary mb-2 mt-3">
+                            <i class="fa fa-file-alt"></i>
+                            Alterar documento
+                        </button>
+                    </div>
+
+                    <div class="input-group col-md-12 bloco_alterar_documento">
+                        <div class="custom-file mt-3 mb-2">
+                            <input type="file" name="arquivo" class="custom-file-input" id="fileUploadEdit">
+                            <label class="custom-file-label" for="fileUploadEdit">Selecionar documento</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group col-md-12">
+                        <label for="">Descrição </label>
+                        <textarea name="descricao" class="form-control" rows="3" maxlength="599"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Edição -->
+
+<!-- Modal - Edição -->
+<form action="/Gestor/documentosFuncionario/deletar/<?php echo date('Y');?>/156" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalDeletarDocumento" tabindex="-1" role="dialog"
+        aria-labelledby="modalDeletarDocumento" aria-hidden="true">
+
+        <input type="hidden" name="codigo" value="" />
+
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDeletarDocumentoTitle">Excluir Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <h5>Deseja mesmo excluir o documento?</h5>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Sim</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Edição -->
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+
+<script>
+
+    const ano = new Date().getFullYear();
+
+    // variaveis padroes para deixar certos campos selecionados
+    var estado = "<?php echo isset($view_funcionario[0]['estado']) ? $view_funcionario[0]['estado'] : 'null'; ?>";
+    var codigo_cidade = "<?php echo isset($view_funcionario[0]['codigocidade']) ? $view_funcionario[0]['codigocidade'] : 'null'; ?>";
+    var codigo_cargo = "<?php echo isset($view_funcionario[0]['codigo_cargo']) ? $view_funcionario[0]['codigo_cargo'] : 'null'; ?>";
+    var codigo_departamento = "<?php echo !empty($view_listaRelFunDept) ? implode(',', array_column($view_listaRelFunDept, 'codigoDepartamento')) : ''; ?>";
+
+    let tipoDocumentofiltro = "<?php echo (isset($filtro['tipo']) && !empty($filtro['tipo'])) ? $filtro['tipo'] : 'false'; ?>";
+
+    consultaPopulaSelect('modeloDocumento', '/Gestor/tiposDocumentosFuncionario/listaTipoDocumento/' + ano + '/158', false, false);
+    // consultaPopulaSelect('modeloDocumentoform', '/Gestor/tiposDocumentosFuncionario/listaTipoDocumento/' + ano + '/158', false, false);
+    consultaPopulaSelect('modeloDocumentoform', `/meusDocumentos/listaTipoDocumento/${ano}/157`, tipoDocumentofiltro, false);
+    consultaPopulaSelect('modeloDocumentoEdit', '/Gestor/tiposDocumentosFuncionario/listaTipoDocumento/' + ano + '/158', false, false);
+    consultaPopulaSelect('departamentoGestorCadFuncionario', '/ajax/getDepartamento', null, false);
+
+    //Consultas de cidades es estados
+    consultaPopulaSelect('estadoGestorCadFuncionario', '/ajax/getEstadosGestor', estado, false);
+    selecionaCidade(estado, codigo_cidade);
+
+    //Consultas de filtros dos documentos
+    consultaPopulaSelect('modeloFormFiltro', '/ajax/getTipoDocumentoFuncionario', tipoDocumentofiltro, false);
+
+    $('#estadoGestorCadFuncionario').change(function ()
+    {
+        var codigoEstadoGestor = $(this).val();
+        selecionaCidade(codigoEstadoGestor, 0);
+    });
+
+    function selecionaCidade(estadoSelect, selecionada = null)
+    {
+
+        if (selecionada == 0)
+        {
+            selecionada = null;
+        }
+
+        consultaPopulaSelect('cidadeGestorCadFuncionario', '/ajax/getCidadesGestor/uf/' + estadoSelect, selecionada, true);
+    }
+    
+    // Seleção de cargos
+    consultaPopulaSelect('cargosGestorCadFuncionario', '/ajax/getCargosGestor', codigo_cargo, false);
+  // FIM - Seleção de entidade 
+
+//Pessoa física ou jurídica
+
+    /**/ $('.cpfChange').mask('000.000.000-00', { reverse: true });
+    /**/ $('.cnpjChange').mask('00.000.000/0000-00', { reverse: true });
+    //Pessoa física ou jurídica
+
+    //Manipulação de tipos de pessoas
+    /**/$('#pessoaJuridica').change(function ()
+    {
+    /**/    if ($(this).prop('checked') == true)
+        {
+    /**/        $('.juridicaSelecionadaSimNao label').html('CNPJ*');
+    /**/        $('.juridicaSelecionadaSimNao input').removeClass('cpfChange');
+    /**/        $('.juridicaSelecionadaSimNao input').addClass('cnpjChange');
+    /**/        $('#abilitaDesabilitaRg').prop('disabled', true);
+    /**/        $('.cnpjChange').mask('00.000.000/0000-00', { reverse: true });
+            /**/
+        } else
+        {
+    /**/        $('.juridicaSelecionadaSimNao label').html('CPF*');
+    /**/        $('.juridicaSelecionadaSimNao input').addClass('cpfChange');
+    /**/        $('.juridicaSelecionadaSimNao input').removeClass('cnpjChange');
+    /**/        $('#abilitaDesabilitaRg').prop('disabled', false);
+    /**/        $('.cpfChange').mask('000.000.000-00', { reverse: true });
+            /**/
+        }
+        /**/
+    });
+    //FIM - Manipulação de tipos de pessoas
+
+    $('.money').mask('000.000.000.000,00', { reverse: true });
+    $('.porcentoComicao').mask('##0,00%', { reverse: true });
+    $('.percentualComissao').mask('00,00', { reverse: true });
+    $('.phone_br').mask('(00) 0000-0000');
+    $('.cell_br').mask('(00) 00000-0000');
+    $('.cep').mask('00.000-000');
+
+    $('.bloco_alterar_documento').hide();
+
+    $('.btn_alterar_upload_aquivo').click(function ()
+    {
+        let codigo = $(this).data('codigo');
+        let nome_arquivo = $(this).data('nome_arquivo');
+        let url_arquivo = $(this).data('url_arquivo');
+        let descricao = $(this).data('descricao');
+        let tipo = $(this).data('tipo');
+
+        $('#modalRealizarUploadEdit input[name="codigo"]').val(codigo);
+        $('#modalRealizarUploadEdit input[name="nome_arquivo"]').val(nome_arquivo);
+        $('#modalRealizarUploadEdit input[name="url_arquivo"]').val(url_arquivo);
+        $('#modalRealizarUploadEdit textarea[name="descricao"]').text(descricao);
+
+        consultaPopulaSelect('modeloDocumentoEdit', '/Gestor/tiposDocumentosFuncionario/listaTipoDocumento/' + ano + '/158', tipo, true);
+
+        $('#modalRealizarUploadEdit').modal({ show: true });
+    });
+
+
+    $('.btn_excluir_arquivo').click(function ()
+    {
+        $('#modalDeletarDocumento input[name="codigo"]').val($(this).data('codigo'));
+
+        $('#modalDeletarDocumento').modal({ show: true });
+    });
+
+    $('#btnAlterarDocumento').click(function ()
+    {
+        $('#btnAlterarDocumento').hide();
+        $('.bloco_alterar_documento').show();
+    });
+
+    if (codigo_departamento)
+    {
+        setTimeout(() => 
+        {
+            let list = codigo_departamento.split(",");
+
+            $.each($("#departamentoGestorCadFuncionario option"), (index, item) => 
+            {
+                if (list.includes(item.value)) 
+                {
+                    $("#departamentoGestorCadFuncionario option").eq(index).attr("selected", true);
+                    $('#departamentoGestorCadFuncionario').trigger("change");
+                }
+            });
+        }, 1000);
+    }
+
+    $(".custom-file-input").change((event) => 
+    {
+        let listaArquivo = event.target.files;
+
+        $(`#${event.currentTarget.id}`).next(".custom-file-label").addClass("selected");
+
+        setTimeout(() => 
+        {
+            $(".custom-file-label.selected").text(listaArquivo[0].name);
+        });
+    });
+
+
+
+//    jQuery(function ($)
+//     {
+//       $(".ios").iosCheckbox();
+       
+//     });
+//     let cargo = "<?php echo (isset($filtroFuncionario['cargo']) && !empty($filtroFuncionario['cargo'])) ? $filtroFuncionario['cargo'] : null; ?>";
+//     consultaPopulaSelect('sCargo', '/ajax/getTipoDocumentoFuncionario', cargo, false);
+
+
+
+
+    //consultaPopulaSelect('modeloDocumentoUsuario', `Gestor/funcionario/editar/${ano}/107/`, tipoDocumento, false);
+   // consultaPopulaSelect('modeloDocumento', `Gestor/funcionario/editar/${ano}/107/`, tipoDocumento, false);
+   
+
+
+
+
+
+    $(document).ready(function(){
+    $("#modeloSelect").change(function(){
+        var tipoSelecionado = $(this).val().toLowerCase();
+        var tabelaDocumentos = $("#tabelaDocumentos tbody").find("tr");
+
+        tabelaDocumentos.each(function(){
+            var tipoColuna = $(this).find("td:eq(1)").text().trim().toLowerCase();
+
+            if (tipoSelecionado === "" || tipoColuna === tipoSelecionado) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+        });
+    });
+});
+
+
+</script>
+
+

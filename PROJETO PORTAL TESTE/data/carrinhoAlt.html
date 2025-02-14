@@ -1,0 +1,159 @@
+<div class="form-group pull-right">
+      <h3>
+          <?php 
+          foreach ($_SESSION['carrinhoAlt'][$this->getParam("codProposta")] as $key => $value) {
+          if($value['codigoProspect'] == $this->getParam('codProspect')){
+             $arrayQt[] = $value['codigoItem'];
+            }
+            else{
+                
+            }
+          }
+               
+                $qt =  count($arrayQt);
+          
+          if($this->GetController() == 'proposta'){
+            $info = "Minha proposta contém";
+          }
+          else if($this->GetController() == 'meusPedidos'){
+            $info = "Meu pedido contém";
+          }
+          else{
+            $info = "";
+          }
+
+          ?>
+          <span class="glyphicon glyphicon-shopping-cart text-primary"></span>
+          <strong><?php echo $info ?></strong> 
+            <span class="label label-info item" 
+            id="<?php if ( $qt <= 0) { echo "0"; }else{ echo $qt; } ?>">
+              <?php 
+                if ($qt <= 0){ 
+                  echo "0 item"; 
+                }
+                else if ($qt == 1){
+                  echo $qt." item";
+                }
+                else if ($qt > 1){
+                  echo $qt." itens";
+                }
+              ?>
+            </span>
+            &nbsp;
+        </h3>
+    </div>
+  
+    <div class="form-group">
+      <div class="col-md-12">
+      
+      <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Aplicativo</th>
+            <th class="text-center">Qt. Licença</th>
+            <th class="text-center">Dia Venc.</th>
+            <th class="text-center">Valor Adesão</th>
+            <th class="text-center">Mensalidade Unit.</th>
+            <th class="text-center">Total Mensalidade</th>
+            <th class="text-center">Remover</th>
+          </tr>
+        </thead>
+        <tbody>
+        <?php        
+          
+          foreach ($view_listaAplicativo as $aplicativo) { 
+          
+          foreach ($_SESSION['carrinhoAlt'][$this->getParam("codProposta")] as $keyApp => $valueApp) {
+            if($valueApp['codigoProspect'] == $this->getParam('codProspect') && $valueApp['codigoItem'] == $aplicativo['token'] ){
+
+              $totalLicenca[]     = $valueApp['quantidade'];
+              $totalAdesao[]      = $valueApp['adesao'];
+              $totalMensalidadeR[] = $valueApp['mensalidade'];
+
+              $valuTotalAdesao[]      = $valueApp['adesaoTotal'];
+              $valuTotalMensalidade[] = $valueApp['mensalidadeTotal'] * $valueApp['quantidade'];
+              $valuTotalApp           = $valueApp['quantidade'] * $valueApp['mensalidade'];
+              $valuTotalAppArray[]     = $valueApp['quantidade'] * $valueApp['mensalidade'];
+              
+          ?>
+          <tr class="listaCar">
+           <input type="hidden" name="codigoProduto[]" value="<?php echo $aplicativo['token'] ?>">
+           <td style="width:9%;">
+           <?php
+           
+            if ($aplicativo['imagem'] != "") {
+              $img = $bucket['urlS3'].$bucket['bucketIcone']."/".$bucket['pastaIcone']."/".$aplicativo['imagem'];
+            }
+            else {
+              $img = $bucket['urlS3'].$bucket['bucketIcone']."/".$bucket['pastaIcone']."/padrao.jpg";
+            }
+            ?>
+              <img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;">
+           </td>
+           <td style="vertical-align: middle"><?php echo $aplicativo['nome'] ?></td>
+           <td style="width: 14%">
+            <div class="col-xs-10">
+              <input type="text" class="form-control qt<?php echo $aplicativo['token'] ?> valueSumTotalQt" name="appQtLicenca[]" id="appQtLicenca" value="<?php echo $valueApp['quantidade'] ?>" maxlength="2" onkeypress="mascara(this,mask_soNumeros)" style="margin-top: 15px;" onblur='AtualizarItem("POST", "qt", "appQtLicenca", "/proposta/carrinhoAlt/<?php echo date('Y') ?>/25/ac/add/codProspect/<?php echo $this->getParam('codProspect') ?>/codPedido/<?php echo $this->getParam('codProposta') ?>/codItem/<?php echo $aplicativo['token'] ?>/col/quantidade", "<?php echo $aplicativo['token'] ?>")'>
+            </div>
+           </td>
+           <td style="width: 13%; vertical-align: middle">
+             <input type="text" class="disabil form-control diaVenc<?php echo $aplicativo['token'] ?>" name="diaVencimento[]" id="diaVencimento<?php echo $aplicativo['token'] ?>" value="<?php echo $valueApp['dia_vencimento'] ?>" maxlength="2" style="width:60%; margin-left: 20%;" onkeypress='valDia("<?php echo $aplicativo['token'] ?>")'  onblur='AtualizarItem("POST", "diaVenc", "diaVencimento", "/proposta/carrinhoAlt/<?php echo date('Y') ?>/25/ac/add/codProspect/<?php echo $this->getParam('codProspect') ?>/codPedido/<?php echo $this->getParam('codProposta') ?>/codItem/<?php echo $aplicativo['token'] ?>/col/dia_vencimento", "<?php echo $aplicativo['token'] ?>")'>
+           </td>
+           <td style="width: 18%; vertical-align: middle" class="text-center">
+            <div class="col-xs-12">
+              <input type="text" class="form-control adsao<?php echo $aplicativo['token'] ?> valueSumTotalAdesao" name="valorAdesao[]" id="valorAdesao" value="<?php echo number_format($valueApp['adesao'] , 2, ',', '.') ?>" onblur='AtualizarItem("POST", "adsao", "valorAdesao", "/proposta/carrinhoAlt/<?php echo date('Y') ?>/25/ac/add/codProspect/<?php echo $this->getParam('codProspect') ?>/codPedido/<?php echo $this->getParam('codProposta') ?>/codItem/<?php echo $aplicativo['token'] ?>/col/adesao", "<?php echo $aplicativo['token'] ?>")' onkeypress="mascara(this,mask_moeda)" maxlength="10">
+            </div>
+           </td>
+           <td style="width: 18%; vertical-align: middle" class="text-center">
+            <div class="col-xs-12">
+              <input type="text" class="form-control mensalidade<?php echo $aplicativo['token'] ?> valueSumTotalMensalidade" name="valorMensalidade[]" id="valorMensalidade" value="<?php echo number_format($valueApp['mensalidade'] , 2, ',', '.') ?>" onblur='AtualizarItem("POST", "mensalidade", "valorMensalidade", "/proposta/carrinhoAlt/<?php echo date('Y') ?>/25/ac/add/codProspect/<?php echo $this->getParam('codProspect') ?>/codPedido/<?php echo $this->getParam('codProposta') ?>/codItem/<?php echo $aplicativo['token'] ?>/col/mensalidade", "<?php echo $aplicativo['token'] ?>", "<?php echo $aplicativo['token'] ?>")' onkeypress="mascara(this,mask_moeda)" maxlength="10">
+            </div>
+           </td>
+           <td style="width: 18%; vertical-align: middle;" class="text-center">
+            <div class="col-xs-12">
+              <input type="text" class="form-control valueTotal<?php echo $aplicativo['token'] ?> valueSumTotalPagar" name="valueTotal[]" id="valueTotal[]" value="<?php echo  number_format( $valuTotalApp, 2, ',', '.') ?>" disabled>
+            </div>
+           </td>
+           <td style="width: 10%; vertical-align: middle" class="text-center">
+           <a href="#" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#myModalExItem" onclick="Excluir('btExcluirItem', '/proposta/carrinhoAlt/<?php echo date('Y') ?>/25/ac/del/keyApp/<?php echo $keyApp ?>/cod/<?php echo $this->getParam('codProposta') ?>','<?php echo $keyApp ?>');"></span><span class="glyphicon glyphicon-remove-circle"></span></a>
+          </td>
+        <?php } } }?>
+       </tbody>
+      </table>
+
+      </div>
+    </div>
+    <hr>
+
+<!-- Modal Validação Excluir Itens do Carrinho -->
+<div class="modal fade dif" id="myModalExItem" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+      </div>
+      <div class="modal-body">
+
+        <div class="alert" style="display: none;"></div>
+
+        <h4 class="alert-heading">Deseja realmente excluir o item?</h4>
+                            <p>esse registro não será mais visualizado no sistema!</p>
+      </div>
+      <div class="modal-footer">
+        
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+
+        <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+        <input type="button" id="btExcluirItem" class="btn btn-primary" value="Sim" onclick="">
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    

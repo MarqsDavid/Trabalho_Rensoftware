@@ -1,0 +1,283 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    
+    $validaDisabled = 'disabled="disabled"';
+    if ((in_array($_SESSION['dataEntidade'][0]['codigoFuncionario'], $view_ticketAtendimento) && $view_ticketAtendimento['id_status_tarefa'] == 3) || $this->VerificaActionGestor(66) != false) $validaDisabled = '';
+
+    $listStatus = $view_ticketAtendimento['statusTicket']; 
+    $numero = [
+    "1" => "15",
+    "2" => "50",
+    "3" => "75",
+    "4" => "100",
+    "5" => "100",
+    
+];
+?>
+
+
+
+<link href="/public/css/bootstrap-select.css?v2.0.2.3" rel="stylesheet">
+<link href="/public/css/froala_editor.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+<style>
+    table th,
+    table td {
+        vertical-align: middle !important;
+    }
+
+    .dNone {
+        display: none;
+    }
+    .cursorLink {
+        cursor: pointer;
+    }
+    /* Cor para Concluído (verde) */
+.badge-success {
+    background-color: #28a745;
+    color: #fff;
+    padding: 5px;
+}
+
+/* Cor para Em Andamento (azul) */
+.badge-primary {
+    background-color: #007bff;
+    color: #fff;
+    padding: 5px;
+}
+
+/* Cor para Pausado (laranja) */
+.badge-warning {
+    background-color: #ffc107;
+    color: #fff;
+    padding: 5px;
+}
+
+/* Cor para Aguardando (azul claro) */
+.badge-info {
+    background-color: #ff6400;
+    color: #fff;
+    padding: 5px;
+}
+.modal-dialog {
+    width: 536px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Ticket -
+            <?php echo $view_ticketAtendimento['codigo']; ?>
+        </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Edição</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/atendimentoTicket/index_action'); ?>" class="btn btn-success">
+                    <i class="mdi mdi-reply"></i>
+                    Voltar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs customtab2" role="tablist" id="myTab">
+                            <li class="nav-item">
+                                <a href="#dados"
+                                    onclick="alteraUrl('/Gestor/atendimentoTicket/Ticket/editar/<?php echo date(Y); ?>/180/id/<?php echo $this->GetParam(id); ?>#dados')"
+                                    role="tab" data-toggle="tab"
+                                    class="nav-link show <?php echo (empty($this->GetParam('tab')) || $this->GetParam('tab') == 'dados') ? 'active' : ''; ?>">
+                                    Ticket
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <br />
+                        <div class="tab-content" id="tabPage">
+                            <div class="tab-pane <?php echo (empty($this->GetParam('tab')) || $this->GetParam('tab') == 'dados') ? 'active show' : ''; ?>"
+                                id="dados" role="tab">
+                                <form class="GestorCrudd"
+                                    action="/Gestor/atendimentoTicket/ticketAlterar/<?php echo date(Y) ?>/180/codigo/<?php echo $view_ticketAtendimento['codigo']; ?>"
+                                    method="post">
+                                    <div class="row">
+                                        
+                                        <div class="col-md-3 form-group">
+                                            <label>Protocolo</label>
+                                            <input Readonly type="text" name="protocolo" class="form-control"
+                                                value="<?php echo $view_ticketAtendimento['protocolo']; ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Data Abertura</label>
+                                            <input disabled type="text" name="dataCadastro" class="form-control datepicker"
+                                                value="<?php echo $this->converteData->ConvDate($view_ticketAtendimento['dataCadastro']); ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label>Solicitante</label>
+                                            <input Readonly type="text" name="usuario" class="form-control"
+                                                value="<?php echo $view_ticketAtendimento['usuario']; ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Prioridade</label>
+                                            <?php
+                                            $listPriotidade = $view_ticketAtendimento['prioridade'];?>
+                                            <select readonly  name="prioridade"
+                                                class="form-control">
+                                                <option value="" >Selecione</option>
+                                                <option value="1" <?php echo ($listPriotidade == 1) ? 'selected' : ''; ?>>Baixa</option>
+                                                <option value="2"<?php echo ($listPriotidade == 2) ? 'selected' : ''; ?>>Média</option>
+                                                <option value="3"<?php echo ($listPriotidade == 3) ? 'selected' : ''; ?>>Alta</option>
+                                            </select>
+                                            <span class="help-block"></span>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label>Assunto</label>
+                                            <input readonly type="text" name="assunto" class="form-control"
+                                                value="<?php echo $view_ticketAtendimento['assunto']; ?>">
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Status Ticket</label>
+                                            <?php
+                                            $listStatus = $view_ticketAtendimento['statusTicket'];?>
+                                            <select name="statusTicket" class="form-control">
+
+                                                <option value="">Selecione</option>
+                                                <option value="1" <?php echo ($listStatus == 1) ? 'selected' : ''; ?>>Aguardando</option>
+                                                <option value="2" <?php echo ($listStatus == 2) ? 'selected' : ''; ?>>Triagem</option>
+                                                <option value="3" <?php echo ($listStatus == 3) ? 'selected' : ''; ?>>Em Andamento</option>
+                                                <option value="4" <?php echo ($listStatus == 4) ? 'selected' : ''; ?>>Concluído</option>
+                                                <option value="5" <?php echo ($listStatus == 5) ? 'selected' : ''; ?>>Cancelado</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Progresso do atendimento</label>
+                                            
+                                            <div class="progress">
+                                                <div class="progress-bar badge-success" role="progressbar" style="width: <?php echo $numero[$listStatus]; ?>%;" aria-valuenow="<?php echo $numero[$listStatus]; ?>" aria-valuemin="0" aria-valuemax="100">
+                                                    <?php echo $numero[$listStatus]; ?>%
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-9 form-group">  
+                                            <h5><a data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                            Mais Informação
+                                            </a></h5>
+                                            <!-- incio  -->                           
+                                            <div class="collapse" id="collapseExample">
+                                            <textarea Readonly class="form-control" id="informacao" name="informacao"><?php echo ($view_ticketAtendimento['informacao'] == '') ? 'Sem informação' : $view_ticketAtendimento['informacao'] ; ?></textarea>
+                                            </div>
+                                        <!-- fin -->
+                                        </div>
+                                        <!-- <div class="col-md-9 form-group">
+                                            <label>Informação</label>
+                                            <textarea class="form-control" id="informacao" name="informacao" aria-label="textarea" disabled><?php echo $view_ticketAtendimento['informacao']; ?></textarea>
+                                            
+                                        </div> -->
+                                        
+                                        <div class="col-md-9 form-group">
+                                            <label>Ações que foram tomadas</label>
+                                            <textarea class="form-control" id="acaoTicket" name="acaoTicket" placeholder="Digite aqui ..." aria-label="textarea" <?php echo ($listStatus == 4) ? 'disabled' : '' ?>><?php echo $view_ticketAtendimento['acaoTicket']; ?></textarea>
+                                        </div>
+                                        <div class="form-group col-md-12 btn-acoes-form">
+                                            <button type="submit" class="btn btn-info btn-salvar" ><i class="mdi mdi-account-check"></i>
+                                                Salvar</button>
+                                            <a href="<?php echo $this->getEstadoUrl('/atendimentoTicket/index_action');?>" class="btn btn-outline-secondary">Cancelar</a>
+                                        </div>
+
+                                    
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- <?php if ($this->VerificaActionGestor(72)) : ?> -->
+
+<!-- <?php endif; ?> -->
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    var anoAtual = "<?php echo date('Y'); ?>";
+    var idTarefa = "<?php echo $this->getParam(id); ?>";
+    var idProjeto = "<?php echo $view_tarefa[id_projeto]; ?>";
+    var urlUpload = "/Gestor/solicitacoes/adicionarAnexo/<?php echo date('Y') ?>/168/idSolicitacao/<?php echo $this->criptografaParametro($view_tarefa['id_solicitacao']); ?>";
+</script>
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap.file-input.js?v2.0.2.3"></script>
+<script>
+    $(function () {
+        $('input[type=file]').bootstrapFileInput();
+    });
+</script>
+<script src="/public/js/uploadAjax/jquery.dm-uploader.min.js"></script>
+<script src="/public/js/gestaoCompromisso/upload/upload-config.js"></script>
+<script src="/public/js/uploadAjax/demo-ui.js"></script>
+<script type="text/html" id="files-template">
+    <li>
+        <div class="media-body mb-1">
+            <p class="mb-2">
+                <strong>%%filename%%</strong> - <span class="text-muted">Aguarde...</span>
+            </p>
+            <div class="progress mb-2">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+    </li>
+</script>
+<script>
+
+    
+    $(function () {
+        const options = {
+            inlineMode: false,
+            borderColor: "#ccc",
+            editorClass: "form-control",
+            height: 400,
+            language: "pt_br",
+            plainPaste: true,
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'indent', 'createLink', 'table', 'undo', 'redo', 'insertHorizontalRule', 'removeFormat', 'fullscreen']
+        };
+        $('#edit').editable(options);
+        $('.froala-element').on('keyup', function () {
+            $('#edit').val($(this).html());
+        });
+    });
+
+    consultaPopulaSelect('prioridadeTicket', '/ajax/getPrioridadeSolicitacao', "<?php echo $view_ticketAtendimento['prioridade']; ?>");
+    //consultaPopulaSelect('statusTicket', '/ajax/getStatusTicket', "<?php echo $view_ticketAtendimento['statusTicket']; ?>");
+
+</script>

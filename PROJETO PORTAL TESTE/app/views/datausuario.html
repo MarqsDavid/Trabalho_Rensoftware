@@ -1,0 +1,694 @@
+<?php 
+  include_once "inc/header.html"; 
+  $filtros = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+
+$protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
+$request_uri = $_SERVER['REQUEST_URI'];
+
+$url_modificada = str_replace('/index', '/relatorioUsuario', $request_uri);
+
+  
+?>
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <div class="pull-right" style="width:45%;">
+        <div class="row">
+
+          <div class="pull-right" style="padding-right: 15px">
+            <!-- <a href="#" class="btn btn-default" data-toggle="modal" data-target="#filtroUsuario" >
+                  <span class="glyphicon glyphicon-filter"></span> Filtro
+              </a> -->
+            <?php if($this->addParametroUrlGet()['parametros']):?>
+            <!-- <a href="?" class="btn btn-default">
+                  <i class="glyphicon glyphicon-remove"></i>Limpar filtros</a> -->
+            <?php endif;?>
+            
+            <a href="<?php echo $url_modificada; ?>" target="_blank" class="btn btn-success" > <span class="glyphicon glyphicon-print"></span> Imprimir Relatório</a>
+            <a href="#myModalNovo" class="btn btn-success" data-toggle="modal" data-target="#myModalNovo"
+              onclick='Adicionar("formUsuario")'><span class="glyphicon glyphicon-plus"></span> Novo</a>
+          </div>
+        </div>
+      </div>
+
+      <strong><span class="glyphicon glyphicon-list"></span> Lista de usuários</strong>
+
+    </div>
+
+    <?php
+            if( $this->getParam('empresa') && count($view_listaUsuario['dados']) > 0 ){
+
+
+
+          foreach ($view_listaUsuario['dados'] as $listaL) {
+
+          foreach ($view_listaEmpresaFuncionario as $empresaL) {
+
+            if ($empresaL['codigoFuncionario'] == $listaL['codigofuncionario']) {
+
+                $unidadeR       = $empresaL['nomeUnidade'];
+                $clienteR       = $empresaL['nomeCliente'];
+                $contabilidadeR = $empresaL['nomeContabilidade'];
+                $parceiroR      = $empresaL['nomeParceiro'];
+
+
+
+          if ($listaL['tipo_entidade'] == 1) {
+          $nomeEmpresa =  $unidadeR;
+          }
+          if ($listaL['tipo_entidade'] == 2) {
+          $nomeEmpresa =  $clienteR;
+          }
+          if ($listaL['tipo_entidade'] == 3) {
+          $nomeEmpresa =  $contabilidadeR;
+          }
+          if ($listaL['tipo_entidade'] == 4) {
+          $nomeEmpresa =  $parceiroR;
+          }
+
+            }
+
+          }
+
+          }
+
+          ?>
+    <h3>Empresa: <span class="text-primary">
+        <?php echo $nomeEmpresa; ?>
+      </span></h3>
+    <?php }?>
+
+    <br>
+
+    <form action="" method="get">
+
+      <div class="row">
+
+        <?php
+            $colmd3 = 'col-md-6';
+            if( $this->auth->userData('tipo_usuario') == 1 ){
+              $colmd3 = 'col-md-3';
+              ?>
+        <div class="form-group col-md-3">
+          <label class="control-label" for="nome">Tipo de entidade</label>
+          <?php
+                    $arrTipo = ['all'=>'Mostrar todos','1'=>'Usuários da revenda','2'=>'Usuários de clientes','3'=>'Usuários de contabilidades','4'=>'Usuários de parceiros','5' => "Rensoftware - Matriz"];
+                    if ($_SESSION['userData']['tipo_entidade'] == 1) { ?>
+          <!-- O filtro só é mostrado para usuários do tipo representação -->
+          <select class="form-control" name="tipo">
+            <?php
+                      foreach($arrTipo as $key => $val){
+                        $filtroTipo = isset($filtros['tipo']) && $filtros['tipo'] != '' ? $filtros['tipo'] : '5';
+                      ?>
+            <option value="<?php echo $key; ?>" <?php echo $key==$filtroTipo ? 'selected' : '' ; ?> >
+              <?php echo $val; ?>
+            </option>
+            <?php
+                      }
+                      ?>
+          </select>
+          <?php } ?>
+        </div>
+        <?php }?>
+
+        <div class="<?php echo $colmd3; ?>">
+          <label class="control-label" for="nome">Filtrar</label>
+          <input id="nome" name="nome" type="text" placeholder="Nome ou Email" class="form-control input-md"
+            value="<?php echo ($filtros[nome] != '') ? $filtros[nome] : ''; ?>">
+        </div>
+
+        <div class="col-md-3">
+          <label class=" control-label" for="estado">Estado</label>
+          <select id="estadoSelect" name="estado" class="form-control selectpicker" data-live-search="true">
+            <option value="">selecione</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="control-label" for="cidade">Cidade</label>
+          <select id="cidade" name="cidade" class="form-control selectpicker" data-live-search="true">
+            <option value="">Selecione o Estado</option>
+          </select>
+        </div>
+
+        <style>
+          .radio-inline,
+          .checkbox-inline {
+            padding-left: 0 !important;
+          }
+        </style>
+        <div class="col-md-10">
+          <label class="control-label" for="pessoa">Situação</label><br>
+
+          <label class="checkbox-inline">
+            <input type="radio" name="status" id="pessoa-1" value="" <?php echo (!isset($filtros['status']) || (
+              isset($filtros['status']) && $filtros['status']=='' ) ? 'checked' :'') ?>> Todos
+          </label>
+
+          <label class="checkbox-inline">
+            <input type="radio" name="status" id="pessoa-1" value="1" <?php echo (($filtros['status']=='1' ) ? 'checked'
+              :'') ?>> Ativo
+          </label>
+
+          <label class="checkbox-inline">
+            <input type="radio" name="status" id="pessoa-0" value="0" <?php echo (isset($filtros['status']) &&
+              $filtros['status']=='0' ? 'checked' :'') ?>> Inativo
+          </label>
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="nome">&emsp;</label>
+        
+          <button class="btn btn-default pull-right" type="submit"> <span class="glyphicon glyphicon-search"></span>
+            Buscar </button>
+        </div>
+
+
+        <!-- <div class="col-md-2">
+          <label class="control-label" for="nome">&emsp;</label>
+          <div class="d-flex justify-content-between">
+           
+            <button class="btn btn-default" type="submit">
+              <span class="glyphicon glyphicon-search"></span> Buscar
+            </button>
+          </div>
+        </div> -->
+
+
+      </div>
+    </form><br>
+
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable"
+      width="100%">
+      <thead>
+        <tr>
+          <th>Nome funcionário</th>
+          <th>Usuário</th>
+          <th>Tipo</th>
+          <th>Status</th>
+          <th>Detalhes</th>
+          <th>Permissões</th>
+          <th>Editar</th>
+          <th>Excluir</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <?php 
+                 foreach ($view_listaUsuario['dados'] as $lista ){?>
+        <tr>
+          <td style="width:25%;"><strong>
+              <a title="visualizar perfil deste usuário"
+                href="/perfilUsuario/index/<?php echo date('Y'); ?>/2/codigoUsuarioLista/<?php echo $lista['codigo_funcionario'] ?>/tipoEntidade/<?php echo $lista['tipo_entidade'] ?>">
+                <?php echo $lista['nomefuncionario'] ?>
+              </a>
+            </strong><br>
+
+            <?php foreach ($view_listaEmpresaFuncionario as $empresa) {
+
+                     if ($empresa['codigoFuncionario'] == $lista['codigofuncionario']) {
+                      $unidade       = $empresa['nomeUnidade'];
+                      $cliente       = $empresa['nomeCliente'];
+                      $contabilidade = $empresa['nomeContabilidade'];
+                      $parceiro = $empresa['nomeParceiro'];
+                      
+                      if ($lista['tipo_entidade'] == 1) {
+                       echo $unidade;
+                     }
+                     if ($lista['tipo_entidade'] == 2) {
+                      echo $cliente;
+                    } 
+                    if ($lista['tipo_entidade'] == 3) {
+                      echo $contabilidade;
+                    }
+                    if ($lista['tipo_entidade'] == 4) {
+                      echo $parceiro;
+                    }  
+
+                  }
+
+                } ?>
+          </td>
+
+          <td><a title="visualizar perfil deste usuário"
+              href="/perfilUsuario/index/<?php echo date('Y'); ?>/2/codigoUsuarioLista/<?php echo $lista['codigo_funcionario'] ?>/tipoEntidade/<?php echo $lista['tipo_entidade'] ?>">
+              <?php echo $lista['email'] ?>
+            </a></td>
+
+          <td>
+            <?php echo $lista['nometipousuario'] ?>
+          </td>
+          <td class="text-center">
+            <?php if ($lista['status'] == 1) {
+                      $acao = '<span class="glyphicon glyphicon-remove-circle"></span> Desativar';
+                      $valor = 0;
+                      $btn = 'btn-primary';
+                      $status = 'Ativo';
+                      $msg = 'Esta página não será mais visualizada no sistema';
+                    }
+                    else{
+                      $acao = '<span class="glyphicon glyphicon-ok-circle"></span> Ativar'; 
+                      $valor = 1; 
+                      $btn = 'btn-danger'; 
+                      $status = 'Inativo'; 
+                      $msg = 'Esta página será visualizada no sistema';
+                    } ?>
+            <div class="btn <?php echo $btn ?> btn-xs">
+              <?php echo $status; ?>
+            </div>
+          </td>
+          <td class="text-center"><a class="btn btn-default"
+              href="/perfilUsuario/index/<?php echo date('Y'); ?>/2/codigoUsuarioLista/<?php echo $lista['codigo_funcionario'] ?>/tipoEntidade/<?php echo $lista['tipo_entidade'] ?>"><span
+                class="glyphicon glyphicon-list"></span></a></td>
+          <td class="text-center">
+            <a href="/usuarioPermissoes/listaPermissoes/<?php echo date('Y') ?>/7/origemRequest/listaUsuario?usuario=<?php echo $this->criptografaParametro($lista['codigo']) ?>"
+              class="btn btn-default"><span class="glyphicon glyphicon-cog" aria-hidden="true"></span></a>
+            <!--<form action="/usuarioPermissoes/listaPermissoes/<?php echo date('Y') ?>/7/origemRequest/listaUsuario" method="post">
+                        <input type="hidden" name="usuario[]" value="<?php echo $lista['codigo'] ?>">
+                        <button type="submit" class="btn btn-default"><span class="glyphicon glyphicon-cog" aria-hidden="true"></span></button>
+                     </form>-->
+          </td>
+          <td class="text-center"><a class="btn btn-default"
+              href="/usuario/editar/<?php echo date('Y'); ?>/5/cod/<?php echo $lista['codigo'] ?>"><span
+                class="glyphicon glyphicon-edit"></span></a></td>
+          <td class="text-center"><a class="btn btn-default" href="#" data-toggle="modal"
+              data-target="#myModalEx<?php echo $lista['codigo'] ?>"
+              onclick="Excluir('formUsuarioEx', <?php echo $lista['codigo']?>, '<?php echo $lista['email']?>');"><span
+                class="glyphicon glyphicon-remove"></span></a></td>
+        </tr>
+        <?php } ?>
+      </tbody>
+
+    </table>
+    <!--fim da tabela de dados-->
+
+    <?php echo $view_listaUsuario['paginacao'] ?>
+
+  </div>
+
+</div>
+
+
+<!-- Modal Novo Cadastro -->
+
+<form name="formUsuario" id="formUsuario" class="form-horizontal crud" action="#"
+  param="POST,/usuario/gravar/<?php echo date('Y') ?>/5,/usuario/index/<?php echo date('Y') ?>/5" method="post">
+
+  <input type="hidden" name="formPortalCadusuario" value="1"/>
+
+  <div class="modal fade" id="myModalNovo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" style="width: 50%">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+          <h4 class="modal-title" id="myModalLabel">Cadastro de Usuário</h4>
+        </div>
+        <div class="modal-body" style="padding-top: 0.5rem;">
+          <section class="label label-danger" style="margin: 1rem 0; display: block; padding: 1rem; font-size: 1.2rem;">Não é possível cadastrar usuários da matriz por este formulário.</section>
+
+          <div class="alert" style="display: none;"></div>
+
+          <fieldset>
+
+            <?php if( $tipoEntidade  == 1 ) {?>
+            <input class="float" id="unidade" name="unidade" type="text" value="<?php echo $codigoEntidade ?>">
+            <?php }
+  else if( $tipoEntidade == 2 ) {?>
+            <input class="float" id="cliente" name="cliente" type="text" value="<?php echo $codigoEntidade ?>">
+            <?php }
+  else if( $tipoEntidade == 3 ){?>
+            <input class="float" id="contabilidade" name="contabilidade" type="text"
+              value="<?php echo $codigoEntidade ?>">
+            <?php }
+  else if( $tipoEntidade == 4 ){?>
+            <input class="float" id="parceiro" name="parceiro" type="text" value="<?php echo $codigoEntidade ?>">
+            <?php }
+  else{}?>
+
+
+            <!-- Text input-->
+            <div class="form-group">
+              <label class="col-md-3 control-label" for="nome">Nome *</label>
+              <div class="col-md-8">
+                <input id="nome" name="nome" type="text" placeholder="" class="form-control input-md">
+                <span class="help-block"></span>
+              </div>
+            </div>
+
+            <!-- Text input-->
+            <div class="form-group">
+              <label class="col-md-3 control-label" for="email">Usuário *</label>
+              <div class="col-md-8">
+                <input id="email" name="email" type="text" placeholder="ex: exemplo@dominio.com.br"
+                  class="form-control input-md">
+                <span class="help-block"></span>
+              </div>
+            </div>
+
+
+            <?php if( $_SESSION['dataEntidade'][0]['tipo_entidade'] == 1 ){?>
+
+            <!-- Select Basic -->
+            <div class="form-group">
+              <label class="col-md-3 control-label">Tipo Empresa *</label>
+              <div class="col-md-8">
+                <select id="tipoEntidade" name="tipoEntidade" class="form-control selectpicker" data-live-search="true">
+                  <option value="0">selecione</option>
+                  <?php foreach ($view_listaTipoEntidade as $listaTipEnt) {?>
+                  <option value="<?php echo $listaTipEnt['codigo'] ?>">
+                    <?php echo $listaTipEnt['nome'] ?>
+                  </option>
+                  <?php }?>
+                </select>
+                <span class="help-block"> </span>
+              </div>
+            </div>
+
+            <!-- Select Basic -->
+            <div class="form-group">
+              <label class="col-md-3 control-label" for="empresa">Empresa *</label>
+              <span class="carregando"><img src="/public/img/loading.gif" width="30" height="30">carregando...</span>
+              <div class="col-md-8">
+                <select id="empresa" name="empresa" class="form-control selectpicker" data-live-search="true">
+                  <option value="0">selecione uma entidade</option>
+
+                </select>
+                <span class="help-block"> </span>
+              </div>
+            </div>
+
+
+            <?php }else{?>
+
+            <input class="float" name="empresa" type="text" value="<?php echo $codigoEntidade ?>">
+            <input class="float" name="tipoEntidade" type="text" value="<?php echo $tipoEntidade ?>">
+
+
+            <?php } ?>
+
+
+
+
+            <!-- Select Basic -->
+            <div class="form-group">
+              <label class="col-md-3 control-label" for="tipoUsuario">Grupo usuário *</label>
+              <div class="col-md-8">
+                <select name="modelotipoUsuario" id="modelotipoUsuario" style="display: none;">
+                  <option value="@@codigo@@">@@nome@@</option>
+                </select>
+                <select id="tipoUsuario" name="tipoUsuario" class="form-control">
+                  <option value="">selecione</option>
+                </select>
+                <span class="help-block"> </span>
+              </div>
+            </div>
+
+            <!-- Select Basic -->
+            <div class="form-group">
+              <label class="col-md-3 control-label" for="codigoCargo">Cargo *</label>
+              <div class="col-md-8">
+                <select id="codigoCargo" name="codigoCargo" class="form-control selectpicker" data-live-search="true">
+                  <option value="0">selecione</option>
+                  <?php foreach ($view_listaCargo as $listaCargoFuncionario) {?>
+                  <option value="<?php echo $listaCargoFuncionario['codigo'] ?>">
+                    <?php echo $listaCargoFuncionario['nome'] ?>
+                  </option>
+                  <?php }?>
+
+                </select>
+                <span class="help-block"> </span>
+              </div>
+            </div>
+
+
+          </fieldset>
+        </div>
+
+        <div class="modal-footer">
+
+          <span class="loand">
+            <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+          </span>
+
+          <input class="btn btn-success bt-submit" type="submit" value="Salvar">
+          <button type="reset" class="btn btn-default">Limpar</button>
+          <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</form>
+
+<!-- Modal Validação Excluir -->
+<form name="formUsuarioEx" id="formUsuarioEx" class="form-horizontal crud" action="#" method="post">
+  <div class="modal fade dif" id="myModalEx" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+          <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+        </div>
+        <div class="modal-body">
+
+          <div class="alert" style="display: none;"></div>
+
+          <h4 class="alert-heading">Deseja realmente excluir?</h4>
+          <p>esse registro não será mais visualizado no sistema!</p>
+        </div>
+        <div class="modal-footer">
+
+          <span class="loand">
+            <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+          </span>
+
+          <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+          <input type="submit" id="btExcluir" class="btn btn-primary bt-submit" value="Sim">
+
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+<script>
+  var estadoSelecionado = "<?php  echo $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['estado'] ? $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['estado'] : '0'; ?>";
+  var cidadeSelecionada = "<?php  echo $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['cidade'] ? $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['cidade'] : '0'; ?>";
+</script>
+<script src="/public/js/modulo/usuario/usuario.js"></script>
+
+
+
+<div class="modal fade bd-example-modal-lg" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg custom-modal" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+       
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+       
+        <div class="card-body">
+          <div class="row">
+              <div class="col-md-9 title">
+                  <h3 class="m-b-0 m-t-0"> Relatório Usuários ativos e inativos</h3>
+              </div>
+
+              <div class="col-md-3">
+                  <div class="text-right" id="btnExport">
+                      <div class="btn-group">
+                          <!-- <button type="button" class="btn btn-secondary" data-dismiss="modal"><span class="glyphicon glyphicon-print"></span>  Imprimir em PDF</button> -->
+                          <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="table-responsive m-t-10">
+              <div class="dataTables_wrapper dt-bootstrap4">
+                  
+                <table class="display nowrap table table-hover table-striped table-bordered tabela" cellspacing="0" tableexport-key="tableexport-1">
+
+                  <thead>
+                    <tr>
+                      <td colspan="4" class="text-left" style="font-weight:bold;">Data: 08/01/2025</td>
+                    </tr>
+                  </thead>
+                
+
+                  <thead>
+                    <tr>
+                      <th>Nome Funcionário</th>
+                      <th>Usuário</th>
+                      <th>Tipo</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                
+
+                  <tbody>
+                    <?php foreach ($view_listaUsuario['dados'] as $lista ){?>
+                    <tr>
+                      <td style="width: 220px;"><?php echo $lista['nomefuncionario']; ?></td>
+                      <td> <?php echo $lista['nomefuncionario'] ?></td>
+                      <td> <?php echo $lista['nometipousuario'] ?></td>
+                      <td>
+                        <?php if ($lista['status'] == 1) {
+                          $acao = '<span class="glyphicon glyphicon-remove-circle"></span> Desativar';
+                          $valor = 0;
+                          $btn = 'btn-primary';
+                          $status = 'Ativo';
+                          $msg = 'Esta página não será mais visualizada no sistema';
+                        }
+                        else{
+                          $acao = '<span class="glyphicon glyphicon-ok-circle"></span> Ativar'; 
+                          $valor = 1; 
+                          $btn = 'btn-danger'; 
+                          $status = 'Inativo'; 
+                          $msg = 'Esta página será visualizada no sistema';
+                        } ?>
+                        <?php echo $status; ?></td>
+                    </tr>
+                    <?php } ?>
+
+                  </tbody>
+                </table>
+                
+              </div>
+          </div>
+      </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .custom-modal {
+    width: 90%; 
+    max-width: 1000px;
+    margin: 0 auto; 
+  }
+
+  @media (max-width: 768px) {
+    .custom-modal {
+      width: 95%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .custom-modal {
+      width: 100%; 
+    }
+  }
+</style>
+
+
+
+
+
+
+
+<script type="text/javascript">
+  $('.carregando').hide();
+
+  $(function ()
+  {
+    $('#tipoEntidade').change(function ()
+    {
+      if ($(this).val())
+      {
+        $('#empresa').hide();
+
+        $('.carregando').show();
+
+        var tipoEntidadeSelecionada = $(this).val();
+
+        $.getJSON('/ajax/buscaEntidadeUser/tipoEntidade/1/', { tipoEntidade: tipoEntidadeSelecionada, ajax: 'true' }, function (j)
+        {
+          var options = '<option value="0">Selecione</option>';
+          var options2 = '<option value="0">Nenhum funcionário encontrado</option>';
+
+          if (j == null)
+          {
+            $('.carregando').hide();
+            $('#empresa').html(options2).show();
+          } 
+          else
+          {
+            for (var i = 0; i < j.length; i++)
+            {
+              if (tipoEntidadeSelecionada == '1' && j[i].codigo == '1')
+              {
+                continue;
+              }
+
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+
+            $('#empresa').html(options);
+            $('#empresa.selectpicker').selectpicker('refresh');
+            $('.carregando').hide();
+          }
+        });
+      }
+      else
+      {
+        $('#empresa').html('<option value="">– Escolha um Tipo de entidade –</option>');
+      }
+    });
+  });
+</script>
+
+<script type="text/javascript">
+  var datatime = new Date();
+  var curr_year = datatime.getFullYear();
+
+  function Adicionar(id)
+  {
+    $('form').removeClass('form1 form2 form3 form4');
+    $('#' + id + '').addClass('form1');
+  };
+
+  function Excluir(id, a, b)
+  {
+    $('form').removeClass('form1 form2 form3 form4');
+    $('#' + id + '').addClass('form3');
+    $('.dif').attr('id', 'myModalEx' + a);
+    $('#' + id + '').attr('param', 'POST, /usuario/excluir/' + curr_year + '/5/cod/' + a + '/email/' + b + ', /usuario/index/' + curr_year + '/5');
+
+  };
+
+</script>
+
+<script type="text/javascript">
+  $('.selectpicker').selectpicker();
+</script>
+
+<script>
+  $('#empresa').on('change', function ()
+  {
+    var tipoEntidade = $('#tipoEntidade').val();
+    var codigoEntidade = $('#empresa').val();
+    var grupos = consultaRead('/ajax/getGruposUsuario?tipoEntidade=' + tipoEntidade + '&codigoEntidade=' + codigoEntidade)
+
+    populaComponenteDados('tipoUsuario', grupos.responseJSON)
+  })
+</script>
+
+<?php include_once "usuario/filtro.html"; ?>

@@ -1,0 +1,128 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Configurações</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/analiseConfigSCE/index_action');?>" class="btn btn-success"><i class="mdi mdi-reply"></i>  Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    
+                    <div class="row">
+
+                        <div class="input-group col-md-2">
+                            <label style="width: 100%;" for="" class="small">Empresa / CNPJ</label>
+                            <input class="form-control" name="cnpj" value="<?php echo $filtro['cnpj']; ?>" type="text" placeholder="Empresa ou CNPJ">
+                        </div>
+    
+                        <div class="input-group col-md-2">
+                            <label for="" class="small">Status</label>
+                            <!-- <select class="form-control" name="valor" id="valorConfig"> -->
+                            <select class="form-control" name="valor">
+                                <option value="-1">Todos</option>
+                                <option value="sim" <?php echo (isset($filtro['valor']) && $filtro['valor'] == 'sim' ? 'selected':''); ?>>Sim</option>
+                                <option value="nao" <?php echo (isset($filtro['valor']) && $filtro['valor'] == 'nao' ? 'selected':''); ?>>Não</option>
+                                <option value="outros" <?php echo (isset($filtro['valor']) && $filtro['valor'] == 'outros' ? 'selected':''); ?>>Outros</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group col-md-8 footable-filtering-search">
+                            <label for="" class="small">Informação da Configuração</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Código SCE, Breve Descritivo ou chave" value="<?php echo $filtro['nome'];?>" maxlength="75" placeholder="" name="nome" autocomplete="off">
+                                <div class="input-group-append">
+                                    <button type="submit" class="btn btn-info"><span class="fas fa-search"></span> Pesquisar</button>
+                                </div>
+                                <div class="input-group-append">
+                                    <a href="/Gestor/analiseConfigSCE/configuracoes/<?php echo date('Y'); ?>/165" class="btn btn-block btn-outline-secondary"><span class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+
+                            <thead>
+                                <tr>
+                                    <th width="109">Código SCE</th>
+                                    <th style="min-width: 162px;">Cliente</th>
+                                    <th>Descrição</th>
+                                    <th>Atualização</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <?php
+                                if( count($view_configuracoes['dados']) > 0 )
+                                {
+                                    foreach( $view_configuracoes['dados'] as $config ){ ?>
+                                        <tr>
+                                            <td><?php echo $config['CODIGO_SCE']; ?></td>
+                                            <td>
+                                                <?php echo $config['RAZAO']; ?>
+                                                <br>
+                                                <small class="small text-darken-1"><strong>CNPJ:</strong> <?php echo $config['CNPJ']; ?></small>
+                                                <br>
+                                                <small class="small text-darken-1"><strong>IP Origem:</strong> <?php echo $config['IP_ORIGEM']; ?></small>
+                                            </td>
+                                            <td>
+                                                <?php echo $config['BREVEDESCRITIVO']; ?>
+                                                <br>
+                                                <small class="small text-darken-1"><?php echo $config['CHAVE']; ?></small>
+                                            </td>
+                                            <td><?php echo $this->converteData->ConvDate($config['DATA_ATUALIZACAO']); ?></td>
+                                            <td><?php echo $config['VALOR1']; ?></td>
+                                        </tr>
+                                    <?php }
+                                } else {
+                                    ?>   
+                                    <tr>
+                                        <td colspan="5" class="text-center">Sem registros</td>
+                                    </tr>
+                                <?php } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_configuracoes['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FIM - Modal Responsável para Edição -->
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+    var config = "<?php echo (isset($filtro['valor']) ? $filtro['valor']:'-1'); ?>";
+    consultaPopulaSelect('valorConfig', '/Gestor/analiseConfigSCE/getValor/' + ano + '/165', config, false);
+</script>

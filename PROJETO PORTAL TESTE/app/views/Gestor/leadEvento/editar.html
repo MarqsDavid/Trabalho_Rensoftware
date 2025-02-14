@@ -1,0 +1,346 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Ambiente Demostração De Eventos </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Cadastro</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/leadEvento/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="/Gestor/leadEvento/update/<?php echo date('Y');?>/175/codigo/<?php echo $view_leadEvento['ID']; ?>"
+                      method="post"
+                      class="GestorCrudd">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label id="RazaoSocial" for="">Razão Social</label>
+                            <input type="text" maxlength="60" class="form-control razaoSocial" name="RazaoSocial"
+                                   value="<?php echo $view_leadEvento['RazaoSocial']; ?>"
+                                   autocomplete="off">
+                            <small></small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label id="NomeFantasia" for="">Nome fantasia*</label>
+                            <input type="text" maxlength="60" class="form-control"
+                                   value="<?php echo $view_leadEvento['NomeFantasia']; ?>"
+                                   name="NomeFantasia" autocomplete="off">
+                            <small></small>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">CNPJ*</label>
+                            <div class="input-group">
+                                <input type="text" maxlength="60" class="form-control cnpjChange" name="Cnpj"
+                                   value="<?php echo $view_leadEvento['Cnpj']; ?>"
+                                   autocomplete="off">
+                                <div class="input-group-append">
+                                    <button class="btn btn-info" id="consultaDadosEmpresaCnpj" type="button">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-3" style="position: relative;">
+                            <div style="right: 14px; top: -9px; position: absolute;">
+                                <label>Isento?</label>
+                                <input type="checkbox" class="ios" id="isento"
+                                       name="Isento" <?php echo $view_leadEvento['Isento'] == '1' ? 'checked' : ''; ?>>
+                            </div>
+                            <label id="" for="">IE</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control soNumero" name="IE" id="ie"
+                                       value="<?php echo $view_leadEvento['IE']; ?>"
+                                       autocomplete="off" <?php echo $view_leadEvento['Isento'] == '1' ? 'disabled' : ''; ?>
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Telefone</label>
+                            <input type="text" class="form-control phone_br" name="TelefoneFixo" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['TelefoneFixo']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label id="" for="">Celular</label>
+                            <input type="text" class="form-control cell_br" name="TelefoneCelular" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['TelefoneCelular']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Endereço Empresa</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Cep</label>
+                            <input type="text" maxlength="60" class="form-control cep" name="Cep" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['Cep']; ?>">
+                            <small></small>
+                        </div>
+                        <div class="form-group col-md-9">
+                            <label for="">Logradouro</label>
+                            <input type="text" maxlength="60" class="form-control" name="Logradouro" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['Logradouro']; ?>">
+                            <small></small>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Número</label>
+                            <input type="text" class="form-control" autocomplete="off" name="Numero"
+                                   value="<?php echo $view_leadEvento['Numero']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Bairro</label>
+                            <input type="text" maxlength="60" class="form-control" name="Bairro" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['Bairro']; ?>">
+                            <small></small>
+                        </div>
+
+                        <div class="form-group col-md-3 col-lg-3">
+                            <label for="">Estado</label>
+                            <select class="form-control" data-live-search="true" id="EstadoEmpresa" tabindex="-1"
+                                    aria-hidden="true">
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-3 col-lg-3">
+                            <label for="">Cidade</label>
+                            <select name="IDCidade" class="form-control" id="IdCidadeEmpresa" tabindex="-1"
+                                    aria-hidden="true">
+                                <option value="" selected="">Selecione um estado.</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Responsável</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Nome *</label>
+                            <input type="text" class="form-control" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['NomeResponsavel']; ?>"
+                                   name="NomeResponsavel">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Fixo *</label>
+                            <input type="text" class="form-control phone_br" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['TelefoneFixoResponsavel']; ?>"
+                                   name="TelefoneFixoResponsavel">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Celular</label>
+                            <input type="text" class="form-control cell_br" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['TelefoneCelularResponsavel']; ?>"
+                                   name="TelefoneCelularResponsavel">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">CPF</label>
+                            <input type="text" class="form-control cpfChange" autocomplete="off" name="CpfResponsavel"
+                                   value="<?php echo $view_leadEvento['CpfResponsavel']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">RG</label>
+                            <input type="text" class="form-control soNumero" autocomplete="off" name="RgResponsavel"
+                                   value="<?php echo $view_leadEvento['RgResponsavel']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Orgão Expedidor</label>
+                            <input type="text" class="form-control" autocomplete="off" name="OrgaoExpedidorResponsavel"
+                                   value="<?php echo $view_leadEvento['OrgaoExpedidorResponsavel']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Endereço Responsável</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group col-md-3">
+                            <label for="">CEP</label>
+                            <input type="text" class="form-control cep" autocomplete="off" name="CepResponsavel"
+                                   value="<?php echo $view_leadEvento['CepResponsavel']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-9">
+                            <label for="">Logradouro</label>
+                            <input type="text" class="form-control" autocomplete="off" name="LogradouroResponsavel"
+                                   value="<?php echo $view_leadEvento['LogradouroResponsavel']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Número</label>
+                            <input type="text" class="form-control" autocomplete="off" name="NumeroResponsavel"
+                                   value="<?php echo $view_leadEvento['NumeroResponsavel']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Bairro</label>
+                            <input type="text" maxlength="60" class="form-control" name="BairroResponsavel"
+                                   value="<?php echo $view_leadEvento['BairroResponsavel']; ?>"
+                                   autocomplete="off">
+                            <small></small>
+                        </div>
+
+
+                        <div class="form-group col-md-3 col-lg-3">
+                            <label for="">Estado</label>
+                            <select class="form-control" data-live-search="true" id="EstadoEmpresaResponsavel"
+                                    tabindex="-1" aria-hidden="true">
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-3 col-lg-3">
+                            <label for="">Cidade</label>
+                            <select name="IDCidadeResponsavel" class="form-control" id="IdCidadeResponsavel"
+                                    tabindex="-1" aria-hidden="true">
+                                <option value="" selected="" disabled="">Selecione um estado.</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Financeiro</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Nome Financeiro</label>
+                            <input type="text" class="form-control" autocomplete="off" name="NomeFinanceiro"
+                                   value="<?php echo $view_leadEvento['NomeFinanceiro']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Email Financeiro</label>
+                            <input type="text" class="form-control" autocomplete="off" name="EmailFinanceiro"
+                                   value="<?php echo $view_leadEvento['EmailFinanceiro']; ?>">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Telefone Financeiro</label>
+                            <input type="text" class="form-control phone_br" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['TelefoneFixoFinanceiro']; ?>"
+                                   name="TelefoneFixoFinanceiro">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Celular Financeiro</label>
+                            <input type="text" class="form-control cell_br" autocomplete="off"
+                                   value="<?php echo $view_leadEvento['TelefoneCelularFinanceiro']; ?>"
+                                   name="TelefoneCelularFinanceiro">
+                        </div>
+
+                        <div class="form-group col-md-12 btn-acoes-form">
+                            <button type="submit" class="btn btn-info btn-salvar"><i class="mdi mdi-account-check"></i>
+                                Salvar
+                            </button>
+                            <a href="<?php echo $this->getEstadoUrl('/leadEvento/index_action');?>"
+                               class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const codigoEstadoEmpresa = "<?php echo $view_leadEvento['estadoCodigo']; ?>";
+    const codigoEstadoEmpresaResponsavel = "<?php echo $view_leadEvento['estadoResponsavelCodigo']; ?>";
+    const cidadeCodigo = "<?php echo $view_leadEvento['cidadeCodigo']; ?>";
+    const cidadeResponsavelCodigo = "<?php echo $view_leadEvento['cidadeResponsavelCodigo']; ?>";
+    const yearCurrent = new Date().getFullYear();
+    const urlModulo = `/Gestor/leadEvento`;
+    const delayRequest = 5000;
+
+    consultaPopulaSelect('EstadoEmpresa', '/ajax/getEstadosGestor', codigoEstadoEmpresa, null);
+    consultaPopulaSelect('EstadoEmpresaResponsavel', '/ajax/getEstadosGestor', codigoEstadoEmpresaResponsavel, null);
+
+    setTimeout(() => consultaPopulaSelect('IdCidadeEmpresa', '/ajax/getCidadesGestor/uf/' + codigoEstadoEmpresa, cidadeCodigo, true), delayRequest);
+    setTimeout(() => consultaPopulaSelect('IdCidadeResponsavel', '/ajax/getCidadesGestor/uf/' + codigoEstadoEmpresaResponsavel, cidadeResponsavelCodigo, true), delayRequest);
+
+    $('#EstadoEmpresa').change(function () {
+        const codigo = $(this).val();
+        consultaPopulaSelect('IdCidadeEmpresa', '/ajax/getCidadesGestor/uf/' + codigo, null, true);
+    });
+
+    $('#EstadoEmpresaResponsavel').change(function () {
+        const codigo = $(this).val();
+        consultaPopulaSelect('IdCidadeResponsavel', '/ajax/getCidadesGestor/uf/' + codigo, null, true);
+    });
+
+    $('#isento').change(function () {
+        if ($(this).prop('checked') == true) {
+            $('#ie').attr('disabled', 'disabled');
+        } else {
+            $('#ie').removeAttr('disabled');
+        }
+    });
+
+    $('.cnpjChange').mask('00.000.000/0000-00', {reverse: true});
+    $('.cpfChange').mask('000.000.000-00', {reverse: true});
+    $('.phone_br').mask('(00) 0000-0000');
+    $('.cell_br').mask('(00) 00000-0000');
+    $('.cep').mask('00.000-000');
+
+    $("#consultaDadosEmpresaCnpj").click((event) => {
+        const cnpj = soNumero($(`[name='Cnpj']`).val());
+
+        $.get(`/ajax/buscarCpfCnpj/cpfCnpj/${cnpj}`).done((result) => {
+            const response = JSON.parse(result);
+
+            if (response.length) {
+                $("[name='RazaoSocial']").val(response[0].RAZAO);
+                $("[name='NomeFantasia']").val(response[0].NOME);
+                $("[name='EmailFinanceiro']").val(response[0].EMAIL);
+                $("[name='Logradouro']").val(response[0].ENDERECO);
+                $("[name='Numero']").val(response[0].NUMERO_END);
+                $("[name='Cep']").val(response[0].CEP);
+                $("[name='Bairro']").val(response[0].BAIRRO);
+                $("[name='TelefoneFixo']").val(response[0].FONE);
+            }
+        });
+    });
+
+    function soNumero(val) {
+        return val.replace(/\D/g, '');
+    }
+</script>

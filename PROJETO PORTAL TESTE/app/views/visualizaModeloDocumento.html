@@ -1,0 +1,24 @@
+ <link href="/public/css/font-awesome.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+ <link href="/public/css/froala_editor.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+
+<div>
+<?php 
+foreach ($view_listaDocumento as $doc) {} ?>
+<textarea class="form-control" id="edit" name="conteudo"><?php echo base64_decode($doc['html']); ?></textarea>
+<span class="help-block"></span>  
+</div> 
+
+<script src="/public/js/jquery.1.11.0.js?v2.0.2.3"></script>
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+
+ <script>
+    $(function() {
+        $('#edit').editable({
+        inlineMode: false,
+        borderColor: "#cccccc",
+        language: "pt_br"
+      })
+    
+    });
+</script>

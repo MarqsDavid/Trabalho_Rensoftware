@@ -1,0 +1,46 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+
+            <div class="pull-right" style="width: 20%; padding-top: 5px;">
+                <a href="/compromisso/imprimir/<?php echo date('Y') ?>/82/codigo/<?php echo $this->getParam('codigo') ?>" target="_blank" class="btn btn-default pull-right">
+                    <span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir
+                </a>
+
+                <a href="/compromisso/index/<?php echo date('Y') ?>/82/" class="btn btn-default pull-right" style="margin-right: 5px;">
+                    <span class="bt-ivert-y glyphicon glyphicon-share-alt" aria-hidden="true"></span> Voltar
+                </a>
+            </div>
+
+            <strong><span class="glyphicon glyphicon-list"></span> Detalhe da solicitação</strong>
+
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-4">
+                <p><strong>Código:</strong> <?php echo $view_compromisso['dados'][0]['codigo_compromisso'] ?></p>
+                <p><strong>Título:</strong> <?php echo $view_compromisso['dados'][0]['titulo'] ?></p>
+            </div>
+            <div class="col-md-4">
+                <p><strong>Grupo:</strong> <?php echo $view_compromisso['dados'][0]['grupo'] ?></p>
+                <p><strong>Status:</strong> <?php echo $view_compromisso['dados'][0]['status'] ?></p>
+            </div>
+        </div>
+        <hr/>
+        <div class="row">
+            <div class="col-md-12">
+                <?php echo $view_compromisso['dados'][0]['dados'] ?>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>

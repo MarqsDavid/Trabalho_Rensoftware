@@ -1,0 +1,340 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+    <?php include_once "inc/sidebarLeft.html"; ?>
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Alterar Funcionário</strong>
+
+        </div>
+        <br>
+
+        <?php foreach ($view_listaFuncionarioAlt as $lista ){?>
+
+        <div class="alert" style="display: none;"></div>
+
+        <form name="formFuncionario" id="formFuncionario" class="form-horizontal crud form2" action="#"
+            param="POST, /funcionario/alterar/<?php echo date('Y') ?>/6/cod/<?php echo $lista['codigo'] ?>, /funcionario/index/<?php echo date('Y') ?>/6"
+            method="post">
+
+            <fieldset>
+
+                <!-- Text input-->
+                <div class="form-group">
+                    <div class="col-md-6">
+                        <label class="control-label" for="nome">Nome *</label>
+                        <input id="nome" name="nome" type="text" placeholder="nome completo"
+                            class="form-control input-md" value="<?php echo $lista['nome'] ?>" maxlength="80">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="control-label" for="email">E-mail de login*</label>
+                        <input id="email" name="email" type="text" placeholder="e-mail" class="form-control input-md"
+                            value="<?php echo $lista['email'] ?>" maxlength="80">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="control-label" for="nascimento">Nascimento *</label>
+                        <input id="nascimento" name="nascimento" type="text"
+                            placeholder="ex: 10/10/<?php echo date('Y') ?>" class="form-control input-md datepicker"
+                            maxlength="10" value="<?php echo $this->converteData->ConvDate($lista['nascimento']) ?>"
+                            onkeypress="mascara(this,mask_data)" autocomplete="off"
+                            onBlur="valida_data(formFuncionario.nascimento);">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="control-label" for="cpfCnpj">CPF *</label>
+                        <input id="cpfCnpj" type="text" placeholder="CPF" class="form-control input-md" maxlength="14"
+                            onkeypress="mascara(this,mask_cpf)" value="<?php echo $lista['cnpj_cpf'] ?>">
+                        <span class="help-block"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="control-label" for="endereco">Endereço</label>
+                        <input id="endereco" name="endereco" type="text" placeholder="endereço"
+                            class="form-control input-md" value="<?php echo $lista['endereco'] ?>" maxlength="80">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="control-label" for="bairro">Bairro</label>
+                        <input id="bairro" name="bairro" type="text" placeholder="bairro" class="form-control input-md"
+                            value="<?php echo $lista['bairro'] ?>" maxlength="80">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="control-label" for="cep">CEP</label>
+                        <input id="cep" name="cep" type="text" placeholder="CEP" class="form-control input-md"
+                            maxlength="10" value="<?php echo $lista['cep'] ?>" onkeypress="mascara(this,mask_cep)">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="control-label" for="estado">UF *</label>
+                        <select id="estado" name="estado" class="form-control selectpicker" data-live-search="true">
+                            <option value="<?php echo $lista['codigo_uf'] ?>">
+                                <?php echo $lista['sigla'] ?>
+                            </option>
+                            <?php foreach ($view_listaEstado as $listaUf) {?>
+                            <option value="<?php echo $listaUf['codigo'] ?>">
+                                <?php echo $listaUf['sigla'] ?>
+                            </option>
+                            <?php }?>
+                        </select>
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="control-label" for="cidade">Cidade *</label>
+                        <span class="carregando"><img src="/public/img/loading.gif" width="30"
+                                height="30">carregando...</span>
+                        <select id="cidade" name="cidade" class="form-control selectpicker" data-live-search="true">
+                            <option value="<?php echo $lista['codigocidade'] ?>">
+                                <?php echo $lista['nomecidade'] ?>
+                            </option>
+                        </select>
+                        <span class="help-block"> </span>
+                    </div>
+
+
+                    <div class="col-md-3">
+                        <label class="control-label" for="telefone">Telefone *</label>
+                        <input id="telefone" name="telefone" type="text" placeholder="telefone"
+                            class="form-control input-md" value="<?php echo $lista['fone'] ?>" maxlength="16"
+                            onkeypress="mascara(this,mask_telefone)">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="control-label" for="celular">Celular</label>
+                        <input id="celular" name="celular" type="text" placeholder="celular"
+                            class="form-control input-md" value="<?php echo $lista['celular'] ?>" maxlength="16"
+                            onkeypress="mascara(this,mask_telefone)">
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="control-label" for="codigoCargo">Cargo</label>
+                        <select id="codigoCargo" name="codigoCargo" class="form-control selectpicker"
+                            data-live-search="true">
+                            <option value="<?php echo $lista['codigocargo'] ?>">
+                                <?php echo $lista['nomecargo'] ?>
+                            </option>
+                            <?php foreach ($view_listaCargo as $listaCargoFuncionario) {?>
+                            <option value="<?php echo $listaCargoFuncionario['codigo'] ?>">
+                                <?php echo $listaCargoFuncionario['nome'] ?>
+                            </option>
+                            <?php }?>
+
+                        </select>
+                        <span class="help-block"> </span>
+                    </div>
+
+                    <?php if( $this->auth->userData('tipo_entidade') == 3){?>
+
+                    <div class="col-md-4">
+                        <label class="control-label" for="cpfCnpj">CRC</label>
+                        <input id="crc" name="crc" type="text" placeholder="CRC" class="form-control input-md"
+                            maxlength="30" value="<?php echo $lista['crc'] ?>">
+                        <span class="help-block"></span>
+                    </div>
+                    <?php } ?>
+
+                    <?php if( $this->auth->userData('tipo_usuario') <= 2 ){?>
+                    <!-- Text input-->
+
+                    <div class="col-md-2">
+                        <label class="control-label" for="comissao">Comissão %</label>
+                        <input id="comissao" name="comissao" type="text" class="form-control input-md"
+                            value="<?php echo $lista['percentual_comissao'] ?>" maxlength="3">
+                        <span class="help-block"> </span>
+                        <script>
+                            function limite(e)
+                            {
+                                try { var element = e.target } catch (er) { };
+                                try { var element = event.srcElement } catch (er) { };
+
+                                try { var ev = e.which } catch (er) { };
+                                try { var ev = event.keyCode } catch (er) { };
+
+                                if ((ev != 0) && (ev != 8) && (ev != 13))
+                                    if (!RegExp(/[0-9]/gi).test(String.fromCharCode(ev))) return false;
+
+                                if (element.value + String.fromCharCode(ev) > 100) return false;
+                            }
+                            
+                            window.onload = function ()
+                            {
+                                document.getElementById('comissao').onkeypress = limite
+                            }
+                        </script>
+
+                    </div>
+                    <?php } else{?>
+                    <input id="comissao" name="comissao" type="hidden"
+                        value="<?php echo $lista['percentual_comissao'] ?>">
+                    <?php } ?>
+
+                    <?php if ($lista["codigo_unidade"] != 1): ?>
+                    <div class="col-md-2">
+                        <label class="control-label" for="radios">Status</label>
+                        <?php if( $lista['status'] == 1 ) :?>
+                        <div>
+                            <input type="radio" name="status" id="radios-0" value="1" checked="checked">
+                            <small>Ativo</small>
+                            <input type="radio" name="status" id="radios-1" value="0">
+                            <small>Inativo</small>
+                        </div>
+                        <?php else: ?>
+                        <div>
+                            <span>
+                                <input type="radio" name="status" id="radios-0" value="1">
+                                <small>Ativo</small>
+                                <input type="radio" name="status" id="radios-1" value="0" checked="checked">
+                                <small>Inativo</small>
+                            </span>
+                        </div>
+                        <?php endif; ?>
+                    </div>
+                    <?php endif; ?>
+
+                    <div class="col-md-2">
+                        <label class="control-label" for="radios">Vendedor</label>
+                        <?php if( $lista['vendedor'] == 1 ) {?>
+                        <div>
+                            <input type="radio" name="vendedor" id="radios-0" value="1" checked="checked">
+                            <small>Sim</small>
+                            <input type="radio" name="vendedor" id="radios-1" value="0">
+                            <small>Não</small>
+                        </div>
+                        <?php }
+  
+  else{?>
+                        <div>
+                            <span>
+                                <input type="radio" name="vendedor" id="radios-0" value="1">
+                                <small>Sim</small>
+                                <input type="radio" name="vendedor" id="radios-1" value="0" checked="checked">
+                                <small>Não</small>
+                            </span>
+                        </div>
+                        <?php }?>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <label class="control-label" for="departamento">Departamento</label>
+                        <select name="relFuncDept[]" class="form-control selectpicker" data-live-search="true" multiple>
+                            <?php if(count($view_listaRelFunDept) < 1): ?>
+                            <option value="-1">Selecione ...</option>
+                            <?php endif; ?>
+                            <?php foreach($view_listaDepartamento as $listaDep): ?>
+                            <option value="<?php echo $listaDep['codigo'] ?>" <?php if(in_array($listaDep['codigo'],
+                                $view_listaRelFunDept)) echo 'selected' ?>>
+                                <?php echo $listaDep['nome'] ?>
+                            </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <span class="help-block"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <label class="control-label" for="observacao">Observação</label>
+                        <textarea class="form-control" rows="4" id="observacao" name="observacao"
+                            maxlength="400"><?php echo $lista['observacao'] ?></textarea>
+                        <span class="help-block"> </span>
+                    </div>
+                </div>
+
+            </fieldset>
+
+            <div id="help-block" class="text-danger"></div>
+
+            <div class="modal-footer">
+                <span class="loand">
+                    <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                </span>
+
+                <input class="btn btn-success" type="submit" value="Salvar">
+                <a href="/funcionario/index/<?php echo date('Y');?>/6" class="btn btn-primary">Sair</a>
+            </div>
+        </form>
+        <?php } ?>
+    </div>
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function ()
+    {
+        $('#estado').change(function ()
+        {
+            if ($(this).val())
+            {
+                $('#cidade').hide();
+                $('.carregando').show();
+                $.getJSON('/system/lib/ajax/cidades.php?search=', { estado: $(this).val(), ajax: 'true' }, function (j)
+                {
+
+                    var options = '<option value="0">selecione a cidade</option>';
+                    var options2 = '<option value="0">Nenhuma cidade encontrada</option>';
+
+                    if (j == null)
+                    {
+                        $('.carregando').hide();
+                        $('#cidade').html(options2).show();
+
+                    } else
+                    {
+
+                        for (var i = 0; i < j.length; i++)
+                        {
+                            options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+                        }
+                        $('#cidade').html(options);
+                        $('#cidade.selectpicker').selectpicker('refresh');
+                        $('.carregando').hide();
+
+                    }
+
+                });
+            } else
+            {
+                $('#cidade').html('<option value="0">– Escolha um estado –</option>');
+            }
+        });
+    });
+</script>
+
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true
+    });
+</script>
+
+<script type="text/javascript">
+    $('#nascimento').validaData();
+</script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>

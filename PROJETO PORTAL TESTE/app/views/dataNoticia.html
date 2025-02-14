@@ -1,0 +1,215 @@
+<?php include_once "inc/header.html"; 
+
+$filtroNoticia = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+
+    
+    if (empty($filtroNoticia["nome"]))
+    {
+        $filtroNoticia["nome"] = !empty($filtroNoticia["nome"]) ? $filtroNoticia["nome"] : null;
+
+    }
+
+?>
+
+<style>
+  .disabled-ex{
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.35;
+    filter: alpha(opacity=65);
+    -webkit-box-shadow: none;
+    box-shadow: none;
+  }
+  td{
+    vertical-align: initial !important;
+  }
+</style>
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <div class="pull-right">
+        <?php if ($this->auth->userData('tipo_usuario') <= 2) { ?>
+          <div class="pull-right"><a href="/noticia/index/<?php echo date('Y'); ?>/4/status/1" class="btn btn-success"><span class="glyphicon glyphicon-plus"></span> Novo</a></div>
+          <?php } ?>
+    </div>
+      <strong><span class="glyphicon glyphicon-list"></span> Feed de notícias</strong>
+    </div>
+    <div class="card">
+    <div class="card-body">
+  
+    <form method="get" action="" class="" id="formFiltroNoticias">
+
+      <div class="row">
+          <div class="col-md-12" style="margin-top:10px;">
+            <strong style="color: #394148;font-size: 16px;font-weight: 700;">Situação</strong><br>
+            <label class="checkbox-inline" style="padding-left: 2px;">
+              <input type="radio" name="status" value="1" <?php echo ($filtroNoticia['status'] == '1' || !isset($filtroNoticia['status'])) ? 'checked' : ''; ?>> Ativo
+            </label>
+            <label class="checkbox-inline" style="padding-left: 2px;">
+                <input type="radio" name="status" value="2" <?php echo ($filtroNoticia['status'] == '2') ? 'checked' : ''; ?>> Inativo
+            </label>
+         </div>
+     </div>
+
+      <div class="row" style="margin-top: -8px;">
+        <br />
+
+        <div class="col-md-3">
+          <label for="status">Status</label>
+          <select name="filtroStatus" class="form-control selectpicker remove-example" data-live-search="true">
+            <option value="todos" <?php echo ($filtroNoticia['filtroStatus'] == 'todos') ? 'selected' : ''; ?>>Todos</option>
+            <option value="0" <?php echo ($filtroNoticia['filtroStatus'] == '0') ? 'selected' : ''; ?>>Público</option>
+            <option value="1" <?php echo ($filtroNoticia['filtroStatus'] == '1') ? 'selected' : ''; ?>>Privado</option>
+        </select>
+          <span class="help-block"> </span>
+      </div>
+      
+        <div class="col-md-9">
+          <label for="status">Pesquisar</label>
+          <div class="input-group" style="display:table;">
+            <input placeholder="Descrição da notícia" type="search" name="titulo" class="form-control" style="width:100%;">
+            <span class="input-group-btn">
+            <button class="btn btn-info" type="submit"><span class="glyphicon glyphicon-search" aria-hidden="true">
+            </span> Pesquisar</button>
+            </span>
+            </div>
+        </div>
+        
+    </div>
+      
+      
+
+    </form>
+    
+    <table id="tabela" cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover"
+            width="100%">
+            <thead>
+                <tr>
+                  <th>Imagem</th>
+                  <th>Notícia</th>
+                  <th class="text-center">Data</th>
+                  <?php if ($this->VerificaAcao(89)) { ?>
+                  <th class="text-center">Tipo</th>
+                  <th>Editar</th>
+                  <th>Ação</th>
+                 <?php } ?>
+                  
+                </tr>
+            </thead>
+            <tbody>
+              
+                 <?php foreach($view_listaNoticia['dados'] as $lista) { ?> 
+
+                  <tr>
+                    <td style="width:10%;">
+                      <?php
+                      $bucket = model::configuracao()['bucketAction'];
+                      $imagemDiretorio = $bucket['urlS3'].$bucket['bucketNoticia']."/".$bucket['pastaNoticia'];
+                      
+                      if (!is_null($lista['imagem']) && $lista['imagem'] !== '') {
+                        $img = $imagemDiretorio . '/' . $lista['imagem'];
+                        } else {
+                        $img = $imagemDiretorio . "/padrao.jpg";
+                        }
+
+                     
+                     ?>
+                    
+                      <a href="/verNoticia/detalhe/<?php echo date('Y') ?>/3/cod/<?php echo $lista['codigo']; ?>" title="visualizar">
+                        <img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;">
+                      </a>
+                    </td>
+                    <td style="vertical-align: middle; width:70%;"><a href="/verNoticia/detalhe/<?php echo date('Y') ?>/3/cod/<?php echo $lista['codigo']; ?>" title="visualizar">
+                      <strong class="text-primary"><?php echo $lista['titulo']; ?></strong><br>
+                      <p class="text-muted"><?php echo $lista['resumo']; ?></p></a>
+                    </td>
+                    <td class="text-center" style="width:12%;">
+                      <?php
+                      $dataInicio = date("d/m/Y", strtotime($lista['data_cad']));
+                      echo $dataInicio;
+                      ?>
+                      <br>
+                      <small class="text-muted">
+                        <?php 
+                            $horaCadastro = date("H:i:s", strtotime($lista["data_cad"])); 
+                            echo $horaCadastro; 
+                        ?>
+                    </small>
+                     </td>
+
+                     <?php if ($this->VerificaAcao(89)) { ?>
+                      <td style="vertical-align: middle;">
+                        <?php 
+                        if ($lista['publica'] == 0) {
+                          echo '<h4><span class="label label-success">Público</span></h4>';
+                        }
+                        else{
+                          echo '<h4><span class="label label-warning">Privado</span></h4>';
+                        }
+                         ?>
+                      </td>
+                     <td class="text-center "><a href="/noticia/editar/<?php echo date('Y') ?>/4/cod/<?php echo $lista['codigo']; ?>/acao/editar"><h6><span class="glyphicon glyphicon-edit" data-toggle="tooltip" title="Editar Notícia"></span></h6></a></td>
+                    <td class="text-center"><a href="#" class="<?php echo ($filtroNoticia['status'] == '2') ? 'disabled-ex' : ''; ?>" data-toggle="modal" data-target="#myModalEx<?php echo $lista['codigo'] ?>" onclick="Excluir('formUsuarioEx',<?php echo $lista['codigo']?>);">
+                      <h6><span class="glyphicon glyphicon-remove" data-toggle="tooltip" title="Inativar Notícia"></span></h6></a></td>
+                    
+                    <?php } ?>
+                  </tr>
+                 <?php } ?> 
+            </tbody>
+        </table>
+        <?php echo $view_listaNoticia['paginacao']; ?>
+
+        </div>
+        </div>
+ <!--fim da tabela de dados-->
+<!-- Modal Validação Excluir -->
+<form name="formUsuarioEx" id="formUsuarioEx" class="crudd" action="/noticia/excluir/<?php echo date('Y') ?>/4/cod/" method="post">
+  <div class="modal fade dif" id="myModalEx" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+          <h4 class="modal-title" id="myModalLabel"></h4>
+        </div>
+        <div class="modal-body">
+          <div class="alert" style="display: none;"></div>
+          <h4 class="alert-heading">Deseja realmente inativar a notícia?</h4>
+          <p>Essa notícia não será mais visualizado no feed!</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+          <input class="btn btn-success bt-submit" type="submit" value="Sim">
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+</div>
+
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script> 
+
+<script type="text/javascript">
+  function selecionarBusca(situacaoBuscar)
+    {
+/**/    $('#situacao').val(situacaoBuscar);
+/**/    $('#formFiltroNoticias').submit();
+/**/
+    }
+  function Excluir(formulario, codigo) {
+  $('#myModalLabel').text('Alerta');
+  var form = $('#formUsuarioEx');
+  form.attr('action', form.attr('action') + codigo + '/acao/excluir');
+  
+  $('#myModalEx').modal('show');
+}
+
+</script>
+

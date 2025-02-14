@@ -1,0 +1,512 @@
+<?php
+    include_once "app/views/Gestor/inc/header.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+    $mesAtual = date('m');
+
+    $arrayMes = [
+    ""  => "Todos",
+    "1"  => "Janeiro",
+    "2"  => "Fevereiro",
+    "3"  => "Março",
+    "4"  => "Abril",
+    "5"  => "Maio",
+    "6"  => "Junho",
+    "7"  => "Julho",
+    "8"  => "Agosto",
+    "9"  => "Setembro",
+    "10" => "Outubro",
+    "11" => "Novembro",
+    "12" => "Dezembro",
+    ];
+
+    $arrayAno = [];
+
+    for ($i = date("Y"); $i >= (date("Y") - 4); $i--)
+    {
+        array_push($arrayAno, $i);
+    }
+
+    array_unshift($arrayAno, "Todos");
+
+
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+    $anoSelecionado = isset($filtro['ano']) ? $filtro['ano'] : date('Y');
+
+    $mesPesquisado = isset($filtro['mes']) ? $filtro['mes'] : date('m');
+
+?>
+
+<style>
+    /* .select2-container {
+        width: 140px !important;
+    } */
+
+    .item-rodape-grafico:first-child {
+        border-left: 0;
+    }
+
+    .item-rodape-grafico {
+        padding: 20px 27px;
+        border-left: 1px solid rgba(0, 0, 0, .125);
+    }
+
+    .rodape-grafico {
+        border-top: 1px solid rgba(0, 0, 0, .125);
+    }
+
+    .text-info {
+        color: #326cf5 !important;
+    }
+
+    .text-success {
+        color: #4ab858 !important;
+    }
+
+    .destaque-label {
+        font-weight: 600 !important;
+    }
+
+    .font-weight-500 {
+        font-weight: 500;
+    }
+
+    .bg-success {
+        background-color: #28a745 !important;
+    }
+
+    .bg-laranja {
+        background-color: #ff5722 !important;
+    }
+
+    .float-md-right {
+        float: right !important;
+    }
+
+    .ano-dashboard {
+        width: auto;
+    }
+
+    .mes-dashboard {
+        width: auto;
+        margin-right: 8px;
+    }
+
+    .componentesFiltro select {
+        margin: 0 auto !important;
+    }
+
+    .icone-atalho-dashboard {
+        font-size: 25px;
+        color: #03a9f4;
+    }
+
+    .texto-atalho-dashboard {
+        margin-top: -10.5px;
+        font-weight: 500;
+        color: #fff;
+    }
+
+    .bg-atalho-dashboard {
+        background: #042c8e;
+    }
+
+    .itens-atalho-dashboard ul {
+        margin: 0 !important;
+        padding: 0 !important;
+        /* list-style: none; */
+        width: 100%;
+        /* cursor: pointer; */
+    }
+
+    .itens-atalho-dashboard ul li {
+        display: inline !important;
+        width: 14.28% !important;
+        float: left;
+        text-align: center;
+        border-right: solid 1px #00164a;
+        border-left: solid 1px #003acc;
+        padding-bottom: 11px;
+        padding-top: 5px;
+    }
+
+    .itens-atalho-dashboard ul li:last-child {
+        border-right: 0;
+    }
+
+    .itens-atalho-dashboard ul li:first-child {
+        border-left: 0;
+    }
+
+    .itens-atalho-dashboard ul li:hover {
+        background: #011a58;
+    }
+
+    .itens-atalho-dashboard ul li a {
+        display: block;
+    }
+
+    .itens-atalho-dashboard ul li:last-child {
+        display: none !important;
+        background: transparent
+    }
+
+    .itens-atalho-dashboard-iconefas {
+        line-height: inherit;
+    }
+
+    .rodar {
+        -webkit-transform: rotate(180deg);
+        -moz-transform: rotate(180deg);
+        -o-transform: rotate(180deg);
+        -ms-transform: rotate(180deg);
+        transform: rotate(180deg);
+    }
+
+    .inverter {
+        -webkit-transform: scaleX(-1);
+        transform: scaleX(-1);
+    }
+
+    .mes-dashboard {
+        width: auto;
+        margin-right: 8px;
+    }
+
+    .ano-dashboard {
+        width: auto;
+    }
+
+    .card-dashboard-recebimento-atraso {
+        background: #ecffef;
+        border-color: #4ab858 !important;
+    }
+
+    .card-dashboard-pagamento-atraso {
+        background: #fbded5;
+        border-color: #ff5722 !important;
+    }
+
+    @media (max-width: 576px) {
+        .bg-atalho-dashboard {
+            background: #fff;
+        }
+
+        .itens-atalho-dashboard ul li {
+            width: 50% !important;
+            padding: 4px;
+            border: 0;
+            outline: 5px solid #fff;
+            background: #042c8e;
+            margin-bottom: 5px;
+        }
+
+        .itens-atalho-dashboard ul li:nth-child(2) {
+            display: none !important;
+        }
+
+        .tituloCardFiltro {
+            text-align: center;
+        }
+
+        .componentesFiltro select {
+            margin: 0 auto !important;
+        }
+    }
+
+    @media (min-width: 577px) and (max-width: 950px) {
+        .bg-atalho-dashboard {
+            background: #fff;
+        }
+
+        .itens-atalho-dashboard ul li {
+            width: 25% !important;
+            padding: 4px;
+            border: 0;
+            outline: 5px solid #fff;
+            background: #042c8e;
+            box-sizing: border-box;
+            margin-bottom: 5px;
+        }
+
+        .itens-atalho-dashboard ul li:last-child {
+            display: block !important;
+        }
+    }
+</style>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Clientes - Gráficos</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-12 col-md-12 col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="row">
+
+                    
+                        <div class="col-md-3 componentesFiltro">
+                            <select id="atualizarAnoSearch" name="ano">
+                                <?php foreach ($arrayAno as $ano): ?>
+                                <option value="<?php echo $ano; ?>" <?php echo ($ano == $anoSelecionado) ? 'selected' : ''; ?>>
+                                    <?php echo $ano; ?>
+                                </option>
+                                <?php endforeach; ?>
+
+                            </select>
+                        </div>
+                        <div class="col-md-3 componentesFiltro">
+                            <select id="atualizarMesSearch" name="mes">
+                                <?php foreach($arrayMes as $kMes => $vMes ) : ?>
+                                    <option value="<?php echo $kMes ?>"  <?php echo ($mesPesquisado == $kMes ? 'selected' : ''); ?> ><?php echo $vMes; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                    Pesquisar</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Dia</th>
+                                    <th class="text-center">Mês</th>
+                                    <th class="hidden-xs-only text-center">Quantidade</th>
+                                    <th class="hidden-xs-only text-center">Liberado</th>
+                                    <th class="hidden-xs-only text-center">Porcentagem %</th>
+                                    <th class="text-center">Não Liberado</th>
+                                    
+                                </tr>
+                            </thead>
+                            
+                            <tbody class="listaContabilidade">
+
+                                <?php 
+                                $totalQuantidade = 0;
+                                $somaTotal = 0;
+                                $totalClientes = 0;
+                                
+                                foreach($view_listaClientes['dados'] as $resultado) : 
+                                $totalQuantidade += $resultado['Liberado'];
+                                ?>
+
+                                    <tr>
+                                        <td data-cotabilidade="5" class="text-center">
+                                            <?php echo $resultado['dia_vencimento_boleto']?>
+                                        </td>
+
+                                        <td class="text-center">
+                                        <?php  
+                                        $res = $resultado['mes']; $resultadoMes =  $arrayMes[$mesPesquisado];
+                                       
+                                        $mesAtual = date('n');
+                                        $resultadoMes = empty($mesPesquisado) ? $mesAtual : (int)$mesPesquisado;
+                                        echo $arrayMes[$resultadoMes];
+                                        ?>
+                                        </td>
+
+                                        <td class="hidden-xs-only text-center">
+                                            <?php echo $resultado['qtd'];
+                                            $totalClientes += $resultado['qtd'];
+                                            ?>
+                                        </td>
+
+                                        <td class="hidden-xs-only text-center" title="">
+                                            <?php echo $resultado['Liberado']?>
+                                        </td>
+                                        <td class="hidden-xs-only text-center" style="width: 20%;">
+                                           <?php
+                                           $resultadoFinal = ($resultado['Liberado'] / $resultado['qtd']) * 100;
+                                           $resultadoFinalFormatado = number_format($resultadoFinal, 2, ',', '').'%';
+                                           $resultadoFinalPorcentagem = number_format($resultadoFinal, 1);
+                                           echo $resultadoFinalFormatado;
+                                           ?>
+                                            <div class="progress">
+                                                <div class="progress-bar"  role="progressbar" style="width: <?php echo $resultadoFinalPorcentagem; ?>%; padding: 8px 0 8px 0;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                                                    <span></span></div>
+                                            </div>
+                                        </td>
+                                        <td width="240px" class="text-center">
+                                          <?php 
+                                          $resultadoFinal  = $resultado['qtd'] - $resultado['Liberado'];
+                                          $somaTotal += $resultadoFinal;
+                                          echo $resultadoFinal;
+                                          ?>
+                                        </td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+
+    <!-- Tabela Clientes e Logs-->
+
+    <!-- Gráficos -->
+    <div class="col-lg-12 col-md-12">
+        <div class="card">
+            <div class="card-header card-header-tranparente">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="m-b-0">Gráficos </h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="chart-container">
+                    <div class="chartjs-size-monitor"
+                        style="position: absolute; inset: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;">
+                        <div class="chartjs-size-monitor-expand"
+                            style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                            <div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div>
+                    </div>
+                    
+                    <div class="chartjs-size-monitor-shrink"
+                            style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                            <div style="position:absolute;width:200%;height:200%;left:0; top:0"></div>
+                        </div>
+                    </div>
+                  
+                    <canvas id="tiposClientesGrafico" width="568" height="284"
+                        style="display: block; width: 568px; height: 284px;"
+                        class="chartjs-render-monitor"></canvas>
+
+                </div>
+            </div>
+
+            <div class="card-header-tranparente text-center rodape-grafico">
+                <div class="row">
+                    <div class="col-md-6 col-6 item-rodape-grafico" style="padding-left: 120px;">
+                        <span class="font-weight-500 font-14 text-inverse">Total de clientes com liberação realizada</span>
+                        <h4 class="destaque-label m-b-0 font-light text-info"> <span
+                                id="LiberacaoRealizada" style="color:#28a745;">0</span></h4>
+                    </div>
+
+
+                    <div class="col-md-6 col-6 item-rodape-grafico" style="padding-right: 50px;">
+                        <span class="font-weight-500 font-14 text-inverse">Total de clientes com liberação não realizada</span>
+                        <h4 class="destaque-label m-b-0 text-info">
+                        <span id="LiberacaoNaoRealizada">0</span></h4>
+                    </div>
+
+                </div>
+            </div>
+
+            
+
+        </div>
+    </div>
+
+
+
+</div>
+
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0?v2.0.2.3"></script>
+
+<script>
+
+
+$.get("/Gestor/sistemaLiberador/consultaLogs/<?php echo date('Y'); ?>/166", function (data)
+    {
+        let res = JSON.parse(data);
+        ClientesChart(res.qtdSucess,res.qtdPendentes)
+    });
+
+var graficoClientesMes;
+
+let liberacaoRealizada = <?php echo $totalQuantidade;?>;
+let liberacaoNaoRealizada = <?php echo $somaTotal;?>;
+let totalDeClientes = <?php echo $totalClientes;?>;
+
+function ClientesChart(sucesso,pendentes)
+{
+    let tiposClientesGrafico = document.getElementById('tiposClientesGrafico').getContext('2d');
+
+    graficoClientesMes = new Chart(tiposClientesGrafico, {
+        type: 'bar',
+        data: {
+            labels: ["", ""],
+            datasets: [{
+                data: [liberacaoRealizada,liberacaoNaoRealizada],
+                backgroundColor: [
+                    '#28a745',
+                    '#326cf5'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            legend: {
+                display: false
+            },
+            scales: {
+
+                xAxes: [{
+                    barPercentage: 0.4,
+                    ticks: {
+                        beginAtZero: true
+                    },
+                    gridLines: {
+                        drawOnChartArea: false,
+                        display: false
+                    }
+                   
+                }],
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true,
+                        suggestedMin: 0,
+                        maxTicksLimit: 25,
+                        max: totalDeClientes
+                    },
+                    gridLines: {
+                        drawBorder: true
+                    }
+                    
+                }]
+            }
+        }
+    });
+
+    $('#LiberacaoRealizada').text(liberacaoRealizada);
+    $('#LiberacaoNaoRealizada').text(liberacaoNaoRealizada);
+
+}
+
+
+</script>
+
+
+
+
+

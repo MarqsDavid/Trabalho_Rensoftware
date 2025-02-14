@@ -1,0 +1,85 @@
+<!-- Modal Filtros -->
+<form class="form-horizontal" action="" method="get">
+    <div class="modal fade" id="filtroProjeto" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" style="width: 70%; max-width:800px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Filtrar Projeto</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="codigo">Código:</label>
+                        <div class="col-md-3">
+                            <input id="codigo" name="filtro[codigo]" type="text" class="form-control input-md" value="<?php echo $filtro['codigo']; ?>">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="nome">Nome</label>
+                        <div class="col-md-8">
+                            <input id="nome" name="filtro[nome]" type="text" class="form-control input-md" value="<?php echo $filtro['nome']; ?>">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="grupoProjeto">Grupo de Projeto:</label>
+                        <div class="col-md-8">
+                            <select id="grupoProjetoFiltro" name="filtro[grupoProjeto]" class="form-control" data-live-search="true">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="tipoProjeto">Tipo de Projeto:</label>
+                        <div class="col-md-8">
+                            <select id="tipoProjetoFiltro" name="filtro[tipoProjeto]" class="form-control" data-live-search="true">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="responsavel">Responsável:</label>
+                        <div class="col-md-8">
+                            <select id="responsavelFiltro" name="filtro[responsavel]" class="form-control" data-live-search="true">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="status">Data cadastro:</label>
+                        <div class="col-md-4">
+                            <input id="dataCadastroInicio" name="filtro[dataCadastroInicio]" type="text" placeholder="de" class="form-control input-md datepicker" autocomplete="off" value="<?php echo $filtro['dataCadastroInicio']; ?>">
+
+                        </div>
+                        <div class="col-md-4">
+                            <input id="dataCadastroFinal" name="filtro[dataCadastroFinal]" type="text" placeholder="até" class="form-control input-md datepicker" autocomplete="off" value="<?php echo $filtro['dataCadastroFinal']; ?>">
+
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="publica">Ordenar por:</label>
+                        <div class="col-md-8">
+                            <select id="ordenacao" name="filtro[ordenacao]" class="form-control">
+                                <option value="1">Maior código</option>
+                                <option value="2">Menor código</option>
+                            </select>
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="bt-buscar" class="btn btn-primary">Buscar</button>
+                    <button type="reset" class="btn btn-default bt-reset">Limpar</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

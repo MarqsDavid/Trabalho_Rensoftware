@@ -1,0 +1,794 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html"; 
+
+    $origem = $this->GetParam("Origem");
+    $paginaFaturamento = ($origem == "Faturamento" && $view_pedidoDetalhe["codigo_statusPedido"] >= 8 && $this->VerificaActionGestor(42)) ? true : false;
+    $tituloPagina = $paginaFaturamento ? "Confirmar Dados do Pedido" : "Detalhes do Pedido";
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0">
+            <?php echo $tituloPagina; ?>
+        </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active"></li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/pedidos/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php if ($paginaFaturamento) : ?>
+<form action="/Gestor/clientes/gerarClienteConfirmacaoPedido/<?php echo date('Y') ?>/124" method="post"
+    class="GestorCrudd" id="formularioConfirmacaoFaturamentoPedido">
+
+    <input type="hidden" name="prospectFat" value="<?php echo $view_pedidoDetalhe['codigoPrpspect']; ?>" />
+    <input type="hidden" name="pedidoFat" value="<?php echo $view_pedidoDetalhe['codigoPedido']; ?>" />
+    <?php else: ?>
+    <form>
+        <?php endif; ?>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body" style="min-height: 710px !important;">
+                        <div class="row">
+                            <!-- Controle de abas para o cadastro de dados do Cliente -->
+                            <div class="col-md-12">
+                                <ul class="nav nav-tabs customtab2" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active show" data-toggle="tab" href="#InformacaoProspect"
+                                            role="tab" aria-selected="true">
+                                            <span class="hidden-sm-up"></span>
+                                            <span class="hidden-xs-down"> Informações do Cliente </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="tab" href="#ParcelamentoProspect" role="tab"
+                                            aria-selected="true">
+                                            <span class="hidden-sm-up"></span>
+                                            <span class="hidden-xs-down"> Parcelamento </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="tab" href="#ContatoProspect" role="tab"
+                                            aria-selected="false">
+                                            <span class="hidden-sm-up"></span> <span
+                                                class="hidden-xs-down">Contato</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="tab" href="#ResponsavelProspect" role="tab"
+                                            aria-selected="false">
+                                            <span class="hidden-sm-up"></span>
+                                            <span class="hidden-xs-down"> Responável Legal </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="tab" href="#ProdutosProspect" role="tab"
+                                            aria-selected="false">
+                                            <span class="hidden-sm-up"></span>
+                                            <span class="hidden-xs-down"> Produtos </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <br>
+
+                        <div class="tab-content">
+                            <div class="tab-pane active show" id="InformacaoProspect" role="tabpanel">
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <div>
+                                            <label for="">Tipo do Pedido</label>
+                                            <select class="form-control" id="tipoDePedidoProspect" tabindex="-1"
+                                                aria-hidden="true" <?php echo ($origem=="Faturamento" ) ? "disabled"
+                                                : "" ; ?>></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label id="" for="">Nome / Razão Social</label>
+                                        <input type="text" name="nome_cliente_razaoPrpspect" maxlength="60"
+                                            class="form-control" id="nomeRazaoSocial"
+                                            value="<?php echo $view_pedidoDetalhe['nome_cliente_razaoPrpspect']; ?>"
+                                            autocomplete="off">
+                                        <small></small>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <div class="razaoSocial">
+                                            <label for="">Nome Fantasia</label>
+                                            <input type="text" name="nome_clientePrpspect" maxlength="60"
+                                                class="form-control"
+                                                value="<?php echo $view_pedidoDetalhe['nome_clientePrpspect']; ?>"
+                                                autocomplete="off">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">
+                                            <?php echo ($view_pedidoDetalhe['tipo_pessoaPrpspect'] == 1) ? "CPF" : "CNPJ"; ?>
+                                        </label>
+                                        <div class="juridicaSelecionadaSimNao input-group">
+                                            <input type="text" name="cnpj_cpfPrpspect" maxlength="60" id="InputcpfCnpj"
+                                                value="<?php echo $view_pedidoDetalhe['cnpj_cpfPrpspect']; ?>"
+                                                class="form-control <?php echo ($view_pedidoDetalhe['tipo_pessoaPrpspect'] == 1) ? 'cpfChange' : 'cnpjChange'; ?>"
+                                                autocomplete="off"
+                                                onblur="consultaCpfCnpjCliente('InputcpfCnpj', 'blur')">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-info" id="btnConsultaCpfCnpj" type="button"
+                                                    onclick="consultaCpfCnpjCliente('InputcpfCnpj')">
+                                                    <i class="fa fa-search"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label id="" for="">Inscrição Municipal</label>
+                                        <div class="input-group">
+                                            <input type="text" name="inscricao_mulPrpspect" class="form-control"
+                                                value="<?php echo $view_pedidoDetalhe['inscricao_mulPrpspect']; ?>"
+                                                id="" autocomplete="off">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <div id="rgInscricaoEsatdual">
+                                            <label id="" for="">Inscrição Estadual</label>
+                                            <div class="input-group">
+                                                <input type="text" name="inscricao_estadualPrpspect"
+                                                    class="form-control"
+                                                    value="<?php echo $view_pedidoDetalhe['inscricao_estadualPrpspect']; ?>"
+                                                    autocomplete="off">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <div id="rgInscricaoEsatdual">
+                                            <label id="" for="">Inscrição Rural</label>
+                                            <div class="input-group">
+                                                <input type="text" name="inscricao_ruralPrpspect" class="form-control"
+                                                    value="<?php echo $view_pedidoDetalhe['inscricao_ruralPrpspect']; ?>"
+                                                    autocomplete="off">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6 col-lg-6">
+                                        <label for="">Ramo de Atividade</label>
+                                        <select name="codigo_ramoAtividade" class="form-control"
+                                            id="getorCadcodigo_ramoAtividade" aria-hidden="true">
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-lg-3">
+                                        <label for="">Regime Tributário</label>
+                                        <select class="form-control" id="" tabindex="-1" aria-hidden="true">
+                                            <option value="1" <?php if
+                                                ($view_pedidoDetalhe['regime_tributarioPrpspect']==1): echo "selected" ;
+                                                endif; ?>
+                                                >Simples nacional</option>
+                                            <option value="2" <?php if
+                                                ($view_pedidoDetalhe['regime_tributarioPrpspect']==2): echo "selected" ;
+                                                endif; ?>
+                                                >Lucro real</option>
+                                            <option value="3" <?php if
+                                                ($view_pedidoDetalhe['regime_tributarioPrpspect']==3): echo "selected" ;
+                                                endif; ?>
+                                                >Lucro presumido</option>
+                                        </select>
+                                    </div>
+
+                                    <?php if (!$paginaFaturamento) : ?>
+                                    <div class="form-group col-md-3 col-lg-3">
+                                        <label for="">Percepção</label>
+                                        <select class="form-control" id="percepcaoPedidoProspect" tabindex="-1"
+                                            aria-hidden="true">
+                                        </select>
+                                    </div>
+                                    <?php endif; ?>
+
+                                    <div class="form-group col-md-12">
+                                        <div class="separadorFormulario">
+                                            <div class="row">
+                                                <div
+                                                    class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                                    <strong>Endereço</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">CEP</label>
+                                        <div class="input-group">
+                                            <input type="text" name="cepPrpspect" id="cepPrpspect" maxlength="60"
+                                                value="<?php echo $view_pedidoDetalhe['cepPrpspect']; ?>"
+                                                class="form-control cep" name="cep" autocomplete="off"
+                                                onblur="consultaCepEndereco('cepPrpspect', 'blur')">
+                                            <small></small>
+                                            <div class="input-group-append">
+                                                <button class="btn btn-info" id="btnConsultaCepEndereco" type="button"
+                                                    onclick="consultaCepEndereco('cepPrpspect')">
+                                                    <i class="fa fa-search"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="">Endereço</label>
+                                        <input type="text" name="enderecoPrpspect" id="enderecoPrpspect"
+                                            class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['enderecoPrpspect']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Número</label>
+                                        <input type="text" name="numeroPrpspect" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['numeroPrpspect']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-lg-3">
+                                        <label for="">Estado*</label>
+                                        <select class="form-control" name="estadoGestorCadCliente" tabindex="-1"
+                                            aria-hidden="true" id="estadoGestorCadCliente">
+                                            <option value="" selected>Selecionar</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-lg-3">
+                                        <label for="">Cidade*</label>
+                                        <select name="cidade_codigo" class="form-control" id="cidadeGestorCadCliente"
+                                            tabindex="-1" aria-hidden="true">
+                                            <option>Selecione um Estado.</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Bairro</label>
+                                        <input type="text" name="bairroPrpspect" maxlength="60"
+                                            value="<?php echo $view_pedidoDetalhe['bairroPrpspect']; ?>"
+                                            class="form-control" autocomplete="off">
+                                        <small></small>
+                                    </div>
+
+                                    <div class="form-group col-md-12">
+                                        <label for="">Observação</label>
+                                        <textarea class="form-control"
+                                            name="observacao"><?php echo $view_pedidoDetalhe['observacaoPrpspect']; ?></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="ParcelamentoProspect" role="tabpanel">
+                                <div class="table-responsive m-t-10">
+                                    <div class="col-md-12">
+                                        <table
+                                            class="display nowrap table table-hover table-striped table-bordered tabela"
+                                            cellspacing="0" tableexport-key="tableexport-1">
+                                            <thead>
+                                                <th>Parcela(s)</th>
+                                                <th>Forma de Pagamento</th>
+                                                <th class="text-right">Valor</th>
+                                                <th>Vencimento</th>
+                                            </thead>
+
+                                            <tbody>
+                                                <?php if( count($view_parcelamento) > 0 ){ 
+                                            foreach( $view_parcelamento as $parcelamento ){
+                                        ?>
+                                                <tr>
+                                                    <td width="105">
+                                                        <?php echo $parcelamento['numero_parcela']; ?>ª
+                                                    </td>
+                                                    <td>
+                                                        <?php echo $parcelamento['descricaoFormaPagamento']; ?>
+                                                    </td>
+                                                    <td width="150" class="text-right">R$
+                                                        <?php echo number_format($parcelamento['valor'],2,',','.'); ?>
+                                                    </td>
+                                                    <td width="114">
+                                                        <?php echo $this->converteData->ConvDate($parcelamento['data_vencimento']); ?>
+                                                    </td>
+                                                </tr>
+                                                <?php }} else { ?>
+                                                <tr>
+                                                    <td colspan="4" class="text-center">Não há parcelamento para este
+                                                        pedido
+                                                    </td>
+                                                </tr>
+                                                <?php } ?>
+                                            </tbody>
+
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="ContatoProspect" role="tabpanel">
+                                <div class="row">
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Telefone</label>
+                                        <input type="text" class="form-control phone_br"
+                                            value="<?php echo $view_pedidoDetalhe['fonePrpspect']; ?>" name="fone"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Email*</label>
+                                        <input type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['emailPrpspect']; ?>" name="email"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Fax</label>
+                                        <input type="text" class="form-control phone_br"
+                                            value="<?php echo $view_pedidoDetalhe['faxPrpspect']; ?>" autocomplete="off"
+                                            name="fax">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="ResponsavelProspect" role="tabpanel">
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label for="">Nome</label>
+                                        <input type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['nome_responsavelResp']; ?>"
+                                            autocomplete="off" name="nome_responsavelResp">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">CPF</label>
+                                        <div class="input-group">
+                                            <input name="cpf_responsavelResp" id="cpf_responsavelResp" type="text"
+                                                class="form-control cpfChange"
+                                                value="<?php echo $view_pedidoDetalhe['cpf_responsavelResp']; ?>"
+                                                autocomplete="off"
+                                                onblur="consultaCpfCnpjCliente('cpf_responsavelResp', 'blur')">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-info" id="btnConsultaCpfCnpjResponsavel"
+                                                    type="button"
+                                                    onclick="consultaCpfCnpjCliente('cpf_responsavelResp')">
+                                                    <i class="fa fa-search"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">RG</label>
+                                        <input name="rg_responsavelResp" type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['rg_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Órgão Expedidor</label>
+                                        <input name="orgao_exped_responsavelResp" type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['orgao_exped_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Telefone</label>
+                                        <input name="fone_responsavelResp" type="text" class="form-control phone_br"
+                                            value="<?php echo $view_pedidoDetalhe['fone_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Celular</label>
+                                        <input name="celular_responsavelResp" type="text" class="form-control cell_br"
+                                            value="<?php echo $view_pedidoDetalhe['celular_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Email</label>
+                                        <input name="email_responsavelResp" type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['email_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="input-group col-md-3">
+                                        <label for="">Procurador</label>
+                                        <div class="input-group">
+                                            <input class="with-gap" name="procurador" type="radio" value="1" <?php echo
+                                                ($view_pedidoDetalhe['procuradorResp']==1) ? 'checked' : '' ; ?>
+                                            id="selecionaAtivoSim">
+                                            <label for="selecionaAtivoSim">Sim</label>
+
+                                            <input class="with-gap" name="procurador" type="radio" value="0" <?php echo
+                                                ($view_pedidoDetalhe['procuradorResp']==0) ? 'checked' : '' ; ?>
+                                            id="selecionaAtivoNao">
+                                            <label for="selecionaAtivoNao">Não</label>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group col-md-12 mt-2">
+                                        <div class="separadorFormulario">
+                                            <div class="row">
+                                                <div
+                                                    class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                                    <strong>Endereço</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">CEP</label>
+                                        <div class="input-group">
+                                            <input name="cep_responsavelResp" id="cep_responsavelResp" type="text"
+                                                class="form-control cep"
+                                                value="<?php echo $view_pedidoDetalhe['cep_responsavelResp']; ?>"
+                                                autocomplete="off"
+                                                onblur="consultaCepEndereco('cep_responsavelResp', 'blur')">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-info" id="btnConsultaCepEnderecoResponsavel"
+                                                    type="button" onclick="consultaCepEndereco('cep_responsavelResp')">
+                                                    <i class="fa fa-search"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="">Endereço</label>
+                                        <input name="endereco_responsavelResp" type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['endereco_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Número</label>
+                                        <input name="numero_responsavelResp" type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['numero_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-lg-3">
+                                        <label for="">Estado</label>
+                                        <select class="form-control" tabindex="-1" aria-hidden="true"
+                                            id="estadoGestorRespP">
+                                            <option value="" selected>Selecionar</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-3 col-lg-3">
+                                        <label for="">Cidade</label>
+                                        <select class="form-control" name="cidadeGestorRespP" id="cidadeGestorRespP"
+                                            tabindex="-1" aria-hidden="true">
+                                            <option>Selecione um Estado.</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="">Bairro</label>
+                                        <input name="bairro_responsavelResp" type="text" class="form-control"
+                                            value="<?php echo $view_pedidoDetalhe['bairro_responsavelResp']; ?>"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="form-group col-md-12">
+                                        <label for="">Observação</label>
+                                        <textarea class="form-control"
+                                            name="observacao"><?php echo $view_pedidoDetalhe['observacao_responsavelResp']; ?></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane" id="ProdutosProspect" role="tabpanel">
+                                <div class="table-responsive m-t-10">
+                                    <div class="col-md-12">
+                                        <table
+                                            class="display nowrap table table-hover table-striped table-bordered tabela"
+                                            cellspacing="0" tableexport-key="tableexport-1">
+                                            <thead>
+                                                <th>Produto</th>
+                                                <th style="width: 139px;">Número Pedido</th>
+                                                <th style="width: 161px;">Valor Mensalidade</th>
+                                                <th style="width: 187px;">Quantidade Máquinas</th>
+                                                <th style="width: 179px;">Quantidade Licenças</th>
+                                            </thead>
+                                            <tbody>
+                                                <?php foreach($view_listaProdutosPedido as $aplicativos):?>
+                                                <tr>
+                                                    <td>
+                                                        <?php echo $aplicativos['nome']; ?>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <?php echo $aplicativos['numeroPedido']; ?>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <?php echo number_format($aplicativos['total_mensalidade'], 2, ',', '.'); ?>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <?php echo $aplicativos['qt_licenca']; ?>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <?php echo $aplicativos['qt_licenca']; ?>
+                                                    </td>
+                                                </tr>
+                                                <?php endforeach;?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- ./tab-content -->
+                        <!-- FIM - Controle de abas para o cadastro de dados do Cliente -->
+                    </div>
+                </div>
+            </div>
+
+            <?php if ($paginaFaturamento) : ?>
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="">
+                            <button type="button" class="btn btn-info btn-salvar" data-toggle="modal"
+                                data-target="#faturarPedidoEnterpriseModal">
+                                <i class="mdi mdi-account-check"></i>
+                                Faturar pedido
+                            </button>
+                            <a href="<?php echo $this->getEstadoUrl('/pedidos/index_action');?>"
+                                class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
+
+        </div>
+    </form>
+
+    <div class="modal fade" id="faturarPedidoEnterpriseModal" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Faturar pedido</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <p style="color: #000;">Você deseja faturar esse pedido?</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" onclick="submitFaturarPedido()" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+    <script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+    <script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+    <script src="/public/js/bootstrap-select.js"></script>
+
+    <script>
+        let ano = new Date().getFullYear();
+        let estadoCodigoProspect = "<?php echo isset($view_pedidoDetalhe['codigoUf']) ? $view_pedidoDetalhe['codigoUf'] : 0; ?>";
+        let cidadeCodigoProspect = "<?php echo isset($view_pedidoDetalhe['cidade_codigoPrpspect']) ? $view_pedidoDetalhe['cidade_codigoPrpspect'] : 0; ?>";
+        let ramoAtividadeCliente = "<?php echo isset($view_pedidoDetalhe['codigo_ramo_atividadePrpspect']) ? $view_pedidoDetalhe['codigo_ramo_atividadePrpspect'] : 0; ?>";
+        let tipoPedidoProspect = "<?php echo isset($view_pedidoDetalhe['codigo_tipo_pedidoPedido']) ? $view_pedidoDetalhe['codigo_tipo_pedidoPedido'] : 0; ?>";
+        let percepcaoProspectPedido = "<?php echo isset($view_pedidoDetalhe['codigo_percepcaoPedido']) ? $view_pedidoDetalhe['codigo_percepcaoPedido'] : 0; ?>";
+
+        let estadoResponsavelProspect = "<?php echo isset($view_pedidoDetalhe['codigo_ufResp']) ? $view_pedidoDetalhe['codigo_ufResp'] : 0; ?>";
+        let cidadeResponsavelProspect = "<?php echo isset($view_pedidoDetalhe['codigoResp']) ? $view_pedidoDetalhe['codigoResp'] : 0; ?>";
+    // Consulta e seleção de estado e cidade
+    /**/ consultaPopulaSelect('estadoGestorCadCliente', '/ajax/getEstadosGestor', estadoCodigoProspect, false);
+    /**/ consultaPopulaSelect('cidadeGestorCadCliente', '/ajax/getCidadesGestor/uf/' + estadoCodigoProspect, cidadeCodigoProspect, true);
+
+    // Consulta e seleção de ramo de Atividade
+    /**/ consultaPopulaSelect('getorCadcodigo_ramoAtividade', '/Gestor/clientes/ramoAtividadeAjax/' + ano + '/124', ramoAtividadeCliente, false);
+
+    // Consulta e seleção de Tipos de pedidos
+    /**/ consultaPopulaSelect('tipoDePedidoProspect', '/Gestor/pedidos/tipoDoPedido/' + ano + '/125', tipoPedidoProspect, false);
+
+    // Consulta e seleção de percepção de Pedidos
+    /**/ consultaPopulaSelect('percepcaoPedidoProspect', '/Gestor/pedidos/percepcaoPedido/' + ano + '/125', percepcaoProspectPedido, false);
+
+    /**/ $('.cpfChange').mask('000.000.000-00', { reverse: true });
+    /**/ $('.cnpjChange').mask('00.000.000/0000-00', { reverse: true });
+    // Consulta e seleção de estado e cidade
+    /**/ consultaPopulaSelect('estadoGestorRespP', '/ajax/getEstadosGestor', estadoResponsavelProspect, false);
+    /**/ consultaPopulaSelect('cidadeGestorRespP', '/ajax/getCidadesGestor/uf/' + estadoResponsavelProspect, cidadeResponsavelProspect, true);
+
+        //FIM - Manipulação de tipos de pessoas
+        $('.money').mask('000.000.000.000,00', { reverse: true });
+        $('.phone_br').mask('(00) 0000-0000');
+        $('.cell_br').mask('(00) 00000-0000');
+        $('.cep').mask('00.000-000');
+
+        $("#estadoGestorCadCliente").change(() => 
+        {
+            let estado = $("#estadoGestorCadCliente").val();
+            consultaPopulaSelect('cidadeGestorCadCliente', `/ajax/getCidadesGestor/uf/${estado}`, null, true);
+        });
+
+        $("#estadoGestorRespP").change(() => 
+        {
+            let estado = $("#estadoGestorRespP").val();
+            consultaPopulaSelect('cidadeGestorRespP', `/ajax/getCidadesGestor/uf/${estado}`, null, true);
+        });
+
+        function consultaCpfCnpjCliente(idInput, evento = "click")
+        {
+            let cpfCnpj = $(`#${idInput}`).val();
+
+            if (cpfCnpj)
+            {
+                if (evento != "click" && idInput != "cpf_responsavelResp")
+                {
+                    if ($("#nomeRazaoSocial").val().length)
+                    {
+                        return;
+                    }
+                }
+
+                let api = ConsultaEClienteBack(cpfCnpj);
+
+                api.then((response) => 
+                {
+                    if (response.length)
+                    {
+                        response = response[0];
+
+                        if (idInput == "cpf_responsavelResp")
+                        {
+                            let rg = "";
+                            let orgaoExpedidor = "";
+
+                            if (response.INS_RG.length)
+                            {
+                                let str = response.INS_RG.split(" ");
+                                rg = (str.length) ? str[0] : rg;
+                                orgaoExpedidor = (str.length) ? str[1] : orgaoExpedidor;
+                            }
+
+                            $("input[name='nome_responsavelResp']").val(response.NOME);
+                            $("input[name='rg_responsavelResp']").val(rg);
+                            $("input[name='orgao_exped_responsavelResp']").val(orgaoExpedidor);
+                            $("input[name='cpf_responsavelResp']").val(cpfCnpj);
+                            $("input[name='fone_responsavelResp']").val(response.FONE);
+                            $("input[name='celular_responsavelResp']").val(response.FONE2);
+                            $("input[name='email_responsavelResp']").val(response.EMAIL);
+                            $("input[name='bairro_responsavelResp']").val(response.BAIRRO);
+                            $("input[name='numero_responsavelResp']").val(response.NUMERO_END);
+
+                            if (response.CEP)
+                            {
+                                $("#cep_responsavelResp").val(response.CEP);
+                                $("#btnConsultaCepEnderecoResponsavel").click();
+                            }
+                        }
+                        else 
+                        {
+                            $("input[name='nome_cliente_razaoPrpspect']").val(response.RAZAO);
+                            $("input[name='nome_clientePrpspect']").val(response.NOME);
+                            $("input[name='cnpj_cpfPrpspect']").val(cpfCnpj);
+                            $("input[name='inscricao_mulPrpspect']").val(response.INSC_MUNICIPAL);
+                            $("input[name='inscricao_estadualPrpspect']").val(response.INS_RG);
+                            $("input[name='bairroPrpspect']").val(response.BAIRRO);
+                            $("input[name='numeroPrpspect']").val(response.NUMERO_END);
+
+                            if (response.CEP)
+                            {
+                                $("#cepPrpspect").val(response.CEP);
+                                $("#btnConsultaCepEndereco").click();
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function consultaCepEndereco(idInput, evento = "click")
+        {
+            let cep = $(`#${idInput}`).val();
+
+            if (cep)
+            {
+                if (evento != "click" && idInput != "cep_responsavelResp")
+                {
+                    let logradouro = $("#enderecoPrpspect").val();
+
+                    if (logradouro.length)
+                    {
+                        return;
+                    }
+                }
+
+                let resultApi = ConsultaCepBack(cep);
+
+                resultApi.then((response) => 
+                {
+                    if (!response.erro)
+                    {
+                        let forCep = response.cep.substr(0, 2) + "." + response.cep.substr(2, 7);
+                        let form = new FormData();
+                        form.append("cidadeNome", response.localidade);
+                        form.append("cidadeIbge", response.ibge);
+                        form.append("estado", response.uf);
+                        form.append("cep", cep);
+
+                        if (idInput == "cep_responsavelResp")
+                        {
+                            $("input[name='cep_responsavelResp']").val(forCep);
+                            $("input[name='endereco_responsavelResp']").val(response.logradouro);
+
+                            if ($("input[name='bairro_responsavelResp']").val() == "")
+                            {
+                                $("input[name='bairro_responsavelResp']").val(response.bairro);
+                            }
+
+                            httpClient("/ajax/gestaoCidadePortal", "POST", form).then((res) => 
+                            {
+                                res = JSON.parse(res);
+                                consultaPopulaSelect('estadoGestorRespP', '/ajax/getEstadosGestor', res.estadoCodigo, true);
+                                consultaPopulaSelect('cidadeGestorRespP', '/ajax/getCidadesGestor/uf/' + res.estadoCodigo, res.cidadeCodigo, true);
+                            });
+                        }
+                        else
+                        {
+                            $("input[name='cepPrpspect']").val(forCep);
+                            $("input[name='enderecoPrpspect']").val(response.logradouro);
+                            $("input[name='observacao']").val(response.complemento);
+
+                            if ($("input[name='bairroPrpspect']").val() == "")
+                            {
+                                $("input[name='bairroPrpspect']").val(response.bairro);
+                            }
+
+                            httpClient("/ajax/gestaoCidadePortal", "POST", form).then((res) => 
+                            {
+                                res = JSON.parse(res);
+                                consultaPopulaSelect('estadoGestorCadCliente', '/ajax/getEstadosGestor', res.estadoCodigo, true);
+                                consultaPopulaSelect('cidadeGestorCadCliente', '/ajax/getCidadesGestor/uf/' + res.estadoCodigo, res.cidadeCodigo, true);
+                            });
+                        }
+                    }
+                });
+            }
+        }
+
+        function submitFaturarPedido()
+        {
+            $('#formularioConfirmacaoFaturamentoPedido').submit();
+            $('button').prop('disabled', true);
+        }
+
+        function destravarBotaoPagina(a) 
+        {
+            $('button').prop('disabled', false);
+            $('#faturarPedidoEnterpriseModal').modal('hide');
+        }
+    </script>

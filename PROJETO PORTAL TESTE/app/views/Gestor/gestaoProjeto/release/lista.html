@@ -1,0 +1,249 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+?>
+
+<style>
+    label {
+        font-size: 10pt;
+    }
+
+    .cursorLink {
+        cursor: pointer;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Releases</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <ul class="list-inline lista_submenu_pagina">
+                    <li class="px-0 barra_separacao">
+                        <a href="#" class="text-muted disabled">Releases</a>
+                    </li>
+                    <li class="px-0 barra_separacao">
+                        <a href="/Gestor/solicitacoes/index/<?php echo date('Y'); ?>/168" class="text-muted">Solicitações</a>
+                    </li>
+                    <li class="px-0">
+                        <a href="/Gestor/notasDeVersao/index/<?php echo date('Y'); ?>/172" class="text-muted">Notas de Versão</a>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <?php if ($this->VerificaActionGestor(50)) : ?>
+                    <a href="/Gestor/releases/novo/<?php echo date('Y') ?>/169" class="btn btn-success pull-right">
+                        <i class="fa fa-plus"></i> Novo
+                    </a>
+                <?php else: ?>
+                    <a href="#" class="btn btn-success pull-right disabled"><i class="fa fa-plus"></i> Novo</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="" method="get">
+                    <div class="row">
+                        <div class="col-md-2 form-group">
+                            <label for="status">Status</label>
+                            <select id="filtroStatus" name="status" class="form-control">
+                                <option value="-1">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 form-group">
+                            <label for="status">Data Inicial</label>
+                            <input id="dataCadastroInicio" name="de" autocomplete="off" type="text" placeholder="De"
+                                class="form-control datepicker" value="<?php echo $filtro['de'] ?>" maxlength="10"
+                                onkeypress="mascara(this, mask_data)">
+                        </div>
+
+                        <div class="col-md-2 form-group">
+                            <label for="status">Data Final</label>
+                            <input id="dataCadastroFinal" name="ate" autocomplete="off" type="text" placeholder="Até"
+                                class="form-control datepicker" value="<?php echo $filtro['ate'] ?>" maxlength="10"
+                                onkeypress="mascara(this, mask_data)">
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label for="nome">Pesquisa</label>
+                            <div class="input-group">
+                                <input id="nome" name="filtro" type="text" placeholder="Código ou Descrição"
+                                    class="form-control" value="<?php echo $filtro['filtro'] ?>">
+
+                                <div class="input-group-append">
+                                    <button class="btn btn-info" type="submit">
+                                        <i class="fa fa-search"></i> Pesquisar
+                                    </button>
+
+                                    <a href="/Gestor/releases/index/<?php echo date(Y); ?>/169"
+                                        class="btn btn-block btn-outline-secondary">
+                                        <span class="mdi mdi-format-list-bulleted"></span>
+                                        Listar todos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Status</th>
+                                    <th>Cadastro</th>
+                                    <th> &nbsp; </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_getRelease['dados'] as $release): ?>
+                                <tr>
+                                    <td width="5%" class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(51) ? "<a class='d-block p-2' href='/Gestor/releases/editar/" . date('Y') . "/169/id/" . $this->criptografaParametro($release['codigo'])."'>" : "" ?>
+                                            <?php echo $release['codigo']; ?>
+                                        <?php echo $this->VerificaActionGestor(51) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(51) ? "<a class='d-block p-2' href='/Gestor/releases/editar/" . date('Y') . "/169/id/" . $this->criptografaParametro($release['codigo'])."'>" : "" ?>
+                                            <?php echo $release['nome']; ?>
+                                        <?php echo $this->VerificaActionGestor(51) ? "</a>" : "" ?>
+                                    </td>
+                                    <td width="12%" class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(51) ? "<a class='d-block p-2' href='/Gestor/releases/editar/" . date('Y') . "/169/id/" . $this->criptografaParametro($release['codigo'])."'>" : "" ?>
+                                            <?php echo $release['status']; ?>
+                                        <?php echo $this->VerificaActionGestor(51) ? "</a>" : "" ?>
+                                    </td>
+                                    <td width="12%" class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(51) ? "<a class='d-block p-2' href='/Gestor/releases/editar/" . date('Y') . "/169/id/" . $this->criptografaParametro($release['codigo'])."'>" : "" ?>
+                                            <?php echo $this->converteData->ConvDate($release['data_cadastro']); ?>
+                                        <?php echo $this->VerificaActionGestor(51) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="text-center" width="20%">
+                                        <a href="/Gestor/releases/itensDeRelease/<?php echo date(Y);?>/169/release/<?php echo $this->criptografaParametro($release[codigo]);?>"
+                                            class="btn btn-info btn-sm carregaTarefas">
+                                            <i class="fa fa-list" aria-hidden="true"></i>
+                                            Tarefas release
+                                        </a>
+
+                                        <?php if ($this->VerificaActionGestor(51)) : ?>
+                                            <a href="/Gestor/releases/editar/<?php echo date(Y) ?>/169/id/<?php echo $this->criptografaParametro($release[codigo]);?>')"
+                                                class="btn btn-outline-secondary btn-sm">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="#" class="btn btn-outline-secondary btn-sm disabled"><i class="fas fa-edit"></i></a>
+                                        <?php endif; ?>
+
+                                        <?php if ($this->VerificaActionGestor(52)) : ?>
+                                            <a href="#" class="btn btn-sm btn-outline-secondary"
+                                                onclick='removerRelease("/Gestor/releases/excluir/<?php echo date(Y)?>/169/id/<?php echo $this->criptografaParametro($release[codigo]) ?>")'>
+                                                <i class="fas fa-times"></i>
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="#" class="btn btn-sm btn-outline-secondary disabled"><i class="fas fa-times"></i></a>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_getRelease['paginacao']; ?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/gestaoProjeto/tarefas/modal/novo.html"; ?>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    var anoAtual = "<?php echo date('Y'); ?>";
+    var status = "<?php echo !empty($filtro[status]) ? $filtro[status] : '3'; ?>";
+    var grupoProjeto = "<?php echo !empty($filtro[grupoProjeto]) ? $filtro[grupoProjeto] : '0'; ?>";
+    var tipoProjeto = "<?php echo !empty($filtro[tipoProjeto]) ? $filtro[tipoProjeto] : '0'; ?>";
+    var responsavelProjeto = "<?php echo !empty($filtro[responsavel]) ? $filtro[responsavel] : '0'; ?>";
+    var parametroRetornoTarefa = "<?php echo ($parametrosRetorno['tipoRetorno'] == 'editarTarefa') ? $this->getEstadoUrl('/projetos/getTarefa') : ''; ?>";
+    var parametroRetornoRelease = "<?php echo ($parametrosRetorno['tipoRetorno'] == 'editarRelease') ? $this->getEstadoUrl('/projetos/getRelease') : ''; ?>";
+
+    $('.soNumero').on('keyup', function (e)
+    {
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+
+    consultaPopulaSelect('filtroStatus', '/ajax/getStatusRelease/' + anoAtual + '/169', status, false);
+
+    function removerRelease(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    function redirecionaUrlPagina(url)
+    {
+        if (url)
+        {
+            window.location.href = url;            
+            return;
+        } 
+
+        window.location.reload;            
+    }
+</script>

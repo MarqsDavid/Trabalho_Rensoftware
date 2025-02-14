@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Relatório</title>
+
+    <style>
+        @page {
+            margin: 5px;
+            padding:0px;
+        }
+        table tr td{
+            border: 1px solid #B1B1B1;
+        }
+        table tr{
+            border: 1px solid #B1B1B1;
+        }
+        .noborder{
+            border-top: 0px;
+            border-bottom: 0px;
+            border-left: 0px;
+            border-right: 0px;
+        }
+    </style>
+</head>
+
+<body>
+<table width="747" border="0">
+
+    <tr>
+        <td colspan="6" align="center" class="noborder">
+            <img src="http://portal.producao.s3.amazonaws.com/modelosdocumentos/headerFooterDocs/topoRenProposta.jpg" />
+        </td>
+    </tr>
+    <tr>
+        <td colspan="6" align="center" class="noborder">
+            <p>
+            <h2>Relatório adendo</h2>
+            <h2>Revenda: <?php echo $view_listaAdendo[0]['revenda']['nomeRevenda']; ?></h2>
+            <span>Período de: <?php echo $this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataInical"]." até ".$this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataFinal"] ?></span>
+            </p>
+            <br/>
+        </td>
+    </tr>
+
+    <tr>
+        <th>Codigo</th>
+        <th>Data Cad.</th>
+        <th>Cliente</th>
+        <th>Cidade</th>
+        <th style="text-align: center;">Treinamento</th>
+        <th style="text-align: center;">Mensalidade</th>
+    </tr>
+    <?php
+
+    $conversao = new conversaoHelper();
+
+    $totalAdesao      = 0;
+    $totalMensalidade = 0;
+
+   foreach ($view_listaAdendo as  $listaR){
+
+
+      $totalAdesao += $listaR['itens']['adesao'];
+      $totalMensalidade += $listaR['itens']['mensalidade'];
+
+      $totalGeral[] = ($listaR['itens']['adesao'] + $listaR['itens']['mensalidade']);
+
+   ?>
+
+    <tr>
+        <td width="70"><?php echo $listaR['revenda']['codigoAdendo']; ?></td>
+        <td width="80"><?php echo $conversao->ConvDate($listaR['revenda']['dataCadastro']); ?></td>
+        <td width="210"><?php echo $listaR['revenda']['nomeCliente']; ?></td>
+        <td width="153"><?php echo $listaR['revenda']['nomeCidade'].' - '.$listaR['revenda']['uf']; ?></td>
+        <td width="62" style="text-align: right;"><?php echo number_format($listaR['itens']['adesao'] , 2, ',', '.'); ?></td>
+        <td width="94" style="text-align: right;"><?php echo number_format($listaR['itens']['mensalidade'] , 2, ',', '.'); ?></td>
+    </tr>
+
+    <?php }  ?>
+
+    <tr style="background-color:#f5f5f5; margin-top:5px; margin-bottom:5px;">
+        <td colspan="4"></td>
+        <td width="62" style="text-align: center;">Total</td>
+        <td width="94" style="text-align: center;">Total</td>
+    </tr>
+
+    <tr class="noborder">
+        <td class="noborder" width="70"></td>
+        <td class="noborder" width="80"></td>
+        <td class="noborder" width="210"></td>
+        <td class="noborder" width="153"></td>
+        <td class="noborder" width="62" style="text-align: right; font-size: 15px;"><strong><?php echo number_format($totalAdesao , 2, ',', '.'); ?></strong></td>
+        <td class="noborder" width="94" style="text-align: right; font-size: 15px;"><strong><?php echo number_format($totalMensalidade , 2, ',', '.'); ?></strong></td>
+    </tr>
+
+</table>
+
+<page_footer>
+    <div style="margin-bottom:10mm; width:180mm;"><small style="font-size:9.5pt; color:#333333;">Data: <?php echo date('d/m/Y H:m:s') ?> | Usuário: <?php print_r($_SESSION['dataEntidade'][0]['nome']) ?></small> <span style="margin-left:130mm;">[[page_cu]]</span></div>
+</page_footer>
+
+</body>
+</html>

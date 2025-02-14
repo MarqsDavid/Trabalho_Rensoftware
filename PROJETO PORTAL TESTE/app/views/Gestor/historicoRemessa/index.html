@@ -1,0 +1,413 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $conversor = new conversaoHelper();
+
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+    $dataMesMensalidade = isset($filtro['mes']) && !empty($filtro['mes']) ? $filtro['mes'] : '';
+    $dataAnoMensalidade = isset($filtro['ano']) && !empty($filtro['ano']) ? $filtro['ano'] : '';
+    $dataMesAno = $this->listaAnoFiltro(1);
+    $dataMesAno[] = date('Y', strtotime('+1year'));
+?>
+
+<style></style>
+
+<div class="row page-titles">
+    <div class="col-sm-12 col-md-6 align-self-center"> 
+        <h3 class="text-themecolor m-b-0 m-t-0">
+            Histórico de Remessas Geradas
+        </h3>
+
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    
+    <div class="col-sm-12 col-md-6">
+
+        <?php if ($view_filas_disparo_email > 0) : ?>
+            <div class="d-flex m-t-10 justify-content-end">
+
+                <span class="">
+                    <img src="/public/img/loading.gif" width="20"> Lista de e-mails de mensalidades sendo enviada
+                </spa>
+            
+                &nbsp;
+                &nbsp;
+            
+                <button type="button" onclick="Refresh()" class="btn btn-outline-secondary">
+                    <i class="fas fa-sync-alt"></i>
+                    Atualizar
+                </button>
+        
+            </div>
+
+        <?php endif; ?>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="" id="formFiltro">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="filtroMes" class="label_form_filtro">Mês de Referência</label> 
+
+                            <select name="mes" id="filtroMes" class="select2 form-control">
+                                <option value=""> Todos</option>
+                                <option value="01" <?php echo ($dataMesMensalidade == '01') ? 'selected' : ''; ?>>01
+                                </option>
+                                <option value="02" <?php echo ($dataMesMensalidade == '02') ? 'selected' : ''; ?>>02
+                                </option>
+                                <option value="03" <?php echo ($dataMesMensalidade == '03') ? 'selected' : ''; ?>>03
+                                </option>
+                                <option value="04" <?php echo ($dataMesMensalidade == '04') ? 'selected' : ''; ?>>04
+                                </option>
+                                <option value="05" <?php echo ($dataMesMensalidade == '05') ? 'selected' : ''; ?>>05
+                                </option>
+                                <option value="06" <?php echo ($dataMesMensalidade == '06') ? 'selected' : ''; ?>>06
+                                </option>
+                                <option value="07" <?php echo ($dataMesMensalidade == '07') ? 'selected' : ''; ?>>07
+                                </option>
+                                <option value="08" <?php echo ($dataMesMensalidade == '08') ? 'selected' : ''; ?>>08
+                                </option>
+                                <option value="09" <?php echo ($dataMesMensalidade == '09') ? 'selected' : ''; ?>>09
+                                </option>
+                                <option value="10" <?php echo ($dataMesMensalidade == '10') ? 'selected' : ''; ?>>10
+                                </option>
+                                <option value="11" <?php echo ($dataMesMensalidade == '11') ? 'selected' : ''; ?>>11
+                                </option>
+                                <option value="12" <?php echo ($dataMesMensalidade == '12') ? 'selected' : ''; ?>>12
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="filtroAno" class="label_form_filtro">Ano de Referência</label>
+
+                            <select name="ano" id="filtroAno" class="select2 form-control">
+                                <option value=""> Todos</option>
+                                <?php foreach($dataMesAno as $ano): ?>
+                                <option value="<?php echo $ano ?>"
+                                    <?php echo ($dataAnoMensalidade == $ano) ? 'selected' : ''; ?>>
+                                    <?php echo $ano ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="filtroRemessa" class="label_form_filtro">Remessa</label>
+
+                            <select name="remessa" id="filtroRemessa" class="select2 form-control">
+                                <option value=""> Todas</option>
+                            </select>
+                        </div>
+
+                        <!-- <div class="col-md-2 text-right">
+                            <button type="submit" class="btn btn-block btn-info mt-4">
+                                <span class="fas fa-search"></span>
+                                Pesquisar
+                            </button>
+                        </div> -->
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <form action="#" method="POST" id="formSelecionados">
+
+                            <table
+                                class="display nowrap table table-hover table-striped table-bordered tabela tablea_historico_remessas"
+                                cellspacing="0" tableexport-key="tableexport-1">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Código</th>
+                                        <th>Referência</th>
+                                        <th>Início Geração</th>
+                                        <th>Fim Geração</th>
+                                        <th>Quantidade</th>
+                                        <th>Total</th>
+                                        <th>Usuário</th>
+                                        <th> &nbsp; </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php 
+                                        foreach($view_lista_remessas as $r) :
+                                        $mesReferencia = ($r['mesReferencia'] < 10) ? "0{$r['mesReferencia']}" : $r['mesReferencia']; 
+                                    ?>
+                                    <tr>
+                                        <td class="text-center"><?php echo $r['codigo']; ?></td>
+                                        <td><?php echo "{$mesReferencia}/{$r['anoReferencia']}"; ?></td>
+                                        <td><?php echo $conversor->ConvDateTime($r['dataInicioGeracao']); ?></td>
+                                        <td>
+                                            <?php 
+                                                $dtFimGeracao = $conversor->ConvDateTime($r['dataFimGeracao']);
+                                                
+                                                if ($dtFimGeracao == '00/00/0000 00:00:00' || $dtFimGeracao == null) {
+                                                    $dtFimGeracao = '';
+                                                }
+
+                                                echo $dtFimGeracao;
+                                            ?>
+                                        </td>
+                                        <td><?php echo $r['quantidadeTitulos']; ?></td>
+                                        <td>R$ <?php echo $conversor->MoedaPadraoBR($r['totalTitulos']); ?></td>
+                                        <td><?php echo $r['funcionarioNome']; ?></td>
+                                        <td width="120px" class="text-center">
+                                            <div class="dropdown" style="display: inline">
+                                                <button class="btn btn-secondary dropdown-toggle dropdown-toggle-gestor"
+                                                    type="button" id="dropdownMenuButton" data-toggle="dropdown"
+                                                    aria-haspopup="true" aria-expanded="false"
+                                                    style="padding-top: 1px; padding-bottom: 4px; padding-right: 5px; padding-left: 5px; ">
+                                                    <spam>Opções</spam>
+                                                </button>
+
+                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                    <a href="/Gestor/historicoRemessa/ListaTitulos/<?php echo date('Y'); ?>/160/Remessa/<?php echo $r['codigo']; ?>" title="Visualizar títulos da remessa" class="dropdown-item">
+                                                        <i class="fa fa-file"></i> Visualizar títulos da remessa
+                                                    </a>
+
+                                                    <a onclick="GestaoAcaoConfirma('enviarEmailMesalidade','/Gestor/contasReceber/enviarEmailDeMensalidadeGerada/<?php echo date(Y);?>/128/mes/<?php echo $mesReferencia; ?>/ano/<?php echo $r[anoReferencia]; ?>')" href="#" class="dropdown-item">
+                                                        <i class="fa fa-envelope"></i> Enviar boletos de mesalidade
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                                    
+                                    <?php if(count($view_lista_remessas) < 1) : ?>
+                                        <tr>
+                                            <td colspan="9" class="text-center">
+                                                Nenhum registro encontrado
+                                            </td>
+                                        </tr>
+                                    <?php endif; ?>
+                                </tbody>
+                            </table>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="gerarMensalidadesBoletosEasyRen" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="gerarMensalidadesBoletosEasyRen" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title tituloModalOperacao" id="exampleModalLabel">Atenção</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <p>
+                            Deseja enviar emails com boleto de mensalidade para clientes da remessa
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="pull-right loand" style="display: block;"> &nbsp;&nbsp;<img src="/public/img/loading.gif" width="25"></div>
+                <button style="background: #1c55e0;" type="button" class="btn btn-primary" id="confirmarGeracaoDeBoletos">Ok</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>SetTopicoMqtt("<?php echo base64_encode($this->auth->userData('codigo') . '/contasReceber'); ?>");</script>
+<script src="/public/js/modulo/Gestor/HistoricoRemessa/mqttHistoricoRemessa.js?v2.0.2.3"></script>
+<script src="/public/js/mqtt/mqttws31.js?v2.0.2.3"></script>
+
+<script>
+    let remessa = "<?php echo (isset($filtro['remessa']) && !empty($filtro['remessa'])) ? $filtro['remessa'] : 'false'; ?>";
+
+    consultaPopulaSelect('filtroRemessa', '/Gestor/historicoRemessa/ListaRemessas/<?php echo date("Y"); ?>/160', remessa, false);
+
+    $('#filtroMes').change(function () {
+        AtualizaRemessas();
+    });
+
+    $('#filtroAno').change(function () {
+        AtualizaRemessas();
+    });
+
+    $('#filtroRemessa').change(function () {
+        AtualizaRemessas();
+    });
+
+    function MesAtual() {
+        return new Date().getMonth() + 1;
+    }
+
+    function AnoAtual() {
+        return new Date().getFullYear();
+    }
+
+    function Reload() {
+        window.location.reload();
+    }
+
+    function UrlPagina(params = {}, metodo = '') {
+        let method = metodo != '' ? metodo : 'index';
+
+        let p = '';
+
+        $.each(params, (i, v) => {
+            if (v != '') {
+                p += `/${i}/${v}`;
+            }
+        });
+
+        let url = `/Gestor/historicoRemessa/${method}/${AnoAtual()}/160${p}`;
+        return url;
+    }
+
+    function AtualizaRemessas() {
+        let mes = $('#filtroMes').val();
+        let ano = $('#filtroAno').val();
+        let remessa = $('#filtroRemessa').val();
+        let url = UrlPagina({ mes: mes, ano: ano }, 'ListaRemessas');
+
+        ListaRemessasDashbord({ mes: mes, ano: ano, remessa: remessa });
+
+        $('#filtroRemessa').empty();
+        $('#filtroRemessa').append('<option value=""> Todas </option>');
+        consultaPopulaSelect('filtroRemessa', url, remessa, false);
+    }
+
+    function ListaRemessasDashbord(params) {
+        let url = UrlPagina(params, 'Search');
+
+        let apiResult = $.post(url, params);
+
+        apiResult
+            .then(result => {
+                let data = JSON.parse(result);
+
+                LimpaLinhasRegistroTabela();
+
+                if (data.length == 0) {
+                    LinhaVaziaRegistroTabela();
+                    return;
+                }
+
+                $.each(data, (i, v) => {
+                    GeraLinhaRegistroTabela(v);
+                })
+            });
+    }
+
+    function LimpaLinhasRegistroTabela() {
+        $('.tablea_historico_remessas tbody').html('');
+    }
+
+    function LinhaVaziaRegistroTabela() {
+        $('.tablea_historico_remessas tbody').html('<tr><td class="text-center" colspan="8"> Nenhum registro encontrado </td></tr>');
+    }
+
+    function GeraLinhaRegistroTabela(obj) {
+        if (obj == null || obj == '') {
+            return false;
+        }
+
+        let htm = `
+            <tr>
+                <td class="text-center">${obj.codigo}</td>
+                <td>${FormataReferenciaRemessa(obj.mesReferencia, obj.anoReferencia)}</td>
+                <td>${FormataDataBR(obj.dataInicioGeracao)}</td>
+                <td>${FormataDataBR(obj.dataFimGeracao)}</td>
+                <td>${obj.quantidadeTitulos}</td>
+                <td>${FormataManualMoedaBR(obj.totalTitulos)}</td>
+                <td>${obj.funcionarioNome}</td>
+                <td width="120px" class="text-center">
+                    <div class="dropdown" style="display: inline">
+                        <button class="btn btn-secondary dropdown-toggle dropdown-toggle-gestor" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="padding-top: 1px; padding-bottom: 4px; padding-right: 5px; padding-left: 5px; ">
+                            <spam>Opções</spam>
+                        </button>
+
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a href="${UrlPagina({ Remessa: obj.codigo }, 'ListaTitulos')}" title="Visualizar títulos da remessa" class="dropdown-item">
+                                <i class="fa fa-file"></i> 
+                                Visualizar títulos da remessa
+                            </a>
+
+                            <a onclick="GestaoAcaoConfirma('enviarEmailMesalidade','/Gestor/contasReceber/enviarEmailDeMensalidadeGerada/${AnoAtual()}/128/mes/${obj.mesReferencia}/ano/${obj.mesReferencia}')" href="#" class="dropdown-item">
+                                <i class="fa fa-envelope"></i> Enviar boletos de mesalidade
+                            </a>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        $('.tablea_historico_remessas tbody').append(htm);
+    }
+
+    function FormataReferenciaRemessa(mesReferencia, anoReferencia) {
+        let ref = (mesReferencia < 10) ? `0${mesReferencia}` : mesReferencia;
+        return `${ref}/${anoReferencia}`;
+    }
+
+    function FormataMoedaBR(v) {
+        let options = {
+            style: 'currency',
+            currency: 'BRL',
+            maximumFractionDigits: 2
+        };
+        let valor = v.toLocaleString('pt-BR', options);
+
+        return valor;
+    }
+
+    function FormataManualMoedaBR(v) {
+        let valor = v.toString();
+        v = v.replace('.', ',');
+
+        let p = v.length - 6;
+        let val = '';
+
+        if (v.length > 6) {
+            for (let i = 0; i <= (v.length - 1); i++) {
+                if (i == p) {
+                    val += '.';
+                }
+
+                val += v[i];
+            }
+
+            v = val;
+        }
+
+        v = val;
+
+        return `R$ ${v}`;
+    }
+
+    function FormataDataBR(v) {
+        if (v == '' || v == null || v == '0000-00-00 00:00:00') {
+            return ' ';
+        }
+
+        let data = new Date(v).toLocaleDateString();
+        let hora = new Date(v).toLocaleTimeString();
+
+        return `${data} ${hora}`;
+    }
+</script>

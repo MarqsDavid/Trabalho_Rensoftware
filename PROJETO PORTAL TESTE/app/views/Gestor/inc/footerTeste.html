@@ -1,0 +1,113 @@
+</div>
+<footer class="footer">
+    © Rensoftware Tecnologia em Sistemas
+</footer>
+</div>
+</div>
+    <script src="/public/gestor/assets/plugins/jquery/jquery.min.js"></script>
+    <script src="/public/gestor/assets/plugins/popper/popper.min.js"></script>
+    <script src="/public/gestor/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/public/gestor/js/jquery.slimscroll.js"></script>
+    <script src="/public/gestor/js/waves.js"></script>
+    <script src="/public/gestor/js/sidebarmenu.js"></script>
+    <script src="/public/gestor/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+    <script src="/public/gestor/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+    <script src="/public/gestor/assets/plugins/sparkline/jquery.sparkline.min.js"></script>
+    <script src="/public/gestor/js/custom.min.js"></script>
+
+    <script src="/public/gestor/Content/Assets/plugins/toast-master/js/jquery.toast.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/iosCheckbox/iosCheckbox.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/mascaraInput/mask.js"></script>
+
+    <script src="/public/gestor/Content/Assets/plugins/bootstrap-datepicker/bootstrap-datepicker.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/bootstrap-datepicker/bootstrap-datepicker.pt-BR.js"></script>
+
+    <script src="/public/gestor/Content/Assets/plugins/select2/dist/js/select2.full.min.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/botoes-exportar/js/jQuery.print.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/botoes-exportar/js/xlsx.core.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/botoes-exportar/js/FileSaver.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/botoes-exportar/js/tableexport.min.js"></script>
+    <script src="/public/gestor/js/jquery.mask.js"></script>
+    <script src="/public/gestor/Content/Assets/plugins/mascaraInput/mask.js"></script>
+    <script src="/public/gestor/js/jquery.mask.js"></script>
+    
+    <script src="/public/js/mascara.js"></script>
+
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+<!-- <script src="/public/gestor/DataTables/datatables.min.js"></script> -->
+
+
+  <script src="/public/js/renScript.js"></script>
+  <script src="/public/gestor/js/gestorRenScript.js"></script>
+
+  <script>
+    /* Esta será o local de estilização do sistema de paginação
+    ** pois como está sendo adaptado do layuot do portal para um novo layout
+    ** esta parte deverá ser estilizada, para um bom funcionamento.
+    */
+  $('#paginacao .pagination li a').addClass('page-link');
+
+  $('.money').mask('0.000.000.000,00', {reverse: true});
+  $('.soNumero').mask('00000000000000000000000000000000000000000000000000');
+
+  function number_format(number, decimals, dec_point, thousands_sep) {
+    // Strip all characters but numerical ones.
+    number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
+    var n = !isFinite(+number) ? 0 : +number,
+    prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
+    sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
+    dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
+    s = '',
+    toFixedFix = function (n, prec) {
+        var k = Math.pow(10, prec);
+        return '' + Math.round(n * k) / k;
+    };
+    // Fix for IE parseFloat(0.55).toFixed(0) = 0;
+    s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+    if (s[0].length > 3) {
+        s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
+    }
+    if ((s[1] || '').length < prec) {
+        s[1] = s[1] || '';
+        s[1] += new Array(prec - s[1].length + 1).join('0');
+    }
+    return s.join(dec);
+}
+
+  </script>
+  <?php if(count($this->getQueryStrinParametro($_SERVER['REQUEST_URI'])['pag']) < 1){ ?>
+    <script>
+      $('#paginacao .pagination li:eq(1)').addClass('active');
+    </script>
+  <?php } ?>
+
+  <!-- Aqui será definido a forma global das sessões de toast; -->
+  <?php
+    $gestorsession = new GestorSession();
+    if ( $gestorsession->has('sucesso') ) { 
+    ?>
+      <script>
+        notifica("success","Sucesso","<?php echo $gestorsession->get('sucesso'); ?>", 4000, null);
+      </script>
+    <?php 
+    $gestorsession->destroy('sucesso');
+    }
+    if ( $gestorsession->has('erro') ) { 
+    ?>
+      <script>
+        notifica("error","Erro","<?php echo $gestorsession->get('erro'); ?>", 4000, null);
+      </script>
+    <?php 
+    $gestorsession->destroy('erro');
+    }
+    if ( $gestorsession->has('alerta') ) { 
+      ?>
+      <script>
+        notifica("warning","Atenção","<?php echo $gestorsession->get('alerta'); ?>", 4000, null);
+      </script>
+      <?php 
+      $gestorsession->destroy('alerta');
+    }
+  ?>
+</body>
+</html>

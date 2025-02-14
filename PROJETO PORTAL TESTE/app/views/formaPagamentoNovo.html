@@ -1,0 +1,203 @@
+<?php 
+      $totalLicencaH      = array_sum($totalLicenca);
+      $totalAdesaoH       = array_sum($valuTotalAdesao);
+      $totalMensalidadeH  = array_sum($valuTotalMensalidade);
+
+      if ( $totalLicencaH     != null ) {$totalLicencaH     = $totalLicencaH;    }else{$totalLicencaH     = 0;}
+      if ( $totalAdesaoH      != null ) {$totalAdesaoH      = $totalAdesaoH;     }else{$totalAdesaoH      = 0;}
+      if ( $totalMensalidadeH != null ) {$totalMensalidadeH = $totalMensalidadeH;}else{$totalMensalidadeH = 0;}
+
+      $totalPagar = array_sum($valuTotalAppArray);
+    ?>
+<br>
+<div class="form-group">
+
+  <div class="col-md-12">
+    <label class="checkbox-inline">
+      <?php foreach ($view_listaPlanoPagamentoAtual as $planoAtual) {?>
+
+      <input type="hidden" name="planoPagamentoAtual" value="<?php echo $planoAtual['codigo'] ?>">
+      <div class="btn btn-default">
+        <strong><span class="glyphicon glyphicon-ok text-success"></span>
+          <?php echo $planoAtual['descricao'] ?></strong>
+      </div>
+
+      <?php } ?>
+    </label>
+  </div>
+
+  <?php if($this->getParam('planP')){?>
+  <br />
+  <div class="col-md-12">
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" width="100%">
+      <thead>
+        <tr>
+          <th class="text-center">Parcela(s)</th>
+          <th>Forma de Pagamento</th>
+          <th class="text-center">Valor</th>
+          <th class="text-center">Vencimento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($_SESSION['carrinhoPP'][$this->getParam("codPedido")] as $listaPlanoPagamentoPerCont) { 
+              $contParcela[] = $listaPlanoPagamentoPerCont['numero_parcela'];
+            }?>
+        <?php foreach ($_SESSION['carrinhoPP'][$this->getParam("codPedido")] as $keySPP => $listaPlanoPagamentoPer) {?>
+        <tr>
+          <th class="text-center" style="width: 3%;">
+            <?php echo $listaPlanoPagamentoPer['numero_parcela']."ª"; ?>
+          </th>
+          <th style="width: 20%;">
+
+            <?php if($this->GetController() == "proposta"){?>
+            <select name="formaPagamentoPer[]" class="formaPagamentoPer<?php echo $keySPP ?> form-control">
+
+              <?php  
+                  foreach ($view_listaFormaPagamento as $FormaPagamentoListaA) {
+                    if($listaPlanoPagamentoPer['codigo_forma_pagamento'] == $FormaPagamentoListaA['codigo'] ){?>
+              <option value="<?php echo $FormaPagamentoListaA['codigo'] ?>">
+                <?php echo $FormaPagamentoListaA['descricao'] ?>
+              </option>
+              <?php } }?>
+
+              <?php  
+                  foreach ($view_listaFormaPagamento as $FormaPagamentoLista) {
+                    if($listaPlanoPagamentoPer['codigo_forma_pagamento'] != $FormaPagamentoLista['codigo'] ){?>
+              <option value="<?php echo $FormaPagamentoLista['codigo'] ?>">
+                <?php echo $FormaPagamentoLista['descricao'] ?>
+              </option>
+              <?php } }
+                ?>
+            </select>
+            <?php }
+              else{
+                echo $listaPlanoPagamentoPer['descricaoFormaPagamento'];  
+              }?>
+
+          </th>
+          <th class="text-center" style="width: 8%;">
+            <?php if($this->GetController() == "proposta"){?>
+            <input type="hidden" name="codigoParcelaNovo[]" value="<?php echo $keySPP ?>">
+            <input type="text"
+              class="listaParcelaPlan form-control parcelaPlan<?php echo $keySPP; ?> valueSumTotalparcela"
+              name="valorParcelaPlan[]" id=""
+              value="<?php echo $this->converteData->FloatMoeda($listaPlanoPagamentoPer['valor']) ?>"
+              onkeypress="mascara(this,mask_moeda)" maxlength="10">
+            <?php }
+              else{
+                echo $this->converteData->FloatMoeda($listaPlanoPagamentoPer['valor']);
+              }?>
+          </th>
+          <th class="text-center" style="width: 4%;">
+            <?php if($this->GetController() == "proposta"){?>
+            <input type="text" class="form-control dataVencimentoPlan<?php echo $keySPP; ?> datepicker"
+              name="dataVencimentoPlan[]" id=""
+              value="<?php echo $this->converteData->ConvDate($listaPlanoPagamentoPer['data_vencimento']) ?>"
+              autocomplete="off" onkeypress="mascara(this,mask_data)" maxlength="10">
+            <?php }
+            else{
+              echo $this->converteData->ConvDate($listaPlanoPagamentoPer['data_vencimento']);  
+            }?>
+          </th>
+        </tr>
+        <?php } ?>
+      </tbody>
+    </table>
+    <hr>
+  </div>
+  <?php }  ?>
+
+  <div class="col-md-12">
+    <div class="panel-group" id="accordion">
+      <div class="panel panel-default">
+        <div class="panel-heading active-faq">
+          <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+            <h4 class="panel-title">
+              <font>
+                Planos
+              </font>
+              <span class="pull-right"><i class="glyphicon glyphicon-minus"></i></span>
+            </h4>
+          </a>
+        </div>
+        <div id="collapseOne" class="panel-collapse collapse in">
+          <div class="panel-body">
+            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" width="100%">
+              <thead>
+                <tr>
+                  <th>Descrição</th>
+                  <th>Parcela(s)</th>
+                  <th class="text-center">Detalhes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php 
+
+                  foreach ($view_listaPlanoPagamento as $planoPagamento){ 
+
+                  $checked = '';
+                  if($this->getParam('planP') == $planoPagamento['codigo']){
+                      $checked = 'checked';
+                  }  
+
+                  ?>
+                <tr>
+                  <th><?php echo $planoPagamento['descricao'] ?></th>
+                  <th class="text-center" style="width: 10%;">
+                    <h4>
+                      <span class="label label-primary"><?php echo $planoPagamento['qt_parcela'] ?></span>
+                    </h4>
+                  </th>
+                  <th class="text-center" style="width: 10%;">
+                    <a title="Visualizar detalhes do plano de pagamento" href="#">
+                      <h6><span class="glyphicon glyphicon-list"></span></h6>
+                    </a>
+                  </th>
+                  <th class="text-center" style="width: 20%;">
+                    <div class="btn  btn-info">
+                      <input type="radio" name="planoPagamento" id="planoPagamento" class="formaPagamentoAtualizar"
+                        value="<?php echo $planoPagamento['codigo'] ?>" <?php echo $planoPagamento['estado'] ?>
+                        onclick="plan('formPlanoPagamentoPer', <?php echo $this->getParam('cod') ?>, <?php echo $this->getParam('codPedido') ?>, <?php echo $this->getParam('user') ?>, <?php echo $this->getParam('status') ?>, <?php echo $planoPagamento['codigo'] ?>, <?php echo $planoPagamento['qt_parcela'] ?>); Adicionar('formPlanoPagamentoPer')"
+                        <?php echo $checked; ?>>
+                      <span class="glyphicon glyphicon-list"></span>
+                    </div>
+                  </th>
+                </tr>
+                <?php }?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="form-group">
+  <div class="col-md-3">
+    <label class="control-label" for="licenca">Total de Licença(s)</label>
+    <input class="form-control input-lg focusNT" name="totalLicenca" id="totalLicenca" type="text"
+      value="<?php echo $totalLicencaH ?>" onkeypress="mascara(this,mask_null)">
+  </div>
+
+  <div class="col-md-3">
+    <label class="control-label" for="adesao">Total Treinamento</label>
+    <input class="form-control input-lg focusNT" name="totalAdesao" id="totalAdesao" type="text"
+      value="<?php echo number_format($totalAdesaoH , 2, ',', '.') ?>" onkeypress="mascara(this,mask_null)">
+  </div>
+
+  <div class="col-md-3">
+    <label class="control-label" for="mensalidade">Total Mensalidade</label>
+    <input class="form-control input-lg focusNT" name="totalMensalidade" id="totalMensalidade" type="text"
+      value="<?php echo number_format($totalMensalidadeH , 2, ',', '.') ?>" onkeypress="mascara(this,mask_null)">
+  </div>
+
+  <div class="col-md-3" style="display:none;">
+    <label class="control-label" for="total">Total</label>
+    <input class="form-control input-lg focusNT" name="totalPagar" id="totalPagar" type="text"
+      value="<?php echo number_format($totalPagar , 2, ',', '.') ?>" onkeypress="mascara(this,mask_null)">
+  </div>
+</div>

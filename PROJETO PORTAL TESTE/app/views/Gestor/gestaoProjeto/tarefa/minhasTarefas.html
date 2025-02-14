@@ -1,0 +1,432 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+?>
+
+<style>
+    label {
+        font-size: 10pt;
+    }
+
+    .cursorLink {
+        cursor: pointer;
+    }
+
+    /* Cor para Concluído (verde) */
+.badge-success {
+    background-color: #28a745;
+    color: #fff;
+    padding: 5px;
+}
+
+/* Cor para Em Andamento (azul) */
+.badge-primary {
+    background-color: #007bff;
+    color: #fff;
+    padding: 5px;
+}
+
+/* Cor para Pausado (laranja) */
+.badge-warning {
+    background-color: #fb4c0d;
+    color: #fff;
+    padding: 5px;
+}
+
+
+/* Cor para Aguadando (amarelo) */
+.badge-info {
+    background-color: #ffc107;
+    color: #000;
+    padding: 5px;
+}
+.ml {
+    margin-left:15px;
+    margin-right:15px;
+}
+
+
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Minhas Tarefas</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <!-- <a href="#" class="btn btn-success">
+                    <i class="fa fa-plus"></i> Novo
+                </a> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="" method="get">
+                    <div class="row">
+                        
+                        
+                            <button class="btn btn-info ml" type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                                <i class="mdi mdi-filter"></i> Mais Filtro
+                            </button>
+                        
+                          <div class="collapse ml" id="collapseExample">
+                            <div class="row">
+                                <div class="col-md-4 form-group">
+                                    <label class="control-label" for="status">Status da Tarefa</label>
+                                    <select id="filtroStatusTarefas" name="statusTarefa" class="form-control">
+                                        <option value="-1">Todos</option>
+                                    </select>
+                                </div>
+        
+                                <div class="col-md-4 form-group">
+                                    <label>Status Release</label>
+                                    <select id="statusReleaseResult" name="statusReleaseResult"
+                                        class="form-control statusReleaseResult">
+                                        <option value="-1">Todos</option>
+                                    </select>
+                                </div>
+        
+                                <div class="col-md-4 form-group">
+                                    <label>Release</label>
+                                    <select id="releaseResultado" name="releaseResultado" class="form-control releaseResultado">
+                                        <option value="-1">Todos</option>
+                                    </select>
+                                </div>
+        
+                                <div class="col-md-2 form-group">
+                                    <label class="control-label marginTop" for="">De</label>
+                                    <input id="" name="de" type="text" onkeypress="mascara(this, mask_data)" placeholder=""
+                                        class="form-control input-md datepicker" autocomplete="off"
+                                        value="<?php echo $filtro['de'] ?>" maxlength="10">
+                                </div>
+        
+                                <div class="col-md-2 form-group">
+                                    <label class="control-label marginTop" for="revenda">Até</label>
+                                    <input id="" name="ate" type="text" onkeypress="mascara(this, mask_data)" placeholder=""
+                                        class="form-control input-md datepicker" autocomplete="off"
+                                        value="<?php echo $filtro['ate'] ?>" maxlength="10">
+                                </div>
+        
+                                <div class="col-md-4 form-group">
+                                    <label>Projeto</label>
+                                    <select name="projeto" class="form-control">
+                                        <option value="2" <?php echo ($filtro["projeto"]=="2" ) ? "selected" : "" ; ?> >2 - SCE
+                                            Rensoftware</option>
+                                        <option value="43" <?php echo ($filtro["projeto"]=="43" ) ? "selected" : "" ; ?> >43 -
+                                            EasyRen</option>
+                                    </select>
+                                </div>
+        
+                                <div class="col-md-4 form-group">
+                                    <label>Teste Concluído</label>
+                                    <div class="">
+                                        <select id="" name="testeConcluido" class="form-control">
+                                            <option value="0" <?php echo ($filtro['testeConcluido']=='0' ) ? "selected" : "" ;
+                                                ?>
+                                                >Não</option>
+                                            <option value="1" <?php echo ($filtro['testeConcluido']=='1' ) ? "selected" : "" ;
+                                                ?>
+                                                >Sim</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                          </div>
+
+                        <div class="col-md-12 form-group">
+                            <label for="nome">Pesquisa</label>
+                            <div class="input-group">
+                                <input id="nome" name="filtro" type="text" placeholder="Código ou Descrição"
+                                    class="form-control" value="<?php echo $filtro['filtro'] ?>">
+
+                                <div class="input-group-append">
+                                    <button class="btn btn-info" type="submit">
+                                        <i class="fa fa-search"></i> Pesquisar
+                                    </button>
+
+                                    <a href="/Gestor/minhasTarefas/index/<?php echo date(Y); ?>/173"
+                                        class="btn btn-block btn-outline-secondary">
+                                        <span class="mdi mdi-format-list-bulleted"></span>
+                                        Listar todos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- fin da row -->
+                    </div>
+                </form>
+                
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr class="text-center">
+                                    <th>Código</th>
+                                    <th width="102px">Cadastro</th>
+                                    <th class="text-center">Descrição</th>
+                                    <th>Solicitação</th>
+                                    <th width="150px">Release</th>
+                                    <th width="102px">Prioridade</th>
+                                    <th class="text-center" width="102px">Status</th>
+                                    <th width="102px">Conclusão</th>
+                                    <th width="80px">Testado</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                <?php
+                                if($view_listaTarefa['dados'][0]['codigo']):
+                                    foreach($view_listaTarefa['dados'] as $listaTarefa): ?>
+                                <tr>
+                                    <td class="cursorLink p-0">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>" ?>
+                                            <?php echo $listaTarefa['codigo']; ?>
+                                        </a>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>"?>
+                                            <?php echo isset($listaTarefa['data_cadastro']) == '31/12/1969' ? date('d/m/Y',strtotime($listaTarefa['data_cadastro'])) : ''; ?>
+                                        </a>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>"?>
+                                            <?php echo $listaTarefa['titulo']; ?>
+                                        </a>
+                                    </td>
+                                    
+                                    <td class="cursorLink p-0 text-center">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>"?>
+                                            <?php echo $listaTarefa['codigoSolicitacao']; ?>
+                                        </a>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>"?>
+                                            <?php echo $listaTarefa['codigoRelease'] . " - " . $listaTarefa['nomeRelease']; ?>
+                                        </a>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>"?>
+                                            <?php echo $listaTarefa['prioridade']; ?>
+                                        </a>
+                                    </td>
+                                    <!-- <td class="cursorLink p-0 text-center">
+                                        <span class="badge badge-danger">
+                                                <?php echo $listaTarefa['status']; ?>
+                                        </span>
+                                        
+                                    </td> -->
+                                    <td class="cursorLink p-0 text-center">
+                                        <?php
+                                        $status = $listaTarefa['status'];
+                                        $classeCSS = '';
+                                    
+                                        switch ($status) {
+                                            case 'Concluída':
+                                                $classeCSS = 'badge-success';
+                                                break;
+                                            case 'Em andamento':
+                                                $classeCSS = 'badge-primary';
+                                                break;
+                                            case 'Pausada':
+                                                $classeCSS = 'badge-warning';
+                                                break;
+                                            case 'Aguardando':
+                                                $classeCSS = 'badge-info';
+                                                break;
+                                            default:
+                                                $classeCSS = 'badge-secondary';
+                                                break;
+                                        }
+                                        ?>
+                                    
+                                        <span class="badge <?php echo $classeCSS; ?>">
+                                            <!-- <i class="fa fa-tags" aria-hidden="true"></i> -->
+                                            <?php echo $status; ?>
+                                        </span>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>"?>
+                                            <?php echo $listaTarefa['fim_real'] != '0000-00-00' ? date('d/m/Y',strtotime($listaTarefa['fim_real']))  : '' ?>
+                                        </a>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo "<a class='d-block p-2' href='/Gestor/minhasTarefas/editar/" . date('Y') . "/173/id/" . $this->criptografaParametro($listaTarefa['codigo'])."'>"?>
+                                            <?php echo $listaTarefa['testeConcluido'] == 1 ? "Sim": "Não"; ?>
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="/Gestor/minhasTarefas/editar/<?php echo date(Y) ?>/173/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"
+                                            class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php 
+                                    endforeach;
+                                endif;
+                                ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_listaTarefa['paginacao']; ?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form class="GestorCrudd" action="/Gestor/releases/alterarStatusMultiplosTarefas/<?php echo date(Y)?>/169" method="post"
+    id="selecionarMultiplasTarefas">
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Status da Solicitação</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label for="">Status *</label>
+                            <select name="statusTarefas" id="mudarMultStatusReleaseChange" class="form-control"
+                                data-live-search="true">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/gestaoProjeto/tarefas/modal/novo.html"; ?>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+<?php
+    if($parametrosRetorno['tipoRetorno'] == 'editarTarefa')
+    {
+        $tipoRetornoTarefa = $this->getEstadoUrl('/projetos/getTarefa');
+    }
+    
+    if($parametrosRetorno['tipoRetorno'] == 'editarRelease')
+    {
+        $tipoRetornoRelease = $this->getEstadoUrl('/projetos/getRelease');
+    }
+?>
+<script>
+    var anoAtual = "<?php echo date('Y'); ?>";
+    var status = "<?php echo($filtro[statusTarefa]) ? $filtro[statusTarefa] : '1'; ?>";
+    var grupoProjeto = "<?php echo($filtro[grupoProjeto]) ? $filtro[grupoProjeto] : '1'; ?>";
+    var tipoProjeto = "<?php echo($filtro[tipoProjeto]) ? $filtro[tipoProjeto] : '0'; ?>";
+    var responsavelProjeto = "<?php echo($filtro[responsavel]) ? $filtro[responsavel] : '0'; ?>";
+    var projetosSelect = "<?php echo($filtro[projetos]) ? $filtro[projetos] : '0'; ?>";
+    var parametroRetornoTarefa = "<?php echo $tipoRetornoTarefa; ?>";
+    var parametroRetornoRelease = "<?php echo $tipoRetornoRelease; ?>";
+</script>
+<script src="/public/js/modulo/gestaoProjeto/listaProjeto.js?v2.0.2.3"></script>
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+<script>
+    var releaseResultado = "<?php echo ($filtro[releaseResultado]) ? $filtro[releaseResultado] : '0'; ?>";
+    var statusReleaseResult = "<?php echo($filtro[statusReleaseResult]) ? $filtro[statusReleaseResult] : '3'; ?>";
+
+    $(function ()
+    {
+        $('.editor').editable({
+
+            inlineMode: false,
+            borderColor: "#cccccc",
+            editorClass: "form-control",
+            height: 170,
+            language: "pt_br",
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'outdent', 'indent', 'selectAll', 'createLink', 'insertVideo', 'table', 'undo', 'redo', 'insertHorizontalRule', 'uploadFile', 'removeFormat', 'fullscreen']
+        })
+    });
+
+    $('.soNumero').on('keyup', function (e)
+    {
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+
+    $('.statusReleaseResult').change(function ()
+    {
+        var codigo = $(this).val();
+        retornaRelease(codigo);
+    });
+
+    function retornaRelease(param, VerdadeiroFalso = true)
+    {
+        consultaPopulaSelect2('releaseResultado', `/ajax/getRelease/seleciona/${param}`, releaseResultado, false, false, VerdadeiroFalso);
+    }
+
+    function redirecionaUrlPagina(url)
+    {
+        if (url)
+        {
+            window.location.href = url;            
+            return;
+        } 
+
+        window.location.reload;            
+    }
+
+    consultaPopulaSelect('statusReleaseResult', '/ajax/getStatusRelease/selecionaStatus/' + anoAtual + '/96', statusReleaseResult, false, true, true);
+    retornaRelease(statusReleaseResult);
+</script>

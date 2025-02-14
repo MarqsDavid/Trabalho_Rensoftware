@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+    
+    <?php include_once "app/views/sceFocus/component/headerCss.html"; ?>
+    <link type="text/css" rel="stylesheet" href="/public/publicSceFocus/css/materializeConfig.css?v2.0.2.3">
+    <link type="text/css" rel="stylesheet" href="/public/publicSceFocus/css/main.css?v2.0.2.3">
+    <style>
+        html {
+            height: 100%;
+        }
+        
+        a.linkNav {
+            color: #333333
+        }
+        
+        .sidenav {
+            display: none;
+        }
+    </style>
+</head>
+
+<body style="display: flex; min-height: 100%; flex-direction: column; background-color: #eef5f9;">
+
+
+    <?php include_once "app/views/sceFocus/component/navBar.html"; ?>
+    <?php include_once "app/views/sceFocus/component/selecionarLoja.html"; ?>
+    <br>
+    <div style="background-color: #eef5f9; flex: 1 0 auto;">
+        <div class="container"><br>
+            <div class="row estilizaContainerIndex">
+
+                <div class="col s6 m6 l3 sce_card2 linkNav">
+                    <div class="card">
+                        <a href="/SceFocus/pagamentos/<?php echo date('Y'); ?>/155" class="linkNav nextPage">
+                            <div class="card-content">
+                                <p style="text-align: center"><img src="/public/publicSceFocus/img/focus_icons/pagamento.svg" alt="" style="width: 56px;"></p>
+                                <P class="center">Pagamentos</P>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col s6 m6 l3 sce_card2 linkNav">
+                    <div class="card">
+                        <a href="/SceFocus/recebimentos/<?php echo date('Y'); ?>/155" class="linkNav nextPage">
+                            <div class="card-content">
+                                <p style="text-align: center"><img src="/public/publicSceFocus/img/focus_icons/recebimento.svg" alt="" style="width: 56px;"></p>
+                                <P class="center">Recebimentos</P>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col s6 m6 l3 sce_card1">
+                    <div class="card">
+                        <a href="/SceFocus/faturamento/<?php echo date('Y'); ?>/155" class="linkNav nextPage">
+                            <div class="card-content">
+                                <p style="text-align: center"><img src="/public/publicSceFocus/img/focus_icons/faturamento.svg" alt="" style="width: 56px;"></p>
+                                <P class="center">Faturamento</P>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col s6 m6 l3 sce_card1">
+                    <div class="card">
+                        <a href="/SceFocus/graficos/<?php echo date('Y'); ?>/155" class="linkNav nextPage">
+                            <div class="card-content">
+                                <p style="text-align: center"><img src="/public/publicSceFocus/img/focus_icons/grafico.svg" alt="" style="width: 56px;"></p>
+                                <P class="center">Gráficos</P>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <?php include_once "app/views/sceFocus/component/foot.html"; ?>
+    <?php include_once "app/views/sceFocus/component/footerJs.html"; ?>
+
+    <script type="text/javascript" src="/public/publicSceFocus/js/materializeConfig.js?v2.0.2.3"></script>
+</body>
+
+</html>

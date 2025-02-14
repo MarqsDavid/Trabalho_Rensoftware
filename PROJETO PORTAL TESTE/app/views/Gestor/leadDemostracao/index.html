@@ -1,0 +1,810 @@
+
+<?php
+    include_once "app/views/Gestor/inc/header.html";
+    $conversor = new conversaoHelper();
+    $filtroForm = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+    if(!isset($filtroForm['acessoEasyren']))
+    $filtroForm['acessoEasyren'] = 1;
+    if (empty($filtroForm["acessoEasyren"])) $filtroForm["acessoEasyren"] = $dados['acessoEasyren'][0]["nome"];
+
+?>
+
+<style>
+    [type=radio].with-gap:checked + label:after,
+    [type=radio]:checked + label:after {
+        background-color: #346ef5;
+    }
+
+    [type=radio]:checked + label:after {
+        border: 2px solid #346ef5;
+    }
+
+
+    
+</style>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0">Ambiente Demonstração Easyren </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+
+
+    <!-- <div class="form-group col-md-7 mt-2">
+        <div class="input-group-append justify-content-end">
+            <a href="/Gestor/degustacaoEasyren/index/<?php echo date('Y'); ?>/187" class="btn btn-outline-secondary">Cadência de Envio</a>
+        </div>
+    </div> -->
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+
+            <!-- <div class="d-flex m-r-20 m-l-10" id="relatorio-leads">
+               <div class="btn btn-outline-secondary">Relatório</div>
+            </div>
+
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="/Gestor/degustacaoEasyren/index/<?php echo date('Y'); ?>/187" class="btn btn-outline-secondary">Cadência de Envio</a>
+            </div> -->
+
+            <div class="dropdown" style="display: inline;">
+                <button class="btn btn-secondary dropdown-toggle" style="padding: 4.5px 17px" type="button" id="dropdownMenuButton" 
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Mais opções
+                </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+
+                    <div class="d-flex m-r-20 m-l-10">
+                        <a href="/Gestor/degustacaoEasyren/index/<?php echo date('Y'); ?>/187" class="btn btn-outline-secondary"
+                        style="border: none;">Cadência de Envio</a>
+                    </div>
+
+                    <div class="d-flex m-r-20 m-l-10" id="relatorio-leads">
+                        <div class="btn btn-outline-secondary" style="border: none;">Relatório de leads</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+   
+
+</div>
+
+
+<div class="card-group">
+
+
+    <div class="card card-filtro <?php echo $filtroForm['situacaolead'] == '1' ? 'card-filtro-ativa' : '' ?>" id="situacao1">
+        <a href="178?situacaolead=1&nome=<?php echo $filtroForm['nome']; ?>" class="">
+            <div class="card-body text-center">
+                <h5 class="text-center font-14 font-weight-500">Com dias restantes</h5>
+                <h3 class="font-bold m-b-0">
+                    <span class="font-light"></span> <span class="text-success">
+                        <span> <?php echo $view_quantidade['quantidades']?></span>
+                    </span>
+                </h3>
+            </div>
+        </a>
+    </div>
+
+    <div class="card card-filtro <?php echo $filtroForm['situacaolead'] == '2' ? 'card-filtro-ativa' : '' ?>" id="situacao2">
+        <a href="178?situacaolead=2&nome=<?php echo $filtroForm['nome']; ?>" class="">
+            <div class="card-body text-center">
+                <h5 class="text-center font-14 font-weight-500">Erro ao criar o ambiente</h5>
+                <h3 class="font-bold m-b-0">
+                    <span class="font-light"></span> <span class="text-danger">
+                        <span> <?php echo $view_ambientenaocriado['quantidades']?></span>
+                    </span>
+                </h3>
+            </div>
+        </a>
+    </div>
+
+    <div class="card card-filtro <?php echo $filtroForm['situacaolead'] == '3' ? 'card-filtro-ativa' : '' ?>" id="situacao3">
+        <a href="178?situacaolead=3&nome=<?php echo $filtroForm['nome']; ?>" class="">
+            <div class="card-body text-center">
+                <h5 class="text-center font-14 font-weight-500">Período de teste expirado</h5>
+                <h3 class="font-bold m-b-0">
+                    <span class="font-light"></span> <span class="text-success">
+                        <span><?php echo $view_testeexpirado['quantidades']?></span>
+                    </span>
+                </h3>
+            </div>
+        </a>
+    </div>
+
+    <div class="card card-filtro <?php echo $filtroForm['situacaolead'] == '4' ? 'card-filtro-ativa' : '' ?>" id="situacao4">
+        <a href="178?situacaolead=4&nome=<?php echo $filtroForm['nome']; ?>" class="">
+            <div class="card-body text-center">
+                <h5 class="text-center font-14 font-weight-500">Fechamento positivo</h5>
+                <h3 class="font-bold m-b-0">
+                    <span class="font-light"></span> <span class="text-success">
+                        <span><?php echo $view_fechamentopositivo['quantidades']?></span>
+                    </span>
+                </h3>
+            </div>
+        </a>
+    </div>
+
+    <div class="card card-filtro <?php echo $filtroForm['situacaolead'] == '5' ? 'card-filtro-ativa' : '' ?>" id="situacao5">
+        <a href="178?situacaolead=5&nome=<?php echo $filtroForm['nome']; ?>" class="">
+            <div class="card-body text-center">
+                <h5 class="text-center font-14 font-weight-500">Fechamento negativo</h5>
+                <h3 class="font-bold m-b-0">
+                    <span class="font-light"></span> <span class="text-success">
+                        <span><?php echo $view_fechamentonegativo['quantidades']?></span>
+                    </span>
+                </h3>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="" id="filtroConsulta">
+                    <div class="row">
+
+
+                        <div class="form-group col-md-6 d-none">
+                            <label for="" class="small">Situação Lead</label>
+                            <select class="form-control" id="situacaolead" name="situacaolead">
+                                <option value="todos">Todos</option>
+                                <option value="1" <?php echo ($filtroForm["situacaolead"]==1) ? 'selected' : '' ; ?>>Com dias restantes</option>
+                                <option value="2" <?php echo ($filtroForm["situacaolead"]==2) ? 'selected' : '' ; ?>>Fechamento positivo - Enviado para o portal</option>
+                                <option value="3" <?php echo ($filtroForm["situacaolead"]==3) ? 'selected' : '' ; ?>>Fechamento positivo - Não enviado para o portal</option>
+                                <option value="5" <?php echo ($filtroForm["situacaolead"]==5) ? 'selected' : '' ; ?>>Fechamento negativo - Enviado para CRM</option>
+                                <option value="6" <?php echo ($filtroForm["situacaolead"]==6) ? 'selected' : '' ; ?>>Fechamento negativo - Não enviado para CRM</option>
+                                <option value="4" <?php echo ($filtroForm["situacaolead"]==4) ? 'selected' : '' ; ?>>Período de teste expirado</option>
+                                <option value="7" <?php echo ($filtroForm["situacaolead"]==7) ? 'selected' : '' ; ?>>Sem ambiente em nuvem</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group col-md-12 col-sm-12">
+                            <label for="" class="small">Pesquisa</label>
+                            <div class="input-group footable-filtering-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Nome, Email ou CNPJ..."
+                                           value="<?php echo $filtroForm['nome']; ?>" maxlength="75" placeholder=""
+                                           name="nome" autocomplete="off">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info">
+                                            <span class="fas fa-search"></span>
+                                            Pesquisar
+                                        </button>
+                                    </div>
+                                    <div class="input-group-append">
+                                        <a href="/Gestor/leadDemostracao/index/<?php echo date('Y'); ?>/178"
+                                           class="btn btn-block btn-outline-secondary">
+                                            <span class="mdi mdi-format-list-bulleted"></span> Listar todos
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela" style="height: 158px;"
+                               cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Data </th>
+                                    <th class="text-center">Nome</th>
+                                    <th class="text-center">Cnpj/Cpf</th>
+                                    <th class="text-center">UF</th>
+                                    <th class="text-center">Cidade</th>
+                                    <th class="text-center">Fechamento</th>
+                                    <th class="text-center">Dias Restantes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="listaContabilidade">
+                                <?php foreach($view_lista['dados'] as $leadDemo) : ?>
+                                <tr>
+                                    <td class="text-center">
+                                        
+                                        <?php echo $conversor->ConvDateTime($leadDemo['datacad']); ?><br>
+                                       
+                                    </td>
+                                    <td>
+                                        <?php echo $leadDemo['nome']; ?>
+                                        <p class="mb-0 small">
+                                            <strong>Telefone:</strong> <?php echo $leadDemo['telefone'];?><br>
+
+                                        </p>
+                                    </td>
+
+                                    <td>
+                                        <?php echo $leadDemo['cnpjCpf'];?>
+                                    </td>
+                                    <td>
+                                        <?php
+                                        foreach ($view_estado as $estado) {
+
+                                            if ($estado['codigo'] == $leadDemo['estado']) {
+                                            echo $estado['sigla'];
+                                            }
+
+                                        }
+                                        ?>
+                                    </td>
+
+                                    <td>
+                                        <?php
+                                        foreach ($view_cidade as $cidade) {
+
+                                            if ($cidade['codigo'] == $leadDemo['cidade']) {
+                                            echo $cidade['nome'];
+                                            }
+
+                                        }
+                                        ?>
+
+                                    </td>
+                                    <td class="hidden-xs-only text-center">
+
+                                        <?php
+
+                                        $dataAtual = new DateTime();
+                                        $hoje = date('d/m/Y H:i:s'); 
+
+                                        $dataInicioTeste = new DateTime($leadDemo[datacad]);
+                                        $contratoFechado = $leadDemo[contratoFechado];
+                                        $enviadoPortal = $leadDemo[enviadoPortal];
+                                        $dataSemFormatacao = $leadDemo[datacad];
+
+                                        // Calcula a diferença em dias entre a data de início e a data atual
+                                        $intervalo = $dataInicioTeste->diff($dataAtual);
+                                        $diasRestantes = 15 - $intervalo->days;
+
+                                        //novo calculo de dia restantes coluna DataLimiteAcesso
+                                       
+                                        $dias = $intervalo->days;
+                                        //calcula dias maiores do que 15
+                                        $totaldias= $dias;
+                                        
+                                        if($dias >= 16){$dias = 15;}
+                                        
+                                        if ($contratoFechado == 2)
+                                        {
+                                        echo '<span class="badge badge-danger mb-2" style="background:#2e912e; padding:6px;"> <strong> Fechamento positivo </strong> </span> <br>';
+                                        if($leadDemo[enviadoPortal] == 1){
+                                        echo '<span class="badge badge-info" style="background:#2e912e; padding:6px;"> <strong> Enviado para o portal</strong> </span>';
+
+                                        }else{
+                                        echo ' <span class="badge badge-danger"> <strong> Não enviado para o portal</strong></span>';
+                                        }
+                                        }
+
+
+                                        if ($contratoFechado == 1)
+                                        {
+
+                                        echo '<span class="badge badge-danger mb-2" style="padding:6px;"> <strong> Fechamento Negativo </strong> </span> <br>';
+
+                                        if($leadDemo[enviadoPortal] == 1){
+                                        echo '<span class="badge badge-info" style="background:#2e912e; padding:6px;"> <strong> Enviado para o portal </strong> </span>';
+
+                                        }else{
+                                        if($enviadoCRM != 1){
+                                        echo ' <span class="badge badge-danger"> <strong> Não enviado para o CRM </strong></span>';
+                                        }else{
+                                        echo ' <span class="badge badge-info mb-2" style="background:#2e912e; padding:6px;"> <strong> Enviado para o CRM</strong></span>';
+                                        }
+
+                                        }
+
+                                        }
+
+
+                                        else{
+                                        $ambiente = $leadDemo[ambienteCriado];
+                                        $fechamento = $leadDemo[contratoFechado];
+                                        $filtrosituacao = $filtroForm['situacaolead'];
+
+                                        if($filtrosituacao != 4){
+                                        if($ambiente != 1 || $fechamento == 3 ) {
+                                        echo '<span class="badge badge-info" style="background:rgb(230, 76, 38); padding:6px;"> <strong> Aguardando</strong> </span>';
+                                        }else{
+                                        if ($diasRestantes > 0) {
+                                        if($filtrosituacao == 4){
+                                        echo '<span class="badge badge-info d-none" style="background:rgb(230, 76, 38); padding:6px;"> <strong> Aguardando</strong> </span>';
+                                        }else{
+                                        echo '<span class="badge badge-info" style="background:rgb(230, 76, 38); padding:6px;"> <strong> Aguardando</strong> </span>';
+                                        }
+
+                                        } else {
+
+                                        if($filtrosituacao == ""){
+                                        echo ' <span class="badge badge-danger d-none"> <strong> Fechamento Negativo </strong></span><br>';
+                                        }else{
+                                        echo ' <span class="badge badge-danger"> <strong> Fechamento Negativo </strong></span><br>';
+                                        }
+
+                                        if($leadDemo[enviadoCRM] == 1){
+                                        echo '<span class="badge badge-info mb-2" style="background:#2e912e; padding:6px;"> <strong> Enviado para o CRM</strong> </span>';
+
+                                        }else{
+                                        echo ' <span class="badge badge-danger"> <strong> Não enviado para CRM </strong></span>';
+                                        }
+                                        }
+
+                                        }
+                                        }
+
+                                        }
+
+                                        ?>
+
+                                    </td>
+
+                                    <td class="text-center">
+                                        <?php
+
+                                        $ambiente = $leadDemo[ambienteCriado];
+                                        
+                                        if ($diasRestantes == 0) {
+                                            $diasRestantes = 1; // Se $diasRestantes for 0, marca como 1
+                                        }
+                                        
+                                        if ($diasRestantes > 0) {
+                                            if ($ambiente != 1) {
+                                                echo '<span class="badge badge-info" style="padding:6px;"> <strong> Aguardando </strong> </span>';
+                                            } else {
+                                                echo '<span class="badge badge-info"> <strong>' . $diasRestantes . ' Dias</strong> </span>';
+                                            }
+                                        } else {
+                                            if ($ambiente != 1) {
+                                                echo '<span class="badge badge-info" style="padding:6px;"> <strong> Aguardando </strong> </span>';
+                                            } else {
+                                                echo '<span class="badge badge-danger"> <strong> O período de teste expirou ' . '</strong></span>';
+                                            }
+                                        }
+
+                                        ?>
+                                    </td>
+
+
+                                    <td class="text-center" width="160px">
+
+                                        <a href="/Gestor/leadDemostracao/editar/<?php echo date('Y');?>/178/codigo/<?php echo $leadDemo['codigo']; ?>"
+                                           class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+
+                                        <button onclick="GestaoAcaoConfirma('deletar','/Gestor/leadDemostracao/deletar/<?php echo date(Y);?>/178/codigo/<?php echo $leadDemo[codigo]; ?>',false)"
+                                                class="btn btn-outline-secondary btn-sm" type="button"
+                                                title="Excluir este registro">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+
+                                        <div class="dropdown" style="display: inline;">
+                                            <button class="btn btn-secondary dropdown-toggle" style="padding: 2.5px 7px"
+                                                    type="button" id="dropdownMenuButton" data-toggle="dropdown"
+                                                    aria-haspopup="true" aria-expanded="false">
+                                            </button>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+
+                                                <?php  if ($contratoFechado == 3 || $contratoFechado == 1) { ?>
+                                                <?php
+                                                $enviadoCRM = $leadDemo[enviadoCRM];
+                                                if($enviadoCRM != 1 && ($filtrosituacao != 1 && $filtrosituacao != 2 && $filtrosituacao != 3)){ ?>
+                                                <a onclick="abrirModalLeadCRM('<?php echo $leadDemo['nome']; ?>', '<?php echo $leadDemo['email']; ?>', '<?php echo $leadDemo['telefone']; ?>',
+                                                    '<?php echo $leadDemo['senha']; ?>','<?php echo $leadDemo['cnpjCpf']; ?>','<?php echo $leadDemo['codigo']; ?>')" class="dropdown-item" style="cursor: pointer">
+                                                    <i class="mdi mdi-cloud-check"></i> Enviar para o CRM
+                                                </a>
+
+                                                <?php }else{ echo '<a class="dropdown-item" style="cursor: not-allowed; pointer-events: none; color:#a9aaab !important;">
+                                                    <i class="mdi mdi-cloud-check"></i> Enviar para o CRM'; }?>
+
+                                                    <?php } else{ echo '<a class="dropdown-item" style="cursor: not-allowed; pointer-events: none; color:#a9aaab !important;">
+                                                        <i class="mdi mdi-cloud-check"></i> Enviar para o CRM'; } ?>
+
+                                                        <?php if ($contratoFechado == 2) { ?>
+                                                        <?php if ($enviadoPortal != 1) { ?>
+
+                                                        <a onClick="abrirModalLeadPortal('<?php echo $leadDemo['nome']; ?>', '<?php echo $leadDemo['email']; ?>', '<?php echo $leadDemo['telefone']; ?>',
+                                                    '<?php echo $leadDemo['senha']; ?>','<?php echo $leadDemo['cnpjCpf']; ?>','<?php echo $leadDemo['codigo']; ?>')" class="dropdown-item" style="cursor: pointer">
+                                                    <i class="mdi mdi-cloud-check"></i> Enviar para o portal
+                                                </a>
+                                                        <?php } else { ?>
+                                                        <a class="dropdown-item" style="cursor: not-allowed; pointer-events: none; color:#a9aaab !important;"><i class="mdi mdi-cloud-check"></i> Enviar para o portal</a>
+                                                        <?php } ?>
+
+                                                        <?php } else { ?>
+                                                        <a class="dropdown-item" style="cursor: not-allowed; pointer-events: none; color:#a9aaab !important;"><i class="mdi mdi-cloud-check"></i> Enviar para o portal</a>
+                                                        <?php } ?>
+
+                                                        <?php
+                                                        $ambiente = $leadDemo[ambienteCriado];
+                                                        if($ambiente != 1) {?>
+                                                        <a onClick="GestaoAcaoConfirma('padrao', '/Gestor/leadDemostracao/criarAmbienteEasyren/<?php echo date(Y);?>/178/codigo/<?php echo $leadDemo[codigo]; ?>', false)" class="dropdown-item" style="cursor: pointer">
+                                                            <i class="fas fa-user-plus"></i> Criar Ambiente 
+                                                        </a>
+                                                        <?php }else{ ?>
+                                                        <a class="dropdown-item" style="cursor: pointer; pointer-events: none; color:#a9aaab !important;">
+                                                            <i class="fas fa-user-plus"></i> Criar Ambiente
+                                                        </a>
+                                                        <?php } ?>
+                                                        <a onClick="ajusteDiasRestantes('<?php echo $leadDemo['nome']; ?>','<?php echo $dias; ?>','<?php echo $leadDemo['cnpjCpf']; ?>','<?php echo $leadDemo['codigo']; ?>','<?php echo $leadDemo['datacad']; ?>','<?php echo $totaldias; ?>', false)" class="dropdown-item" style="cursor: pointer">
+                                                            <i class="fa fa-calendar-plus" aria-hidden="true"></i> Adicionar Dias Restantes
+                                                        </a>
+                                                        <a onClick="logUsuario('<?php echo $leadDemo['logUser']; ?>',false)" class="dropdown-item" style="cursor: pointer">
+                                                            <i class="fas fa-user"></i> Log criação de ambiente
+                                                        </a>
+
+
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_lista['paginacao']; ?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="GestaoModalVisualizarCredenciais" tabindex="-1" role="dialog"
+     aria-labelledby="GestaoModalVisualizarCredenciais" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="GestaoModalVisualizarCredenciaisTitle">
+                    Credencias de Acesso Ambiente Demo
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group col-md-12">
+                    <label for="">Email</label>
+                    <input type="text" id="cAANEmail" class="form-control" autocomplete="off" disabled>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="">Senha</label>
+                    <input type="text" id="cAANSenha" class="form-control" autocomplete="off" disabled>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="/Gestor/leadDemostracao/enviarPortal/<?php echo date('Y');?>/178/codigo/<?php echo $leadDemo['codigo']; ?>"
+      method="post" class="GestorCrudd">
+    <div class="modal fade" id="EnviarParaoPortal" tabindex="-1" role="dialog"
+         aria-labelledby="EnviarParaoPortal" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="nome">
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input name="nomecliente" id="nomecliente" type="hidden">
+                    <input name="emailcliente" id="emailcliente" type="hidden">
+                    <input name="celularcliente" id="celularcliente" type="hidden">
+                    <input name="senhacliente" id="senhacliente" type="hidden">
+                    <input name="cnpjcpfcliente" id="cnpjcpfcliente" type="hidden">
+                    <input name="codigo" id="codigocliente" type="hidden">
+
+                    <div class="form-group col-md-12">
+                        <h4 class="modal-title" id="nome">
+                            Enviar lead para o portal?
+                        </h4>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info" id="criarClienteOuDemonstracaoEasyRenBtn">Enviar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<form action="/Gestor/leadDemostracao/cadastrarLeadCRM/<?php echo date('Y');?>/178/codigo/<?php echo $leadDemo['codigo']; ?>"
+      method="post" class="GestorCrudd">
+    <div class="modal fade" id="EnviarParaoCRM" tabindex="-1" role="dialog"
+         aria-labelledby="EnviarParaoCRM" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="nomeCli">
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input name="nomeC" id="nomeC" type="hidden">
+                    <input name="emailC" id="emailC" type="hidden">
+                    <input name="celularC" id="celularC" type="hidden">
+                    <input name="senhaC" id="senhaC" type="hidden">
+                    <input name="cnpjC" id="cnpjC" type="hidden">
+                    <input name="codigoC" id="codigoC" type="hidden">
+
+                    <div class="form-group col-md-12">
+                        <h4 class="modal-title" id="nome">
+                            Enviar para o CRM?
+                        </h4>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info" id="criarClienteOuDemonstracaoEasyRenBtn">Enviar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+<!-- Modal -->
+<form action="/Gestor/leadDemostracao/updatedias/<?php echo date('Y');?>/178/" method="post" class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalEditarAjusteDiasRestantes" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Adicionar dias restantes</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    
+                </div>
+                
+                <div class="modal-body">
+                    <div class="form-group col-md-12">
+                        <input name="nomeDias" id="nomeDias" type="hidden">
+                        <input name="cnpjCpf" id="cnpjCpf" type="hidden">
+                        <input name="codigo" id="codigoCliente" type="hidden">
+                        <input name="dataCadastro" id="dataCadastro" type="hidden">
+                        <input name="totalDias" id="totalDias" type="hidden">
+                       
+                        <label for="" class="mb-2">Adicionar Dias</label>
+                        <input type="number" name="diasRestantes" id="diasRestantes" onkeydown="return false" class="form-control" maxlength="1" max="15" min="1" autocomplete="off">
+                        <!-- <input type="number" name="diasRestantes" id="diasRestantes" class="form-control" min="0" max="15" autocomplete="off" oninput="validateInput(this)"
+                             onkeypress="return isNumber(event)" onpaste="return false"> -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- FIM - Modal Responsável pela Edição -->
+
+
+<!-- Modal log Usuario -->
+    <div class="modal fade" id="GestaoModalEditarLogUsuario" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel" style="font-weight: bold; color: black;">Logs criação ambiente Easyren</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+               
+            <div class="modal-body">
+                <p class="text-left" rows="5" style="color:#000000;">
+                    <strong style="color: #000000;"></strong>
+                    Criação do ambiente<br>
+                    <span style="display: block; font-size: .8em;">
+            
+                        <div style="display: flex; align-items: center;color:black;">
+                            <i class="far fa-clock mr-1"></i> <?php echo $leadDemo['datacad']; ?> - 
+                            <i class="mdi mdi-account-outline"></i>
+                            <div name="logUser" id="logUser" style="margin-left: 2px;"></div>
+                        </div>
+
+                       
+                    </span>
+                </p>
+            </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Modal  -->
+
+
+
+
+<form target="_blank" action="/Gestor/leadDemostracao/relatorioleads/<?php echo date('Y');?>/178" method="post">
+    <div class="modal fade" id="relatorioLeads" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Relatório de Leads</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Selecione os dias</label>
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">De</span>
+                                </div>
+                                <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text"
+                                    name="dataInicial" id="dataInicial" value="<?php echo date('d/m/Y') ?>"
+                                    class="form-control datepicker mascara-data" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="Fim">&nbsp;</label>
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">Até</span>
+                                </div>
+                                <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataFinal"
+                                    id="" value="<?php echo date('d/m/Y') ?>"
+                                    class="form-control datepicker mascara-data" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="codigoEstado" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Cidade</label>
+                            <select name="cidade" id="codigoCidade" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="">Status</label>
+                            <select name="status" id="status" class="form-control">
+                                <option value="">Todos</option>
+                                <option value="1">Com dias restantes</option>
+                                <option value="2">Erro ao criar o ambiente</option>
+                                <option value="3">Período de teste expirado</option>
+                                <option value="4">Fechamento positivo</option>
+                                <option value="5">Fechamento negativo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    function abrirModalVisualizarCredenciais(senha, email) {
+        $("#cAANEmail").val(email);
+        $("#cAANSenha").val(senha);
+        $("#GestaoModalVisualizarCredenciais").modal();
+    }
+
+    function abrirModalLeadPortal(nome, email, celular, senha, cnpjCpf, codigo) {
+        $("#nome").text(nome);
+        $("#nomecliente").val(nome);
+        $("#emailcliente").val(email);
+        $("#celularcliente").val(celular);
+        $("#senhacliente").val(senha);
+        $("#cnpjcpfcliente").val(cnpjCpf);
+        $("#codigocliente").val(codigo);
+
+        $("#EnviarParaoPortal").modal();
+    }
+
+    function abrirModalLeadCRM(nome, email, celular, senha, cnpjCpf, codigo) {
+        $("#nomeCli").text(nome);
+        $("#nomeC").val(nome);
+        $("#emailC").val(email);
+        $("#celularC").val(celular);
+        $("#senhaC").val(senha);
+        $("#cnpjC").val(cnpjCpf);
+        $("#codigoC").val(codigo);
+
+        $("#EnviarParaoCRM").modal();
+    }
+
+    $('#relatorio-leads').click(function () {
+        $('#relatorioLeads').modal('show');
+        
+    });
+
+    function ajusteDiasRestantes(nome, dias,cnpjCpf,codigo,dataCadastro,totaldias) {
+                    
+            $("#nomeDias").val(nome);
+            $("#cnpjCpf").val(cnpjCpf);
+            $("#codigoCliente").val(codigo);
+            $("#dataCadastro").val(dataCadastro);
+            $("#totalDias").val(totaldias);
+
+            var inputElement = document.getElementById('diasRestantes');
+            inputElement.setAttribute('max', dias);
+
+            inputElement.value = inputElement.min;
+            $('#GestaoModalEditarAjusteDiasRestantes').modal('show');
+
+    }
+
+    function logUsuario(logUser){
+        
+        const texto = logUser.trim() === "" ? "Ambiente criado pela API" : logUser;
+        $("#logUser").html(texto);
+
+        //$("#logUser").html(logUser);
+        $('#GestaoModalEditarLogUsuario').modal('show');
+    }
+
+
+    let ano = new Date().getFullYear();
+    
+    consultaPopulaSelect('codigoEstado', '/Gestor/leadDemostracao/getEstados/' + ano + '/178', null, false);
+     $('#codigoEstado').change(function () {
+        let estado = $(this).val();
+        $("#codigoCidade").empty();
+        $("#codigoCidade").html('<option value="">Todas</option>');
+        consultaPopulaSelect('codigoCidade', '/Gestor/leadDemostracao/getCidades/' + ano + '/178/sigla/' + estado, null, false);
+        
+});
+ 
+
+
+</script>

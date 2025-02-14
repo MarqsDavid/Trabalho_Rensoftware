@@ -1,0 +1,208 @@
+<?php include_once "inc/header.html"; 
+$filtroPadrao = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['filtroCliente'];
+?>
+
+<div class="tab-pane active" id="A">
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+
+            <div class="pull-right" style="width: 8%; padding-top: 5px;">
+                <?php if($filtroPadrao != []):?>
+                <a href="/cliente/index/<?php echo date('Y');?>/54?" class="btn btn-default pull-right">
+                    <span class="glyphicon glyphicon-filter"></span> limpar Filtro
+                </a> 
+                <?php endif; ?>
+            </div>
+
+            <strong><span class="glyphicon glyphicon-list"></span> Lista de Cliente</strong>
+
+        </div>
+        <br>
+        <div class="btn-group">
+            <button type="button" class="btn btn-default" data-toggle="dropdown">Relatórios</button>
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+                <span class="caret"></span>
+                <span class="sr-only">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu">
+                <li>
+                    <a href="/cliente/relatorioClienteDebito/<?php echo date('Y') ?>/54">Clientes em débito</a>
+                </li>
+            </ul>
+        </div>
+        <hr/>
+
+
+        <form id="formFiltroCliente" name="formFiltroCliente" method="get">
+            <div class="row">
+                <div class="">
+                    <div class="form-group col-md-1">
+                        <label class="control-label" for="codigo">Código:</label>
+                        <div class="">
+                            <input style="padding: 3px" id="codigo" value="<?php echo $filtroPadrao['codigo']; ?>" name="filtroCliente[codigo]" type="text" placeholder="" class="form-control input-md soNumero">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="control-label" for="codigo">CNPJ/CPF:</label>
+                        <div class="">
+                            <input id="cnpjCpf" name="filtroCliente[cnpjCpf]" value="<?php echo $filtroPadrao['cnpjCpf']; ?>" type="text" placeholder="" class="form-control input-md" maxlength="18">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label class="control-label" for="nome">Nome/Razão:</label>
+                        <div class="">
+                            <input id="nome" name="filtroCliente[nome]" value="<?php echo $filtroPadrao['nome']; ?>" type="text" placeholder="" class="form-control input-md">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="control-label" for="estado">Estado:</label>
+                        <div class="">
+                            <select id="estado" name="filtroCliente[estado]" class="form-control selectpicker" data-live-search="true">
+                                <option value="-1">selecione</option>
+                                <?php foreach ($view_listaEstado as $listaEstado){?>
+                                <option <?php $this->selected($listaEstado['codigo'], $filtroPadrao['estado']); ?> value="<?php echo $listaEstado['codigo'] ?>"><?php echo $listaEstado['sigla'] ?></option>
+                                <?php } ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="control-label" for="cidade">Cidade:</label>
+                        <div class="">
+                            <select id="cidade" name="filtroCliente[cidade]" class="form-control selectpicker" data-live-search="true">
+                                <option value="-1">Selecione o Estado</option>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="control-label" for="status">Status:</label>
+                        <div class="">
+                            <?php  $arrStatus = [-1 => 'selecione', 0 => 'Inativo',1 => 'Ativo',]; ?>
+                            <select id="status" name="filtroCliente[status]" class="form-control selectpicker" data-live-search="true">
+                                <?php foreach($arrStatus as $key => $value): ?>
+                                    <option value="<?php echo $key;?>" <?php isset($filtroPadrao['status']) ? $this->selected($key, $filtroPadrao['status']) : ''; ?>><?php echo $value;?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="input-group">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default  pull-right" type="submit">
+                                            <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered"
+               id="datatable" width="100%">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CNPJ/CPF</th>
+                <th>Telefone</th>
+                <th>Cidade</th>
+                <?php if($_SESSION['dataEntidade']['codigoEntidade'] == 1){?>
+                <th>Revenda</th>
+                <?php } ?>
+                <th>Status</th>
+                <th>Usuários</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <?php
+
+                 foreach ($view_listaCliente['dados'] as $lista){
+                    if($lista["codigo"] != 0){
+
+                    if ($lista["ativo"] == 1) {
+                        $acao = '<span class="glyphicon glyphicon-remove-circle"></span> Desativar';
+                        $btn = 'btn-primary';
+                        $status = 'Ativo';
+                        $msg = 'Esta página não será mais visualizada no sistema';
+                    }
+                    else{
+                        $acao = '<span class="glyphicon glyphicon-ok-circle"></span> Ativar';
+                        $btn = 'btn-danger';
+                        $status = 'Inativo';
+                        $msg = 'Esta página será visualizada no sistema';
+                    }
+
+            ?>
+            <tr>
+                <!--<td>
+                    <a href="/perfilEmpresa/cliente/<?php echo date(Y) ?>/58/empresa/<?php echo $this->criptografaParametro($lista['token']) ?>">
+                        <?php echo $lista['razao']; ?>
+                        <p><small class="text-muted"><?php echo $lista['nome']; ?></small></p>
+                    </a>
+                </td>-->
+                <td>
+                    <a href="/perfilEmpresa/cliente/<?php echo date(Y) ?>/58/empresa/<?php echo $this->criptografaParametro($lista['token']) ?>">
+                        <?php echo $lista['nome']; ?>
+                    </a>
+                </td>
+                <td><?php echo $lista['cnpjCpf']; ?></td>
+                <td><?php echo $lista['fone']; ?></td>
+                <td><?php echo $lista['nomeCidadecliente']." - ".$lista['siglaUfcliente']; ?></td>
+                <?php if($_SESSION['dataEntidade']['codigoEntidade'] == 1){?>
+                <td><?php echo $lista['nomeRevenda']; ?></td>
+                <?php } ?>
+                <td><div class="btn <?php echo $btn ?> btn-xs"><?php echo $status; ?></div></td>
+                <td><a href="/usuario/index/<?php echo date(Y) ?>/5/empresa/<?php echo $this->criptografaParametro($lista['token']); ?>" class="btn btn-default"><div class="fs1 text-primary" aria-hidden="true" data-icon=""></div></a></td>
+            </tr>
+
+            <?php } } ?>
+            <?php if($view_listaCliente['dados'][0] == ''){ ?>
+            <tr><td colspan="7" class="text-center"><span>Selecione um dos filtros de pesquisa!</span></td></tr>
+            <?php } ?>
+            </tbody>
+        </table><!--fim da tabela de dados-->
+
+        <?php echo $view_listaCliente['paginacao']; ?>
+    </div>
+
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>
+
+<script type="text/javascript">
+    var estadoSelecionadoget = <?php echo (isset($filtroPadrao['estado'])) ? $filtroPadrao['estado'] : 0;?>;
+    var cidadeSelecionadaget = <?php echo (isset($filtroPadrao['cidade'])) ? $filtroPadrao['cidade'] : 0;?>;
+
+    retornaCidade(estadoSelecionadoget);
+
+    $('#estado').change(function(){
+        var estadoSelecionado = $(this).val();
+        retornaCidade(estadoSelecionado);
+    });
+
+    function retornaCidade(param){
+        consultaPopulaSelect('cidade', '/ajax/getCidades/uf/'+ param, cidadeSelecionadaget, true,false,null);
+    }
+
+    $('.soNumero').on('keyup',function(e){
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+</script>
+

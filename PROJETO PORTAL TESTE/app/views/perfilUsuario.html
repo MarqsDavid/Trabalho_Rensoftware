@@ -1,0 +1,309 @@
+<?php 
+  include_once "inc/header.html"; 
+  $filtro = $this->getQueryStrinParametro($_SERVER["REQUEST_URI"]);
+?>
+
+<div class="tab-pane active" id="A">
+
+<?php include_once "inc/sidebarLeft.html"; ?>
+ 
+ <br class="visible-xs">
+ <div class="col-xs-12 col-sm-12 zeroPadding">
+      <div class="col-xs-12 col-sm-12 box-heading">
+     <strong><span class="glyphicon glyphicon-list"></span> Perfil do usuário relacionado ao funcionário </strong>
+   </div>
+   <br> 
+   <div class="row">
+    <?php if (!empty($filtro["exemploPass"])) : ?>
+      <div class="alert alert-danger" style="margin-top: 1rem">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <strong style="padding: 0.5rem 0; display: block;">A senha a informada não corresponde ao padrão desejado!</strong>
+      </div>
+    <?php endif; ?>  
+
+   <?php foreach ($view_listaUsuario as $lista ){?>
+    <?php 
+      $bucket = model::configuracao()['bucketAction'];
+      $imagemDiretorio = $bucket['urlS3'].$bucket['bucketPerfil']."/".$bucket['pastaPerfil'];
+      $img = $imagemDiretorio.'/'.$lista['imagem'];
+      $imgPadrao = $imagemDiretorio."/padrao.jpg";
+      
+      if($lista['imagem'] != 0 ){?>
+      
+      <div class="col-sm-3 col-md-3">
+        <img src="<?php echo "$img" ?>"
+        alt="" class="img-thumbnail img-responsive" />
+      </div>
+      
+    <?php }else{?>
+        
+        <div class="col-sm-3 col-md-3">
+          <img src="<?php echo $imgPadrao ?>"
+        alt="" class="img-thumbnail img-responsive" />
+        </div>
+    
+    <?php }?>
+    
+    <div class="col-sm-8 col-md-8">
+     <blockquote>
+      <p><?php echo $lista['nomefuncionario'] ?></p></blockquote>
+       <p class="text-primary"><span class="glyphicon glyphicon-home"></span>
+        <?php  
+        foreach ($view_listaEmpresa as $empresa) {
+          echo '<a href="/perfilEmpresa/index/'.date(Y).'/58/empresa/'.$this->criptografaParametro($empresa['token']).'">'.ucfirst($this->verificaTipoEntidade($lista['tipo_entidade'])).' - '.$empresa['nome'].'</a>';
+        }
+         ?></p>
+    
+
+    <p><span class="glyphicon glyphicon-envelope"></span> <?php echo $lista['email'] ?></br> 
+      <span class="glyphicon glyphicon-user"></span> <?php echo $lista['nomeCargo'] ?></br>
+      <span class="glyphicon glyphicon-map-marker"></span> <?php echo $lista['nomeCidade'] ?>, <?php echo $lista['estado'] ?></p>
+
+      <?php 
+      $codigoUsuariodaLista = $this->getParam('codigoUsuarioLista'); 
+      if ($codigoUsuariodaLista == "") {?>
+      <div class="row">
+      <a href="/perfilUsuario/editar/<?php echo date('Y'); ?>/2" class="btn btn-primary"><span class="glyphicon glyphicon-edit"></span> Editar dados</a>
+      <a style="margin-top: -1px;" class="btn btn-default" data-toggle="modal" data-target="#modalimagem" style="margin-top: 5px;"><span class="glyphicon glyphicon-edit"></span> Alterar imagem</a>
+        <a href="#myModalSenha" class="btn btn-info" data-toggle="modal" data-target="#myModalSenha"><span class="glyphicon glyphicon-lock"></span> Alterar senha</a>
+      </div> 
+      <?php }?>
+
+    </div>
+
+  </div>
+  <hr>
+  <ul id="tabs" class="nav nav-tabs" data-tabs="tabs">
+        <li class="active"><a href="#red" data-toggle="tab"><span class="glyphicon glyphicon-user"></span> Dados Pessoais</a></li>
+        <?php if ($lista['tipo_entidade'] == 3): ?>
+          <li><a href="#orange" data-toggle="tab">Sistema contábil</a></li>
+        <?php endif ?>
+    </ul>
+</br>
+
+
+<div id="content">
+    <div id="my-tab-content" class="tab-content">
+        <div class="tab-pane active" id="red">
+           <div class="row">
+
+  <div class="col-sm-5 col-md-5">
+    <blockquote>
+      <strong>Nascimento:</strong> <?php echo $this->converteData->ConvDate($lista['nascimento']) ?>
+    </blockquote>
+    <blockquote>      
+     <strong>Email:</strong> <?php echo $lista['emailFuncionario'] ?>
+   </blockquote>
+   <blockquote>
+     <strong>Endereço:</strong> <?php echo $lista['endereco'] ?>
+   </blockquote>
+   <blockquote>
+     <strong>Observação:</strong> <?php echo $lista['observacao'] ?>
+   </blockquote>          
+ </div>
+
+ <div class="col-sm-4 col-md-4">
+  <blockquote>
+   <strong>Bairro:</strong> <?php echo $lista['bairro'] ?>
+ </blockquote>
+ <blockquote>
+   <strong>Telefone:</strong> <?php echo $lista['fone'] ?>
+ </blockquote>
+ <blockquote>
+   <strong>Celular:</strong> <?php echo $lista['celular'] ?>
+ </blockquote>
+  <blockquote>
+   <?php if( $this->auth->userData('tipo_entidade') == 3){?>
+   <strong>CRC:</strong> <?php echo $lista['crc'] ?>
+   <?php }?>
+ </blockquote>
+</div>  
+
+<div class="col-sm-3 col-md-3">
+ <blockquote>
+   <strong>CEP:</strong> <?php echo $lista['cep'] ?>
+ </blockquote>
+ <blockquote>
+   <strong>CNPJ/CPF:</strong> <?php echo $lista['cnpj_cpf'] ?>
+ </blockquote>
+ 
+</div> 
+</div>
+</div>
+<div class="tab-pane" id="orange">
+<div class="row">
+   <div class="col-sm-5 col-md-5">
+    <blockquote>
+      <strong>Sistema contábil:</strong> <?php echo $view_sistemaContabilAtual[0]['nomeAppContabil'] ?>
+      <?php if ($this->getParam('codigoUsuarioLista') == "" || $this->VerificaAction(29) == true): ?>
+       <a href="#" data-toggle="modal" data-target="#modalSistemaContail">Editar</a> 
+      <?php endif ?>      
+    </blockquote>       
+ </div>
+
+
+ <div class="modal fade" id="modalSistemaContail">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Alterar sistema contábil</h4>
+      </div>
+      <div class="modal-body">
+    <form name="formAlteraSenha" id="formAlteraSenha"  class="form-horizontal" action="/perfilUsuario/alteraSistemaContabil/<?php echo date('Y') ?>/2/codigoFuncionario/<?php echo $this->criptografaParametro($lista['codigofuncionario']) ?>" method="post" onsubmit="return validaSenhaAlt();">
+
+    <label class="control-label">Sistema contábil</label>
+    <select id="sistemaContabil" name="sistemaContabil" class="form-control">
+        <?php foreach ($view_appContabil as $appContabil): ?>
+          <option value="<?php echo $appContabil['codigo'] ?>"><?php echo $appContabil['nome'] ?></option>
+        <?php endforeach ?>
+    </select>
+    <span class="help-block"> </span>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+
+      </form>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+</div>
+</div>
+</div>
+
+</div>
+
+<?php } ?>
+<!--Inicio modal de altera senha-->
+<div class="modal fade" id="myModalSenha" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Alteração de senha</h4>
+      </div>
+      <div class="modal-body">
+
+        <form name="formAlteraSenha" id="formAlteraSenha"  class="form-horizontal" action="/perfilUsuario/alteraSenha/<?php echo date('Y') ?>/2" method="post" onsubmit="return validaSenhaAlt();">
+          <?php if (!empty($filtro["exemploPass"])) : ?>
+            <div class="alert alert-danger" style="margin-top: 1rem">
+              <strong style="padding: 0.5rem 0; display: block;">A senha a ser informada deve conter pelo menos:</strong>
+              <ul>
+                <li>Tamanho maior igual 6 caracteres</li>
+                <li>1 número</li>
+                <li>1 letra minúscula</li>
+                <li>1 letra maiúscula</li>
+                <li>1 caracter especial</li>
+              </ul>
+            </div>
+          <?php endif; ?>  
+
+          <fieldset>
+           <div class="control-group">
+            <label class="col-md-4 control-label">Nova senha</label>
+            <div class="col-md-6">
+              <input type="password" name="senha" maxlength="64" id="senha" class="form-control input-md"/>
+              <p class="help-block"></p>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="col-md-4 control-label">Confirme a senha</label>
+            <div class="col-md-6">
+              <input type="password" name="confirmaSenha" maxlength="64" id="confirmaSenha" data-validation-match-match="senha"  name="some_other_field" class="form-control input-md" />
+              <p class="help-block"></p>
+            </div>
+          </div>
+    </div>
+    <div class="modal-footer">
+     <input type="submit" class="btn btn-success" value="Salvar">
+     <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+   </div>
+   </fieldset>
+   </form>
+ </div>
+</div>
+</div>
+<!--Fim modal de altera senha-->
+</div>     
+</div>
+
+<!-- Modal Alteração da imagem -->
+<div class="modal fade" id="modalimagem" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        
+        <h4 class="modal-title">Alterar Imagem</h4>
+      </div>
+      <div class="modal-body">
+        
+        <div id="crop_container2" style=" margin: 0 auto;border:solid 4px #f2f2f2"></div>
+        
+        <img id="preview" src="" style="display: none;">
+        
+        <div id="result" style="display: none;"></div>
+        <div class="result2" id="result2" style="margin-top: 10px; margin-bottom: 50px;">
+              <div id="zoom" style="margin-left: 18%; cursor: pointer;"></div>
+        </div>
+
+        <p id="info" class="text-center text-danger"></p>
+
+        <br> 
+      
+      <div class="cleared"></div>
+        
+        <input id="arquivo" name="arquivo" class="input-file btn btn-default" type="file" title="Alterar foto" onchange="fileSelectHandler(<?php echo $this->auth->userData('codigo_funcionario'); ?>, <?php echo date('Y') ?>)">
+
+        <div id="alt"></div>
+        <p>imagem: JPG, PNG</p>
+
+      </div>
+      <div id="footer" class="modal-footer">
+        
+        
+        <a type="button" id="sair" class="btn btn-default" data-dismiss="modal">Sair</a>
+        <a class="btn btn-default" id="restore2" href="javascript:void(0)">Restaurar</a>
+        <a class="btn btn-primary" id="crop2" href="javascript:void(0)">Salvar</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript" src="/public/js/jquery-ui-1.10.4.custom.js?v2.0.2.3"></script>
+<script type="text/javascript" src="/public/js/jquery.cropzoom.js?v2.0.2.3"></script>
+<script type="text/javascript" src="/public/js/script.js?v2.0.2.3"></script>
+
+<script type="text/javascript">
+  $('#modalimagem').modal(
+    '<?php if($this->GetParam("alt") == ''){
+      $alt = "hide";
+    }else{
+      $alt = "show";
+    } echo $alt ?>'
+    );
+</script>
+
+<script src="/public/js/validacao.form.js?v2.0.2.3"></script>
+<script src="/public/js/jqBootstrapValidation.js?v2.0.2.3"></script>
+    <script>
+    $(function () { $("input,select,textarea").not("[type=submit]").jqBootstrapValidation(); } );
+</script>
+
+<script src="/public/js/bootstrap.file-input.js?v2.0.2.3"></script>
+    <script type="text/javascript">
+        $(function(){
+            $('input[type=file]').bootstrapFileInput();
+        });
+    </script>
+
+
+

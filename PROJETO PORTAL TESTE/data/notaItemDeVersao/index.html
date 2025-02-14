@@ -1,0 +1,94 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="col-xs-12 col-sm-12 box-heading">
+
+    <strong>
+        <i class="fa fa-file-text" aria-hidden="true"></i> Itens de versão - nota:
+    </strong> <?php echo $view_lista['dados'][0]['tituloNota'] ?>
+
+    <strong class="pull-right">
+        <?php if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])): ?>
+        <a href="?" class="btn btn-default">
+            <i class="glyphicon glyphicon-remove"></i>Limpar filtros</a>
+        <?php endif; ?>
+        <a href="<?php echo $this->getEstadoUrl('/notaDeVersao/listar'); ?>" class="btn btn-default">
+            <i class="bt-ivert-y glyphicon glyphicon-share-alt text-info"></i> Voltar</a>
+        <a href="/notaItemDeVersao/novo/<?php echo date('Y');?>/106/nota/<?php echo $this->GetParam('cod'); ?>" class="btn btn-success">
+            <i class="glyphicon glyphicon-plus"></i> Novo</a>
+    </strong>
+</div>
+<br>
+<div class="row">
+    <div class="">
+        <form action="" method="get">
+            <div class="form-group col-md-2">
+                <label class="control-label" for="codigo">Código</label>
+                <input name="codigo" type="text" autocomplete="off" placeholder="" onkeypress="mascara(this,mask_soNumeros)" class="form-control input-md soNumero" value="<?php echo $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['codigo'] ?>">
+                <span class="help-block"></span>
+            </div>
+
+            <div class="form-group col-md-9">
+                <label class="control-label" for="nome">Título</label>
+                <input name="descricao" type="text" placeholder="" class="form-control input-md" value="<?php echo $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['descricao'] ?>">
+                <span class="help-block"></span>
+            </div>
+           
+            <div class="form-group  col-md-1">
+                <label class="control-label" for="nome"><br></label>
+                <button class="btn btn-default">Buscar</button>
+                <span class="help-block"></span>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <th style="width: 7%">Código</th>
+                    <th>Título</th>
+                    <th style="width: 30%;">Projeto</th>
+                    <th></th>
+                </thead>
+                <tbody>
+                <?php
+                if(isset($view_lista['dados'][0]['codigo'])):
+                 foreach($view_lista['dados'] as $lista):
+                ?>
+                    <tr>
+                        <td style="width: 5%;"><?php echo $lista['codigo']; ?></td>
+                        <td><?php echo $lista['titulo']; ?></td>
+                        <td><?php echo implode(', ',array_column($lista['aplicativos'],'nomeApp')); ?></td>
+                        <td style="width: 14%;">
+                            <a href="/notaItemDeVersao/editar/<?php echo date('Y')?>/106/codigo/<?php echo $this->criptografaParametro($lista['codigo'])?>" class="btn btn-xs btn-primary"><i class="glyphicon glyphicon-edit"></i> Editar</a> 
+                            <a href="#" onclick='acaoConfirma("deletar","/notaItemDeVersao/excluir/<?php echo date('Y') ?>/106/cod/<?php echo $this->criptografaParametro($lista['codigo']) ?>",null,null)' class="btn btn-xs btn-danger"><i class="glyphicon glyphicon-remove"></i> Excluir</a> 
+                        </td>
+                    </tr>
+                <?php endforeach;
+                endif;
+                ?>
+                </tbody>
+            </table>
+            <?php echo ($view_lista['paginacao'] != '') ? $view_lista['paginacao'] : "Total de registro: ".(isset($view_lista['dados'][0]['codigo']) ? count(array_column($view_lista['dados'],'codigo')) : '0'); ?>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+<script type="text/javascript">
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+
+    });
+</script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>

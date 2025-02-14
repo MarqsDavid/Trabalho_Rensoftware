@@ -1,0 +1,144 @@
+<?php 
+    include_once "app/views/inc/header.html"; 
+    $filtros = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+?>
+
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Integrador Contábil</strong> -
+            <?php echo $view_listaClienteContabilidade[0]['nomeContabilidade']; ?>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <form id="formFiltroCliente" name="formFiltroCliente" method="get" class="form-horizontal form_ambiente">
+                    <div class="row">
+                        <div class="col-md-11 form-group">
+                            <label for="nome">Pesquisa</label>
+                            <input id="nome" name="nome" value="<?php echo $filtros['nome']; ?>" type="text"
+                                placeholder="Nome, Razão Social, CNPJ..." class="form-control input-md">
+                            <span class="help-block"></span>
+                        </div>
+        
+                        <div class="col-md-1 form-group">
+                            <label> &nbsp;</label>
+                            <button class="btn btn-block btn-default" type="submit">
+                                <span class="glyphicon glyphicon-search"></span> Buscar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive">
+                    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered centraliza_info" id="datatable" width="100%">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th width="150px">CPF</th>
+                                <th width="200px">Cidade</th>
+                                <th width="40px">UF</th>
+                            </tr>
+                        </thead>
+        
+                        <tbody>
+                            <?php foreach($view_listaClienteContabilidade as $cliente): ?>
+                                <tr onclick="redirecionamentoUrl('/iContabil/dadosXml/<?php echo date(Y) ?>/11/empresa/<?php echo $this->criptografaParametro($cliente[token]) ?>')" style="cursor: pointer;">
+                                    <td>
+                                        <?php echo $cliente['nome'] ?>
+                                        <br/>
+                                        <small>
+                                            <?php echo $cliente['razao'] ?>
+                                        </small>
+                                    </td>
+                                    <td><?php echo $cliente['cnpjCpf'] ?></td>
+                                    <td><?php echo $cliente['nomeCidadecliente'] ?></td>
+                                    <td><?php echo $cliente['siglaUfcliente'] ?></td>
+                                </tr>
+                            <?php endforeach; ?>    
+
+                            <?php if (count($view_listaClienteContabilidade) < 1): ?>
+                            <tr>
+                                <td colspan="4" class="text-center">Nenhum registro encontrado!</td>
+                            </tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script>
+    var randomScalingFactor = function ()
+    {
+        return Math.round(Math.random() * 100);
+    };
+    var randomColorFactor = function ()
+    {
+        return Math.round(Math.random() * 255);
+    };
+    var randomColor = function (opacity)
+    {
+        return 'rgba(' + randomColorFactor() + ',' + randomColorFactor() + ',' + randomColorFactor() + ',' + (opacity || '.3') + ')';
+    };
+    var dadosConfig = consultaRead('/iContabil/getListaArquivosFiscais/<?php echo date(Y) ?>/11', '<?php echo implode(', ', array_column($view_listaClienteContabilidade, "cnpjCpf")) ?>').responseJSON;
+    var configLine = {
+        type: 'line',
+        data: {
+            labels: dadosConfig.mes,
+            datasets: [
+                {
+                    label: dadosConfig.label,
+                    data: dadosConfig.data,
+                    fill: false
+                }
+            ]
+        }
+    };
+
+    $.each(configLine.data.datasets, function (i, dataset)
+    {
+        dataset.borderColor = randomColor(0.4);
+        dataset.backgroundColor = randomColor(0.5);
+        dataset.pointBorderColor = randomColor(0.7);
+        dataset.pointBackgroundColor = randomColor(0.5);
+        dataset.pointBorderWidth = 1;
+    });
+
+    window.onload = function ()
+    {
+        var ctx = document.getElementById("canvasLine").getContext("2d");
+        window.myLine = new Chart(ctx, configLine);
+    };
+</script>
+
+<script>
+    // $('[name="buscaCliente"]').keyup(function (e)
+    // {
+    //     var code = e.keyCode || e.which;
+    //     if (code == '9') return;
+    //     if (code == '27') $(this).val(null);
+    //     var $rows = $(this).closest('.panel').find('.list-group a');
+    //     var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+    //     $rows.show().filter(function ()
+    //     {
+    //         var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+    //         return !~text.indexOf(val);
+    //     }).hide();
+    // });
+
+    function redirecionamentoUrl(url)
+    {
+        if (url)
+        {
+            window.location.href = url;
+        }
+    }
+</script>

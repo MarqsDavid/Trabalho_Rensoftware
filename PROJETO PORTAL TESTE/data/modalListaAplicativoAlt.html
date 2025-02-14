@@ -1,0 +1,133 @@
+<!-- Modal Lista Aplicativos -->
+<form name="formListaAplicativo" id="formListaAplicativo"  class="form-horizontal crud" action="#" param="" method="post">
+<div class="modal fade" id="myModalAplicativos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog" style="width: 100%; max-width:840px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true" onClick="location.reload();">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Lista de Aplicativos</h4>
+      </div>
+
+      <div class="modal-body">
+        
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+        <div class="form-group pull-right">
+          <h3>
+              <?php 
+              foreach ($_SESSION['carrinhoAlt'][$this->getParam('codProposta')] as $keyH => $valueH) {
+                if($valueH['codigoProspect'] == $this->getParam('codProspect')){
+                    $arrayCodigoItens[] = $valueH['codigoItem'];
+                    $arrayQtH[] = $valueH['quantidade'];
+                }
+                else{
+                    $arrayQtH[] = 0; 
+                }
+              }
+                    $qtH =  count($arrayQtH);
+
+              if($this->GetController() == 'proposta'){
+                $info = "Minha proposta contém";
+              }
+              else if($this->GetController() == 'pedido'){
+                $info = "Meu pedido contém";
+              }
+              else{
+                $info = "";
+              }      
+
+              ?>
+              <span class="glyphicon glyphicon-shopping-cart text-primary"></span> 
+              <strong><?php echo $info ?></strong>
+                <span class="label label-info item" id="<?php if ( $qtH <= 0) { echo "0"; }else{ echo $qtH; } ?>">
+                  <?php 
+                    if ($qtH <= 0){ 
+                      echo "0 item"; 
+                    }
+                    else if ($qtH == 1){
+                      echo $qtH." item";
+                    }
+                    else if ($qtH > 1){
+                      echo $qtH." itens";
+                    }
+                  ?>
+                </span>
+                &nbsp;<button type="button" class="btn btn-success btn-sm" onClick="location.reload();">Concluir</button>
+            </h3>
+        </div>
+       
+        <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatableApp" width="100%">
+        <thead>
+          <tr>
+            <th style="width: 10%" class="text-center"></th>
+            <th>Aplicativo</th>
+            <th>Qt. Licença</th>
+            <th>Adesão</th>
+            <th>Mensalidade</th>
+            <th>Adicionar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($view_listaAplicativo as $aplicativo) {
+              if(!in_array( $aplicativo['token'], $arrayCodigoItens )){
+              
+          ?>
+          
+          <tr>
+           <td style="width:9%;">
+           <?php
+            if ($aplicativo['imagem'] != "") {
+              $img = $bucket['urlS3'].$bucket['bucketIcone']."/".$bucket['pastaIcone']."/".$aplicativo['imagem'];
+            }
+            else {
+              $img = $bucket['urlS3'].$bucket['bucketIcone']."/".$bucket['pastaIcone']."/padrao.jpg";
+            }
+            ?>
+              <img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;">
+           </td>
+           <td><?php echo $aplicativo['nome'] ?></td>
+           <td style="width: 15%">
+            <div class="col-xs-12">
+              <input type="text" class="form-control <?php echo $aplicativo['token'] ?>lic" name="appLicenca" id="appLicenca" value="0" onFocus="mascara(this,mask_reset)" maxlength="5">
+            </div>
+           </td>
+           <td style="width: 19%">
+            <div class="col-xs-12">
+              <input type="text" class="form-control <?php echo $aplicativo['token'] ?>" name="appAdesao" id="appAdesao" value="0,00" onFocus="mascara(this,mask_reset)" onkeypress="mascara(this,mask_moeda)" maxlength="10">
+            </div>
+           </td>
+           <td style="width: 19%">
+            <div class="col-xs-12">
+              <input type="text" class="form-control <?php echo $aplicativo['token'].'Add' ?>" name="appMensalidade" id="appMensalidade" value="0,00" onFocus="mascara(this,mask_reset)" onkeypress="mascara(this,mask_moeda)" maxlength="10">
+            </div>
+           </td>
+           <td style="width: 10%">
+            <?php if($this->getParam('planP') == ""){$p = 0;}else{$p = $this->getParam('planP');} ?>
+            <button type="button" id="app" class="btn btn-success btn-sm" onclick='Adicionar("formListaAplicativo"); AdicionarApp("POST", "formListaAplicativo", "/proposta/carrinhoAlt/<?php echo date('Y') ?>/25/ac/add/codProspect/<?php echo $this->getParam('codProspect') ?>/codPedido/<?php echo $this->getParam('codProposta') ?>/planP/<?php echo $p ?>/codItem/<?php echo $aplicativo['token'] ?>", "add", "<?php echo $aplicativo['token'] ?>" );'>
+            </span><span class="glyphicon glyphicon-shopping-cart"></span> Incluir
+            </button>
+          </td>
+         </tr>
+         
+         <?php } } ?>
+        
+        </tbody>
+      </table>
+                            
+      </div>
+      <div class="modal-footer">
+        
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+
+        &nbsp;
+        <button type="button" class="btn btn-primary" onClick="location.reload();">Sair</button>
+        <button type="button" onClick="location.reload();" class="btn btn-success btn-sm">Concluir</button>
+        
+      </div>
+    </div>
+  </div>
+</div>
+</form>

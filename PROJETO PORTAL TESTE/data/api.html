@@ -1,0 +1,108 @@
+<?php include_once "././app/views/inc/meta.html"; ?>
+
+    <br /><br />
+
+<div class="container">
+
+<div class="navbar navbar-fixed-top navbar-inverse" role="navigation">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="/"><?php include "public/logos/rensoftwareLogo.svg" ?></a>
+        </div>
+        
+      </div><!-- /.container -->
+    </div>
+	
+	<div class="container" id="wrap">
+
+
+<h4>Documentação API, Portal Rensoftware</h4>
+
+<div class="well">
+	<a href="/api/documento">Enviar</a>
+</div>
+
+<h4>Autenticação head necessário</h4>
+
+<h5>Headers</h5>
+
+<h6>Para clientes browser</h6>
+<pre>
+{
+ "Content-Type: application/json",
+ "token_app: A4fol741s2u7d423rul59"
+}
+</pre>
+
+<h4>Post</h4>
+
+<pre>
+<b>Url Teste:   </b> http://portal.test.rensoftware.com.br/api/contato
+<b>Url Produção:</b> http://portal.rensoftware.com.br/api/contato
+</pre>
+
+<h5>Exemplo 01</h5>
+
+<p>
+	<b>Url:</b> /api/contato/keyPram/representante
+</p>
+	
+<h6>Enviar o formulário da página de <b>seja-um-representante-rensoftware</b> com os campos <b>Nome, Email, Telefone, Cidade e Estado </b>.</h6>
+
+<pre>
+[
+    {
+        "nome": "Nome Exemplo",
+        "email": "email@dominio.com.br",
+        "telefone": 6399999999,
+        "cidade": "Cidade Exemplo",
+        "estado": "Estado Exemplo"
+    }
+]
+</pre>
+
+<h5>Exemplo 02</h5>
+
+<p>
+	<b>Url:</b> /api/contato/keyPram/contato
+</p>
+	
+<h6>Enviar o formulário da página de <b>contato</b> com os campos <b>Nome, Email, Telefone, Assunto e Mensagem </b>.</h6>
+
+<pre>
+[
+    {
+        "nome": "Nome Exemplo",
+        "email": "email@dominio.com.br",
+        "telefone": 6399999999,
+        "assunto": "Assunto Exemplo",
+        "mensagem": "Mensagem Exemplo"
+    }
+]
+</pre>
+
+<h5>Exemplo de JSON resultado</h5>
+
+<pre>
+{
+    "dataCadastro": "Aug 18, 2014 15:51:38 PM",
+    "mensagem": "Sucesso",
+    "verificacao": true,
+    "token": "pQgFrsIDdldwhCHKUJzgN"
+}
+</pre>
+
+
+</div>
+	
+</div>
+
+
+
+<?php include_once "inc/footer.html"; ?>

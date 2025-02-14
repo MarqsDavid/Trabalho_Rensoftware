@@ -1,0 +1,29 @@
+<div id="modalPeriodo" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="formularioLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Definir período <span id="labelModal"></span></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <label for="dataInicial" class="small">Data inicial</label>
+                        <input type="text" id="dataInicial" name="dataInicial" value="<?php echo $filtroDataInicial; ?>"
+                            autocomplete="off" class="form-control datepicker mascara-data" required="" maxlength="10">
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label for="dataFinal" class="small">Data final</label>
+                        <input type="text" id="dataFinal" name="dataFinal" value="<?php echo $filtroDataFinal; ?>"
+                            autocomplete="off" class="form-control datepicker mascara-data" required="" maxlength="10">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info btn-salvar">Filtrar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Sair</button>
+            </div>
+        </div>
+    </div>
+</div>

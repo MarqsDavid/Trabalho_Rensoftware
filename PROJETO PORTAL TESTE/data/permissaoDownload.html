@@ -1,0 +1,149 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Permissões de download</strong>
+
+    </div>
+    <!--aqui começa a div com os grupos de usuários-->     
+
+    <div class="row">
+      <div class="col-md-12">
+      
+           <div class="tab-content faq-cat-content">
+          <div class="tab-pane active in fade" id="faq-cat-1">
+            <!--começo da tabela de dados-->
+            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Funcionário</th>
+                  <th>Empresa</th>
+                  <th>Telefone</th>
+                  <th>Perfil</th>
+                  <th class="text-center">Permissões</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <?php foreach ($view_listaUsuario as $users) { ?>
+
+                <tr>
+                  <td style="width:10%;">
+
+                  <?php
+                   $bucket = model::configuracao()['bucketAction'];
+                   $imagemDiretorio = $this->protocolo().$bucket['bucketPerfil'].".".$bucket['urlPublica']."/".$bucket['pastaPerfil'];
+                   
+                   if ($users['imagem'] != 0) {
+                     $img = $imagemDiretorio.'/'.$users['imagem'];
+                   } else {
+                     $img = $imagemDiretorio."/padrao.jpg";
+                  }
+                  ?>
+
+                  <a href="/perfilUsuario/index/<?php echo date('Y'); ?>/2/codigoUsuarioLista/<?php echo $users['codigo_funcionario'] ?>/tipoEntidade/<?php echo $users['tipo_entidade'] ?>"><img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;"></a>
+
+                </td>
+                  <td style="vertical-align: middle;"><strong><?php echo $users['nomefuncionario'] ?></strong></br>
+                    <input type="hidden" name="codUsuario[]" value="<?php echo $users['codigo'] ?>"><?php echo $users['email'] ?>
+                  </td> 
+                  <td style="vertical-align: middle;"><input type="hidden" name="codUsuario[]" value="<?php echo $users['codigo'] ?>">
+                    <?php foreach ($view_listaEmpresaFuncionario as $empresa) {
+
+                     if ($empresa['codigoFuncionario'] == $users['codigo_funcionario']) {
+                      $unidade       = $empresa['nomeUnidade'];
+                      $cliente       = $empresa['nomeCliente'];
+                      $contabilidade = $empresa['nomeContabilidade'];
+                      $parceiro = $empresa['nomeParceiro'];
+
+                      if ($users['tipo_entidade'] == 1) {
+                       echo $unidade;
+                     }
+                     if ($users['tipo_entidade'] == 2) {
+                      echo $cliente;
+                    } 
+                    if ($users['tipo_entidade'] == 3) {
+                      echo $contabilidade;
+                    }
+                    if ($users['tipo_entidade'] == 4) {
+                      echo $parceiro;
+                    }  
+
+                  }
+
+                } ?>
+               
+              </td>
+              <td style="vertical-align: middle;"><?php echo $users['fone'] ?></td>
+              <td class="text-center" style="vertical-align: middle;"><a href="/perfilUsuario/index/<?php echo date('Y'); ?>/2/codigoUsuarioLista/<?php echo $users['codigo_funcionario'] ?>/tipoEntidade/<?php echo $users['tipo_entidade'] ?>"><h6><span class="glyphicon glyphicon-list"></span></h6></a></td>
+              <td class="text-center" style="vertical-align: middle;"> 
+
+              <a href="/permissaoDownload/listaDeAplicativos/<?php echo date('Y') ?>/12/codUsuario/<?php echo $users['codigo'] ?>/nome/<?php echo str_replace("/", " ", $users['nomefuncionario']);  ?>" class="btn btn-success"><span class="glyphicon glyphicon-cog"></span> Gerenciar</a>
+
+              </td>
+
+                <?php } ?>
+
+              </tbody>
+            </table><!--fim da tabela de dados--> 
+          </div>
+
+        </div>
+    </div>
+  </div>  
+
+
+</div>     
+
+</div>
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#datatable').dataTable({
+      "bPaginate": false,
+      "bLengthChange": false,
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+
+    });
+  });
+
+</script>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('.collapse').on('show.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+    });
+    $('.collapse').on('hide.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+    });
+  }); </script>

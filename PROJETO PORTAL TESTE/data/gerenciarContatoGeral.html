@@ -1,0 +1,348 @@
+<?php include_once "inc/header.html"; ?>
+
+<!--<style type="text/css">
+    .list-group-item{
+        margin-top: -18px;
+        padding: 10px 6px 10px 28px;
+    }
+</style>-->
+
+<div class="active" id="A">
+
+    <?php include_once "inc/sidebarLeft.html"; ?>
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+
+        <div class="row">
+            <div class="col-sm-9 col-md-12"><h2>Gerenciador de Contato</h2></div>
+        </div>
+
+        <hr>
+        <div class="row">
+            <?php include "inc/menuGerenciadorContato.html"; ?>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 infor-contato">
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="tab-content">
+
+                <div class="tab-pane fade in active" id="">
+                    <!-- Configuração -->
+                    <div class="col-md-12" style="margin-top: 15px;">
+                        <!--<div class="btn-group">
+                            <div type="button" class="btn btn-default" style="cursor: default;">
+                                <div class="checkbox" style="margin: 0;">
+                                    <label>
+                                        <input type="checkbox" id="checkBoxTodas"  style="cursor: pointer;"></input>
+                                        <span class="glyphicon glyphicon-check"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>-->
+
+                        <!--<button type="button" class="btn btn-danger vlix"  title="Excluir" data-toggle="modal" data-target="#myModalExcluir" onclick="">
+                            <span class="glyphicon glyphicon-trash"></span>
+                        </button>-->
+
+                        <a href="#" class="btn btn-default" data-toggle="modal" data-target="#filtroContato">
+                            <span class="glyphicon glyphicon-filter"></span> Filtro
+                        </a>
+
+                        <a href="/gerenciarContatoGeral/index/<?php echo date(Y) ?>/33/tipo/<?php echo $this->GetParam('tipo'); ?>/tipP/<?php echo $this->GetParam('tipo'); ?>" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-refresh"></span> Atualizar
+                        </a>
+
+
+
+
+                    </div>
+
+                    <!-- Fim Configuração -->
+
+                    <div class="col-md-12">
+                        <div class="list-group">
+
+                            <?php foreach ($view_listaContato['dados'] as $lista ){
+
+                            $contato = json_decode($lista['dados'], true)[0];
+
+
+                        ?>
+
+                            <div class="col-sm-9 col-md-12" style="padding-left: 0px; padding-right: 0px;">
+                                <div class="chch">
+                                    <!--<label>
+                                        <input type="checkbox" class="check" name="che[]" value="<?php echo $lista['token'] ?>" onclick="marque(0)" style="cursor: pointer;" />
+                                    </label>-->
+                                </div>
+                                <a href="/gerenciarContatoGeral/atividadeContato/<?php echo date(Y) ?>/33/tip/<?php echo $lista['tipo_contato'] ?>/key/<?php echo base64_encode($contato['email']) ?>/token/<?php echo $lista['token'] ?>" class="list-group-item">
+                                    <?php if($lista['status'] == 1){?>
+
+                                        <span class="label label-default" style="background-Color:#0a75bd;">&nbsp;</span>
+
+                                    <?php }else{?>
+
+                                        <span class="label label-default" style="background-Color:#999999;">&nbsp;</span>
+
+                                    <?php }?>
+
+                                    <?php
+
+                                        if($lista['status'] == 1){?>
+
+                                    <strong>
+                                        <?php echo $contato['nome']?>
+                                                <span>
+                                                    <small>(<?php echo $contato['email']?>)</small>
+                                                    <?php if($this->GetParam("tipo") == 2){?>
+                                                        <small><span class="glyphicon glyphicon-map-marker"></span><?php echo $lista['nomeCidade'].' - '.$lista['nomeUf'] ?></small>
+                                                        <small><span class="glyphicon glyphicon-earphone"></span> <?php echo $contato['telefone']?></small>
+                                                    <?php }?>
+                                                </span>
+                                    </strong>
+
+                                    <?php }else{?>
+                                            <span>
+                                                <?php echo $contato['nome']?>
+                                                <span>
+                                                    <small>(<?php echo $contato['email'] ?>)</small>
+                                                    <?php if($this->GetParam("tipo") == 2){?>
+                                                        <small><span class="glyphicon glyphicon-map-marker"></span><?php echo $lista['nomeCidade'].' - '.$lista['nomeUf'] ?></small>
+                                                        <small><span class="glyphicon glyphicon-earphone"></span> <?php echo $contato['telefone']?></small>
+                                                    <?php }?>
+                                                </span>
+                                            </span>
+                                    <?php }?>
+
+                                    <span class="visible-lg pull-right"> &nbsp;
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="excluirContato(<?php echo $lista['codigo'] ?>, <?php echo date(Y) ?>)" data-toggle="modal" data-target="#myModalExcluir">Excluir</button>
+                                    </span>
+
+                                <span class="visible-lg pull-right"> &nbsp;
+                                    <span class="glyphicon glyphicon-time"></span>
+                                    <?php echo $this->converteData->ConvDateTime($lista['data_cad']); ?>
+                                </span>
+
+                                    <?php if($lista['tipo_contato'] ==2){?>
+                                        <span class="label label-default pull-right" style="background-Color:<?php echo $lista['corSAR']  ?>;">
+                                            <?php echo $lista['descricaoSAR'] ?>
+                                        </span>
+                                    <?php }?>
+
+                                </a>
+                            </div>
+
+                            <?php } ?>
+
+
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="tab-content">
+                <div class="col-mod-12">
+                    <hr>
+                    <?php echo $view_listaContato['paginacao'] ?>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal Validação Excluir -->
+<form id="formExcluirContato" name="formExcluirContato" class="form-horizontal" action="" method="get">
+    <div class="modal fade dif" id="myModalExcluir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+                </div>
+                <div class="modal-body">
+                    <h4 class="alert-heading">Deseja realmente excluir?</h4>
+
+                </div>
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+                    <button type="submit" class="btn btn-primary">Sim</button>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Modal Filtros -->
+<form id="formFiltroContato" name="formFiltroContato" class="form-horizontal" action="/gerenciarContatoGeral/index/<?php echo date('Y') ?>/33/tipo/<?php echo $this->GetParam('tipo') ?>/tipP/<?php echo $this->GetParam('tipo'); ?>" method="get">
+    <div class="modal fade" id="filtroContato" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Filtro contato</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="nome">Nome:</label>
+                        <div class="col-md-7">
+                            <input id="nome" name="filtroContato[nome]" type="text" placeholder="" class="form-control input-md">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="email">E-mail:</label>
+                        <div class="col-md-7">
+                            <input id="email" name="filtroContato[email]" type="text" placeholder="" class="form-control input-md">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="estado">Estado:</label>
+                        <div class="col-md-7">
+                            <select id="estado" name="filtroContato[estado]" class="form-control selectpicker" data-live-search="true">
+                                <option value="-1">selecione</option>
+                                <?php foreach ($view_listaEstado as $listaEstado){?>
+                                <option value="<?php echo $listaEstado['codigo'] ?>"><?php echo $listaEstado['sigla'] ?></option>
+                                <?php } ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="cidade">Cidade:</label>
+                        <div class="col-md-7">
+                            <select id="cidade" name="filtroContato[cidade]" class="form-control selectpicker" data-live-search="true">
+                                <option value="-1">Selecione o Estado</option>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    
+                    <?php if($this->GetParam("tipo") == 2){?>
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="status">Status:</label>
+                        <div class="col-md-7">
+                            <select id="status" name="filtroContato[status]" class="form-control selectpicker" data-live-search="true">
+                                <option value="-0">Selecione</option>
+                                <?php foreach ($view_listaStatusRepre as  $statusRepre ){?>
+                                <option value="<?php echo $statusRepre['codigo'] ?>" data-content="<span class='label' style='background-Color:<?php echo $statusRepre['cor'] ?>;'><?php echo $statusRepre['descricao'] ?></span>"></option>
+                                <?php } ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    <?php }?>
+
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="status">Status visivel:</label>
+                        <div class="col-md-7">
+                            <select id="statusVisivel" name="filtroContato[statusVisivel]" class="form-control selectpicker" data-live-search="true">
+                                <option value="-1">Selecione</option>
+                                <option value="1">Não lidas</option>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="bt-buscar" class="btn btn-primary">Buscar</button>
+                    <button type="reset" class="btn btn-default">Limpar</button>
+                    <button type="button" data-dismiss="modal" class="btn btn-default">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+        $('#estado').change(function(){
+            if( $(this).val() ) {
+                $('#cidade').hide();
+                $('.carregando').show();
+                $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+
+                    var options = '<option value="-1">selecione a cidade</option>';
+                    var options2 = '<option value="-1">Nenhuma cidade encontrada</option>';
+
+                    if(j == null){
+                        $('.carregando').hide();
+                        $('#cidade').html(options2).show();
+
+                    }else{
+
+                        for (var i = 0; i < j.length; i++) {
+                            options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+                        }
+                        $('#cidade').html(options);
+                        $('#cidade.selectpicker').selectpicker('refresh');
+                        $('.carregando').hide();
+
+                    }
+
+                });
+            } else {
+                $('#cidade').html('<option value="-1">– Escolha um estado –</option>');
+            }
+        });
+    });
+</script>
+
+<script type="text/javascript">
+
+    $(function() {
+
+        $("nav > small").hide();
+
+    });
+
+</script>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+<!--<script src="/public/js/ren.js?v.2.49"></script>-->
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>
+
+
+<script language="javascript">
+
+    function excluirContato(key, y) {
+
+        $("#formExcluirContato").attr('action', '/gerenciarContatoGeral/excluirContato/'+y+'/33/keyContato/'+key+'');
+    }
+</script>
+
+
+

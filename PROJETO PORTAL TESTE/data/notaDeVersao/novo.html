@@ -1,0 +1,68 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="col-xs-12 col-sm-12 zeroPadding">
+
+    <div class="col-xs-12 col-sm-12 box-heading">
+        <strong>
+            <i class="fa fa-file-text" aria-hidden="true"></i> Nova nota</strong>
+
+        <div class="pull-right" style="width: 50%; padding-top: 5px;">
+            <a href="<?php echo $this->getEstadoUrl('/notaDeVersao/listar'); ?>" class="btn btn-default pull-right"
+                style="margin-right: 6px;">
+                <span class="bt-ivert-y glyphicon glyphicon-share-alt text-info" aria-hidden="true"></span> Voltar
+            </a>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="">
+            <form class="crudd" action="/notaDeVersao/gravar/<?php echo date('Y') ?>/105" method="post">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Título*</label>
+                                <input type="text" name="titulo" class="form-control" >
+                                <span class="help-block"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label>Observação*</label>
+                            <textarea name="observacao" id="" cols="30" rows="5" class="form-control input-md" maxlength=""></textarea>
+                            <span class="help-block"></span>
+                        </div>
+                        
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <div class="modal-footer">
+                                <input class="btn btn-primary bt-submit" type="submit" value="Salvar">
+                                <a class="btn btn-default" href="<?php echo $this->getEstadoUrl('/notaDeVersao/listar'); ?>"">Cancelar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <?php include_once "app/views/inc/footer.html"; ?>
+
+    <script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+    <script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+    <script>
+        $('.datepicker').datepicker({
+            format: "dd/mm/yyyy",
+            language: "pt-BR",
+            forceParse: true,
+            autoclose: true
+        });
+    </script>
+
+    <script type="text/javascript">
+        $('.selectpicker').selectpicker();
+    </script>

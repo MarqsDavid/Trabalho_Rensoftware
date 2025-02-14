@@ -1,0 +1,161 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtroRamoAtividade = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Aplicativo Contabilidade</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="#" class="btn btn-success"  data-toggle="modal" data-target="#GestaoModalCadastroRamoAtividade"><i class="mdi mdi-table-edit"></i> Criar Novo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="input-group footable-filtering-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Código ou Nome" value="<?php echo $filtroRamoAtividade['nome'];?>" maxlength="75" placeholder="" name="nome" autocomplete="off">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span> Pesquisar</button>
+                            </div>
+                            <div class="input-group-append">
+                                <a href="/Gestor/ramoAtividade/index/<?php echo date('Y'); ?>/112" class="btn btn-block btn-outline-secondary"><span class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th style="width: 74px;">Código</th>
+                                    <th>Nome</th>
+                                    <th width="50">Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php 
+                                    foreach($view_listaAplicativoContabilidade as $aplicativo):
+                                ?>
+                                <tr>
+                                    <td><?php echo $aplicativo['codigo'];?></td>
+                                    <td><?php echo $aplicativo['nome'];?></td>
+                                    <td><?php echo $aplicativo['status']==1?"<div class='btn btn-info btn-xs'>Ativo</div>":"<div class='btn btn-danger btn-xs'>Inativo</div>";?></td>
+                                    
+                                    <td class="text-left" style="width: 125px;">
+                                        <a onclick="appcontabilidade('/Gestor/aplicativosContabilidade/ajaxEditar/<?php echo date(Y);?>/153',<?php echo $aplicativo['codigo'];?>);" href="Javascript:void(0)" class="btn btn-outline-secondary btn-sm"><i class="fas fa-edit"></i></a>
+                                        <?php if( $aplicativo['status'] == 1 ){ ?>
+                                            <button onclick="GestaoAcaoConfirma('deletar','/Gestor/aplicativosContabilidade/atualizaStatus/<?php echo date(Y);?>/153/codigo/<?php echo $aplicativo[codigo]; ?>/status/<?php echo $aplicativo[status];?>',false)" class="btn btn-secondary btn-sm" type="button">Inativar</button>
+                                        <?php } else { ?>
+                                            <button onclick="GestaoAcaoConfirma('deletar','/Gestor/aplicativosContabilidade/atualizaStatus/<?php echo date(Y);?>/153/codigo/<?php echo $aplicativo[codigo]; ?>/status/<?php echo $aplicativo[status];?>',false)" class="btn btn-secondary btn-sm" type="button">Ativar</button>
+                                        <?php }  ?>
+                                    </td>
+                                </tr>
+                                <?php
+                                    endforeach;
+                                ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_ramosAtividades['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Responsável pelo cadastro -->
+    <!-- Modal -->
+    
+    <form action="/Gestor/aplicativosContabilidade/cadastrar/<?php echo date(Y);?>/153" method="post" class="GestorCrudd">
+        <div class="modal fade" id="GestaoModalCadastroRamoAtividade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Criar Aplicativo Contabilidade</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group col-md-12">
+                    <label for="">Nome *</label>
+                    <input type="text" name="nomeAplicativoCont" class="form-control" autocomplete="off">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info">Salvar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </form>
+<!-- FIM - Modal Responsável pelo cadastro -->
+
+<!-- Modal Responsável pela Edição -->
+    <!-- Modal -->
+    <form action="/Gestor/aplicativosContabilidade/alterar/<?php echo date(Y);?>/153" method="post" class="GestorCrudd">
+        <div class="modal fade" id="GestaoModalEditarRamoAtividade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Editar Aplicativo Contabilidade</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group col-md-12">
+                    <label for="">Nome *</label>
+                    <input type="text" name="nomeAplicativoCont" id="nomeAplicativoCont" class="form-control" autocomplete="off">
+                    <input type="hidden" name="idAplicativoCont" id="idAplicativoCont" class="form-control" autocomplete="off">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info">Salvar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </form>
+<!-- FIM - Modal Responsável pela Edição -->
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    function appcontabilidade(urlParametro = null, codigoOarametro = null){
+        let retornoCidades = editarAjaxResponsabilidade(urlParametro, codigoOarametro);
+        retornoCidades.done(function(data) {
+            var valorRetorno = JSON.parse(data);
+
+            $('#nomeAplicativoCont').val(valorRetorno.nome);
+            $('#idAplicativoCont').val(valorRetorno.codigo);
+
+            $('#GestaoModalEditarRamoAtividade').modal('show');
+        });
+    }
+    
+</script>

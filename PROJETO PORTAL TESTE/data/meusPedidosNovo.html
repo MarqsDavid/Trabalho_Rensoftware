@@ -1,0 +1,322 @@
+<?php include_once "inc/header.html"; ?>
+
+    <div class="tab-pane active" id="A">
+          
+    <?php include_once "inc/sidebarLeft.html"; ?>
+      <br class="visible-xs">
+      <div class="col-xs-12 col-sm-12 zeroPadding">
+      <div class="col-xs-12 col-sm-12 box-heading">
+      
+      <div class="pull-right">
+
+        <div class="btn btn-default">
+          <strong><span class="glyphicon glyphicon-circle-arrow-right"></span> Pedido Nº <?php echo $this->getParam('codProposta') ?></strong>
+        </div>
+   
+      </div>
+      
+      <strong><span class="glyphicon glyphicon-list"></span> Novo pedido</strong> 
+      
+    </div>
+    <br>
+
+    <div class="alert" style="display: none;"></div>
+
+    <?php foreach ($view_listaProposta as $lista ){?>
+    
+    <form  name="formNovaPedido" id="formNovaPedido" class="form-horizontal crud form1" action="#" 
+    param="POST,/meusPedidos/gravar/<?php echo date('Y') ?>/26/codProposta/<?php echo $this->getParam('codProposta') ?>/codProspect/<?php echo $this->getParam('codProspect') ?> ,/meusPedidos/index/<?php echo date('Y') ?>/26" method="post">
+
+    <fieldset>
+    
+    <!-- DADOS DO CLIENTE -->
+    
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#informacoesCliente" data-toggle="tab"><h4><strong>Informações do cliente</strong></h4></a></li>
+      <?php if ($view_parceiroIndicador != null && $view_parceiroIndicador['codigo'] != 0): ?>
+        <li><a href="#informacoesCliente" data-toggle="tab"><h4><span class="glyphicon glyphicon-user" aria-hidden="true"></span> Indicado pelo parceiro <strong><?php echo $view_parceiroIndicador['nome'] ?></strong></h4></a></li>
+      <?php endif ?>
+    </ul>
+
+    <?php include "inc/formProspect.html"; ?>
+
+    <!-- ITENS DO PEDIDO -->
+
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#itensPedido" data-toggle="tab"><h4><strong>Itens do pedido</strong></h4></a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane active" id="itensPedido">
+        <br>
+        
+        <!-- Início do novo carrinho -->
+        <?php include "carrinhoPedido.html"; ?>
+        <!-- Fim do novo carrinho -->
+
+    </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#pagamento" data-toggle="tab"><h4><strong>Plano de Pagamento da Adesão</strong></h4></a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane active" id="pagamento">
+       
+        <!-- Início forma de pagamento novo -->
+        <?php include "formaPagamentoPedido.html"; ?>
+        <!-- Fim forma de pagamento novo -->
+
+     </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#equipamento" data-toggle="tab"><h4><strong>Equipamento</strong></h4></a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane active" id="equipamento">
+        <!-- Início lista Aplicativo Alterar -->
+        <?php include "equipamentoNovo.html"; ?>
+        <!-- Início lista Aplicativo Alterar -->
+      </div>
+    </div>
+    
+    
+    </fieldset>
+
+  <div class="modal-footer">
+        
+      <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+      </span>
+     
+        <input class="btn btn-success btn-submit" type="submit" value="Salvar" disabled>
+        <button type="reset" class="btn btn-default">Limpar</button>
+        <button type="button" class="btn btn-primary sair" onclick='(location.href="/prospects/index/<?php echo date('Y') ?>/24")'>Sair</button>
+        
+        
+      </div> 
+
+    </form>
+    
+    <?php }?>
+
+
+</div>
+</div>
+
+
+<!-- Início lista Aplicativo Alterar -->
+<?php //include "modalListaAplicativoAlt.html"; ?>
+<!-- Início lista Aplicativo Alterar -->
+
+<!-- Início plano pagamento personalizado -->
+<?php //include "modalPlanoPagamentoPersonalizado.html"; ?>
+<!-- Fim plano pagamento personalizado -->
+
+
+<?php include_once "inc/footer.html"; ?>
+<script type="text/javascript">
+  window.onload = function(){
+    $('input.disabil').attr('disabled', 'disabled');
+  }
+</script>
+<script type="text/javascript">
+    $('#datatable').dataTable({
+            "aaSorting": [],
+            "iDisplayLength": 25,
+            "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+            "sPaginationType": "full_numbers",
+            "oLanguage": {
+            "sPaginationType": "full_numbers",          
+            "sProcessing":   "Processando...",
+            "sLengthMenu":   "Mostrar _MENU_ registros",
+            "sZeroRecords":  "Não foram encontrados resultados",
+            "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+            "sInfoEmpty":    "0 a 0 de 0 registros",
+            "sInfoFiltered": "(total _MAX_)",
+            "sInfoPostFix":  "",
+            "sSearch":       "Buscar:",
+            "sUrl":          "",
+            "oPaginate": {
+                "sFirst":    "<<",
+                "sPrevious": "Anterior",
+                "sNext":     "Seguinte",
+                "sLast":     ">>"
+            }
+        }
+    });
+</script>
+
+
+
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+      $('#estado').change(function(){
+        if( $(this).val() ) {
+          $('#cidade').hide();
+          $('.carregando').show();
+          $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+            
+            var options = '<option value="0">selecione a cidade</option>';
+            var options2 = '<option value="0">Nenhuma cidade encontrada</option>'; 
+            
+            if(j == null){
+              $('.carregando').hide();
+              $('#cidade').html(options2).show();
+            
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            $('#cidade').html(options).show();
+            $('.carregando').hide();
+
+            }
+          
+          });
+        } else {
+             $('#cidade').html('<option value="0">– Escolha um estado –</option>');
+        }
+      });
+    });
+</script>
+
+<script type="text/javascript">
+    $('.carregandoResponsavel').hide();
+    $(function(){
+      $('#estadoResponsavel').change(function(){
+        if( $(this).val() ) {
+          $('#cidadeResponsavel').hide();
+          $('.carregandoResponsavel').show();
+          $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+            
+            var options = '<option value="0">selecione a cidade do Responsavel</option>';
+            var options2 = '<option value="0">Nenhuma cidade do Responsavel encontrada</option>'; 
+            
+            if(j == null){
+              $('.carregandoResponsavel').hide();
+              $('#cidadeResponsavel').html(options2).show();
+            
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            $('#cidadeResponsavel').html(options).show();
+            $('.carregandoResponsavel').hide();
+
+            }
+          
+          });
+        } else {
+             $('#cidadeResponsavel').html('<option value="0">– Escolha um estadoResponsavel –</option>');
+        }
+      });
+    });
+</script>
+
+<script src="/public/js/bootstrap3-typeahead.js?v.2.49"></script>
+<script type="text/javascript">
+    $(function(){
+      $('#cliente').keypress(function(){
+
+        if( $(this).val() ) {
+
+          $.getJSON('/ajax/prospect/?search=',{nome: $(this).val(), ajax: 'true'}, function(j){
+            
+                $('#cliente').typeahead({
+                    source: function (query, process) {
+                        return j;
+                    } 
+                });
+          });
+        }
+
+      });
+    });
+
+</script>
+
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+    <script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+    <script type="text/javascript">
+    $('.datepicker').datepicker({
+    format: "dd/mm/yyyy",
+    language: "pt-BR",
+    forceParse:true,
+    autoclose: true
+    });
+</script>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+<script type="text/javascript">
+
+  $('.collapse').on('show.bs.collapse', function() {
+    var id = $(this).attr('id');
+    $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+    $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+  });
+  $('.collapse').on('hide.bs.collapse', function() {
+    var id = $(this).attr('id');
+    $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+    $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+  });
+
+</script>
+
+<script type="text/javascript">
+  function valDia(aid){
+    var d = $('#diaVencimento'+aid+'').val();
+    if(d > 31){
+
+      $('#diaVencimento'+aid+'').val(31);
+    }
+  };
+  function pessoaFJ(pj){
+      if(pj == 0){
+        $('.difPessoa').text('CPF *');
+        $('input:text.difInputFJ').val("");
+        $('.difInputFJ').attr('placeholder', 'CPF do cliente')
+        $('.difInputFJ').attr('maxlength','14');
+        $('.difInputFJ').attr('onkeypress','mascara(this,mask_cpf)');
+      }
+      else{
+        $('.difPessoa').text('CNPJ *');
+        $('input:text.difInputFJ').val("");
+        $('.difInputFJ').attr('placeholder', 'CNPJ da empresa do cliente')
+        $('.difInputFJ').attr('maxlength','18');
+        $('.difInputFJ').attr('onkeypress','mascara(this,mask_cnpj)');
+      }
+    };
+
+    function AtualizarItem(tip, campo, ids, url, codApp){
+     
+    };
+
+</script>
+
+<script type="text/javascript">
+  
+  $(".focusNT").click(function() {
+    $('.sair').focus();
+  });
+  
+  $(".focusNT").keydown(function() {
+    $('.sair').focus();
+  });
+
+</script>
+
+<script type="text/javascript">
+        $(window).on('load', function () {
+
+            $('.selectpicker').selectpicker({
+                'selectedText': 'cat'
+            });
+        });
+</script>

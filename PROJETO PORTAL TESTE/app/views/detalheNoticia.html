@@ -1,0 +1,124 @@
+<?php include_once "inc/header.html"; ?>
+<div class="tab-pane active" id="A">
+  <style>
+  .widget-title{
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+    position: relative;
+    font-weight: 600;
+    color: #428bcd;
+  }
+  .widget-title:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 25px;
+    height: 3px;
+    background: #43baff;
+  }
+  .configdata{
+        font-size: 16px;
+        font-weight: 600;
+        color: #434343;
+        margin:10px 0 0 0;
+  }
+  .es-mobile{
+      padding: 0 20px 0 20px;
+  }
+
+  </style>
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Notícia completa</strong>
+
+    </div>
+    <br>
+
+        <div class="row">
+      <div class="col-md-12">
+
+          <?php foreach ($view_listaNoticia as $lista) {} 
+          
+          $bucket = model::configuracao()['bucketAction'];
+          $imagemDiretorio = $bucket['urlS3'].$bucket['bucketNoticia']."/".$bucket['pastaNoticia'];
+          $img = ($lista['imagem'] !== 0) ? $imagemDiretorio.'/'.$lista['imagem'] : $imagemDiretorio."/padrao.jpg";
+      
+          ?>
+                  
+         <div class="row"> 
+          <div class="col-md-8">
+            <h2 style="margin-bottom:25px;"><?php echo $lista['titulo']; ?></h2>
+            <img style="border-radius: 7px;" src="<?php echo $img ?>" class="img-responsive">
+            <p class="text-muted configdata"><small><span class="glyphicon glyphicon-calendar"></span>
+              <?php echo $this->converteData->ConvDate($lista['data_cad']) ?></small></p>
+          <hr>
+          <p class="es-mobile"><?php echo $lista['conteudo']; ?></p>
+          </div>
+          <div class="col-md-4" style="background: #fafafa;border-radius: 10px;">
+            <h5 class="widget-title">TODAS AS POSTAGENS</h5>
+         
+            <!-- noticias miniatura-->
+           <?php   foreach ($view_noticias['dados'] as $noticiatodas) { ?>
+            <?php
+            $bucket = model::configuracao()['bucketAction'];
+            $imagemDiretorio = $bucket['urlS3'].$bucket['bucketNoticia']."/".$bucket['pastaNoticia'];
+            $img = ($noticiatodas['imagem'] !== 0) ? $imagemDiretorio.'/'.$noticiatodas['imagem'] : $imagemDiretorio."/padrao.jpg";
+           ?>
+                  
+              <div class="media">
+                <a class="pull-left" href="/verNoticia/detalhe/<?php echo date('Y') ?>/3/cod/<?php echo $noticiatodas['codigo']; ?>">
+                  <div class="container-img" style="width: 104px;height: 0;padding-bottom: 75%;position: relative;">
+                    <img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width: 100%;height: 100%;
+                    position: absolute;top: 0;left: 0;">
+                  </div>
+                </a>
+                <div class="media-body">
+                    <a href="/verNoticia/detalhe/<?php echo date('Y') ?>/3/cod/<?php echo $noticiatodas['codigo']; ?>">
+                <h4 class="media-heading text-primary" style="margin:-3px 0 3px;line-height: 24px;font-size: 15px;font-weight: 600;">
+                  <?php echo $resumotitulo = substr($noticiatodas['titulo'], 0, 30) . '...'; ?> </h4>
+                <div class="text-muted"> <?php echo $resumo = substr($noticiatodas['resumo'], 0, 40) . '...'; ?> </div>
+                </a>
+                <p class="text-muted"><small>
+                  <span class="glyphicon glyphicon-time"></span> <?php echo $this->converteData->ConvDateTime($noticiatodas['data_cad']) ?></small>
+                </p>
+              </div>
+
+           <?php }?>
+          <div class="config-paginator">
+           <?php echo $view_noticias['paginacao']; ?>
+            <!-- noticias miniatura-->
+          </div>
+         
+          </div>
+
+          </div>
+
+          </div>
+
+       <div class="col-md-12">
+         <div class="row">
+         <hr>
+           <?php echo $detalhes['dados']; ?>
+         </div>
+       </div>
+
+  </div>  
+
+</div> 
+
+   
+
+  </div>
+
+</div>
+
+
+
+<?php include_once "inc/footer.html"; ?>
+

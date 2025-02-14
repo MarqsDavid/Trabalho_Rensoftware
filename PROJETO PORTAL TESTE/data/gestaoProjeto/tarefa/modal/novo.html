@@ -1,0 +1,95 @@
+<!-- Nova tarefa -->
+<form class="crudd" action="/tarefa/gravar/<?php echo date(Y) ?>/97" method="post">
+    <div class="modal fade" id="novoTarefa" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" style="width: 70%; max-width:800px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Cadastrar Tarefa na release: <strong id="labelTarefaNovaRelease"></strong></h4>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-12" id="divSolicitacaoTarefa">
+                            <label>Solicitacao</label> <img src="/public/img/loading.gif" width="15" style="display: none" id="loadingsolicitacaoTarefa">
+                            <select id="solicitacaoTarefa" name="solicitacao" class="form-control selectpicker" data-live-search="true">
+                                <option value="">Pesquise pelo código ou nome</option>
+                            </select>
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label>Nome*</label>
+                            <input type="hidden" id="idRelease" name="idRelease">
+                            <input id="nomeSolicitacaoTarefa" type="text" name="nome" autocomplete="off" class="form-control">
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Prioridade*</label>
+                            <select id="prioridadeTarefa" name="prioridade" class="form-control selectpicker" data-live-search="true">
+                                <option value="">Selecione</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Início previsto*</label>
+                            <input type="text" name="inicioPrevisto" autocomplete="off" class="form-control datepicker naoLimpar" maxlength="10" onkeypress="mascara(this,mask_data)">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Fim previsto*</label>
+                            <input type="text" name="fimPrevisto" autocomplete="off" class="form-control datepicker naoLimpar" maxlength="10" onkeypress="mascara(this,mask_data)">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Peso</label>
+                            <input type="number" name="peso" class="form-control">
+                            <span class="help-block"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label>% Andamento</label>
+                            <input type="number" name="andamento" class="form-control">
+                            <span class="help-block"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="control-label" for="radios">Público*</label><br>
+                            <label class="radio-inline" for="radios-0">
+                                <input type="radio" name="publico" id="radios-0" value="1" checked required>
+                                Sim
+                            </label>
+                            <label class="radio-inline" for="radios-1">
+                                <input type="radio" name="publico" id="radios-1">
+                                Não
+                            </label>
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>Conteúdo*</label>
+                            <textarea class="form-control editor" name="conteudo" id="editorNovaTarefa"></textarea>
+                            <span class="help-block"></span>
+                        </div>
+                        <div class="col-md-4" id="">
+                            <label>Projeto</label>
+                            <select id="selectProjeto" name="projeto" class="form-control selectpicker" data-live-search="true">
+                                <option value="">Selecione</option>
+                            </select>
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="pull-left loand"><img src="/public/img/loading.gif" width="25"> Aguarde...</div>
+                    <input class="btn btn-primary bt-submit" type="submit" name="btnCadNoticia" value="Salvar">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

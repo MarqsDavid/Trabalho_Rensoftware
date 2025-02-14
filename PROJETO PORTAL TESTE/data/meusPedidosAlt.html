@@ -1,0 +1,514 @@
+<?php include_once "inc/header.html"; ?>
+
+    <div class="tab-pane active" id="A">
+          
+    <?php include_once "inc/sidebarLeft.html"; ?>
+      <br class="visible-xs">
+      <div class="col-xs-12 col-sm-12 zeroPadding">
+      <div class="col-xs-12 col-sm-12 box-heading">
+      
+      <div class="pull-right">
+
+        <div class="btn btn-default">
+          <strong><span class="glyphicon glyphicon-circle-arrow-right"></span> Prospect Nº <?php echo $this->getParam('codProspect') ?></strong>
+        </div>
+        
+        <div class="btn btn-primary">
+          <strong><span class="glyphicon glyphicon-circle-arrow-right"></span> Pedido Nº <?php echo $this->getParam('codProposta') ?></strong>
+        </div>
+   
+      </div>
+      
+      <strong>Alterar pedido</strong> 
+      
+    </div>
+    <br>
+
+    <div class="alert" style="display: none;"></div>
+
+    <?php foreach ($view_listaProposta as $lista ){?>
+    
+    <form  name="formNovaPedidoAlt" id="formNovaPedidoAlt" class="form-horizontal crud form2" action="#" 
+    param="POST,/meusPedidos/alterar/<?php echo date('Y') ?>/26/codProposta/<?php echo $this->getParam('codProposta') ?>/codProspect/<?php echo $this->getParam('codProspect') ?>/codUnid/<?php echo $this->getParam('codUnid') ?>/codUser/<?php echo $this->getParam('codUser') ?> ,/meusPedidos/index/<?php echo date('Y') ?>/26" method="post">
+
+    <fieldset>
+    
+    <!-- DADOS DO CLIENTE -->
+    
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#informacoesCliente" data-toggle="tab"><h4><strong>Informações do cliente</strong></h4></a></li>
+      <?php if ($view_parceiroIndicador != null && $view_parceiroIndicador['codigo'] != 0): ?>
+        <li><a href="#informacoesCliente" data-toggle="tab"><h4><span class="glyphicon glyphicon-user" aria-hidden="true"></span> Indicado pelo parceiro <strong><?php echo $view_parceiroIndicador['nome'] ?></strong></h4></a></li>
+      <?php endif ?>
+    </ul>
+    <!-- INCLUI O ARQUIVO DO FORMULÁRIO -->
+    <?php include "inc/formProspect.html"; ?>
+
+    <!-- ITENS DO PEDIDO -->
+
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#itensPedido" data-toggle="tab"><h4><strong>Itens do pedido</strong></h4></a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane active" id="itensPedido">
+        <br />
+        
+        
+        <!-- Início do carrinho alterar -->
+        <?php include "carrinhoPedido.html"; ?>
+        <!-- Fim do carrinho alterar -->
+
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#pagamento" data-toggle="tab"><h4><strong>Plano de Pagamento da Adesão</strong></h4></a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane active" id="pagamento">
+       
+        <!-- Início forma de pagamento alterar -->
+        <?php include "formaPagamentoPedido.html"; ?>
+        <!-- Fim forma de pagamento alterar -->
+
+     <div class="form-group">
+     
+     <div class="col-md-12">
+      
+      </div> 
+    </div>
+      </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#equipamento" data-toggle="tab"><h4><strong>Equipamento</strong></h4></a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane active" id="equipamento">
+        <!-- Início lista Aplicativo Alterar -->
+        <?php include "equipamentoAlt.html"; ?>
+        <!-- Início lista Aplicativo Alterar -->
+      </div>
+    </div>
+    
+    
+    </fieldset>
+
+  <?php 
+    
+    $tokenAcessoValPedidoContr = hash('sha512', date('dym').'fin');
+    
+    if($this->getParam('valPedido') == $tokenAcessoValPedidoContr && $lista['codigo_status'] != 14){?>
+  
+<div class="modal-footer">
+    <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+    </span>
+     
+    <button type="submit" class="btn btn-success btn-lg" data-toggle="modal" data-target="#myModalAP" onclick='AproRepro("apr","formAproRepro","POST,/pedido/validar/<?php echo date('Y') ?>/30/codProposta/<?php echo $this->getParam('codProposta') ?>/codProspect/<?php echo $this->getParam('codProspect') ?>/codUnid/<?php echo $this->getParam('codUnid') ?>/codUser/<?php echo $this->getParam('codUser') ?>/statusPedido/3/stp/8, /pedido/index/<?php echo date('Y') ?>/30","Deseja Realmente aprovar esse pedido?")'>
+      <span class="glyphicon glyphicon-thumbs-up"></span> 
+        <strong>Aprovar</strong>
+    </button>
+
+    <button type="submit" class="btn btn-danger btn-lg" data-toggle="modal" data-target="#myModalAP" onclick='AproRepro("rep","formAproRepro","POST,/pedido/validar/<?php echo date('Y') ?>/30/codProposta/<?php echo $this->getParam('codProposta') ?>/codProspect/<?php echo $this->getParam('codProspect') ?>/codUnid/<?php echo $this->getParam('codUnid') ?>/codUser/<?php echo $this->getParam('codUser') ?>/statusPedido/4/stp/9, /pedido/index/<?php echo date('Y') ?>/30", "Deseja Realmente reprovar esse pedido?")'>
+      <span class="glyphicon glyphicon-thumbs-down"></span> 
+        <strong>Reprovar</strong>
+    </button>
+    
+    <button type="button" class="btn btn-default btn-lg sair" onclick='(location.href="/pedido/index/<?php echo date('Y') ?>/30")'>
+      <span class="glyphicon glyphicon-log-out"></span>
+        <strong>Sair</strong>
+    </button>
+</div>
+  
+
+  <?php }else{?>
+
+  <div class="modal-footer">
+    <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+    </span>
+    
+    <?php if($lista['codigoStatus'] == 7 || $lista['codigoStatus'] == 9 || $lista['codigoStatus'] == 13){?> 
+    <input class="btn btn-success btn-submit" type="submit" value="Salvar" name="salvarAlteraPedido" disabled>
+    <?php }?>
+    
+    <button type="button" class="btn btn-primary sair" onclick='(location.href="/meusPedidos/index/<?php echo date('Y') ?>/26")'>Sair</button>
+  </div>
+
+  <?php }?> 
+
+</form>
+    
+    <?php }?>
+
+
+</div>
+</div>
+
+<!-- Modal Validação Excluir -->
+<form name="formEquipamentoEx" id="formEquipamentoEx" action="#" class="form-horizontal crud" param="">
+<div class="modal fade dif" id="myModalExEqui" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+      </div>
+      <div class="modal-body">
+
+        <div class="alert" style="display: none;"></div>
+
+        <h4 class="alert-heading">Deseja realmente excluir?</h4>
+                            <p>esse registro não será mais visualizado no sistema!</p>
+      </div>
+      <div class="modal-footer">
+        
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+
+        <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+        <input type="submit" id="btExcluir" class="btn btn-primary" value="Sim">
+        
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+
+<!-- Modal Validação Aprovação e Reprovação do Pedido -->
+<form name="formAproRepro" id="formAproRepro" action="#" class="form-horizontal crud" param="">
+<div class="modal fade difAP" id="myModalAP" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+      </div>
+      <div class="modal-body">
+
+        <div class="alert" style="display: none;"></div>
+
+        <h4 class="alert-heading inf"></h4>
+         <div class="motivo">
+           <div id="aprovacao"></div>
+             <div class="col-md-12" id="reprovacao">
+              <label class="control-label" for="descricao">Motivo da reprovação:</label>
+
+              <fieldset>
+              
+              <textarea class="form-control" rows="4" id="motivos" name="motivos" maxlength="255"></textarea>
+              <span class="help-block"> </span> 
+              
+              </fieldset>
+              
+              </div>
+         </div>                   
+      </div>
+      <div class="modal-footer">
+        
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+
+        <button type="button" class="btn btn-default sair" data-dismiss="modal">Não</button>
+        <input type="submit"  class="btn btn-primary btn-submit" value="Sim">
+        
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+
+
+<!-- Início lista Equipamento Alterar -->
+<?php include "modalListaEquipamentoAlt.html"; ?>
+<!-- Início lista Equipamento Alterar -->
+
+
+
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+  window.onload = function(){
+    $('input.disabil').attr('disabled', 'disabled');
+  }
+</script>
+
+<script type="text/javascript">
+    $('#datatable').dataTable({
+            "aaSorting": [],
+            "iDisplayLength": 25,
+            "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+            "sPaginationType": "full_numbers",
+            "oLanguage": {
+            "sPaginationType": "full_numbers",          
+            "sProcessing":   "Processando...",
+            "sLengthMenu":   "Mostrar _MENU_ registros",
+            "sZeroRecords":  "Não foram encontrados resultados",
+            "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+            "sInfoEmpty":    "0 a 0 de 0 registros",
+            "sInfoFiltered": "(total _MAX_)",
+            "sInfoPostFix":  "",
+            "sSearch":       "Buscar:",
+            "sUrl":          "",
+            "oPaginate": {
+                "sFirst":    "<<",
+                "sPrevious": "Anterior",
+                "sNext":     "Seguinte",
+                "sLast":     ">>"
+            }
+        }
+    });
+</script>
+
+<script type="text/javascript">
+    $('#datatableEquipamento').dataTable({
+            "aaSorting": [[ 1, "asc" ]],
+            "iDisplayLength": -1,
+            "aLengthMenu": [[-1, 25, 50, 100], ["Todos", 25, 50, 100]],
+            "sPaginationType": "full_numbers",
+            "oLanguage": {
+            "sPaginationType": "full_numbers",          
+            "sProcessing":   "Processando...",
+            "sLengthMenu":   "Mostrar _MENU_ registros",
+            "sZeroRecords":  "Não foram encontrados resultados",
+            "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+            "sInfoEmpty":    "0 a 0 de 0 registros",
+            "sInfoFiltered": "(total _MAX_)",
+            "sInfoPostFix":  "",
+            "sSearch":       "Buscar:",
+            "sUrl":          "",
+            "oPaginate": {
+                "sFirst":    "<<",
+                "sPrevious": "Anterior",
+                "sNext":     "Seguinte",
+                "sLast":     ">>"
+            }
+        }
+    });
+</script>
+
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+      $('#estado').change(function(){
+        if( $(this).val() ) {
+          $('#cidade').hide();
+          $('.carregando').show();
+          $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+            
+            var options = '<option value="0">selecione a cidade</option>';
+            var options2 = '<option value="0">Nenhuma cidade encontrada</option>'; 
+            
+            if(j == null){
+              $('.carregando').hide();
+              $('#cidade').html(options2).show();
+            
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            $('#cidade').html(options).show();
+            $('.carregando').hide();
+
+            }
+          
+          });
+        } else {
+             $('#cidade').html('<option value="0">– Escolha um estado –</option>');
+        }
+      });
+    });
+</script>
+
+<script type="text/javascript">
+    $('.carregandoResponsavel').hide();
+    $(function(){
+      $('#estadoResponsavel').change(function(){
+        if( $(this).val() ) {
+          $('#cidadeResponsavel').hide();
+          $('.carregandoResponsavel').show();
+          $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+            
+            var options = '<option value="0">selecione a cidade do Responsavel</option>';
+            var options2 = '<option value="0">Nenhuma cidade do Responsavel encontrada</option>'; 
+            
+            if(j == null){
+              $('.carregandoResponsavel').hide();
+              $('#cidadeResponsavel').html(options2).show();
+            
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            $('#cidadeResponsavel').html(options).show();
+            $('.carregandoResponsavel').hide();
+
+            }
+          
+          });
+        } else {
+             $('#cidadeResponsavel').html('<option value="0">– Escolha um estadoResponsavel –</option>');
+        }
+      });
+    });
+</script>
+
+<script src="/public/js/bootstrap3-typeahead.js?v.2.49"></script>
+<script type="text/javascript">
+    $(function(){
+      $('#cliente').keypress(function(){
+
+        if( $(this).val() ) {
+
+          $.getJSON('/ajax/prospect/?search=',{nome: $(this).val(), ajax: 'true'}, function(j){
+            
+                $('#cliente').typeahead({
+                    source: function (query, process) {
+                        return j;
+                    } 
+                });
+          });
+        }
+
+      });
+    });
+
+</script>
+
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+    <script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+    <script type="text/javascript">
+    $('.datepicker').datepicker({
+    format: "dd/mm/yyyy",
+    language: "pt-BR",
+    forceParse:true,
+    autoclose: true
+    });
+</script>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+<script type="text/javascript">
+    
+    var datatime  =  new Date();
+    var curr_year =  datatime.getFullYear();
+    
+    function Adicionar(id){
+      $('form').removeClass('form1 form2 form3 form4');
+      $('#'+id+'').addClass('form1');
+    };
+
+    function AdicionarEquip(idE, url){
+      $('form').removeClass('form1 form2 form3 form4');
+      $('#'+idE+'').addClass('form1');
+      $('#'+idE+'').attr('param', url);
+    };
+
+    function ExcluirEquip(idEx, urlx){
+      $('form').removeClass('form1 form2 form3 form4');
+      $('#'+idEx+'').addClass('form3');
+      $('#'+idEx+'').attr('param', urlx);
+    };
+
+    function AproRepro(ac, idAP, urlAP, inf){
+
+     if(ac == 'apr'){
+         $('#reprovacao').hide();
+         $('#aprovacao').html('<div id="vfr"><hr><div class="form-group"><label class="col-md-6 control-label" for="nome">Valor a ser faturado para revenda:</label><div class="col-md-6"><input  name="valorFaturadoRevenda" type="text"  class="form-control" onkeypress="mascara(this,mask_moeda)" maxlength="10"><span class="help-block"> </span></div></div></div>');
+         $('#aprovacao').show();
+     }
+      else{
+
+         $('#aprovacao').hide();
+         $('#reprovacao').show();
+      }
+
+      $('form').removeClass('form1 form2 form3 form4');
+      $('#'+idAP+'').addClass('form2');
+      $('#'+idAP+'').attr('param', urlAP);
+      $('.inf').text(inf);
+    };
+
+    function AtualizarItem(tip, campo, ids, url, codApp){
+     
+    };
+
+    function Excluir(id, urlItem, keyAppItem){
+      
+    };
+
+
+
+</script>
+
+<script type="text/javascript">
+
+  $('.collapse').on('show.bs.collapse', function() {
+    var id = $(this).attr('id');
+    $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+    $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+  });
+  $('.collapse').on('hide.bs.collapse', function() {
+    var id = $(this).attr('id');
+    $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+    $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+  });
+
+</script>
+
+<script type="text/javascript">
+
+  function valDia(aid){
+    var d = $('#diaVencimento'+aid+'').val();
+      if(d > 31){
+        
+        $('#diaVencimento'+aid+'').val(31);
+      }
+    }
+
+  function pessoaFJ(pj){
+      if(pj == 0){
+        $('.difPessoa').text('CPF *');
+        $('input:text.difInputFJ').val("");
+        $('.difInputFJ').attr('placeholder', 'CPF do cliente')
+        $('.difInputFJ').attr('maxlength','14');
+        $('.difInputFJ').attr('onkeypress','mascara(this,mask_cpf)');
+      }
+      else{
+        $('.difPessoa').text('CNPJ *');
+        $('input:text.difInputFJ').val("");
+        $('.difInputFJ').attr('placeholder', 'CNPJ da empresa do cliente')
+        $('.difInputFJ').attr('maxlength','18');
+        $('.difInputFJ').attr('onkeypress','mascara(this,mask_cnpj)');
+      }
+    }  
+</script>
+
+<script type="text/javascript">
+  
+  $(".focusNT").click(function() {
+    $('.sair').focus();
+  });
+  
+  $(".focusNT").keydown(function() {
+    $('.sair').focus();
+  });
+
+</script>
+
+<script type="text/javascript">
+        $(window).on('load', function () {
+
+            $('.selectpicker').selectpicker({
+                'selectedText': 'cat'
+            });
+        });
+</script>
+

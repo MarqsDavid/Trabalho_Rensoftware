@@ -1,0 +1,609 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<link href="/public/gestor/assets/plugins/materialdesignicons/materialdesignicons.min.css" />
+<style>
+    .stepwizard-step p {
+        margin-top: 10px;
+    }
+
+    .stepwizard-row {
+        display: table-row;
+    }
+
+    .stepwizard {
+        display: table;
+        width: 100%;
+        position: relative;
+    }
+
+    .stepwizard-step button[disabled] {
+        opacity: 1 !important;
+        filter: alpha(opacity=100) !important;
+    }
+
+    .stepwizard-row:before {
+        top: 20px;
+        bottom: 0;
+        position: absolute;
+        content: " ";
+        width: 100%;
+        height: 1px;
+        background-color: #ccc;
+        z-order: 0;
+    }
+
+    .stepwizard-step {
+        display: table-cell;
+        text-align: center;
+        position: relative;
+    }
+
+    button>span.mdi {
+        color: #333;
+    }
+
+    .eventoBox {
+        border-top: 0.5px solid;
+        border-bottom: 0.5px solid;
+        border-right: 1px solid;
+        border-left: 3px solid;
+        padding-left: 10px;
+        border-radius: 4px;
+    }
+
+    .btn-default.btn-timeline .btn.focus,
+    .btn:focus {
+        box-shadow: 0 0 0 0.2rem transparent !important;
+    }
+
+    .btn-info.btn-timeline {
+        border: 1px solid #028ee1;
+        background-color: #028ee1;
+    }
+
+    .btn-info.btn-timeline svg {
+        color: #fff !important;
+        fill: rgb(255, 255, 255) !important;
+    }
+
+    .btn-success.btn-timeline {
+        background: #4ab858;
+        border: 1px solid #4ab858;
+    }
+
+    .btn-success.btn-timeline svg {
+        fill: rgb(255, 255, 255) !important;
+    }
+
+    .btn-danger.btn-timeline svg {
+        fill: rgb(255, 255, 255) !important;
+    }
+
+    .btn-info.dark {
+        border: 1px solid #1c55e0;
+        background-color: #1c55e0;
+    }
+
+    .dataTables_wrapper {
+        padding-top: 0px;
+    }
+
+    .dataTables_wrapper label {
+        font-size: 11pt;
+    }
+
+    .fonte_11pt {
+        font-size: 11pt !important;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Prospecção:
+            <?php echo $view_lista['nome']; ?> </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Atividades</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="/Gestor/listaProspeccao/contatos/<?php echo date('Y');?>/137/codigo/<?php echo $view_lista['codigo']; ?>"
+                    class="btn btn-success"><i class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body" style="padding-top: 2rem;">
+                <div class="stepwizard">
+                    <div class="stepwizard-row">
+                        <div class="stepwizard-step">
+                            <button type="button"
+                                class="btn <?php echo (($view_contato['statusCodigo'] == 38) ? 'btn-info ' : (($view_contato['statusCodigo'] > 38) ? 'btn-info dark' : 'btn-default')); ?> btn-circle btn-timeline">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M19.5,22A1.5,1.5 0 0,0 21,20.5V17A1.5,1.5 0 0,0 19.5,15.5C18.33,15.5 17.18,15.32 16.08,14.95C15.55,14.78 14.97,14.92 14.56,15.32L13.12,16.76C10.64,15.41 8.57,13.34 7.23,10.87L8.66,9.44C9.07,9.05 9.22,8.47 9.04,7.91C8.68,6.82 8.5,5.67 8.5,4.5A1.5,1.5 0 0,0 7,3H3.5A1.5,1.5 0 0,0 2,4.5C2,14.15 9.85,22 19.5,22M3.5,4H7A0.5,0.5 0 0,1 7.5,4.5C7.5,5.78 7.7,7.03 8.09,8.22C8.14,8.36 8.13,8.56 7.97,8.72L6,10.68C7.65,13.91 10.07,16.33 13.31,18L15.26,16.03C15.4,15.89 15.59,15.85 15.77,15.9C16.97,16.3 18.22,16.5 19.5,16.5A0.5,0.5 0 0,1 20,17V20.5A0.5,0.5 0 0,1 19.5,21C10.4,21 3,13.6 3,4.5A0.5,0.5 0 0,1 3.5,4Z" />
+                                </svg>
+                            </button>
+                            <p>Prospecção</p>
+                        </div>
+
+                        <div class="stepwizard-step">
+                            <button type="button" id="btnQualificacao"
+                                class="btn <?php echo (($view_contato['statusCodigo'] == 39) ? 'btn-info ' : (($view_contato['statusCodigo'] > 39) ? 'btn-info dark' : 'btn-default')); ?> btn-circle btn-timeline">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M20,18V19H7V18H20M20,12V13H7V12H20M20,6V7H7V6H20M2,5H5V8H2V5M3,6V7H4V6H3M2,11H5V14H2V11M3,12V13H4V12H3M2,17H5V20H2V17M3,18V19H4V18H3Z" />
+                                </svg>
+                            </button>
+                            <p>Qualificação</p>
+                        </div>
+
+                        <div class="stepwizard-step">
+                            <button type="button" id="btnApresentacao"
+                                class="btn <?php echo (($view_contato['statusCodigo'] == 40) ? 'btn-info ' : (($view_contato['statusCodigo'] > 40) ? 'btn-info dark' : 'btn-default')); ?> btn-circle btn-timeline">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M2,4H10A1,1 0 0,1 11,3H12A1,1 0 0,1 13,4H21V5H20V16H14.27L15.88,22H14.84L13.23,16H9.77L8.16,22H7.12L8.73,16H3V5H2V4M19,15V5H4V15H19M10,7H11L14,10L11,13H10V7M11,8.41V11.59L12.59,10L11,8.41Z" />
+                                </svg>
+                            </button>
+                            <p>Apresentação</p>
+                        </div>
+                        <div class="stepwizard-step">
+                            <button type="button"
+                                class="btn <?php echo (($view_contato['statusCodigo'] == 41) ? 'btn-info ' : (($view_contato['statusCodigo'] > 41) ? 'btn-info dark' : 'btn-default')); ?> btn-circle btn-timeline">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M3,20.59L6.59,17H18A2,2 0 0,0 20,15V6A2,2 0 0,0 18,4H5A2,2 0 0,0 3,6V20.59M3,22H2V6A3,3 0 0,1 5,3H18A3,3 0 0,1 21,6V15A3,3 0 0,1 18,18H7L3,22M6.5,9A1.5,1.5 0 0,1 8,10.5A1.5,1.5 0 0,1 6.5,12A1.5,1.5 0 0,1 5,10.5A1.5,1.5 0 0,1 6.5,9M6.5,10A0.5,0.5 0 0,0 6,10.5A0.5,0.5 0 0,0 6.5,11A0.5,0.5 0 0,0 7,10.5A0.5,0.5 0 0,0 6.5,10M11.5,9A1.5,1.5 0 0,1 13,10.5A1.5,1.5 0 0,1 11.5,12A1.5,1.5 0 0,1 10,10.5A1.5,1.5 0 0,1 11.5,9M11.5,10A0.5,0.5 0 0,0 11,10.5A0.5,0.5 0 0,0 11.5,11A0.5,0.5 0 0,0 12,10.5A0.5,0.5 0 0,0 11.5,10M16.5,9A1.5,1.5 0 0,1 18,10.5A1.5,1.5 0 0,1 16.5,12A1.5,1.5 0 0,1 15,10.5A1.5,1.5 0 0,1 16.5,9M16.5,10A0.5,0.5 0 0,0 16,10.5A0.5,0.5 0 0,0 16.5,11A0.5,0.5 0 0,0 17,10.5A0.5,0.5 0 0,0 16.5,10Z" />
+                                </svg>
+                            </button>
+                            <p>Negociação</p>
+                        </div>
+
+                        <div class="stepwizard-step" id="fechamentoPositivoNegativo">
+                            <button type="button"
+                                class="btn <?php echo (($view_contato['statusCodigo'] == 43) ? 'btn-danger ' : (($view_contato['statusCodigo'] >=  42) ? 'btn-success' : 'btn-default')); ?> btn-circle btn-timeline">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M2,10H5A1,1 0 0,1 6,11V20A1,1 0 0,1 5,21H2A1,1 0 0,1 1,20V11A1,1 0 0,1 2,10M2,11V20H5V11H2M17.72,19.03L20.72,14.03C20.9,13.73 21,13.37 21,13V12A2,2 0 0,0 19,10H13.39L14.85,4.56V4.54C14.94,4.21 14.86,3.84 14.59,3.58L8.59,9.59V9.59C8.22,9.95 8,10.45 8,11V18A2,2 0 0,0 10,20H16C16.73,20 17.37,19.61 17.72,19.03M22,13C22,13.59 21.83,14.15 21.53,14.61L18.62,19.45C18.11,20.38 17.13,21 16,21H10A3,3 0 0,1 7,18V11C7,10.17 7.34,9.42 7.88,8.88L14.59,2.16L15.3,2.87C15.83,3.4 16,4.16 15.81,4.84L14.69,9H19A3,3 0 0,1 22,12V13Z" />
+                                </svg>
+                            </button>
+                            <p>
+                                <?php echo (($view_contato['statusCodigo'] == 43) ? 'F. Negativo' : (($view_contato['statusCodigo'] >=  42) ? 'F. Positivo' : 'Situação')); ?>
+                            </p>
+                        </div>
+
+                        <div class="stepwizard-step">
+                            <button type="button"
+                                class="btn <?php echo (($view_contato['statusCodigo'] == 44) ? 'btn-info ' : (($view_contato['statusCodigo'] > 44) ? 'btn-info dark' : 'btn-default')); ?> btn-circle btn-timeline">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12,3H13A8,8 0 0,1 21,11V12H12V3M13,11H20A7,7 0 0,0 13,4V11M10,14H18A8,8 0 0,1 10,22A8,8 0 0,1 2,14A8,8 0 0,1 10,6V14M9,15V7.07C5.61,7.56 3,10.47 3,14A7,7 0 0,0 10,21C13.53,21 16.44,18.39 16.93,15H9Z" />
+                                </svg>
+                            </button>
+                            <p>Pós - Venda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-12 col-md-4">
+                        <div class="d-flex m-t-10 justify-content-start">
+                            <?php if($view_contato['statusCodigo'] != 38) : ?>
+
+                            <form name="formMudaStatusAnterior" id="formMudaStatusAnterior"
+                                action="/Gestor/listaProspeccao/alteraStatus/<?php echo date('Y');?>/137"
+                                class="GestorCrudd" method="POST">
+                                <input type="hidden" name="status_atual"
+                                    value="<?php echo $view_contato['statusCodigo']; ?>" />
+                                <input type="hidden" name="nome_status"
+                                    value="<?php echo $view_contato['statusNome']; ?>" />
+                                <input type="hidden" name="contato" value="<?php echo $view_contato['codigo']; ?>" />
+                                <input type="hidden" name="lista" value="<?php echo $view_lista['codigo']; ?>" />
+                                <input type="hidden" name="acao" value="anterior" />
+
+                                <button type="submit" id="btnEnviarFormularioEVoltarStatus"
+                                    style="display: none;"></button>
+
+                                <button type="button" class="btn btn-outline-secondary"
+                                    onclick="GestaoAcaoConfirma('formulario', '', 'btnEnviarFormularioEVoltarStatus')">
+                                    <i class="mdi mdi-reply"></i> Anterior
+                                </button>
+                            </form>
+
+                            &nbsp;
+
+                            <?php endif; ?>
+
+                            <?php if($view_contato['statusCodigo'] != 43 && $view_contato['statusCodigo'] < 44) : ?>
+                            <form name="formMudaStatusProximo" id="formMudaStatusProximo"
+                                action="/Gestor/listaProspeccao/alteraStatus/<?php echo date('Y');?>/137"
+                                class="GestorCrudd" method="POST">
+                                <input type="hidden" name="status_atual"
+                                    value="<?php echo (($view_contato['codigoStatus'] == 42) ? ($view_contato['codigoStatus'] + 1) : $view_contato['codigoStatus']); ?>" />
+                                <input type="hidden" name="nome_status"
+                                    value="<?php echo $view_contato['statusNome']; ?>" />
+                                <input type="hidden" name="contato" value="<?php echo $view_contato['codigo']; ?>" />
+                                <input type="hidden" name="lista" value="<?php echo $view_lista['codigo']; ?>" />
+                                <input type="hidden" name="acao" value="proximo" />
+                                <button type="submit" id="btnEnviarFormularioEAvancaStatus"
+                                    style="display: none;"></button>
+
+                                <button type="button" class="btn btn-outline-secondary"
+                                    <?php echo (($view_contato['statusCodigo'] < 41 || $view_contato['statusCodigo'] == 42) ? "onclick=\"GestaoAcaoConfirma('formulario', '', 'btnEnviarFormularioEAvancaStatus')\"" : ''); ?>>
+                                    <i class="mdi mdi-share"></i> Próximo
+                                </button>
+                            </form>
+
+                            &nbsp;
+                            <?php endif; ?>
+
+                            <a data-toggle="modal" data-target="#ModalNovaAtividade" class="btn btn-info text-white">
+                                Observações
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-8">
+                        <div class="d-flex m-t-12 justify-content-end">
+                            <div>
+                                <span class="fa fa-user"></span>
+                                <?php echo $view_contato['nome']; ?>
+                            </div>
+
+                            &nbsp;
+
+                            <?php if (isset($view_contato['telefone']) && !empty($view_contato['telefone'])) : ?>
+                            <div>
+                                <span class="mdi mdi-phone"></span>
+                                <?php echo $view_contato['telefone']; ?>
+                            </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+
+                <?php if (isset( $view_contato['funcionarioNome']) && !empty( $view_contato['funcionarioNome'])) : ?>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex m-t-12 justify-content-end">
+                            <div>
+                                <span class="mdi mdi-user"></span>
+                                <?php echo $view_contato['funcionarioNome']; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php endif; ?>
+
+                <br />
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <?php foreach ($view_listaEventos as $eventos) : ?>
+                        <div class="eventoBox"
+                            style="border-color: <?php echo $eventos['cor']; ?>; border-top-color: #ddd; border-bottom-color: #ddd; border-right-color: #ddd;">
+                            <div class="row">
+                                <div class="col-md-9 fonte_11pt" style="padding-top: 10px;">
+                                    <strong><?php echo $eventos['titulo']; ?></strong>
+
+                                    <p class="text-muted"><?php echo $eventos['observacao']; ?></p>
+
+                                    <p>
+                                        <small>
+                                            <span class="mdi mdi-clock text-muted"></span>
+                                            <?php echo $this->converteData->ConvDateTime($eventos['data_cadastro']) ?>
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br />
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Inicio do modal nova atividade -->
+<div class="modal fade" id="ModalNovaAtividade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <form name="formNovaAtividade" id="formNovaAtividade" class="form-horizontal GestorCrudd"
+        action="/Gestor/listaProspeccao/lancarObservacao/<?php echo date('Y');?>/137" method="post">
+
+        <input type="hidden" name="codigo_lista" value="<?php echo $view_lista['codigo']; ?>" />
+        <input type="hidden" name="codigo_contato" value="<?php echo $view_contato['codigo']; ?>" />
+        <input type="hidden" name="codigo_status" value="<?php echo $view_contato['statusCodigo']; ?>" />
+        <input type="hidden" name="nome_status" value="<?php echo $view_contato['statusNome']; ?>" />
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Observações</h4>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="alert" style="display: none;"></div>
+
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label class="control-label" for="descricao">Descrição *</label>
+
+                            <textarea class="form-control" rows="4" id="descricao" name="descricao"
+                                maxlength="400"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <span class="loand">
+                        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                    </span>
+
+                    <button type="submit" class="btn btn-info"> Salvar </button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- Fim do modal nova atividade -->
+
+<!-- Inicio do modal adicionar funcionario -->
+<div class="modal fade" id="ModalAdicionaFuncionario" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2"
+    aria-hidden="true">
+    <form name="formAdicionaFuncionario" id="formAdicionaFuncionario" class="form-horizontal GestorCrudd"
+        action="/Gestor/listaProspeccao/vincularConsultor/<?php echo date('Y');?>/137" method="post">
+
+        <input type="hidden" name="codigo_lista" value="<?php echo $view_lista['codigo']; ?>" />
+        <input type="hidden" name="codigo_contato" value="<?php echo $view_contato['codigo']; ?>" />
+        <input type="hidden" name="codigo_status" value="<?php echo $view_contato['statusCodigo']; ?>" />
+        <input type="hidden" name="nome_status" value="<?php echo $view_contato['statusNome']; ?>" />
+        <input type="hidden" name="nome_consultor" value="" />
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel2">Selecionar Consultor</h4>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="alert" style="display: none;"></div>
+
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label class="control-label" for="selectConsultor">Consultor *</label>
+
+                            <select class="form-control" data-live-search="true" name="selectConsultor"
+                                id="selectConsultor" tabindex="-1" aria-hidden="true">
+                                <option value="0" hidden>-- Selecione --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <span class="loand">
+                        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                    </span>
+
+                    <button type="submit" class="btn btn-info"> Salvar </button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- Fim do modal adicionar funcionario -->
+
+<!-- Inicio do modal data apresentacao -->
+<div class="modal fade" id="ModalAdicionaDataApresentacao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel3"
+    aria-hidden="true">
+    <form name="formAdicionaDataApresentacao" id="formAdicionaDataApresentacao" class="form-horizontal GestorCrudd"
+        action="/Gestor/listaProspeccao/lancarObservacao/<?php echo date('Y');?>/137" method="post">
+
+        <input type="hidden" name="codigo_lista" value="<?php echo $view_lista['codigo']; ?>" />
+        <input type="hidden" name="codigo_contato" value="<?php echo $view_contato['codigo']; ?>" />
+        <input type="hidden" name="codigo_status" value="<?php echo $view_contato['statusCodigo']; ?>" />
+        <input type="hidden" name="nome_status" value="<?php echo $view_contato['statusNome']; ?>" />
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel3">Informe a data</h4>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="alert" style="display: none;"></div>
+
+                    <div class="row">
+                        <div class="col-12 form-group">
+                            <label class="control-label" for="data">Data de apresentação *</label>
+
+                            <input id="data" name="data" value="<?php echo date('d/m/Y') ?>" type="text"
+                                class="form-control datepicker" autocomplete="off" maxlength="10"
+                                onkeypress="mascara(this,mask_data)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <span class="loand">
+                        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                    </span>
+
+                    <button type="submit" class="btn btn-info"> Salvar </button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- Fim do modal adicionar data apresentacao -->
+
+<!-- Inicio do modal situação -->
+<div class="modal fade" id="modalFechamentoPositivoNegativo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel4"
+    aria-hidden="true">
+    <form name="formFechamentoPositivoNegativo" id="formFechamentoPositivoNegativo" class="form-horizontal GestorCrudd"
+        action="/Gestor/listaProspeccao/alteraStatus/<?php echo date('Y');?>/137" method="post">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel4">Situação</h4>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="alert" style="display: none;"></div>
+
+                    <input type="hidden" name="status_atual" id="inputStatusAterar"
+                        value="<?php echo $view_contato['codigoStatus']; ?>" />
+                    <input type="hidden" name="nome_status" value="<?php echo $view_contato['statusNome']; ?>" />
+                    <input type="hidden" name="contato" value="<?php echo $view_contato['codigo']; ?>" />
+                    <input type="hidden" name="lista" value="<?php echo $view_lista['codigo']; ?>" />
+                    <input type="hidden" name="acao" value="proximo" />
+
+                    <div class="row text-center">
+                        <div class="col-sm-6">
+                            <button type="button" class="btn btn-default btn-circle btn-timeline" id="btPOS"
+                                style="width: 74px; height: 74px;">
+                                <svg viewBox=" 0 0 24 24">
+                                    <path
+                                        d="M2,10H5A1,1 0 0,1 6,11V20A1,1 0 0,1 5,21H2A1,1 0 0,1 1,20V11A1,1 0 0,1 2,10M2,11V20H5V11H2M17.72,19.03L20.72,14.03C20.9,13.73 21,13.37 21,13V12A2,2 0 0,0 19,10H13.39L14.85,4.56V4.54C14.94,4.21 14.86,3.84 14.59,3.58L8.59,9.59V9.59C8.22,9.95 8,10.45 8,11V18A2,2 0 0,0 10,20H16C16.73,20 17.37,19.61 17.72,19.03M22,13C22,13.59 21.83,14.15 21.53,14.61L18.62,19.45C18.11,20.38 17.13,21 16,21H10A3,3 0 0,1 7,18V11C7,10.17 7.34,9.42 7.88,8.88L14.59,2.16L15.3,2.87C15.83,3.4 16,4.16 15.81,4.84L14.69,9H19A3,3 0 0,1 22,12V13Z" />
+                                </svg>
+                            </button>
+                            <p class="text-center">Fechamento Positivo</p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <button type="button" class="btn btn-default btn-circle btn-timeline" id="btNEG"
+                                style="width: 74px; height: 74px;">
+                                <svg viewBox=" 0 0 24 24">
+                                    <path
+                                        d="M21,15H18A1,1 0 0,1 17,14V5A1,1 0 0,1 18,4H21A1,1 0 0,1 22,5V14A1,1 0 0,1 21,15M21,14V5H18V14H21M5.28,5.97L2.28,10.97C2.1,11.27 2,11.63 2,12V13A2,2 0 0,0 4,15H9.61L8.15,20.44V20.46C8.06,20.79 8.14,21.16 8.41,21.42L14.42,15.42L14.41,15.41C14.78,15.05 15,14.55 15,14V7A2,2 0 0,0 13,5H7C6.27,5 5.63,5.39 5.28,5.97M1,12C1,11.41 1.17,10.85 1.47,10.39L4.38,5.55C4.89,4.62 5.87,4 7,4H13A3,3 0 0,1 16,7V14C16,14.83 15.67,15.58 15.12,16.12L8.41,22.84L7.7,22.13C7.17,21.6 7,20.84 7.19,20.16L8.31,16H4A3,3 0 0,1 1,13V12Z" />
+                                </svg>
+                            </button>
+                            <p class="text-center">Fechamento Negativo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <span class="loand">
+                        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                    </span>
+
+                    <button type="submit" class="btn btn-info" id="btnEnviaEMudaStatus"> Salvar </button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- Fim do modal situação -->
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+
+<script>
+
+    let ano = new Date().getFullYear();
+
+    jQuery(document).ready(function ($) {
+
+        let statusAtual = $('input[name="status_atual"]').val();
+
+        let consultor = '<?php echo "{$view_contato['consultorCodigo']}"; ?>';
+
+        let dataApresentacao = '<?php echo "{$view_contato['dataApresentacao']}"; ?>';
+
+        if ((statusAtual == 39) && ((consultor == 0) || (consultor == '') || (consultor == null))) {
+            $('#ModalAdicionaFuncionario').modal({
+                show: true,
+            });
+        }
+
+        if ((statusAtual == 40) && (dataApresentacao == null || dataApresentacao == '0000-00-00')) {
+            $('#ModalAdicionaDataApresentacao').modal({
+                show: true,
+            });
+        }
+
+        if (statusAtual == 41) {
+
+            $('#formMudaStatusProximo button[type="button"]').on('click', function (e) {
+                e.preventDefault();
+
+                $('#modalFechamentoPositivoNegativo').modal({
+                    show: true,
+                });
+            });
+        }
+
+        $('#ModalAdicionaFuncionario').on('shown.bs.modal', (e) => {
+            consultaPopulaSelect('selectConsultor', '/Gestor/listaProspeccao/listaFUncionarios/' + ano + '/137', consultor, false);
+        });
+
+        $('#ModalAdicionaDataApresentacao').on('shown.bs.modal', (e) => {
+            if (dataApresentacao != '0000-00-00') {
+                let data = dataApresentacao.split('-');
+                $('#ModalAdicionaDataApresentacao input[name="data"]').val(data[2] + '/' + data[1] + '/' + data[0]);
+                $('#ModalAdicionaDataApresentacao #myModalLabel3').html("Apresentação marcada");
+            }
+        });
+
+        $('#btnQualificacao').click(function () {
+            if (statusAtual >= 39) {
+                $('#ModalAdicionaFuncionario').modal({
+                    show: true,
+                });
+            }
+        });
+
+        $('#btnApresentacao').click(function () {
+            if (statusAtual >= 40) {
+                $('#ModalAdicionaDataApresentacao').modal({
+                    show: true,
+                });
+            }
+        });
+
+        $('#btPOS').click(function () {
+            $('#inputStatusAterar').val('41');
+            $(this).removeClass('btn-default').addClass('btn-success');
+            $('#btNEG').removeClass('btn-danger').addClass('btn-default');
+        });
+
+        $('#btNEG').click(function () {
+            $('#inputStatusAterar').val('42');
+            $(this).removeClass('btn-default').addClass('btn-danger');
+            $('#btPOS').removeClass('btn-success').addClass('btn-default');
+        });
+    });
+
+</script>

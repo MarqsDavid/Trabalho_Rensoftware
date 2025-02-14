@@ -1,0 +1,428 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $codigoReferenciaMes = 0;
+
+    function getDebito($view_debitos, $revenda)
+    {
+        foreach ($view_debitos as $deb)
+        {
+            if ($deb['unidade'] == $revenda)
+            {
+                return $deb['total'];
+            }
+        }
+    }
+
+    function getCredito($view_creditos, $revenda)
+    {
+        foreach ($view_creditos as $cred)
+        {
+            if ($cred['unidade'] == $revenda)
+            {
+                return $cred['total'];
+            }
+        }
+    }
+?>
+
+<style>
+    .linha_destaque th,
+    .linha_destaque td {
+        color: #fff !important;
+        background-color: #777 !important;
+    }
+
+    .linha_destaque_total th,
+    .linha_destaque_total td {
+        color: #555 !important;
+        background-color: #eee !important;
+    }
+</style>
+
+<?php 
+    function fMoedaBR($v)
+    {
+        return number_format($v, 2, ',', '.');
+    }
+   
+    function cabTable($codigo, $nome)
+    {
+        return sprintf("
+            <tr class='linha_destaque'>
+                <th>%s</th>
+                <th colspan='8'>%s</th>
+            </tr>
+            <tr>
+                <th>Código</th>
+                <th width='135px'>Nosso número</th>
+                <th>Emissão</th>
+                <th>Vencimento</th>
+                <th>Pagamento</th>
+                <th class='text-right'>Valor</th>
+                <th class='text-right'>Recebido</th>
+                <th class='text-right'>Comissão</th>
+                <th>Cliente</th>
+            </tr>
+            ", 
+            $codigo, 
+            $nome
+        );
+    }
+      
+    function rodTable($revenda, $comissao, $titulos, $referencia, $view_debitos, $view_creditos)
+    {
+        $debito  = getDebito($view_debitos, $revenda);
+        $credito = getCredito($view_creditos, $revenda);
+        $saldo   = ($credito + $comissao) - $debito;
+
+        return sprintf("
+            <tr>
+                <td class='text-right' colspan='8'><b>Total</b></td>
+                <td class='text-right'><b>R$ %s</b></td>
+            </tr>
+
+            <tr>
+                <td class='text-right' colspan='8'><b>Crédito</b></td>
+                <td class='text-right text-success'><b>R$ %s</b></td>
+            </tr>
+
+            <tr>
+                <td class='text-right' colspan='8'><b>Débito</b></td>
+                <td class='text-right text-danger'><b>R$ %s</b></td>
+            </tr>
+
+            <tr>
+                <td class='text-right' colspan='8'><b>Saldo</b></td>
+                <td class='text-right'><b>R$ %s</b></td>
+            </tr>
+
+            <tr>
+                <td colspan='9' class='text-right'>
+                    <button type='button' class='btn btn-sm btn-outline-secondary confirmarExportacaoComissao' data-revenda='%s' data-saldo='%s' data-titulos='%s' data-referencia='%s' >
+                        <i class='mdi mdi-file'></i> Exportar comissão
+                    </button>
+                </td>
+            </tr>
+            ",
+            fMoedaBR($comissao),
+            fMoedaBR($credito),
+            fMoedaBR($debito),
+            fMoedaBR($saldo),
+            $revenda,
+            fMoedaBR($saldo),
+            json_encode($titulos),
+            $referencia
+        );
+    }
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Controle de comissão de revenda</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <button type="button" class="btn btn-info" id="btnRelatorioAgrupadoPorRevenda">
+                    <i class="mdi mdi-chart-pie"></i> Relatório
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="GET" action="/Gestor/comissaoRevenda/index/<?php echo date('Y'); ?>/145" class=""
+                    id="formFiltroComissao">
+                    <input type="hidden" name="filtro_ativo" value="S" />
+
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Referência</label>
+
+                            <select name="codigo_referencia" id="referenciaSelect" class="form-control">
+                                <?php foreach($view_referencia as $key => $ref): ?>
+                                <option value="<?php echo $ref['CODI']; ?>" <?php echo isset($view_filtros['codigo_referencia']) && $view_filtros['codigo_referencia'] == $ref['CODI'] ? 'selected' : ''; ?> >
+                                    <?php printf('%s - %s - %s', $ref['CODI'], $ref['DATAINICIAL'], $ref['DATAFINAL']); ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="nomeRevenda">Revenda</label>
+                            <select name="revenda" id="revendaViewSelect2" class="form-control">
+                                <option value="">Todos</option>
+
+                                <?php foreach($view_unidades as $uni) : ?>
+                                <option value="<?php echo $uni['codigo']; ?>"
+                                    <?php echo isset($view_filtros['revenda']) && $view_filtros['revenda'] == $uni['codigo'] ? 'selected' : ''; ?> >
+                                    <?php echo $uni['nome']; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12 text-right">
+                            <button type="submit" class="btn btn-info">
+                                <span class="fas fa-search"></span> Pesquisar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-bordered tabela" cellspacing="0"
+                            tableexport-key="tableexport-1">
+                            <tbody>
+                                <?php
+                                    $titulos = null;
+                                    if (count($view_resultado) > 0) 
+                                    {
+                                        $revendaVez = $view_resultado[0]['rev_codigo'];                          
+                                    }
+                                    else 
+                                    {
+                                ?>
+                                <tr>
+                                    <td class="text-center">
+                                        <i class="fas fa-search"></i>
+                                        Faça a pesquisa de acordo a informação desejada!
+                                    </td>
+                                </tr>
+                                <?php
+                                    }
+
+                                    $percentualComissao = 0;
+                                    $valorTotalComissao = 0;
+                                ?>
+
+                                <?php foreach($view_resultado as $k => $resultado) : ?>
+
+                                <?php 
+                                    if ($resultado['rev_codigo'] != $revendaVez || $k == 0)
+                                    {
+                                        if ($k != 0)
+                                        {
+                                            echo rodTable($revendaVez, $valorTotalComissao, $titulos, $resultado['codigo_referencia'], $view_debitos, $view_creditos);
+                                            $valorComissao = 0;
+                                            $valorTotalComissao = 0;
+                                            $titulos = null;
+                                            $revendaVez = $resultado['rev_codigo']; 
+                                        } 
+
+                                        echo cabTable($resultado['rev_codigo'], $resultado['rev_nome']);
+                                    }
+
+                                    $percentualComissao = $resultado['percentualComissao'];
+                                    $valorComissao = $resultado['valor'] * ($percentualComissao / 100);
+                                    $valorTotalComissao += $valorComissao;
+                                    $titulos[] = $resultado['codigo']; 
+                                ?>
+
+                                <tr>
+                                    <td><?php echo $resultado['codigo']; ?></td>
+                                    <td><?php echo $resultado['nossoNumero'] != 0 ? $resultado['nossoNumero'] : ''; ?>
+                                    </td>
+                                    <td><?php echo $this->converteData->ConvDate($resultado['emissao']); ?></td>
+                                    <td><?php echo $this->converteData->ConvDate($resultado['vencimento']); ?></td>
+                                    <td><?php echo $this->converteData->ConvDate($resultado['dataPagamento']); ?></td>
+                                    <td class="text-right"><?php echo fMoedaBR($resultado['valor']); ?></td>
+                                    <td class="text-right"><?php echo fMoedaBR($resultado['valorPago']); ?></td>
+                                    <td class="text-right"><?php echo fMoedaBR($valorComissao); ?></td>
+                                    <td width="250px"><?php echo $resultado['cli_nome']; ?></td>
+                                </tr>
+
+                                <?php
+                                    if (end($view_resultado)['codigo'] == $resultado['codigo']) 
+                                    {
+                                        echo rodTable($revendaVez, $valorTotalComissao, $titulos, $resultado['codigo_referencia'], $view_debitos, $view_creditos);
+                                    }
+                                ?>
+
+                                <?php endforeach;?>
+                            </tbody>
+
+                            <tfoot
+                                <?php if (!isset($view_filtros['filtro_ativo'])) : echo 'style="display: none;"'; endif; ?>>
+                                <tr>
+                                    <td colspan="9" class="small">
+                                        <?php echo count($view_resultado) . ' registro(s) econtrado(s)'; ?></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once 'app/views/Gestor/contasReceber/relatorios/modalComissaoRevenda.html'; ?>
+
+<div class="modal fade" id="filtrarPorCodigoReferencia" tabindex="-1" role="dialog" aria-labelledby="modalReferencia"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalReferenciaTitulo">Referência</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="max-height: 400px; overflow-y: scroll">
+                <table class="table table-striped table-hover" id="tabelaReferencias">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Data inicial</th>
+                            <th>Data final</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach($view_referencia as $key => $ref): ?>
+                        <tr style="cursor: pointer" onclick="selecionarReferencia('<?php print($ref[CODI]); ?>')"
+                            <?php if (date('dY', strtotime($ref['DATAFINAL'])) == date('mY')) $codigoReferenciaMes = $key; ?>>
+                            <td><?php print($ref['CODI']); ?></td>
+                            <td><?php print($ref['DATAINICIAL']); ?></td>
+                            <td><?php print($ref['DATAFINAL']); ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalPeriodo" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="formularioLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Selecionar período
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <label for="">Data inicial</label>
+                        <input type="text" id="dataInicial" name="modalDataInicial" value="<?php echo $dataInicial; ?>"
+                            autocomplete="off" class="form-control datepicker mascara-data" required="" maxlength="10">
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label for="">Data final</label>
+                        <input type="text" id="dataFinal" name="modalDataFinal" value="<?php echo $dataFinal; ?>"
+                            autocomplete="off" class="form-control datepicker mascara-data" required="" maxlength="10">
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <!-- <button type="submit" class="btn btn-info btn-salvar">Filtrar</button> -->
+                <button type="button" class="btn btn-info" data-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmarExportacaoComissao" tabindex="-1" role="dialog" aria-labelledby="modalExComissao" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+        <form action="/Gestor/comissaoRevenda/exportartComissao/<?php echo date('Y'); ?>/145" class="GestorCrudd"
+            method="POST">
+            <input type="hidden" name="revenda" value="">
+            <input type="hidden" name="saldo" value="">
+            <input type="hidden" name="titulos" value="">
+            <input type="hidden" name="referencia" value="">
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalExComissaoTitulo">Confirmar ação</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group col-md-12">
+                        <label for="">Data vencimento</label>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataVencimento"
+                            class="form-control datepicker mascara-data" autocomplete="off"
+                            placeholder="<?php echo 'Ex: ' . date('d/m/Y', strtotime('+30 days')); ?>">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+
+    function carregaRevendas(id) {
+        $('#' + id).empty();
+        $('#' + id).select2();
+        $('#' + id).html('<option value=""> Todos </option>');
+
+        consultaPopulaSelect(id, '/Gestor/contasReceber/selecionaRevendaRelatorio/' + ano + '/128', null, false);
+    }
+
+    $('.confirmarExportacaoComissao').click(function () {
+       
+        let revenda    = $(this).data('revenda');
+        let saldo      = $(this).data('saldo');
+        let titulos    = $(this).data('titulos');
+        let referencia = $(this).data('referencia');
+        
+        saldo = saldo.replace('.','');
+        saldo = saldo.replace(',','.');
+
+        if( parseFloat(saldo) == 0 ){
+
+            notifica("error", "Erro", "Não é possível exportar comissão com valor igual a zero", 10000);
+
+        } else if( parseFloat(saldo) < 0 ){
+
+            notifica("error", "Erro", "Não é possível exportar comissão com valor negativo", 10000);
+
+        }else {
+
+            $('#confirmarExportacaoComissao input[name="revenda"]').val(revenda);
+            $('#confirmarExportacaoComissao input[name="saldo"]').val(saldo);
+            $('#confirmarExportacaoComissao input[name="titulos"]').val(titulos);
+            $('#confirmarExportacaoComissao input[name="referencia"]').val(referencia);
+
+            $('#confirmarExportacaoComissao').modal({
+                show: true
+            });
+        }
+    });
+
+    $('#btnRelatorioAgrupadoPorRevenda').click(function () {
+        carregaRevendas('revendaViewSelect');
+        $('#relatorioAgrupadoPorRevenda').modal('show');
+    });
+</script>

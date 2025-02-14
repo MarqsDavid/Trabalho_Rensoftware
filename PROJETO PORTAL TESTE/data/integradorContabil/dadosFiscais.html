@@ -1,0 +1,95 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Integrador Contábil</strong> - <?php echo $view_perfilEmpresa[0]['contabilidade']; ?>
+
+            <div class="pull-right" style="width: 50%; padding-top: 5px;">
+                <a href="<?php echo $this->getEstadoUrl('/iContabil/index_action'); ?>" class="btn btn-default pull-right" style="margin-right: 6px;">
+                    <span class="bt-ivert-y glyphicon glyphicon-share-alt text-info" aria-hidden="true"></span> Voltar
+                </a>
+           </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <!--inclui o cabeçalho com os dados da empresa-->
+            <?php include_once "cabecalhoDadosEmpresa.html"; ?>
+        </div>
+        <hr/>
+        <div class="row">
+            <div class="col-md-12">
+                <!--inclui as tabes de tipos de arquivos-->
+                <?php include_once "menuTabsTipoArquivos.html"; ?>
+
+                <div class="tab-content">
+                    <div class="tab-pane <?php if($this->getParam('tab') == 'fiscal' || !$this->getParam('tab')){echo 'active';} ?>" id="fiscal">
+                        <br />
+                        <div class="row">
+                            <form action="" method="get">
+                            <div class="col-md-7">
+                                <label class="control-label">Selecione o tipo de arquivo</label>
+
+                                    <div class="input-group">
+
+                                    </div>
+                                    <div class="input-group">
+                                        <select name="tipoArquivoFiscal[]" class="form-control selectpicker" multiple>
+                                            <option value="">Selecione</option>
+                                            <?php foreach($view_tipoArquivoFiscal as $listaArquivoFiscal): ?>
+                                            <option value="<?php echo $listaArquivoFiscal['id']; ?>" <?php echo (in_array($listaArquivoFiscal['id'],$filtrosPesquisa['tipoArquivoFiscal'])) ? 'selected' : '' ?>><?php echo $listaArquivoFiscal['descricao'] ?></option>
+                                            <?php endforeach; ?>  
+                                            <option value="-1" <?php echo (in_array(-1, $filtrosPesquisa['tipoArquivoFiscal'])) ? 'selected' : '' ?>>TODOS</option>                                   
+                                        </select>
+                                        <select name="anoFiltro" class="form-control selectpicker">
+                                            <?php foreach($this->listaAnoFiltro(5,'desc') as $anos): ?>
+                                            <option value="<?php echo $anos; ?>" <?php if($anos == $filtrosPesquisa['anoFiltro']){echo 'selected';} ?>><?php echo $anos; ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                 <span class="input-group-btn">
+                                 <button class="btn btn-primary" type="submit" id="submit"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                 </span>
+                                    </div>
+
+                            </div>
+                            </form>
+                        </div>
+                        <hr/>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <!--inclui a grid de arquivos fiscais-->
+                                <?php include_once "grid/arquivosFiscais.html"; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+<script type="text/javascript">
+
+    $('#detalhe-cliente').popover(
+            {
+                html: true,
+                content: function() {
+                    return $('#my-popover-container').html();
+                },
+                template: '<div class="popover my-popover" role="tooltip"><div class="arrow"></div><div class="popover-content"></div></div>'
+            }
+    );
+</script>
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>
+
+<?php include_once "rodapeIcontabil.html"; ?>

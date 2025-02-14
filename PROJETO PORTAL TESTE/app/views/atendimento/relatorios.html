@@ -1,0 +1,967 @@
+<?php 
+    include_once "app/views/inc/header.html"; 
+    $filtros = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+?>
+
+<div class="tab-pane active" id="A">
+
+    <br class="visible-xs">
+
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Relatórios de atendimentos</strong>
+
+            <div class="pull-right" style="width: 50%; padding-top: 5px;">
+                <a href="<?php echo $this->getEstadoUrl('/atendimento/index_action'); ?>"
+                    class="btn btn-default pull-right" style="margin-right: 6px;">
+                    <span class="bt-ivert-y glyphicon glyphicon-share-alt text-info" aria-hidden="true"></span> Voltar
+                </a>
+            </div>
+        </div>
+
+        <br>
+        <hr />
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="tab-content">
+                    <br />
+                    <div class="row">
+                        <?php if($this->verificaAction(50) == true): ?>
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('atendimentoPorTecnico')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioFuncionario"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Atendimentos por <br /> técnico</small></p>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                        <?php if($this->verificaAction(51) == true): ?>
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('atendimentoPorTipoSolicitacao')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioAtendimentoPorTipoSolicitacao"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Atendimentos por tipo de solicitação</small></p>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                        <?php if($this->verificaAction(52) == true): ?>
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('totalAtendimentoPorTecnico')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioTotalAtendimentoPorTecnico"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Total de atendimentos por técnico</small></p>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                        <?php if($this->verificaAction(53) == true): ?>
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('tecnicoPorTipoAtendimento')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioTecnicoPorTipoAtendimento"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Relatório de técnicos por tipo de atendimento</small></p>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                        <?php if($this->verificaAction(54) == true): ?>
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('tipoAtendimentoPorCliente')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioTipoAtendimentoPorCliente"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Relatório de tipos de atendimento por cliente</small></p>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                        <?php if($this->verificaAction(55) == true): ?>
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('rankingPorCliente')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioRankingPorCliente"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Relatório ranking <br />por clientes</small></p>
+                            </a>
+                        </div>
+                        <?php endif; ?>
+
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('relatorioPorTecnicoDetalhado')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioPorTecnicoDetalhado"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Atendimentos por técnico <br /> detalhado</small></p>
+                            </a>
+                        </div>
+
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('carteirizacaoPorTecnico')"
+                                data-toggle="modal" data-target="#modalFiltroRelatorioCarteirizacaoPorTecnico"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Relatório de carteirização técnico</small></p>
+                            </a>
+                        </div>
+
+                        <div class="col-xs-6 col-md-2 text-center">
+                            <a href="#" class="thumbnail" onclick="addTipoRelatorio('clienteNaoAtendidoPeriodo')"
+                                data-toggle="modal" data-target="#modalFiltroClienteNaoAtendidoPeriodo"
+                                style="padding-top: 14px;text-decoration: none;">
+                                <span class="fa fa-align-right" aria-hidden="true" style="font-size: 25px;"></span>
+                                <p><small>Cliente sem atendimento<br />por período</small></p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php
+    if ($filtros["dataInical"])
+    {
+        $dataInicial = $filtros["dataInical"];
+    }
+    else
+    {
+        $dataInicial = date('01/m/Y', strtotime('-1 Month'));
+    }
+
+    if ($filtros["dataFinal"])
+    {
+        $dataFinal = $filtros["dataFinal"];
+    }
+    else
+    {
+        $dataFinal = date('t/m/Y', strtotime('-1 Month'));
+    }
+?>
+<!-- Modal filtro relatorio geral -->
+<div class="modal fade" id="modalFiltroRelatorio" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <p class="modal-title" id="myModalLabel">Relatório</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label class="control-label">Informe o período</label>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="input-group form-group">
+                                <span class="input-group-addon" id="basic-addon1">De</span>
+                                <input type="text" name="dataInicial" id="dataInicial" class="form-control datepicker"
+                                    autocomplete="off" placeholder="00/00/000" aria-describedby="basic-addon1"
+                                    maxlength="10" value="01/12/2016" onkeypress="mascara(this,mask_data)">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="input-group form-group">
+                                <span class="input-group-addon" id="basic-addon2">até</span>
+                                <input type="text" name="dataFinal" id="dataFinal" class="form-control datepicker"
+                                    autocomplete="off" placeholder="00/00/000" aria-describedby="basic-addon1"
+                                    maxlength="10" value="31/12/2016" onkeypress="mascara(this,mask_data);">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal filtro relatorio funcionario -->
+<div class="modal fade" id="modalFiltroRelatorioFuncionario" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <p class="modal-title">Relatório de atendimentos por técnico</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        autocomplete="off" placeholder="00/00/000" value="<?php echo $dataInicial; ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data)">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        autocomplete="off" placeholder="00/00/000" value="<?php echo $dataFinal ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data);">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="control-label">Selecione o departamento</label>
+                                    <select class="form-control selectpicker" name="departamento[]" multiple
+                                        data-live-search="true">
+                                        <option value="-1" selected="selected">Todos</option>
+                                        <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                        <option value="<?php echo $itemDepartamento['codigo']; ?>">
+                                            <?php echo $itemDepartamento['nome']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="control-label">Tipo de entidade solicitante</label>
+                                    <select class="form-control selectpicker" name="atendimentos_por">
+                                        <option value="">Todos</option>
+                                        <option value="2">Cliente</option>
+                                        <option value="1">Representante</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="control-label">Ordenar por</label>
+                                    <select class="form-control selectpicker" name="ordenamento">
+                                        <option value="1" selected="selected">Nome do cliente crescente</option>
+                                        <option value="2">Nome do cliente decrescente</option>
+                                        <option value="3">Quantidade crescente</option>
+                                        <option value="4">Quantidade decrescente</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal filtro relatorio funcionario -->
+<div class="modal fade" id="modalFiltroRelatorioAtendimentoPorTipoSolicitacao" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <p class="modal-title">Relatório de atendimentos por tipo de solicitação</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        placeholder="00/00/000" value="<?php echo $dataInicial; ?>" maxlength="10"
+                                        onkeypress="mascara(this,mask_data)" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        placeholder="00/00/000" value="<?php echo $dataFinal ?>" maxlength="10"
+                                        onkeypress="mascara(this,mask_data);" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="control-label">Selecione o departamento</label>
+                                    <select class="form-control selectpicker" name="departamento[]" multiple
+                                        data-live-search="true">
+                                        <option value="-1" selected="selected">Todos</option>
+                                        <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                        <option value="<?php echo $itemDepartamento['codigo']; ?>">
+                                            <?php echo $itemDepartamento['nome']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="control-label">Tipo de entidade solicitante</label>
+                                    <select class="form-control selectpicker" name="atendimentos_por">
+                                        <option value="">Todos</option>
+                                        <option value="2">Cliente</option>
+                                        <option value="1">Representante</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Ordenar por</label>
+                                <select class="form-control selectpicker" name="ordenamento">
+                                    <option value="1" selected="selected">Tipo de solicitação crescente</option>
+                                    <option value="2">Tipo de solicitação decrescente</option>
+                                    <option value="3">Quantidade crescente</option>
+                                    <option value="4">Quantidade decrescente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal filtro relatorio funcionario -->
+<div class="modal fade" id="modalFiltroRelatorioTotalAtendimentoPorTecnico" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <p class="modal-title">Relatório total de atendimentos por técnico</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        placeholder="00/00/000" value="<?php echo $dataInicial; ?>" maxlength="10"
+                                        autocomplete="off" onkeypress="mascara(this,mask_data)">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        placeholder="00/00/000" value="<?php echo $dataFinal ?>" maxlength="10"
+                                        autocomplete="off" onkeypress="mascara(this,mask_data);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Selecione o departamento</label>
+                                <select class="form-control selectpicker" name="departamento[]" multiple
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                    <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                    <option value="<?php echo $itemDepartamento['codigo']; ?>">
+                                        <?php echo $itemDepartamento['nome']; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label">Tipo de entidade solicitante</label>
+                                <select class="form-control selectpicker" name="atendimentos_por">
+                                    <option value="">Todos</option>
+                                    <option value="2">Cliente</option>
+                                    <option value="1">Representante</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Ordenar por</label>
+                                <select class="form-control selectpicker" name="ordenamento">
+                                    <option value="1" selected="selected">Funcionário crescente</option>
+                                    <option value="2">Funcionário decrescente</option>
+                                    <option value="3">Quantidade crescente</option>
+                                    <option value="4">Quantidade decrescente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal filtro relatorio funcionario -->
+<div class="modal fade" id="modalFiltroRelatorioTecnicoPorTipoAtendimento" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <p class="modal-title">Relatório de técnicos por tipo de atendimento</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataInicial; ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data)">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataFinal ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Selecione o departamento</label>
+                                <select class="form-control selectpicker" name="departamento[]" multiple
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                    <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                    <option value="<?php echo $itemDepartamento['codigo']; ?>">
+                                        <?php echo $itemDepartamento['nome']; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label">Tipo de entidade solicitante</label>
+                                <select class="form-control selectpicker" name="atendimentos_por">
+                                    <option value="">Todos</option>
+                                    <option value="2">Cliente</option>
+                                    <option value="1">Representante</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Ordenar por</label>
+                                <select class="form-control selectpicker" name="ordenamento">
+                                    <option value="1" selected="selected">Funcionário crescente</option>
+                                    <option value="2">Funcionário decrescente</option>
+                                    <option value="3">Quantidade crescente</option>
+                                    <option value="4">Quantidade decrescente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal filtro relatorio funcionario -->
+<div class="modal fade" id="modalFiltroRelatorioTipoAtendimentoPorCliente" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <p class="modal-title">Relatório tipos de atendimento por cliente</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataInicial; ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data)">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataFinal ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Selecione o departamento</label>
+                                <select class="form-control selectpicker" name="departamento[]" multiple
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                    <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                    <option value="<?php echo $itemDepartamento['codigo']; ?>">
+                                        <?php echo $itemDepartamento['nome']; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="control-label">Ordenar por</label>
+                                <select class="form-control selectpicker" name="ordenamento">
+                                    <option value="1" selected="selected">Tipo de atendimento crescente</option>
+                                    <option value="2">Tipo de atendimento decrescente</option>
+                                    <option value="3">Quantidade crescente por cliente</option>
+                                    <option value="4">Quantidade decrescente por cliente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal filtro relatorio funcionario -->
+<div class="modal fade" id="modalFiltroRelatorioRankingPorCliente" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <p class="modal-title">Relatório ranking de atendimentos por cliente</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        autocomplete="off" placeholder="00/00/000" value="<?php echo $dataInicial; ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data)">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        autocomplete="off" placeholder="00/00/000" value="<?php echo $dataFinal ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Selecione o departamento</label>
+                                <select class="form-control selectpicker" name="departamento[]" multiple
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                    <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                    <option value="<?php echo $itemDepartamento['codigo']; ?>">
+                                        <?php echo $itemDepartamento['nome']; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="control-label">Ordenar por</label>
+                                <select class="form-control selectpicker" name="ordenamento">
+                                    <option value="1" selected="selected">Nome cliente crescente</option>
+                                    <option value="2">Nome cliente decrescente</option>
+                                    <option value="3">Quantidade crescente</option>
+                                    <option value="4">Quantidade decrescente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalFiltroRelatorioPorTecnicoDetalhado" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioPorTecnicoDetalhado">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <p class="modal-title">Atendimentos por técnico detalhado</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataInicial; ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data)">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataFinal ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label">Selecione o departamento</label>
+                                <select id="departamento" class="form-control selectpicker" name="departamento[]"
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                    <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                    <option value="<?php echo $itemDepartamento['codigo']; ?>">
+                                        <?php echo $itemDepartamento['nome']; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label">Selecione o Técnico</label>
+                                <select id="tecnico" class="form-control selectpicker" name="tecnico[]" multiple
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label" for="estado">Estado</label>
+                                <select id="estado" name="estado" class="form-control selectpicker"
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                </select>
+                                <span class="help-block"> </span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label" for="cidade">Cidade</label>
+                                <select id="cidade" name="cidade[]" class="form-control selectpicker" multiple
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Selecione um Estado primeiro</option>
+                                </select>
+                                <span class="help-block"> </span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="control-label">Ordenar por</label>
+                                <select class="form-control selectpicker" name="ordenamento">
+                                    <option value="1" selected>Total atendimento crescente</option>
+                                    <option value="2">Total atendimento decrescente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalFiltroRelatorioCarteirizacaoPorTecnico" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroRelatorioCarteirizacaoPorTecnico">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <p class="modal-title">Relatório de carteirização técnico</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="tecnicoCarteirizacao">Selecione o técnico</label>
+                                <select id="tecnicoCarteirizacao" class="form-control selectpicker" name="tecnico[]"
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label" for="estadoCarteira">Estado</label>
+                                <select id="estadoCarteira" name="estado" class="form-control selectpicker"
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Todos</option>
+                                </select>
+                                <span class="help-block"> </span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label" for="cidadeCarteira">Cidade</label>
+                                <select id="cidadeCarteira" name="cidade[]" class="form-control selectpicker" multiple
+                                    data-live-search="true">
+                                    <option value="-1" selected="selected">Selecione um Estado primeiro</option>
+                                </select>
+                                <span class="help-block"> </span>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Ordenar por</label>
+                                <select class="form-control selectpicker" name="ordenamento">
+                                    <option value="1" selected>Total cliente carteira crescente</option>
+                                    <option value="2">Total cliente carteira decrescente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalFiltroClienteNaoAtendidoPeriodo" tabindex="-1" role="dialog"
+    aria-labelledby="modalFiltroClienteNaoAtendidoPeriodo">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="/atendimento/relatorio/<?php echo date(Y) ?>/53" target="_blank">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <p class="modal-title">Cliente sem atendimento por período</p>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="control-label">Informe o período</label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">De</span>
+                                    <input type="text" name="dataInicial" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataInicial; ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data)">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-group form-group">
+                                    <span class="input-group-addon">até</span>
+                                    <input type="text" name="dataFinal" class="form-control datepicker"
+                                        placeholder="00/00/000" autocomplete="off" value="<?php echo $dataFinal ?>"
+                                        maxlength="10" onkeypress="mascara(this,mask_data);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <input type="hidden" name="tipoRelatorio" class="tipoRelatorio" />
+                    <button type="submit" class="btn btn-primary">Gerar relatório</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script>
+    function addTipoRelatorio(tipo)
+    {
+        $('.tipoRelatorio').val(tipo);
+    }
+</script>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true
+    });
+
+    const anoAtual = new Date().getFullYear();
+    var estadoSelecionado = $("#estado").val();
+    consultaPopulaSelect('estado', '/ajax/getEstados', '-1', false, true, true);
+    consultaPopulaSelect('estadoCarteira', '/ajax/getEstados', '-1', false, true, true);
+    consultaPopulaSelect('tecnicoCarteirizacao', '/ajax/getFuncionarios/carteira/sim/colunas/funcionario.nome,funcionario.codigo/groupBy/funcionario.codigo', '-1', false);
+
+    $('#departamento').change(function () 
+    {
+        let departamentoSelecionado = $(this).val();
+
+        $("#tecnico").empty();
+        $("#tecnico").append("<option value=\"-1\" selected=\"selected\">Todos</option>");
+
+        consultaPopulaSelect('tecnico', '/ajax/getFuncionarios/departamento/' + `${departamentoSelecionado}` + '/colunas/funcionario.nome,funcionario.codigo/groupBy/funcionario.codigo', '-1', false)
+
+        $("#tecnico").selectpicker("refresh");
+    });
+
+    $('#estado').change(function () 
+    {
+        estadoSelecionado = $("#estado option:selected");
+        estadoSelecionado.each(function ()
+        {
+            if (this.value == -1 && estadoSelecionado.length == 1)
+            {
+                $("#cidade").empty();
+                $("#cidade").append("<option value=\"-1\" selected=\"selected\">Todos</option>");
+                $('.selectpicker').selectpicker('refresh');
+            }
+            else
+            {
+                $("#cidade").empty();
+                $("#cidade").append("<option value=\"-1\" selected=\"selected\">Todos</option>");
+                $('.selectpicker').selectpicker('refresh');
+                consultaPopulaSelect('cidade', '/ajax/getCidades/uf/' + this.value, '-1', false, false, true);
+            }
+        });
+    });
+
+    $('#estadoCarteira').change(function () 
+    {
+        estadoSelecionado = $("#estadoCarteira option:selected");
+        estadoSelecionado.each(function ()
+        {
+            if (this.value == -1 && estadoSelecionado.length == 1)
+            {
+                $("#cidadeCarteira").empty();
+                $("#cidadeCarteira").append("<option value=\"-1\" selected=\"selected\">Todos</option>");
+                $('.selectpicker').selectpicker('refresh');
+            }
+            else
+            {
+                $("#cidadeCarteira").empty();
+                $("#cidadeCarteira").append("<option value=\"-1\" selected=\"selected\">Todos</option>");
+                $('.selectpicker').selectpicker('refresh');
+
+                consultaPopulaSelect('cidadeCarteira', '/ajax/getCidades/uf/' + this.value, '-1', false, false, true);
+            }
+        });
+    });
+</script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>

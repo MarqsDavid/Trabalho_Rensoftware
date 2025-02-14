@@ -1,0 +1,180 @@
+     <div class="col-md-2">
+      <div class="bhoechie-tab-menu">
+        <div class="list-group">
+          <a href="#" class="list-group-item active text-center">
+            <h3><span class="fs1" aria-hidden="true" data-icon=""></span></h3>Máquinas <strong><?php echo '('.count($view_hardware).')' ?></strong>
+          </a>
+          <a href="#" class="list-group-item text-center">
+            <h3><span class="fs1" aria-hidden="true" data-icon=""></span></h3>ECF <strong><?php echo '('.count($view_hardware['listaECF']).')' ?></strong> 
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-10">
+     <div class="bhoechie-tab">
+       <div class="bhoechie-tab-content active">
+        <center>
+          <div class="row">
+
+            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable">
+             <thead>
+               <th></th>
+               <th>Nome PC</th>
+               <th>Usuário</th>
+               <th>Aplicativos e versões</th>
+             </thead>
+             <tbody>
+              <?php foreach ($view_hardware as $maquina): ?>
+               <tr>
+                 <td style="width:10%"><a href="#" onclick='mostraConfig(<?php echo json_encode($maquina) ?>)' class="text-center" title="clique para visualizar informações desta máquina" data-toggle="modal" data-target="#myModal">
+                  <h3><span class="fs1" aria-hidden="true" data-icon=""></span></h3>
+                </a>
+              </td>
+              <td style="vertical-align:middle">
+               <a href="#" onclick='mostraConfig(<?php echo json_encode($maquina) ?>)' title="clique para visualizar informações desta máquina" data-toggle="modal" data-target="#myModal"><?php echo $maquina['Nome da Maquina'] ?></a>
+             </td>
+             <td style="vertical-align:middle"><?php echo $maquina['Usuário Maquina'] ?></td>
+             <td style="vertical-align:middle"><a href="#" onclick='maquinaApps("<?php echo $maquina['Nome da Maquina'] ?>")' class="btn btn-default" data-toggle="modal" data-target="#modalAppVersao"><span class="fs1" aria-hidden="true" data-icon=""></span> Instalados neste PC</a></td>
+           </tr>
+         <?php endforeach ?>
+
+       </tbody>
+     </table>
+
+   </div>
+ </center>
+</div>
+
+<div class="bhoechie-tab-content">
+  <div class="row">
+   <center>
+   <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered ecfs">
+             <thead>
+               <th>Marca</th>
+               <th>Modelo</th>
+               <th>Tipo</th>
+               <th>Versão</th>
+               <th>CNPJ Usuário</th>
+               <th>Modo</th>
+               <th>Modo Descrição</th>
+             </thead>
+             <tbody>
+              <?php foreach ($view_hardware['listaECF'] as $maquina): ?>
+               <tr>
+               <?php foreach ($maquina as $ecf): ?>
+                  <td><?php print_r($ecf) ?></td>
+               <?php endforeach ?>              
+               </tr>
+         <?php endforeach ?>
+
+       </tbody>
+     </table>
+
+   </center>
+</div>
+
+</div>
+</div>
+
+</div>  
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog" style="width: 70%; max-width:800px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title text-info" id="myModalLabel"><strong><span class="glyphicon glyphicon-cog" aria-hidden="true"></span> Informações da máquina</strong></h4>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group configPc">
+          <!--imprime informações do pc-->
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de aplicativos e versões -->
+<div class="modal fade" id="modalAppVersao" tabindex="-1" role="dialog" aria-labelledby="modalAppVersaoLabel" aria-hidden="true">
+  <div class="modal-dialog" style="width: 70%; max-width:840px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title text-info" id="myModalLabel"><strong><span class="fs1" aria-hidden="true" data-icon=""></span> <span class="nomeMaquinaModal"></span></strong></h4>
+      </div>
+      <div class="modal-body">
+       <table class="table">
+        <thead>
+          <tr>
+            <th>Aplicativo</th>
+            <th>Status</th>
+            <th>Versão Atual</th>
+            <th>Versão Anterior</th>
+            <th>Dt. Atuali.</th>
+          </tr>
+        </thead>
+        <tbody class="appVersao">
+                    
+        </tbody>
+      </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+  function mostraConfig(dados){
+
+    $(".configPc").empty();
+
+    $.each( dados, function( key, value ) {
+         //mostra apenas as informações que a maquina possui
+         if (value != '') {
+          $(".configPc").append('<li class="list-group-item"><strong>'+key+': </strong>'+value+'</li>');
+        };
+      });
+  }
+
+ function maquinaApps(pc){
+
+  $.ajax({
+    url: '/perfilEmpresa/infoVersaoAplicativo/2015/58/empresa/<?php echo $this->getParam('empresa') ?>',
+    type: 'POST',
+    data: {maquina:pc},
+    cache: false,
+    dataType: 'json',
+    beforeSend: function(){
+       //aqui será colocado o loading
+      },
+    success: function(result){
+
+      $(".nomeMaquinaModal").empty().append(pc+' - Aplicativos');
+      $(".appVersao").empty();
+       $.each( result, function( key, value ) {
+
+         //mostra as informações de aplicativos e versões
+          $(".appVersao").append('<tr><td>'+value.aplicativo+'</td>'
+                                  +'<td><span class="btn btn-'+value.status.classe+'">'+value.status.texto+'</span></td>'
+                                  +'<td>'+value.versaoNova+'</td>'
+                                  +'<td>'+value.versaoAntiga+'</td>'
+                                  +'<td>'+value.dataAlt+'</td>'
+                                  +'</tr>'
+                                  );
+                               });
+    
+    },
+    complete: function(msg){
+    }
+  });
+
+ }
+</script>

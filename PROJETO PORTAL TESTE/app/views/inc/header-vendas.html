@@ -1,0 +1,183 @@
+<?php 
+  include_once VIEWS . "/inc/meta.html";
+
+  foreach ($_SESSION['dataEntidade'] as $dataEntidade) {
+    $nomeEmpresa        =  $dataEntidade['nomeEntidade'];
+    $tipoEntidade       =  $dataEntidade['tipo_entidade'];
+    $tipoUsuario        =  $dataEntidade['tipo_usuario'];
+    $nomePessoa         =  $dataEntidade['nome'];
+    $codigoEntidade     =  $dataEntidade['codigoEntidade'];
+    $codigoFuncionario  =  $dataEntidade['codigoFuncionario'];
+  }
+
+  $codUsuario = $this->auth->userData('codigo');
+  $ultimoRegistroSCE = (! isset($view_consultaUltimaAtualizacaoSce) || empty($view_consultaUltimaAtualizacaoSce[0]['dataCadastro'])) ? null : $view_consultaUltimaAtualizacaoSce[0]['dataCadastro'];
+?>
+
+<style>
+  .navMenuHeaderVendas li {
+    display: block;
+    width: 49.9%;
+  }
+</style>
+
+<script type="text/javascript">
+  var browser = navigator.appName;
+  var b_version = navigator.appVersion;
+  var version = parseFloat(b_version);
+  if (browser == 'Microsoft Internet Explorer') {
+    alert('O conteÃºdo deste site nÃ£o Ã© compativel com seu navegador atual. Favor abra o site com outro navegador. Ex Google chrome, Mozilla Firefox!');
+    location.href = ('https://www.mozilla.org/pt-BR/firefox/new/');
+  };
+  //<![CDATA[
+  if (typeof EM == 'undefined') EM = {};
+  EM.Quickview = {
+    QS_FRM_WIDTH: "1000",
+    QS_FRM_HEIGHT: "730"
+  };
+    //]]
+</script>
+
+<script>
+
+  (function (i, s, o, g, r, a, m) {
+    i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+
+      (i[r].q = i[r].q || []).push(arguments)
+    }, i[r].l = 1 * new Date(); a = s.createElement(o),
+
+      m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+
+  })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+  ga('create', 'UA-61092209-1', 'auto');
+
+  ga('send', 'pageview');
+
+</script>
+
+<div class="navbar navbar-fixed-top navbar-inverse" style="background: #1c55e0; min-height: 74px;" role="navigation">
+  <div class="container" style="padding: 15px;">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="#"><img src="/public/img/logo-rensoftware.png" width="150"></a>
+    </div>
+    <div class="collapse navbar-collapse">
+
+      <ul class="nav navbar-nav navbar-right" style="background: #1c55e0">
+
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span>
+
+            <input type="hidden" id="tokenUserSocket" value="<?php echo $_SESSION['tokenUserSocket']['token'] ?>">
+            <input type="hidden" id="statuscanecaoSocket" value="<?php echo $_SESSION['tokenUserSocket']['conecao'] ?>">
+
+            <strong>Seja bem-vindo</strong>,
+
+            <span class="text-transforme dd">
+              <?php 
+                
+                $nomeArray  = $nomePessoa;
+                $nomeUser = explode(" ", $nomeArray);
+                echo $nomeUser[0].' '.$nomeUser[1];
+                
+                ?>
+            </span>
+            <b class="caret"></b>
+          </a>
+
+          <ul class="dropdown-menu" role="menu">
+            <?php
+            /*
+              foreach ($_SESSION['dataPermissoes'] as $menuTop){
+                
+              if( $menuTop['codigo_visualizacao'] == 1 && $menuTop['codigo_sistema_web'] == 1) {
+              {
+                  */
+            ?>
+
+            <li class="">
+              <?php
+              /*
+                  if ($menuTop['tipo_link'] == 1) {
+                   echo '<a href="'.$menuTop['url'].'/'.date('Y').'/'.$menuTop['codigo'].'" target="'.$menuTop['target'].'"><strong>'.$menuTop['icone'].'</strong> '.$menuTop['nome'].'</a>';
+                 }
+
+                 if ($menuTop['tipo_link'] == 2) {
+                  echo '<a href="'.$menuTop['url'].'" target="'.$menuTop['target'].'"><strong>'.$menuTop['icone'].'</strong> '.$menuTop['nome'].'</a>';
+                  }
+                }
+                */
+              ?>
+            </li>
+
+            <?php /* } } */ ?>
+            <!--
+              <li class="divider"></li>
+            -->
+            <li>
+              <a href="/login/logout" class=""> Sair
+                <span class="glyphicon glyphicon-share-alt"></span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+    </div><!-- /.nav-collapse -->
+
+
+  </div><!-- /.container -->
+</div><!-- /.navbar -->
+
+<body>
+
+  <div class="container">
+    <br><br>
+
+    <div class="raw text-center">
+      <?php if (!is_null($this->getVersao())) :?>
+      <p class="bloco_versao"><?php echo $this->getVersao(); ?></p>
+      <?php else : ?>
+      <p style="margin: 0px;"> &nbsp; </p>
+      <?php endif; ?>
+    </div>
+
+    <div class="tabbable tabs-below">
+      <ul class="nav nav-tabs navItensMenu navMenuHeaderVendas" style="border-bottom-style: none;">
+        <li class="">
+          <a>
+            <span class="glyphicon glyphicon-map-marker"></span>
+            <span class="text-transforme">
+              <?php 
+                $nomeEmpresa = $view_perfilEmpresa[0]['codEntidade'] . ' - ' . mb_strtolower($view_perfilEmpresa[0]['razao'], 'UTF-8');
+                
+                if (empty($nomeEmpresa) || $nomeEmpresa = ' - ') {
+                  $nomeEmpresa = $_SESSION['dataEntidade'][0]['codigoEntidade'] . ' - ' . $_SESSION['dataEntidade'][0]['nomeEntidade'];
+                }
+
+                echo $nomeEmpresa; 
+              ?>
+            </span>
+          </a>
+        </li>
+
+        <?php if (! is_null($ultimoRegistroSCE)) : ?>
+        <li class="text-right">
+          <a>
+            <strong>Último pacote recebido do ERP:</strong>
+            <?php echo date('d/m/Y H:i', strtotime($ultimoRegistroSCE)); ?>
+          </a>
+        </li>
+        <?php endif; ?>
+      </ul>
+    </div>
+
+    <div class="tab-content">
+      <div class="row-offcanvas row-offcanvas-left">

@@ -1,0 +1,361 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+
+            <div class="pull-right" style="width: 20%; padding-top: 5px;">
+
+                <?php
+
+                    if($_SESSION['dataEntidade'][0]['codigoEntidade'] == 1){?>
+
+                        <a href="#" data-toggle="modal" data-target="#modalVFR" class="btn btn-default pull-right">
+                            <span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir
+                        </a>
+
+                    <?php }else{?>
+
+                        <a href="/adendo/imprimirAdendo/<?php echo date('Y') ?>/81/codigo/<?php echo $this->getParam('codigo') ?>/vfr/<?php echo $this->criptografaParametro(0) ?>" target="_blank" class="btn btn-default pull-right">
+                            <span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir
+                        </a>
+
+                    <?php }?>
+
+            </div>
+
+            <strong><span class="glyphicon glyphicon-list"></span> Detalhes do adendo - <?php echo $view_listaAdendo[0]['codigo'] ?></strong>
+
+        </div>
+        <br>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <p><strong>Razão:</strong> <?php echo $view_perfilEmpresa[0]['razao'] ?></p>
+                    <p><strong>Nome fantasia:</strong> <?php echo $view_perfilEmpresa[0]['nome'] ?></p>
+                    <p><strong>Cnpj:</strong> <?php echo $view_perfilEmpresa[0]['cnpjCpf'] ?></p>
+                    <p><strong>Endereço:</strong> <?php echo $view_perfilEmpresa[0]['endereco'] ?></p>
+                </div>
+                <div class="col-md-4">
+                    <p><strong>Bairro:</strong> <?php echo $view_perfilEmpresa[0]['bairro'] ?></p>
+                    <p><strong>Cidade:</strong> <?php echo $view_perfilEmpresa[0]['cidade'] ?>-<?php echo $view_perfilEmpresa[0]['uf'] ?></p>
+                    <p><strong>Telefone: </strong> <?php echo $view_perfilEmpresa[0]['fone'] ?></p>
+                </div>
+                <div class="col-md-4">
+                    <p><strong>Email:</strong> <?php echo $view_perfilEmpresa[0]['email'] ?></p>
+                    <p><strong>Cep:</strong> <?php echo $view_perfilEmpresa[0]['cep'] ?></p>
+                    <p><strong>Revenda:</strong> <?php echo $view_perfilEmpresa[0]['unidade'] ?></p>
+                </div>
+            </div>
+        <br>
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Comparativo antes de depois do adendo</strong>
+        </div>
+        <br/>
+        <div class="row">
+
+            <div class="col-md-12">
+             <p><strong>Tipo de adendo:</strong> <?php echo $view_tipoAdendo[0]['descricao'] ?></p>
+             <p><strong>Status:</strong>
+                 <?php if($view_listaAdendo[0]['status_adendo'] == 1): ?>
+                 Criado
+                 <?php elseif($view_listaAdendo[0]['status_adendo'] == 2): ?>
+                 Aprovado
+                 <?php elseif($view_listaAdendo[0]['status_adendo'] == 3): ?>
+                 Pendência
+                 <?php elseif($view_listaAdendo[0]['status_adendo'] == 4): ?>
+                 Revisão
+                 <?php endif; ?>
+             </p>
+
+             <?php if($view_listaAdendo[0]['vencimento_mensalidade'] != 0): ?>
+               <p><strong>Ajuste de mensalidade para:</strong> <?php echo $this->converteData->ConvDate($view_listaAdendo[0]['vencimento_mensalidade']);  ?></p>
+             <?php endif; ?>
+                <hr/>
+            </div>
+
+            <div class="col-md-5">
+                <p>Antes do adendo</p>
+                <table class="table table-striped table-bordered">
+                    <thead>
+                    <tr>
+                        <th style="width: 45%;">Aplicativo</th>
+                        <th class="text-right"><span class="fs1 text-info" aria-hidden="true" data-icon=""></span></th>
+                        <th class="text-right">Adesão</th>
+                        <th class="text-right">Mensalidade</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach($view_itens as $itemAntigo): ?>
+                    <?php if($itemAntigo['item_novo_antigo'] == 1){ ?>
+                    <tr>
+                        <td style="vertical-align: middle">
+                           <?php echo $itemAntigo['nome']; ?>
+                        </td>
+                        <td class="text-right">
+                            <?php echo $itemAntigo['qt_licenca']; ?>
+                        </td>
+                        <td class="text-right">
+                            R$ <?php echo number_format($itemAntigo['valor_adesao'] , 2, ',', '.'); ?>
+                        </td>
+                        <td class="text-right">
+                            R$ <?php echo number_format($itemAntigo['valor_mensalidade'] , 2, ',', '.'); ?>
+                        </td>
+                    </tr>
+
+                    <?php
+                     $adesaoAntigo[] = $itemAntigo['valor_adesao'];
+                     $mensalidadeAntigo[] = $itemAntigo['valor_mensalidade'];
+                     ?>
+                    <?php } ?>
+                    <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="2" class="text-right"><strong>Total:</strong></td>
+
+                        <td style="text-align: right;"><strong>R$ <?php echo number_format(array_sum($adesaoAntigo) , 2, ',', '.'); ?></strong></td>
+                        <td style="text-align: right;"><strong>R$ <?php echo number_format(array_sum($mensalidadeAntigo) , 2, ',', '.'); ?></strong></td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="col-md-2" style="vertical-align: middle">
+                <h2 class="text-center"><span class="glyphicon glyphicon-share-alt text-primary" aria-hidden="true"></span></h2>
+            </div>
+
+            <div class="col-md-5">
+                <p>Depois do adendo</p>
+                <table class="table table-striped table-bordered">
+                    <thead>
+                    <tr>
+                        <th style="width: 45%;">Aplicativo</th>
+                        <th class="text-right"><span class="fs1 text-info" aria-hidden="true" data-icon=""></span></th>
+                        <th class="text-right">Adesão</th>
+                        <th class="text-right">Mensalidade</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach($view_itens as $itemNovo): ?>
+                    <?php if($itemNovo['item_novo_antigo'] == 2){ ?>
+                    <tr>
+                        <td style="vertical-align: middle">
+                            <?php echo $itemNovo['nome']; ?>
+                        </td>
+                        <td style="vertical-align: middle;" class="text-right">
+                            <?php echo $itemNovo['qt_licenca']; ?>
+                        </td>
+                        <td class="text-right">
+                            R$ <?php echo number_format($itemNovo['valor_adesao'] , 2, ',', '.'); ?>
+                        </td>
+                        <td class="text-right">
+                            R$ <?php echo number_format($itemNovo['valor_mensalidade'] , 2, ',', '.'); ?>
+                        </td>
+                    </tr>
+                    <?php
+                     $adesao[] = $itemNovo['valor_adesao'];
+                     $mensalidade[] = $itemNovo['valor_mensalidade'];
+                     ?>
+                    <?php } ?>
+                    <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="2" class="text-right"><strong>Total:</strong></td>
+                        <td style="text-align: right;"><strong>R$ <?php echo number_format(array_sum($adesao) , 2, ',', '.'); ?></strong></td>
+                        <td style="text-align: right;"><strong>R$ <?php echo number_format(array_sum($mensalidade) , 2, ',', '.'); ?></strong></td>
+                    </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <?php
+
+            if($_SESSION['dataEntidade'][0]['codigoEntidade'] == 1){?>
+
+            <div class="col-md-12">
+                <p>
+                    <strong>Valor faturado revenda:</strong>
+                    R$ <?php echo number_format($view_listaAdendo[0]['valor_faturado_revenda'] , 2, ',', '.'); ?>
+                    <?php if($view_listaAdendo[0]['valor_faturado_revenda'] != null){?>
+                        <?php if($view_listaAdendo[0]['status_faturamento_revenda'] == 0){?>
+
+                        <?php if($this->VerificaAction(45) == true){?>
+                            <button type="button" class="btn btn-success btn-sm" onclick='acaoConfirma("mudaStatus", "/adendo/faturarAdendoRevenda/<?php echo date(Y) ?>/81", "<?php echo $this->getParam('codigo'); ?>", true)'>
+                            <span class="glyphicon glyphicon-usd" aria-hidden="true"></span>
+                                Faturar
+                            </button>
+                        <?php }?>
+                    <?php }?>
+                    <?php }?>
+                </p>
+            </div>
+
+            <?php }?>
+
+        </div>
+
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Observação</strong>
+        </div>
+        <br>
+        <div class="col-md-12">
+            <p><?php echo $view_listaAdendo[0]['observacao'];  ?></p>
+        </div>
+
+
+
+
+        <div class="row">
+            <div class="timeline-centered" id="itensMensagens">
+
+                <?php
+                $bucket  = model::configuracao()['bucketAction'];
+                $caminhoImg = $bucket['urlS3'].$bucket['bucketPerfil']."/".$bucket['pastaPerfil']."/";
+                foreach($view_notificacao as $notificacao):
+              if($notificacao['tipo_notificacao'] == 1){$classe = 'text-success';}
+              if($notificacao['tipo_notificacao'] == 2){$classe = 'text-danger';}
+              ?>
+                <article class="timeline-entry">
+                    <div class="timeline-entry-inner">
+                        <div class="timeline-icon bg-success">
+
+                            <i class="entypo-feather"><img class="img-circle" alt="" width="40px" src="<?php echo $caminhoImg; echo ($notificacao['imagem'] != null) ? $notificacao['imagem'] : 'padrao.jpg'; ?>"></i>
+
+                        </div>
+                        <div class="timeline-label <?php echo $classe ?>">
+                            <?php echo $notificacao['descricao'] ?><br>
+                            <small>
+                                <strong><?php echo $notificacao['nome']; ?></strong> -
+                                <?php echo $this->converteData->ConvDate($notificacao['data_cad']); ?>
+                            </small>
+                        </div>
+                    </div>
+                </article>
+
+                <?php endforeach; ?>
+
+            </div>
+        </div>
+
+        <div class="modal-footer">
+    <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+    </span>
+            <?php if($view_listaAdendo[0]['status_adendo'] != 2 && $this->verificaAction(35) == true){ ?>
+
+            <button type="button" class="btn btn-success btn-lg" data-toggle="modal" data-target="#modalAprova">
+            <span class="glyphicon glyphicon-thumbs-up"></span>
+            <strong>Aprovar</strong>
+            </button>
+
+            <button type="submit" class="btn btn-danger btn-lg" data-toggle="modal" data-target="#motivoReprovacao">
+            <span class="glyphicon glyphicon-thumbs-down"></span>
+            <strong>Pendente</strong>
+            </button>
+
+            <?php } ?>
+
+            <button type="button" class="btn btn-default btn-lg sair" onclick='(location.href="/adendo/index/<?php echo date('Y') ?>/81")'>
+            <span class="glyphicon glyphicon-log-out"></span>
+            <strong>Sair</strong>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal motivo da reprovação do adendo -->
+<form name="formAproRepro" id="formAproRepro" action="/adendo/reprovaAdendo/<?php echo date('Y') ?>/81/codigo/<?php echo $this->getParam('codigo') ?>" class="form-horizontal crudd">
+    <div class="modal fade difAP" id="motivoReprovacao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel">Justifique</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="col-md-12">
+                        <label class="control-label" for="descricao">Informe o motivo da pendência:</label>
+                        <textarea class="form-control" rows="4" id="motivo" name="motivo" maxlength="255"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+
+                    <button type="button" class="btn btn-default sair" data-dismiss="modal">Cancelar</button>
+                    <input type="submit"  class="btn btn-primary btn-submit" value="Confirmar">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Modal motivo da reprovação do adendo -->
+<form name="formAproRepro" id="formApro" action="/adendo/aprovaAdendo/<?php echo date('Y') ?>/81/codigo/<?php echo $this->getParam('codigo') ?>" class="form-horizontal crudd">
+    <div class="modal fade difAP" id="modalAprova" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Aprovar adendo</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group"><label class="col-md-6 control-label" for="nome">Valor a ser faturado para revenda:</label><div class="col-md-6"><input name="valorFaturadoRevenda" type="text" class="form-control" onkeypress="mascara(this,mask_moeda)" maxlength="10"><span class="help-block"> </span></div></div>
+                </div>
+                <div class="modal-footer">
+
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+
+                    <button type="button" class="btn btn-default sair" data-dismiss="modal">Cancelar</button>
+                    <input type="submit"  class="btn btn-primary btn-submit" value="Confirmar">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Modal Verifica se vai ser impresso o Valor faturado revenda  -->
+<div class="modal fade" id="modalVFR" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Atenção</h4>
+            </div>
+            <div class="modal-body">
+                <p>Deseja mostrar o <strong>valor faturado para a revenda</strong>?</p>
+            </div>
+            <div class="modal-footer">
+
+                <a href="/adendo/imprimirAdendo/<?php echo date('Y') ?>/81/codigo/<?php echo $this->getParam('codigo') ?>/vfr/<?php echo $this->criptografaParametro(0) ?>"  target="_blank"  class="btn btn-default">
+                    Não
+                </a>
+
+                <a href="/adendo/imprimirAdendo/<?php echo date('Y') ?>/81/codigo/<?php echo $this->getParam('codigo') ?>/vfr/<?php echo $this->criptografaParametro(1) ?>" target="_blank" class="btn btn-primary">
+                    Sim
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>

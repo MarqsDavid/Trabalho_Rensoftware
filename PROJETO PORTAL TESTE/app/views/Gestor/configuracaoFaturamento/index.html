@@ -1,0 +1,172 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+
+<style>
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: #009efb !important;
+        border: 1px solid #009efb !important;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Configuração</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">
+                <?php echo empty($view_configuracao['codigo']) ? 'Cadastrar' : 'Editar'; ?>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<form method="get" action="/Gestor/configuracaoGestor/cadastrarOuatualizar/<?php echo date('Y'); ?>/159" method="post" class="GestorCrudd">
+<input type="hidden" name="codigo" value="<?php echo !empty($view_configuracao['codigo']) ? $view_configuracao['codigo'] : null; ?>"/>
+    <div class="row">
+        
+        <div class="col-12">
+            
+            <div class="card">
+
+                <div class="card-body" style="min-height: 462px;">
+                    
+                    <ul class="nav nav-tabs customtab2" role="tablist">
+                
+                        <li class="nav-item"> 
+                            <a class="nav-link show active" data-toggle="tab" href="#abaFaturamento" role="tab" aria-selected="true">
+                                <span class="hidden-sm-up"> </span> <span class="hidden-xs-down"> Faturamento </span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#abaLead" role="tab" aria-selected="false">
+                                <span class="hidden-sm-up"></span> <span class="hidden-xs-down"> Lead </span>
+                            </a>
+                        </li>
+                    </ul>
+                        
+                    <div class="tab-content" style="margin-top: 30px;">
+                        <div class="tab-pane active show" id="abaFaturamento" role="tabpanel">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="card" style="min-height: 321px;">
+                                        <div class="card-header" style="color: #455a64;">
+                                            GERAÇÃO DE MENSALIDADES EASYREN
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="form-group col-md-6">
+                                                    <label for="">Conta Receita*</label>
+                                                    <select name="despesaReceitaEasyRen" id="despesaReceitaEasyRen">
+                                                    </select>
+                                                </div>
+    
+                                                <div class="form-group col-md-6">
+                                                    <label for="">Forma de Pagamento*</label>
+                                                    <select name="formaPagamento" id="selecionaFormaDePagamento">
+                                                    </select>
+                                                </div>                                                
+                                            </div>
+                                        </div>
+                                    </div>    
+                                </div>
+
+                                <div class="col-6">
+                                    
+                                    <div class="card" style="min-height: 321px;">
+
+                                        <div class="card-header" style="color: #455a64;">
+                                            GERAÇÃO DE MENSALIDADES ENTERPRISE
+                                        </div>
+
+                                        <div class="card-body">
+
+                                            <div class="row">
+
+                                                <div class="form-group col-md-6">
+                                                    <label for="">Conta Receita*</label>
+                                                    <select name="despesaReceitaEnterprise" id="despesaReceitaEnterprise">
+                                                    </select>
+                                                </div>
+    
+                                                <div class="form-group col-md-6">
+                                                    <label for="">Forma de Pagamento*</label>
+                                                    <select name="formaPagamentoEnterprise" id="selecionaFormaDePagamentoEnterprise">
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane" id="abaLead" role="tabpanel">
+                            <div class="row">
+
+                                <div class="col-md-12">
+
+                                    <div class="row">
+
+                                        <div class="form-group col-md-3">
+                                            <label for="">Sicronizar leads facebook*</label>
+                                            <select name="sincronizarLead">
+                                                <option value="1"
+                                                    <?php echo ( $view_configuracao['sicronizar_leads_facebook'] == '1' ? 'selected' : ''); ?>>
+                                                    Sim</option>
+                                                <option value="0"
+                                                    <?php echo ( $view_configuracao['sicronizar_leads_facebook'] == '0' ? 'selected' : ''); ?>>
+                                                    Não</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="modal-footer" style="justify-content: flex-start;">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    let ano = new Date().getFullYear();
+    var despesaEasyRen      = "<?php echo !empty($view_configuracao['codigo_despesaReceitaFaturamentoEasyren']) ? $view_configuracao['codigo_despesaReceitaFaturamentoEasyren'] : null; ?>";
+    var formaPagamento      = "<?php echo !empty($view_configuracao['codigo_formaPagamentoFaturamentoEasyren']) ? $view_configuracao['codigo_formaPagamentoFaturamentoEasyren'] : null; ?>";
+    var despesaEnterprise   = "<?php echo !empty($view_configuracao['codigo_despesaReceitaFaturamentoEnterprise']) ? $view_configuracao['codigo_despesaReceitaFaturamentoEnterprise'] : null; ?>";
+    var pagamentoEnterprise = "<?php echo !empty($view_configuracao['formaPagamentoFaturamentoEnterprise']) ? $view_configuracao['formaPagamentoFaturamentoEnterprise'] : null; ?>";
+
+    $('.cnpjChange').mask('00.000.000/0000-00', { reverse: true });
+
+    function despesaReceita(el, params = null) 
+    {
+        consultaPopulaSelect(el, '/Gestor/configuracaoGestor/contaDespesa/' + ano + '/159', params);
+    }
+
+    despesaReceita("despesaReceitaEasyRen", despesaEasyRen);
+    despesaReceita("despesaReceitaEnterprise", despesaEnterprise);
+    consultaPopulaSelect('selecionaFormaDePagamento', '/Gestor/configuracaoGestor/selecionaFormaPagamento/' + ano + '/159', formaPagamento);
+    consultaPopulaSelect('selecionaFormaDePagamentoEnterprise', '/Gestor/configuracaoGestor/selecionaFormaPagamento/' + ano + '/159', pagamentoEnterprise);
+</script>

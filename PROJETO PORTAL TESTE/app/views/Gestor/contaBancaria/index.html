@@ -1,0 +1,591 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtroContaBancaria=$this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+$status = !empty($filtroContaBancaria) ? $filtroContaBancaria["status"] : "1";
+?>
+<div class="row page-titles">
+
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Conta Bancária</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="" class="btn btn-success" data-toggle="modal"
+                    data-target="#GestaoModalCadastroContaBancaria"><i class="mdi mdi-table-edit"></i> Criar
+                    Novo</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4">
+                            <label for="status" class="small">Status</label>
+                            <select name="status"  class="form-control">
+                                <!-- <option value="">Todos</option> -->
+                                <option value="1" <?= $status === "1" ? 'selected' : '' ?>>Ativo</option>
+                                <option value="0" <?= $status === "0" ? 'selected' : '' ?>>Inativo</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-md-8">
+                            <div class="input-group footable-filtering-search"></div>
+                                <label for="" class="small">Pesquisa</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Titular..."
+                                        value="<?php echo $filtroContaBancaria['nome'];?>" maxlength="75" placeholder=""
+                                        name="nome" autocomplete="off">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                            Pesquisar</button>
+                                    </div>
+                                    <div class="input-group-append">
+                                        <a href="/Gestor/contaBancaria/index/<?php echo date('Y'); ?>/122"
+                                            class="btn btn-block btn-outline-secondary"><span
+                                                class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                    </div>
+                    
+                    
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Codigo</th>
+                                    <th>Titular</th>
+                                    <th>Agência</th>
+                                    <th>Conta</th>
+                                    <th>Banco</th>
+                                    <!-- <th>Carteira Bancária</th> -->
+                                    <th>Faturamento Automático</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php 
+                                        foreach($view_contaBancariaLista['dados'] as $contaB):
+                                    ?>
+                                <tr>
+                                    <td class="text-center">
+                                        <?php echo $contaB['codigo'];?>
+                                    </td>
+                                    <td>
+                                        <?php echo $contaB['titular'];?>
+                                        <p class="mb-0 small">
+                                            CNPJ: <strong>
+                                                <?php echo $contaB['cpf_cnpj']; ?>
+                                            </strong>
+                                        </p>
+                                    </td>
+                                    <td>
+                                        <?php echo $contaB['agencia'];?>
+                                    </td>
+                                    <td>
+                                        <?php echo $contaB['conta'];?>
+                                    </td>
+                                    <td>
+                                        <?php echo $contaB['nomeBanco'];?>
+                                    </td>
+                                    <!-- <td>
+                                        <?php echo $contaB['carteira_bancaria'];?>
+                                    </td> -->
+                                    <td>
+                                        <?php 
+                                            $classFaturametoAutomatico = "label-inverse";
+                                            $labelFaturametoAutomatico = "Não definido";
+
+                                            if ($contaB['tipo_produto_faturamento'] == 1)
+                                            {
+                                                $classFaturametoAutomatico = "label-info";
+                                                $labelFaturametoAutomatico = "EasyRen";
+                                            }
+                                            elseif ($contaB['tipo_produto_faturamento'] == 0)
+                                            {
+                                                $classFaturametoAutomatico = "label-light-info";
+                                                $labelFaturametoAutomatico = "Enterprise";
+                                            }
+                                        ?>
+                                        <span class='label <?php echo $classFaturametoAutomatico; ?>'>
+                                            <?php echo $labelFaturametoAutomatico; ?>
+                                        </span>
+                                    </td>
+                                    <td class="text-right" style="width: 90px;">
+                                        <a onclick="editarContaBancaria('/Gestor/contaBancaria/ajaxEditar/<?php echo date(Y);?>/122',<?php echo $contaB['codigo'];?>);"
+                                            href="Javascript:void(0)" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+
+                                        <button
+                                            onclick="GestaoAcaoConfirma('deletar','/Gestor/contaBancaria/deletar/<?php echo date(Y);?>/122/codigo/<?php echo $contaB[codigo]; ?>',false)"
+                                            class="btn btn-outline-secondary btn-sm" type="button"
+                                            title="Excluir este registro">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <?php
+                                        endforeach;
+                                    ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_contaBancariaLista['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</div>
+
+<!-- Modal Responsável para cadastro -->
+<!-- Modal -->
+<form action="/Gestor/contaBancaria/cadastrar/<?php echo date('Y');?>/122" method="post" enctype="multipart/form-data"
+    class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalCadastroContaBancaria" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog  modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Criar Conta Bancária</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label for="">Banco *</label>
+                            <select id="bancoContaBancariaCad" class="form-control" name="titularBanco"
+                                data-live-search="true" tabindex="-1" aria-hidden="true">
+                                <option value="">Selecione</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Titular *</label>
+                            <input type="text" name="titularConta" class="form-control" autocomplete="off">
+                            <input hidden type="text" id="numeroConta" name="numeroConta">
+                        </div>
+
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">CNPJ *</label>
+                            <input type="text" name="cpf_cnpj" class="form-control cnpjChange"
+                                placeholder="00.000.000/0000-00" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Agência *</label>
+                            <input type="text" name="titularAgencia" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Conta *</label>
+                            <input type="text" name="titularContaConta" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Carteira Bancária *</label>
+                            <input type="text" name="carteiraBancaria" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2 bloco_campos_bb">
+                            <label for="">Variação carteira *</label>
+                            <input type="text" name="variacaoCarteiraCedente" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2 bloco_campos_bb">
+                            <label for="">Número Convênio *</label>
+                            <input type="text" name="numeroConvenio" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2 bloco_campos_bb">
+                            <label for="">Sequência Nosso Número *</label>
+                            <input type="text" name="sequenciaNossoNumero" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-12 mb-2 bloco_campos_bb">
+                            <label for="">Developer_application_key *</label>
+                            <input type="text" name="ChaveAplicacao" id="ChaveAplicacao" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-6 mb-2 bloco_campos_bb">
+                            <label for="">Client ID *</label>
+                            <input type="text" name="ClientId" id="ClientId" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-6 mb-2 bloco_campos_bb">
+                            <label for="">Client Secret *</label>
+                            <input type="text" name="ClientSecret" id="ClientSecret" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-6 mb-2 bloco_campos_ss">
+                            <label for="">Senha Certificado *</label>
+                            <input type="text" name="senhaCertificado" id="senhaCertificado" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-6 bloco_campos_ss">
+                            <label for="">Certificado *</label>
+                            <input type="file" id="file-upload" class="form-control" name="arquivo" accept=".pfx,.cert">
+                        </div>
+
+                        <div class="col-md-12 mb-2">
+                            <label for="">Conta bancária vinculada a novo cliente ao faturar o pedido</label>
+                            <select id="tipo_produto_faturamento" class="form-control" name="tipo_produto_faturamento"
+                                data-live-search="true" tabindex="-1" aria-hidden="true">
+                                <option value="-1">Não definir configuração</option>
+                                <option value="0">Enterprise</option>
+                                <option value="1">EasyRen</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</form>
+<!-- FIM - Modal Responsável para cadastro -->
+
+<!-- Modal Responsável para Edição -->
+<!-- Modal -->
+<form action="/Gestor/contaBancaria/update/<?php echo date('Y');?>/122" method="post" enctype="multipart/form-data"
+    class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalEditarContaBancaria" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Editar Conta Bancária</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label for="">Banco *</label>
+
+                            <input type="text" disabled id="nomeBancoEditar" name="nomeBancoEditar" class="form-control"
+                                autocomplete="off">
+                            <!-- <select  id="nomeBancoEditar" class="form-control" name="titularBanco"
+                                data-live-search="true" tabindex="-1" aria-hidden="true">
+                                <option value="">Selecione</option>
+                            </select> -->
+                            <input hidden type="text" id="codigoContaBancoEditar" name="codigoConta">
+                            <input hidden type="text" id="codigoContaEditar" name="codigoBanco">
+                            <input hidden type="text" id="numeroContaEditar" name="numeroConta">
+                            <input hidden type="text" id="nomeCertificadoEditar" name="nomeCertificado">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Titular *</label>
+                            <input type="text" id="titularContaEditar" name="titularConta" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">CNPJ *</label>
+                            <input type="text" name="cpf_cnpj" id="cpf_cnpjEditar" class="form-control cnpjChange"
+                                placeholder="00.000.000/0000-00" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Agência *</label>
+                            <input type="text" id="titularAgenciaEditar" placeholder="1234" name="titularAgencia"
+                                class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Conta *</label>
+                            <input type="text" id="titularContaContaEditar" name="titularContaConta"
+                                class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <label for="">Carteira bancária *</label>
+                            <input type="text" name="carteiraBancaria" id="carteiraBancariaEditar" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2 bloco_campos_bb">
+                            <label for="">Variação carteira *</label>
+                            <input type="text" name="variacaoCarteiraCedente" id="variacaoCarteiraCedenteEditar"
+                                class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2 bloco_campos_bb">
+                            <label for="">Número Convênio *</label>
+                            <input type="text" name="numeroConvenio" id="numeroConvenioEditar" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-4 mb-2 bloco_campos_bb">
+                            <label for="">Sequência Nosso Número *</label>
+                            <input type="text" name="sequenciaNossoNumero" id="sequenciaNossoNumeroEditar"
+                                class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="col-md-12 mb-2 bloco_campos_bb">
+                            <label for="">Developer_application_key *</label>
+                            <input type="text" name="ChaveAplicacao" id="ChaveAplicacaoEditar" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-6 mb-2 bloco_campos_bb">
+                            <label for="">Client ID *</label>
+                            <input type="text" name="ClientId" id="ClientIdEditar" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-6 mb-2 bloco_campos_bb">
+                            <label for="">Client Secret *</label>
+                            <input type="text" name="ClientSecret" id="ClientSecretEditar" class="form-control"
+                                autocomplete="off">
+                        </div>
+                        <div class="col-md-6 mb-2 bloco_campos_ss">
+                            <label for="">Senha Certificado *</label>
+                            <input type="text" name="senhaCertificado" id="senhaCertificadoEditar" class="form-control"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-6 bloco_campos_ss">
+
+                            <span class="tooltiptext" id="nomeCertificadoEdit">
+                            </span>
+                            <!-- <label for="arquivo" class="tooltiptext" id="nomeCertificadoEdit"></label> -->
+                            <input type="file" id="file-upload" class="form-control" name="arquivo" accept=".pfx,.cert">
+                        </div>
+                        <div class="col-md-8">
+                            <label for="">Conta bancária vinculada a novo cliente ao faturar o pedido</label>
+                            <select id="tipo_produto_faturamento_editar" class="form-control"
+                                name="tipo_produto_faturamento_editar" data-live-search="true" tabindex="-1"
+                                aria-hidden="true">
+                                <option value="-1">Não definir configuração</option>
+                                <option value="0">Enterprise</option>
+                                <option value="1">EasyRen</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4" style="display: inline-block">
+                            <label for="">Ativo</label><br>
+                            <input class="with-gap"  name="status" type="radio" value="1"
+                                id="selecionaAtivoSim" >
+                            <label for="selecionaAtivoSim" style="margin-left: -5px;">Sim</label>
+
+                            <input class="with-gap" name="status" type="radio" value="0"
+                                id="selecionaAtivoNao" >
+                            <label for="selecionaAtivoNao">Não</label>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- FIM - Modal Responsável para Edição -->
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+<script>
+
+    //formatando cnpj
+    $('.cnpjChange').mask('00.000.000/0000-00', { reverse: true });
+    var ano = new Date().getFullYear();
+    var url = '/Gestor/contaBancaria/banco/' + ano + '/122';
+
+    function BancoContaBancariaSelecionado(id, selected, valorRetorno) {
+        // Exemplo de URL, ajuste conforme necessário
+        const ano = new Date().getFullYear(); // Obtém o ano atual
+        const url = '/Gestor/contaBancaria/banco/' + ano + '/122';
+
+        consultaPopulaSelect(id, url, selected, true, false)
+
+    }
+
+    // FIM - Seleciona o Plano de Contas para cadastro de registro
+    function editarContaBancaria(urlParametro = null, codigoOarametro = null) {
+        let retornoContaBancaria = editarAjaxResponsabilidade(urlParametro, codigoOarametro);
+
+
+        retornoContaBancaria.done(function (data) {
+
+            var valorRetorno = JSON.parse(data);
+            $('#codigoContaBancoEditar').val(valorRetorno.codigo);
+            $('#codigoContaEditar').val(valorRetorno.codigo_banco);
+            $('#titularContaEditar').val(valorRetorno.titular);
+            $('#titularAgenciaEditar').val(valorRetorno.agencia);
+            $('#titularContaContaEditar').val(valorRetorno.conta);
+            $('#cpf_cnpjEditar').val(valorRetorno.cpf_cnpj);
+            $('#carteiraBancariaEditar').val(valorRetorno.carteira_bancaria);
+            $('#ChaveAplicacaoEditar').val(valorRetorno.ChaveAplicacao);
+            $('#ClientIdEditar').val(valorRetorno.ClientId);
+            $('#ClientSecretEditar').val(valorRetorno.ClientSecret);
+            $('#senhaCertificadoEditar').val(valorRetorno.senhaCertificado);
+            $('#nomeBancoEditar').val(valorRetorno.nomeBanco);
+            $('#numeroContaEditar').val(valorRetorno.numeroBanco);
+            $('#nomeCertificadoEditar').val(valorRetorno.nomeCertificado);
+            $('#nomeCertificadoEdit').text(valorRetorno.nomeCertificado);
+
+            OcultaCamposBB(valorRetorno.codigo_banco);
+
+            if (valorRetorno.numeroBanco == 1 || valorRetorno.numeroBanco == 756) {
+                let convenio = ((valorRetorno.numeroConvenio == null) ? 0 : valorRetorno.numeroConvenio);
+
+                $('#numeroConvenioEditar').val(convenio);
+                $('#sequenciaNossoNumeroEditar').val(valorRetorno.sequenciaNossoNumero);
+                $('#variacaoCarteiraCedenteEditar').val(valorRetorno.variacaoCarteiraCedente);
+            }
+
+            $("#tipo_produto_faturamento_editar > option").each(function () {
+                if (this.value == valorRetorno.tipo_produto_faturamento) {
+                    $(this).attr('selected', true);
+                } else {
+                    $(this).attr('selected', false);
+                }
+            });
+
+            $('#GestaoModalEditarContaBancaria').modal('show');
+
+            //funcção para atualizar o status da conta
+            function atualizarStatus(valorStatus){
+                if(valorStatus === '1'){
+                    $('#selecionaAtivoSim').prop('checked', true);
+                } else if(valorStatus === '0'){
+                    $('#selecionaAtivoNao').prop('checked', true);
+                }
+            }
+
+            //chamada da função após capturar valorRetorno.status
+            //console.log(valorRetorno.status);
+            atualizarStatus(valorRetorno.status);
+  
+            
+        });
+
+
+    
+    }
+
+
+    
+
+    // Chama a função para popular o select
+    consultaPopulaSelectCad('bancoContaBancariaCad', url, false, true, false)
+
+    function consultaPopulaSelectCad(id, url, selected, limparAntes, manterItensSelecionados) {
+        var retornoFuncao = $.getJSON(url, function (dados) {
+
+            if (limparAntes != false) {
+                if (manterItensSelecionados == true) {
+                    $("#" + id)
+                        .find("option:not(:selected)")
+                        .remove();
+                    $("#" + id + " option[value='']").remove();
+                } else {
+                    $("#" + id).empty();
+                }
+            }
+            if (selected == 0) {
+                setSelected(id, 0);
+            }
+            if (dados.length > 0) {
+                $.each(dados, function (chaveArray, valorArray) {
+                    var options = '<option value="' + valorArray.codigo + '"';
+                    if (selected != null && selected == valorArray.codigo) {
+                        options += " selected";
+                    }
+                    options += ' data-numero="' + valorArray.numero + '">';
+                    options += valorArray.nome + "</option>";
+                    $("#" + id).append(options);
+                });
+            }
+
+            $("#loading" + id).hide();
+        });
+
+        return retornoFuncao;
+    }
+    //recuperando o numero do banco conforme conta selecionada
+    $("#bancoContaBancariaCad").on('change', function () {
+        // Obtém a opção selecionada
+        var selectedOption = $(this).find('option:selected');
+        // Obtém o valor do atributo data-numero
+        var numero = selectedOption.data('numero');
+        // Coloca o valor no input
+        $("#numeroConta").val(numero);
+    });
+
+
+    OcultaCamposBB(0);
+
+    $("select[name='titularBanco']").on("change", function () {
+        let banco = $(this).val();
+        OcultaCamposBB(banco);
+    });
+
+    $("#GestaoModalCadastroContaBancaria").on("shown.bs.modal", function () {
+        let v = $("#GestaoModalCadastroContaBancaria select[name='titularBanco']").val();
+        OcultaCamposBB(v);
+    });
+
+    // document.addEventListener('DOMContentLoaded', function() {
+    //         document.getElementById('file-upload').addEventListener('change', function() {
+    //             var filePath = this.value.split('\\');
+    //             var fileName = filePath[filePath.length - 1];
+    //             document.getElementById('file-upload-name').textContent = fileName;
+    //         });
+    //     });
+
+    function OcultaCamposBB(valor) {
+
+        $(".bloco_campos_bb").hide();
+        $(".bloco_campos_ss").hide();
+
+        if (valor == 1) {
+            $(".bloco_campos_bb").show();
+        } else if (valor == 14) {
+            $(".bloco_campos_ss").show();
+            $(".bloco_campos_bb").show();
+        }
+    }
+
+</script>

@@ -1,0 +1,145 @@
+<?php include_once "app/views/Gestor/inc/headerRelatorios.html";?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+
+function abreCabecalho( $nomeRevenda )
+{
+    return "<tr class='destaque-fundo'><th>Revenda: </th> <td colspan='10'> {$nomeRevenda} </td> </tr>";
+}
+	
+function fecharFooter( $valorSubTotal )
+{
+    return "<tr><td colspan='9'>Total</td><td class='text-right'>{$valorSubTotal} Registro(s)</td> </tr>";
+} 
+?>
+
+<style>
+    .negrito,
+    tfoot {
+        font-weight: bold;
+    }
+
+    .destaque-fundo {
+        background-color: #7f7c7c !important;
+        color: #FFF !important;
+    }
+
+    /* .destaque-fundo:hover{} */
+</style>
+<br>
+
+<div class="row">
+    <!-- Localidade -->
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-localidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 title">
+                        <h3 class="m-b-0 m-t-0">Validação do código de referência</h3>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx"
+                                        id="excel">Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <td class="negrito">Data</td>
+                                    <td colspan="10"><?php echo date('d/m/Y');?></td>
+                                </tr>
+                                <tr>
+                                    <td class="negrito">Período</td>
+                                    <?php
+                                    $meses = [1 => 'JANEIRO',2 => 'FEVEREIRO', 3 => 'MARÇO', 4 => 'ABRIL', 5 => MAIO, 6 => 'JUNHO', 7 => 'JULHO', 8 => 'AGOSTO', 9 => 'SETEMBRO', 10 => 'OUTUBRO', 11 => 'NOVEMBRO', 12 => 'DEZEMBRO']; 
+                                    $mesFiltro = isset($meses[$filtro['mes']]) ? $meses[$filtro['mes']] : '';
+                                    ?>
+
+                                    <td colspan="10"><?php echo "{$mesFiltro} de {$filtro['ano']}";?>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Emissão</th>
+                                    <th>Vencimento</th>
+                                    <th>Pagamento</th>
+                                    <th class="text-right" style="width: 86px;">Valor R$</th>
+                                    <th class="text-right" style="width: 88px;">Juros R$</th>
+                                    <th class="text-right" style="width: 89px;">Multa R$</th>
+                                    <th class="text-right" style="width: 84px;">Pago R$</th>
+                                    <th class="text-right" style="width: 139px">Total Débito R$</th>
+                                    <th class="text-right" style="width: 133px;">Nosso Número</th>
+                                </tr>
+                            </thead>
+                            <?php if( count($view_resultado) > 0 ): ?>
+                                <tbody>
+                                    <?php
+
+                                    $codigo   = $view_resultado[0]['codigoRevenda'];
+                                    $subTotal = 0;
+                                    echo abreCabecalho( $view_resultado[0]['nomeRevenda'] );
+
+                                    foreach($view_resultado as $receber):
+                                        if($receber['codigoRevenda'] != $codigo):
+
+                                            echo fecharFooter( $subTotal );
+                                            echo abreCabecalho( $receber['nomeRevenda'] );
+                                            $codigo   = $receber['codigoRevenda'];
+                                            $subTotal = 0;
+
+                                        endif;
+                                        ?>
+                                        <tr>
+                                            <td><?php echo $receber['nomeCliente']; ?></td>
+                                            <td><?php echo $this->converteData->ConvDate($receber['emissao']); ?></td>
+                                            <td><?php echo $this->converteData->ConvDate($receber['vencimento']); ?></td>
+                                            <td><?php echo $this->converteData->ConvDate($receber['dataPagamento']); ?></td>
+                                            <td class="text-right"> <?php echo number_format($receber['valor'],2,',','.'); ?></td>
+                                            <td class="text-right"> <?php echo number_format($receber['valorJuros'],2,',','.'); ?></td>
+                                            <td class="text-right"> <?php echo number_format($receber['valorMulta'],2,',','.'); ?></td>
+                                            <td class="text-right"><?php echo number_format($receber['valorPago'],2,',','.'); ?> </td>
+                                            <td class="text-right"> <?php echo number_format($receber['totalDebito'],2,',','.'); ?></td>
+                                            <td class="text-right"> <?php echo $receber['nossoNumero']; ?></td>
+                                        </tr>
+                                        <?php
+                                        $subTotal += 1;
+                                    endforeach;
+                                    echo fecharFooter( $subTotal );
+                                    ?>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>Total Geral</td>
+                                        <td colspan="10" class="text-right"><?php echo count($view_resultado)." Registro(s)"; ?></td>
+                                    </tr>
+                                </tfoot>
+                            <?php else: ?>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="11" class="text-center">Sem resultado</td>
+                                    </tr>
+                                </tbody>
+                            <?php endif; ?>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

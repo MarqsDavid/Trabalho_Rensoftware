@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" sizes="16x16" href="/public/gestor/assets/images/favicon.png">
+    <title>Rensoftware - Gestor</title>
+
+    <link rel="stylesheet" href="/public/gestor/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/public/gestor/css/icons/flag-icon-css/flag-icon.min.css">
+    <link rel="stylesheet" href="/public/gestor/css/icons/font-awesome/css/fontawesome-all.css">
+    <link rel="stylesheet" href="/public/gestor/css/icons/linea-icons/linea.css">
+    <link rel="stylesheet"
+        href="/public/gestor/css/icons/material-design-iconic-font/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/public/gestor/css/icons/simple-line-icons/css/simple-line-icons.css">
+    <link rel="stylesheet" href="/public/gestor/css/icons/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/public/gestor/css/icons/weather-icons/css/weather-icons.min.css">
+    <link rel="stylesheet" href="/public/gestor/assets/plugins/chartist-js/dist/chartist.min.css">
+    <link rel="stylesheet" href="/public/gestor/assets/plugins/chartist-js/dist/chartist-init.css">
+    <link rel="stylesheet"
+        href="/public/gestor/assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.css">
+    <link rel="stylesheet" href="/public/gestor/assets/plugins/c3-master/c3.min.css">
+    <link rel="stylesheet" href="/public/gestor/css/style.css">
+    <link rel="stylesheet" href="/public/gestor/css/colors/blue.css" id="theme">
+
+    <link rel="stylesheet" href="/public/gestor/assets/plugins/toast-master/css/jquery.toast.css">
+    <!-- <link rel="stylesheet" href="/public/gestor/assets/plugins/summernote/dist/summernote.css"> -->
+
+    <link rel="stylesheet" href="/public/gestor/assets/plugins/bootstrap-datepicker/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="/public/gestor/assets/plugins/iosCheckbox/iosCheckbox.css">
+
+    <link rel="stylesheet" type="text/css" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/dataTables.jqueryui.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretty-checkbox@3.0/dist/pretty-checkbox.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
+
+    <link rel="stylesheet" href="/public/gestor/css/gestor.css">
+    <style>
+        body {
+            padding-right: 0 !important;
+        }
+
+        .modal-open {
+            overflow-y: unset;
+        }
+
+        button[aria-owns="bs-select-1"] {
+            height: 40px;
+            border: 0.5px solid #cecece;
+            background-color: #fff !important;
+        }
+
+        .bootstrap-select .dropdown-menu li a {
+            color: #222;
+        }
+    </style>
+</head>
+
+<body class="fix-header fix-sidebar card-no-border logo-center">
+
+    <div class="preloader"></div>
+
+    <div id="main-wrapper">
+        <header class="topbar">
+            <nav class="navbar top-navbar navbar-expand-md navbar-light">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/Gestor/inicio/index/<?php echo date('Y'); ?>/134">
+                        <b>
+                            <img src="/public/gestor/assets/images/logo-icon.png" alt="homepage"
+                                class="dark-logo" />
+                            <img src="/public/gestor/assets/images/logo-icone.png" alt="homepage"
+                                class="light-logo" />
+                        </b>
+                        <span>
+                            <img src="/public/gestor/assets/images/logo-nome.png" alt="homepage" class="dark-logo">
+                            <img src="/public/gestor/assets/images/logo-nome.png" class="light-logo"
+                                alt="homepage">
+                        </span>
+                    </a>
+                </div>
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav mr-auto mt-md-0">
+                        <li class="nav-item"> <a
+                                class="nav-link nav-toggler hidden-md-up text-muted waves-effect waves-dark"
+                                href="javascript:void(0)"><i class="mdi mdi-menu"></i></a> </li>
+                        <li class="nav-item hidden-sm-down search-box"> <a
+                                class="nav-link hidden-sm-down text-muted waves-effect waves-dark"
+                                href="javascript:void(0)"><i class="ti-search"></i></a>
+                            <form class="app-search">
+                                <input type="text" class="form-control" placeholder="Buscar"> <a class="srh-btn"><i
+                                        class="ti-close"></i></a>
+                            </form>
+                        </li>
+
+                    </ul>
+                    <ul class="navbar-nav my-lg-0">
+                        <li class="nav-item dropdown destaque-box-usuario-topo">
+                            <a class="nav-link dropdown-toggle text-muted text-muted waves-effect waves-dark" href="#"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="ti-user"></i>
+                                <small>Olá, <strong>
+                                        <?php
+                                        $primeiroNome = explode(" ",$_SESSION['dataEntidade'][0]['nome']);
+                                        print($primeiroNome[0]);
+                                    ?>
+                                    </strong> <i class="mdi mdi-chevron-down"></i></small>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right mailbox scale-up">
+                                <ul class="dropdown-user">
+                                    <li>
+                                        <div class="dw-user-box">
+                                            <div class="u-text">
+                                                <h4>
+                                                    <?php print($_SESSION['dataEntidade'][0]['nome']); ?>
+                                                </h4>
+                                                <p class="text-muted">
+                                                    <?php echo $this->auth->userData('email'); ?>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href=""><i class="ti-user"></i> Meus dados</a></li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="/login/logout"><i class="fa fa-power-off"></i> Sair</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <?php include_once "app/views/Gestor/inc/sidebarLeft.html"; ?>
+
+        <div class="page-wrapper">
+            <div class="container-fluid">

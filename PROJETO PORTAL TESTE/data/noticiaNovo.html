@@ -1,0 +1,267 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+    <strong><span class="glyphicon glyphicon-list"></span> Cadastrar ou editar notícia</strong>
+    </div>
+    <!--aqui começa a div com os grupos de usuários-->     
+    <div class="row">
+
+    <?php if ($this->getParam('acao') == 'editar') {
+     foreach ($view_listaNoticia as $lista) {}
+      $acao = "alterar";
+      $parametro = "/cod/".$this->getParam('cod');
+    }
+    else{
+      $acao = "gravar";
+    }
+    ?>     
+        
+        <form action="/noticia/<?php echo $acao; ?>/<?php echo date('Y') ?>/4<?php echo $parametro; ?>" name="aplicativo"  method="post" enctype="multipart/form-data">
+
+       <div class="panel ts-file-panel">
+
+        <div class="panel-body">
+        <div class="row">
+          <div class="form-group col-md-12">
+        <label class="control-label" for="titulo">Título *</label>  
+        <div>
+         
+          <input id="nome" name="titulo" type="text" class="form-control input-md" value="<?php echo $lista['titulo']; ?>" required>
+        <span class="help-block"></span>  
+        </div>
+        <label class="control-label" for="resumo">Resumo</label>  
+        <div>
+          <textarea class="form-control" id="textarea" name="resumo" maxlength="100" rows="3"><?php echo $lista['resumo']; ?></textarea>
+        <span class="help-block"></span>  
+        </div>
+        <label class="control-label" for="conteudo">Conteúdo</label>  
+        <div>
+          <textarea class="form-control" id="edit" name="conteudo"><?php echo $lista['conteudo']; ?></textarea>
+        <span class="help-block"></span>  
+        </div>       
+      </div> 
+        </div>
+
+      <div class="row">
+        <div class="form-group col-md-7">
+        <label class="control-label" for="icone">Imagem de destaque *</label>   
+        <div>
+
+           <input id="imagem" name="imagem" class="input-file btn btn-default" title="Selecionar imagem" type="file" onchange="preview(this);">
+
+           <input type="hidden" name="iconeNoticia" value="<?php echo $lista['imagem']; ?>">
+           
+        <span class="help-block"></span>  
+        </div>
+
+
+      </div>
+
+      <div class="form-group col-md-5">
+       <div class="form-group">
+        <label class="control-label" for="radios">Quem poderá visualizar este informativo?</label><br>
+        <?php 
+        if ($lista['publica'] == 0) {
+          $publico = "checked";
+        }
+        if ($lista['publica'] == 1) {
+          $privado = "checked";
+        }
+        ?>
+          <label class="radio-inline" for="radios-0">
+            <input type="radio" name="tipoNoticia" id="radios-0" value="0" required <?php echo $publico; ?>>
+            Público
+          </label> 
+          <label class="radio-inline" for="radios-1">
+            <input type="radio" name="tipoNoticia" id="radios-1" value="1" onclick="modalGrupos();" <?php echo $privado; ?>>
+            Selecionar grupos
+          </label>
+
+      </div>
+      </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group col-md-12">
+        <div>
+        <?php
+        $bucket = model::configuracao()['bucketAction'];
+        if ($lista['imagem'] == "" || $lista['imagem'] == null || $lista['imagem'] == 0) {
+          $img = $bucket['urlS3'].$bucket['bucketNoticia']."/".$bucket['pastaNoticia']."/padrao.jpg";
+        } 
+        else{
+           $img = $bucket['urlS3'].$bucket['bucketNoticia']."/".$bucket['pastaNoticia']."/".$lista['imagem']."";
+        }?>
+         <img id="preview_image" src="<?php echo $img; ?>" width="152px" height="157px" style="border:none;">
+        </div>
+      </div> 
+      </div>  
+     
+      <div class="row"> 
+        <div class="form-group col-md-12">
+        <div class="modal-footer">
+           <input class="btn btn-primary bt-submit" type="submit" name="btnCadNoticia" value="Salvar">
+           <a class="btn btn-default" href="/principal/index/<?php echo date('Y') ?>/1">Cancelar</a>
+        </div>
+
+      </div>
+      </div>
+            </div>
+
+        </div>
+</div>  
+
+<?php foreach ($view_listaTipoUsuario as $permissaoGrupo) { ?>
+  <input type="hidden" name="grupos[]" id="<?php echo $permissaoGrupo['codigo']; ?>">
+<?php } ?>
+
+<div class="modal fade dif" id="myModalEx" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Quais grupos poderão visualizar este informativo?</h4>
+      </div>
+      <div class="modal-body">
+      <table cellpadding="0" cellspacing="0" border="0" id="dataTable" width="100%">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Nome do grupo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <?php
+        foreach ($view_listaPermissaoNoticia as $permitidos) {
+          $permissoes[] = $permitidos['codigoGrupo'];
+        }
+        
+        foreach ($view_listaTipoUsuario as $listaTipo){?>
+        <tr>
+          <td>
+          <?php if (in_array($listaTipo['codigo'], $permissoes)) {
+            $check = 'checked';
+          }
+          else{
+            $check = '';
+          }
+         ?>
+          <input type="checkbox" name="codGrupo[]" value="<?php echo $listaTipo['codigo'] ?>" id="checkbox<?php echo $listaTipo['codigo'] ?>" onclick="marcaGrupos(<?php echo $listaTipo['codigo'] ?>);" <?php echo $check; ?> value="1">
+          </td>  
+          <td style="width:100%;"><?php echo $listaTipo['nome'] ?></td>                  
+          </tr>
+
+          <?php } ?>
+
+      </tbody>
+    </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Concluir</button>        
+      </div>
+    </div>
+  </div>
+</div>
+
+</form>
+<script src="/public/js/jquery.1.7.2.js?v.2.49"></script>
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+  $('#dataTable').dataTable({
+    "aaSorting": [],
+    "iDisplayLength": 25,
+    "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+    "sPaginationType": "full_numbers",
+    "oLanguage": {
+      "sPaginationType": "full_numbers",          
+      "sProcessing":   "Processando...",
+      "sLengthMenu":   "Mostrar _MENU_ registros",
+      "sZeroRecords":  "Não foram encontrados resultados",
+      "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+      "sInfoEmpty":    "0 a 0 de 0 registros",
+      "sInfoFiltered": "(total _MAX_)",
+      "sInfoPostFix":  "",
+      "sSearch":       "Buscar:",
+      "sUrl":          "",
+      "oPaginate": {
+        "sFirst":    "<<",
+        "sPrevious": "Anterior",
+        "sNext":     "Seguinte",
+        "sLast":     ">>"
+      }
+    }
+  });
+</script>
+
+<script src="/public/js/froala_editor.min.js?v.2.49"></script>
+<script src="/public/js/langs/pt_br.js?v.2.49"></script>
+
+<script src="/public/js/jquery.form.min.js?v.2.49"></script>
+
+ <script>
+    $(function() {
+        $('#edit').editable({
+        inlineMode: false,
+        borderColor: "#cccccc",
+        editorClass: "form-control",
+        height: 350,
+        language: "pt_br"
+      })
+    
+    });
+</script>
+
+<script>
+function preview(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      $('#preview_image')
+        .attr('src', e.target.result)
+          .width(152)
+          .height(157);
+          };
+        reader.readAsDataURL(input.files[0]);
+        }
+}
+</script>
+
+
+
+<script type="text/javascript"> 
+   
+      function modalGrupos(){
+       $('#myModalEx').modal('show'); 
+      };
+
+      
+      function marcaGrupos(c){
+
+        if( $('#checkbox'+c+'').is(':checked') ){
+            $('#'+c+'').val(1);
+      } else {
+            $('#'+c+'').val(0);
+      }
+      
+     $('#'+c+'').attr('name','grupos['+c+']');
+     };
+
+</script>
+
+<script src="/public/js/bootstrap.file-input.js?v.2.49"></script>
+    <script type="text/javascript">
+        $(function(){
+            $('input[type=file]').bootstrapFileInput();
+        });
+</script>
+
+

@@ -1,0 +1,87 @@
+<!-- Modal Incluir Novo Aplicativo na Prosposta -->
+<form name="formListaAplicativo" id="formListaAplicativo" class="form-horizontal form_ambiente formListaAplicativo GestorCrudd" action="<?php printf('/proposta/carrinhoAlt/%s/25/', date('Y')); ?>" method="post">
+
+    <input type="hidden" name="codProspect" value="<?php echo $this->getParam('codProspect') ?>" />
+    <input type="hidden" name="codPedido" value="<?php echo $this->getParam('codProposta') ?>" />
+    <input type="hidden" name="codPlan" value="<?php echo ($this->getParam('planP')) ? $this->getParam('planP') : 0 ?>" />
+    <input type="hidden" name="keyApp" value="0" />
+    <input type="hidden" name="ac" value="add" />
+
+    <div class="modal fade" id="myModalAplicativos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content"> 
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" onclick="redirect('<?php printf("/proposta/editar/%s/25/codProposta/%s/codProspect/%s/codFP/%s/aba/%s", date("Y"), $this->getParam("codProposta"), $this->getParam("codProspect"), $this->getParam("codFP"), "1"); ?>');"> 
+                        &times; 
+                    </button>
+
+                    <h4 class="modal-title" id="myModalLabel">Novo Aplicativo</h4>
+                </div>
+
+                <div class="modal-body" style="padding-bottom: 0px;">
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 form-group">
+                            <label for="sAplicativo" class="control-label">Aplicativo *</label>
+                            
+                            <div style="right: 5px; top: 2px; position: absolute;" title="Somente aplicativos EasyRen?">
+                                <input type="checkbox" class="ios iosCheckbox" id="mostrarSomenteAppEasyRen" name="mostrarSomenteAppEasyRen">
+                            </div>
+
+                            <select name="codItem" class="form-control selectpicker" data-live-search="true" id="sAplicativo">
+                                <option value="0" hidden> Selecione o Aplicativo </option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label class="control-label" for="nQLicenca">Quantidade de Licenças *</label>
+
+                            <input id="nQLicenca" name="appLicenca" value="1" type="number" class="form-control"
+                                autocomplete="off" min="1" max="999">
+                            <span class="help-block"> </span>
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label class="control-label" for="nDiaVencimento">Dia de vencimento *</label>
+
+                            <input id="nDiaVencimento" name="diaVencimento" value="5" type="number" class="form-control" autocomplete="off" min="1" <?php echo (date('m') == '2') ? 'max="28"' : 'max="30"'; ?>>
+                            <span class="help-block"> </span>
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <span class="appAdesaoUp" style="display: none;">R$: 0</span>
+                            <label class="control-label" for="tValorAdesao">Treinamento Total *</label>
+
+                            <input id="tValorAdesao" name="adesao" type="text" class="form-control" autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_moeda)" value="" placeholder="0,00">
+                            <span class="help-block"> </span>
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label class="control-label" for="tValorMensalidade">Mensalidade Total *</label>
+
+                            <input id="tValorMensalidade" name="mensalidade" type="text" class="form-control" autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_moeda)" value="" placeholder="0,00">
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+
+                </div><!-- ./modal-body -->
+
+                <div class="modal-footer" style="margin-top: 0px;">
+                    <span class="loand">
+                        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                    </span>
+
+                    &nbsp;
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <span class="glyphicon glyphicon-floppy-disk"></span> 
+                        Gravar
+                    </button>
+
+                    <button type="button" class="btn btn-default" onclick="redirect('<?php printf("/proposta/editar/%s/25/codProposta/%s/codProspect/%s/codFP/%s/aba/%s", date("Y"), $this->getParam("codProposta"), $this->getParam("codProspect"), $this->getParam("codFP"), "1"); ?>');"> Fechar </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

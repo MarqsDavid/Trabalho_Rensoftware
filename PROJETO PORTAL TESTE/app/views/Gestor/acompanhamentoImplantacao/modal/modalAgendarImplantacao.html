@@ -1,0 +1,60 @@
+<form action="/Gestor/acompanhamentoImplantacao/agendarImplantacao/<?php echo date(Y); ?>/167" method="POST"
+    class="GestorCrudd" id="modalAgendarImplantacaoForm">
+
+    <input type="hidden" name="codigo" value=""/>
+    <input type="hidden" name="codigo_cliente" value=""/>
+
+    <div id="modalAgendarImplantacao" class="modal fade" tabindex="-1" role="dialog"
+        aria-labelledby="modalAgendarImplantacao" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span id="modalAgendarImplantacaoTitle">Agendar Implantação</span>
+                    </h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Data <span>*</span> </label>
+                            <input onkeypress="mascara(this, mask_data)" type="text"
+                                class="form-control datepicker mascara-data" name="data_agendamento_implantacao"
+                                autocomplete="off" maxlength="10">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Hora <span>*</span> </label>
+                            <input type="time" class="form-control" name="hora_agendamento_implantacao"
+                                autocomplete="off" maxlength="5">
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Consultor Técnico <span>*</span> </label>
+                            <select name="codigo_consultor" class="form-control" id="codigo_consultorImplantacao" tabindex="-1"
+                                aria-hidden="true">
+                                <option value="" selected="" disabled="">Selecione um Consultor Técnico</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Contato <span></span> </label>
+                            <input type="text" class="form-control" name="contato" autocomplete="off" maxlength="60">
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Observação <span></span></label>
+                            <textarea class="form-control" name="observacao" maxlength="400"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info btn-salvar">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+</form>

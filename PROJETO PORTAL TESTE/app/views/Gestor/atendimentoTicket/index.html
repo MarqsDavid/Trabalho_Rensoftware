@@ -1,0 +1,423 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html"; 
+
+    $filtroTicket = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+
+    
+    if (empty($filtroTicket["nome"]))
+    {
+        $filtroTicket["nome"] = !empty($filtroTicket["nome"]) ? $filtroTicket["nome"] : null;
+        
+    }
+
+    $dataInit = isset($filtroTicket["dataInicial"]) ? $filtroTicket['dataInicial'] : "01/01/".date('Y');
+    
+    $dataFinal = isset($filtroTicket['dataFinal']) ? $filtroTicket['dataFinal'] : date('d/m/Y', strtotime('+5 months'));
+    
+    if($filtroTicket['situacao'] == "2" || $filtroTicket['situacao'] == "3" || $filtroTicket['situacao'] == "5")
+    {
+      $dataInit = isset($filtroTicket["dataInicial"]) ? $filtroTicket['dataInicial'] : "01/01/".date('Y');
+    }
+    $LabelTipoData = ($filtroTicket['situacao'] == "1") ? "Aguardando" : "Filtrar Data";
+
+  
+    $LabelTipoData = ($filtroTicket['situacao'] == 1 ? 'Aguardando' 
+                                          : ($filtroTicket['situacao'] == 2 ? 'Triagem' 
+                                          : ($filtroTicket['situacao'] == 3 ? 'Em Andamento' 
+                                          : ($filtroTicket['situacao'] == 4 ? 'Concluído' : "Cancelado"))));
+    
+    
+    $disabled = ($filtroTicket['nome'] == "5") ? "disabled" : "";
+?>
+
+<style>
+    table th,
+    table td {
+        vertical-align: middle !important;
+    }
+
+    .dNone {
+        display: none;
+    }
+    .cursorLink {
+        cursor: pointer;
+    }
+    /* Cor para Concluído (verde) */
+.badge-success {
+    background-color: #28a745;
+    color: #fff;
+    padding: 5px;
+}
+
+/* Cor para Em Andamento (azul) */
+.badge-primary {
+    background-color: #007bff;
+    color: #fff;
+    padding: 5px;
+}
+
+
+/* Cor para Pausado (laranja) */
+.badge-warning {
+    background-color: #ffc107;
+    color: #fff;
+    padding: 5px;
+}
+
+/* Cor para Aguardando (azul claro) */
+.badge-info {
+    background-color: #ff6400;
+    color: #fff;
+    padding: 5px;
+}
+.text-aguadando{
+
+    color: #ff6400 ;
+
+}
+.text-triagem {
+
+color: #ffc107 ;
+
+}
+.text-andamento {
+
+color: #007bff ;
+
+}
+.text-cancluido {
+
+color: #28a745 ;
+
+}
+.text-cancelado {
+
+color: #eb1708 ;
+
+}
+/* Cor para Aguardando (azul claro) */
+.badge-danger {
+    background-color: #eb1708;
+    color: #fff;
+    padding: 5px;
+}
+.modal-dialog {
+    width: 536px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-3 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Ticket TI</h3>
+    </div>
+    <div class="col-md-9 align-self-center">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="m-r-10 m-l-10">
+                <a href="/Gestor/atendimentoTicket/novo/<?php echo date('Y'); ?>/180" class="btn btn-success">
+                    <i class="mdi mdi-table-edit"></i>
+                    Criar Novo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div ng-app="app">
+
+  <?php echo base64_encode($view_dataVencimentoMinimo);?>
+
+    <div class="card-group">
+        <div class="card card-filtro <?php echo ($filtroTicket['situacao'] == '1'  || !isset($filtroTicket['situacao']) || $filtroTicket['situacao'] == '') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+            id="situacao1">
+            <div class="card-body text-center">
+                <h3 class="text-center font-14 font-weight-500">Aguardando</h3>
+                <h2 class="font-bold m-b-0 text-aguadando" >
+                    <?php echo $view_contagemAguardando[0]['total'];?>
+                </h2>
+            </div>
+        </div>
+        <div class="card card-filtro <?php echo ($filtroTicket['situacao'] == '2') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+            id="situacao2">
+            <div class="card-body text-center">
+                <h3 class="text-center font-14 font-weight-500">Triagem</h3>
+                <h2 class="font-bold m-b-0 text-triagem">
+                    <?php echo $view_contagemTriagem[0]['total'];?>
+                </h2>
+            </div>
+        </div>
+        <div class="card card-filtro <?php echo ($filtroTicket['situacao'] == '3') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+            id="situacao3">
+            <div class="card-body text-center">
+                <h3 class="text-center font-14 font-weight-500"> Em Andamento</h3>
+                <h2 class="font-bold m-b-0 text-andamento">
+                    <?php echo $view_contagemAndamento[0]['total'];?>
+                </h2>
+            </div>
+        </div>
+        <div class="card card-filtro <?php echo ($filtroTicket['situacao'] == '4') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+            id="situacao4">
+            <div class="card-body text-center">
+                <h3 class="text-center font-14 font-weight-500">Concluído</h3>
+                <h2 class="font-bold m-b-0 text-cancluido">
+                    <?php echo $view_contagemConcluido[0]['total'];?>
+                </h2>
+            </div>
+        </div>
+        <div class="card card-filtro <?php echo ($filtroTicket['situacao'] == '5') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+            id="situacao5">
+            <div class="card-body text-center">
+                <h3 class="text-center font-14 font-weight-500">Cancelado</h3>
+                <h2 class="font-bold m-b-0 text-cancelado">
+                    <?php echo $view_contagemCancelado[0]['total'];?>
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="" id="formFiltroContasReceber">
+                    <div class="row">
+
+                        <?php if ($filtroTicket['situacao'] == "1" || $filtroTicket['situacao'] == "2" || $filtroTicket['situacao'] == "3" || $filtroTicket['situacao'] == "4" || $filtroTicket['situacao'] == "5") : ?>
+
+                        <small class="label-tipo-filtro-data">Data de
+                            <?php echo $LabelTipoData; ?>
+                        </small>
+
+                        <?php endif; ?>
+
+                        <div class="col-md-3">
+                            <input type="hidden" id="situacao" name="situacao"
+                                value="<?php echo ($filtroTicket['situacao'] == '' || !isset($filtroTicket['situacao'])) ? 1 : $filtroTicket['situacao']; ?>">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <button type="button" <?php echo $disabled; ?> class="btn btn-info filtroPorData" data-toggle="modal" data-target="#modalPeriodo" title="Filtrar por período">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                </div>
+                                <input type="text" id="Data" <?php echo $disabled; ?> data-toggle="modal" data-target="#modalPeriodo" value="<?php echo "{$dataInit} - {$dataFinal}"; ?>" autocomplete="off" class="form-control text-center filtroPorData" required="" maxlength="10">
+                                <div class="input-group-append">
+                                    <button type="button" <?php echo $disabled; ?> class="btn btn-info filtroPorData" data-toggle="modal" data-target="#modalPeriodo" title="Filtrar por período">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-9">
+                            <div class="input-group footable-filtering-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control"
+                                        value="<?php echo $filtroTicket['nome']; ?>" maxlength="80"
+                                        placeholder="Solicitante, Protocolo..." name="nome" id="Filtro"
+                                        autocomplete="off">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                            Pesquisar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php include_once "app/views/Gestor/atendimentoTicket/modalFiltroData.html"; ?>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Protocolo</th>
+                                    <th class="text-center">Data Solicitação</th>
+                                    <th class="text-center">Solicitante</th>
+                                    <th class="text-center">Assunto</th>
+                                    <th class="text-center">Prioridade</th>
+                                    <th class="text-center">Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_listaAtendimento['dados'] as $listaAtendimento):
+   
+                                ?>
+                                
+                                <tr>
+
+                                    <td>
+                                        <?php echo $listaAtendimento['protocolo']; ?>
+                                    </td>
+                                    <td class="p-0 text-center">
+                                          <?php 
+                                          $dataAtendimentoInicio = date("d/m/Y", strtotime($listaAtendimento["dataCadastro"])); 
+                                          echo $dataAtendimentoInicio;
+                                          ?>
+                                          <br>
+                                    <small class="text-muted">
+                                        <?php 
+                                            $horaAtendimentoInicio = date("H:i:s", strtotime($listaAtendimento["dataCadastro"])); 
+                                            echo $horaAtendimentoInicio; 
+                                        ?>
+                                    </small>
+                                    </a>
+                                  </td>
+                                  <td>
+                                    <?php echo $listaAtendimento['usuario']; ?>
+                                  </td>
+                                    <td>
+                                      <?php echo $listaAtendimento['assunto']; ?>
+                                    </td>
+                                    <td class="text-center">
+                                      <?php
+                                            $prioridade = $listaAtendimento['prioridade'];
+                                            $displayPrioridade = ($prioridade == 1 ? 'Baixa' : ($prioridade == 2 ? 'Média' : ($prioridade == 3 ? 'Alta' : $prioridade)));
+                                            echo $displayPrioridade;
+                                      ?>
+                                    </td>
+                                    <td class="text-center">
+                                      <?php
+                                      $status = $listaAtendimento['statusTicket'];
+                                      $classeCSS = '';
+                                  
+                                      switch ($status) {
+                                          case '1':
+                                              $classeCSS = 'badge-info';
+                                              break;
+                                          case '4':
+                                              $classeCSS = 'badge-success';
+                                              break;
+                                          case '3':
+                                              $classeCSS = 'badge-primary';
+                                              break;
+                                          case '2':
+                                              $classeCSS = 'badge-warning';
+                                              break;
+                                          case '1':
+                                              $classeCSS = 'badge-info';
+                                              break;
+                                          case '5':
+                                              $classeCSS = 'badge-danger';
+                                              break;
+                                          default:
+                                              $classeCSS = 'badge-secondary';
+                                              break;
+                                      }
+                                      ?>
+                                      <span class="badge <?php echo $classeCSS; ?>">
+                                        <i class="fa fa-tags" aria-hidden="true"></i> 
+                                        <?php
+                                        $status = $listaAtendimento['statusTicket'];
+                                        $displayStatus = ($status == 1 ? 'Aguardando' 
+                                        : ($status == 2 ? 'Triagem' 
+                                        : ($status == 3 ? 'Em Andamento' 
+                                        : ($status == 4 ? 'Concluído' 
+                                        : ($status == 5 ? 'Cancelado' : $status)))));
+                                        echo $displayStatus;
+                                        ?>
+                                        
+              
+                                    </span>
+                                    </td>
+                                    
+                                    <td class="text-right">
+                                      <a href="/Gestor/atendimentoTicket/editar/<?php echo date(Y) ?>/180/id/<?php echo $this->criptografaParametro($listaAtendimento[codigo]); ?>"
+                                        class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    </td>
+                                </tr>
+
+                                
+                                <?php endforeach;?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_listaAtendimento['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php 
+    include_once "app/views/Gestor/inc/footer.html"; 
+?>
+<script>
+    const ANO = new Date().getFullYear();
+
+    $('.money').mask('000.000.000,00', { reverse: true });
+
+    carregarTotaisContasPagar();
+
+    function carregarTotaisContasPagar()
+    {
+        let dataInicial = $("#dataInicial").val();
+        let dataFinal = $("#dataFinal").val();
+        let retornaTotalizadoresAjax = editarAjaxResponsabilidade('/Gestor/contasReceber/somarTotaisContasReceber/<?php echo date(Y);?>/128', { dataInicial, dataFinal });
+        retornaTotalizadoresAjax.done(function (data)
+        {
+            let valorRetorno = JSON.parse(data);
+            $('#lblAberto').text(number_format(valorRetorno.valorAberto, 2, ',', '.'));
+            $('#lblvencimentoHoje').text(number_format(valorRetorno.VencimentoHoje, 2, ',', '.'));
+            $('#lblEmAatraso').text(number_format(valorRetorno.atrasoHoje, 2, ',', '.'));
+            $('#lblRecebidas').text(number_format(valorRetorno.pago, 2, ',', '.'));
+            $('#lblRecebidasHoje').text(number_format(valorRetorno.pagoHoje, 2, ',', '.'));
+        });
+    }
+/*********************************************/
+
+/*********************************************/
+/**/$('#situacao1').click(function ()
+    {
+/**/    selecionarBusca(1);
+        /**/
+    });
+/**/$('#situacao2').click(function ()
+    {
+/**/    selecionarBusca(2);
+        /**/
+    });
+/**/$('#situacao3').click(function ()
+    {
+/**/    selecionarBusca(3);
+        /**/
+    });
+/**/$('#situacao4').click(function ()
+    {
+/**/    selecionarBusca(4);
+        /**/
+    });
+/**/$('#situacao5').click(function ()
+    {
+/**/    selecionarBusca(5);
+        /**/
+    });
+/**/function selecionarBusca(situacaoBuscar)
+    {
+/**/    $('#situacao').val(situacaoBuscar);
+/**/    $('#formFiltroContasReceber').submit();
+        console.log(situacaoBuscar);
+        /**/
+    }
+    function formataData(d)
+    {
+        let data = new Date(d);
+        return data.toLocaleDateString('pt-BR');
+    }
+</script>
+

@@ -1,0 +1,556 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $filtroContasPagar = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+    $LabelTipoData = ($filtroContasPagar['situacao'] == "1") ? "Vencimento" : "Pagamento";
+    //Abilita desabilita Pesquisar
+
+    $dataInit = $view_dataVencimentoMinimo;
+    if($filtroContasPagar['situacao'] == "2" || $filtroContasPagar['situacao'] == "3" || $filtroContasPagar['situacao'] == "5")
+    {
+        $dataInit = date('d/m/Y');
+    }
+
+    $dataFinal = isset($filtroContasPagar['dataFinal']) ? $filtroContasPagar['dataFinal'] : date('d/m/Y', strtotime('+5 months'));
+
+    $disabled = ($filtroContasPagar['situacao'] == "2" || $filtroContasPagar['situacao'] == "5" || $filtroContasPagar['situacao'] == "3") ? "disabled" : "";
+?>
+
+<style>
+    .custom-file-label::after {
+        content: ' ';
+        width: 0;
+        padding: 0;
+    }
+
+    h5.title_section_upload::after {
+        content: ' ';
+        height: 2px;
+        display: block;
+        background-color: #346ef5;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Contas a Pagar <span>
+                <?php echo $this->retornaNomePessoa( $filtroContasPagar['pessoa'] ); ?>
+            </span></h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+
+                <button style="margin-right: 10px;" type="button" class="btn btn-outline-secondary" data-toggle="modal"
+                    data-target="#tipoDepessoaModal">
+                    <i class="mdi mdi-account-search"></i> Tipo de pessoa
+                </button>
+
+                <a href="/Gestor/contasPagar/novo/<?php echo date('Y'); ?>/127?query=<?php echo (isset($filtroContasPagar['pessoa']) && $filtroContasPagar['pessoa'] != '' ? $filtroContasPagar['pessoa']:'4');?>"
+                    class="btn btn-success"><i class="mdi mdi-table-edit"></i> Criar Novo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card-group">
+    <div class="card card-filtro <?php echo ($filtroContasPagar['situacao'] == '1' || !isset($filtroContasPagar['situacao']) || $filtroContasPagar['situacao'] == '') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+        id="situacao1">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Em aberto</h5>
+            <h3 class="font-bold m-b-0"><span class="font-light"></span> <span class="text-success"><span>R$</span>
+                    <span id="lblAberto">0,00</span></span></h3>
+        </div>
+    </div>
+    <div class="card card-filtro <?php echo ($filtroContasPagar['situacao'] == '2') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+        id="situacao2">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Com vencimento para hoje</h5>
+            <h3 class="font-bold m-b-0"><span class="font-light"></span> <span class="text-warning"><span>R$</span>
+                    <span id="lblvencimentoHoje">0,00</span></span></h3>
+        </div>
+    </div>
+    <div class="card card-filtro <?php echo ($filtroContasPagar['situacao'] == '3') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+        id="situacao3">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Em atraso</h5>
+            <h3 class="font-bold m-b-0"><span class="font-light"></span> <span class="text-danger"><span>R$</span> <span
+                        id="lblEmAatraso">0,00</span></span></h3>
+        </div>
+    </div>
+    <div class="card card-filtro <?php echo ($filtroContasPagar['situacao'] == '4') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+        id="situacao4">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Pagas</h5>
+            <h3 class="font-bold m-b-0"><span class="font-light"></span> <span class="text-info"><span>R$</span> <span
+                        id="lblPagas">0,00</span></span></h3>
+        </div>
+    </div>
+    <div class="card card-filtro <?php echo ($filtroContasPagar['situacao'] == '5') ? 'card-filtro-ativa' : 'card-filtro-opaco' ?>"
+        id="situacao5">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Pagas hoje</h5>
+            <h3 class="font-bold m-b-0"><span class="font-light"></span> <span class="text-muted"><span>R$</span> <span
+                        id="lblPagasHoje">0,00</span></span></h3>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="" id="formFiltroContasPagar">
+                    <div class="row">
+                        <input type="hidden" name="pessoa" id="pessoaTipoModal"
+                            value="<?php echo (isset($filtroContasPagar['pessoa']) && $filtroContasPagar['pessoa'] != '' ? $filtroContasPagar['pessoa'] : 4);?>">
+                        <?php if ($filtroContasPagar['situacao'] == "1" || $filtroContasPagar['situacao'] == "4") : ?>
+                            <small class="label-tipo-filtro-data">Data de <?php echo $LabelTipoData; ?></small>
+                        <?php endif; ?>
+                        <div class="col-md-3">
+                            <input type="hidden" id="situacao" name="situacao"
+                                value="<?php echo $filtroContasPagar['situacao']; ?>">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <button type="button" <?php echo $disabled; ?> class="btn btn-info filtroPorData" data-toggle="modal" data-target="#modalPeriodo" title="Filtrar por período">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                </div>  
+                                <input type="text" id="Data" <?php echo $disabled; ?> data-toggle="modal" data-target="#modalPeriodo" value="<?php echo $dataInit;?> - <?php echo isset($filtroContasPagar['dataFinal']) ? $filtroContasPagar['dataFinal'] : date('d/m/Y',strtotime('+5 months'));?>" autocomplete="off" class="form-control text-center filtroPorData" required="" maxlength="10">
+                                <div class="input-group-append">
+                                    <button type="button" <?php echo $disabled; ?> class="btn btn-info filtroPorData"
+                                        data-toggle="modal" data-target="#modalPeriodo" title="Filtrar por período"><i
+                                            class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="d-block d-sm-none">
+                                <br>
+                            </div>
+                        </div>
+
+                        <div class="col-md-9">
+                            <div class="input-group footable-filtering-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control"
+                                        value="<?php echo $filtroContasPagar['nome'];?>" maxlength="80" placeholder="Pesquisar por codigo ou descrição  <?php echo $this->retornaNomePessoa( $filtroContasPagar['pessoa'] ); ?>"
+                                        name="nome" id="Filtro" autocomplete="off">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                            Pesquisar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php include_once "app/views/Gestor/contasPagar/modalFiltroData.html"; ?>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th style="width: 48px;">ID</th>
+                                    <th>
+                                        <?php echo $this->retornaPessoa( $filtroContasPagar['pessoa'] ); ?>
+                                    </th>
+                                    <th style="width: 110px;">Emissão</th>
+                                    <th style="width: 110px;">Vencimento</th>
+                                    <th style="width: 110px;">Pagamento</th>
+                                    <th class="text-right" style="width: 90px;">Juros</th>
+                                    <th class="text-right" style="width: 90px;">Multa</th>
+                                    <th class="text-right" style="width: 90px;">Valor</th>
+                                    <th style="width: 205px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_resultadoContasPagar['dados'] as $resultado):
+                                    $dasabledOperacoes = (strtotime($resultado['dataPagamento'])  > 1) ? "disabled" : "";
+                                    $contaHaver = (strtotime($resultado['vencimento2']) > 1) ? "disabled" : "";
+                                    $valor = (strtotime($resultado['dataPagamento'])  < 1) ? $resultado['totalDebito'] : $resultado['valorPago'];
+                                    $disabledEstorno = ((strtotime($resultado['dataPagamento']) > 1) || (strtotime($resultado['vencimento2']) > 1)) ? "" : "disabled";
+                                ?>
+                                <tr>
+
+                                    <td>
+                                        <?php echo $resultado['codigo']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $resultado['CodigoPessoa'] . " - " . $resultado['Pessoa']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $this->converteData->ConvDate($resultado['emissao']); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $this->converteData->ConvDate($resultado['vencimento']); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $this->converteData->ConvDate($resultado['dataPagamento']); ?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php echo number_format($resultado['valorJuros'], 2, ',', '.'); ?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php echo number_format($resultado['valorMulta'], 2, ',', '.'); ?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php echo number_format($valor, 2, ',', '.'); ?>
+                                    </td>
+                                    <td class="text-center" width="200px">
+                                        <button class="btn btn-outline-secondary btn-sm btnRealizarUpload" type="button"
+                                            title="Anexar documentos" data-titulo="<?php echo $resultado['codigo']; ?>">
+                                            <i class="fa fa-file"></i>
+                                        </button>
+
+                                        <?php
+                                            if($disabledEstorno == "disabled"){
+                                                ?><button disabled class="btn btn-outline-secondary btn-sm"
+                                            title="Realizar estorno deste lançamento"><i
+                                                class="fas fa-undo-alt"></i></button>
+                                        <?php
+                                            }else{
+                                                ?> <button
+                                            onclick="GestaoAcaoConfirma('estornar','/Gestor/contasPagar/estornarVendas/<?php echo date(Y);?>/127/codigo/<?php echo $resultado[codigo]; ?>',false)"
+                                            class="btn btn-outline-secondary btn-sm"
+                                            title="Realizar estorno deste lançamento"><i
+                                                class="fas fa-undo-alt"></i></button>
+                                        <?php
+                                            }
+                                            ?>
+                                        <button <?php echo $dasabledOperacoes; ?>
+                                            onclick="baixaControleFinanceiro('
+                                            <?php echo $resultado[codigo]; ?>')"
+                                            class="btn btn-outline-secondary btn-sm" type="button"
+                                            title="Realizar pagamento desta conta"><i class="far fa-money-bill-alt"></i>
+                                        </button>
+                                        <a href="/Gestor/contasPagar/editar/<?php echo date('Y');?>/127/codigo/<?php echo $resultado['codigo']; ?>?query=<?php echo isset($filtroContasPagar['pessoa']) ? $filtroContasPagar['pessoa'] : 4; ?>"
+                                            class="btn btn-outline-secondary btn-sm <?php echo $dasabledOperacoes;?> <?php echo $contaHaver;?>"><i
+                                                class="fas fa-edit"></i></a>
+                                        <button <?php echo $dasabledOperacoes;?>
+                                            <?php echo $contaHaver; ?>
+                                            onclick="GestaoAcaoConfirma('deletar','/Gestor/contasPagar/deletar/
+                                            <?php echo date(Y);?>/127/codigo/
+                                            <?php echo $resultado[codigo]; ?>',false)"
+                                            class="btn btn-outline-secondary btn-sm" type="button"
+                                            title="Excluir este registro"><i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <?php endforeach;?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_resultadoContasPagar['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- modal para escolher o tipo de pessoa. -->
+<div class="modal fade" id="tipoDepessoaModal" data-backdrop="static" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Selecione um tipo de pessoa</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+
+            <div class="modal-body">
+                <div class="form-group col-md-12">
+                    <label for="">Pessoa</label>
+                    <select name="pessoa" class="form-control" id="selectBoxModalPessoa">
+                        <option value="2" <?php echo ($filtroContasPagar['pessoa']=='2' ? 'selected' :'' ) ;?>
+                            >Funcionário</option>
+                        <option value="4" <?php echo ($filtroContasPagar['pessoa']=='4' ||
+                            !isset($filtroContasPagar['pessoa']) ? 'selected' :'' ) ;?>>Revenda</option>
+                        <option value="5" <?php echo ($filtroContasPagar['pessoa']=='5' ? 'selected' :'' ) ;?>
+                            >Fornecedor</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" onclick="submitModalTipoPessoa()"
+                    class="btn btn-info btn-salvar">Confirmar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<!--FIM - modal para escolher o tipo de pessoa. -->
+
+<?php include_once "app/views/Gestor/contasPagar/modalAnexoArquivos.html"; ?>
+<?php include_once "app/views/Gestor/contasPagar/baixa.html"; ?>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    $('.money').mask('000.000.000,00', { reverse: true });
+
+    /*********************************************/
+    /*********************************************/
+
+    $('#situacao1').click(function () { selecionarBusca(1); });
+    $('#situacao2').click(function () { selecionarBusca(2); });
+    $('#situacao3').click(function () { selecionarBusca(3); });
+    $('#situacao4').click(function () { selecionarBusca(4); });
+    $('#situacao5').click(function () { selecionarBusca(5); });
+
+    $('.btnRealizarUpload').click(function ()
+    {
+        let codigo_titulo = $(this).data('titulo');
+        let ano = new Date().getFullYear();
+
+        $('#modalRealizarUpload input[name="codigo_titulo"]').val(codigo_titulo);
+        carregaListaDocumentos(codigo_titulo);
+
+        $('#modalRealizarUpload').modal({ show: true });
+    });
+
+    $('label[for="fileUpload"]').text('Selecionar documento');
+
+    $('#tipoDepessoaModal').on('hidden.bs.modal', function (e)
+    {
+        verificaDadosModalPessoa();
+    });
+
+    $('#localLancamento').change(function ()
+    {
+        selecionaLancamentoLocal($(this).val());
+    });
+
+    function selecionarBusca(situacaoBuscar)
+    {
+        $('#situacao').val(situacaoBuscar);
+        $('#formFiltroContasPagar').submit();
+    }
+    /*********************************************/
+    /*********************************************/
+    function carregarTotaisContasPagar()
+    {
+        let dataInicial = $("#dataInicial").val();
+        let dataFinal = $("#dataFinal").val();
+        let tipoPessoa = $("#pessoaTipoModal").val();
+
+        if (tipoPessoa == false && tipoPessoa == '')
+        {
+            tipoPessoa = 0;
+        }
+
+        let retornaTotalizadoresAjax = editarAjaxResponsabilidade('/Gestor/contasPagar/somarTotaisContasPagar/<?php echo date(Y);?>/127', { dataInicial, dataFinal, tipoPessoa });
+        retornaTotalizadoresAjax.done(function (data)
+        {
+            let valorRetorno = JSON.parse(data);
+            $('#lblAberto').text(number_format(valorRetorno.valorAberto, 2, ',', '.'));
+            $('#lblvencimentoHoje').text(number_format(valorRetorno.VencimentoHoje, 2, ',', '.'));
+            $('#lblEmAatraso').text(number_format(valorRetorno.atrasoHoje, 2, ',', '.'));
+            $('#lblPagas').text(number_format(valorRetorno.pago, 2, ',', '.'));
+            $('#lblPagasHoje').text(number_format(valorRetorno.pagoHoje, 2, ',', '.'));
+        });
+
+    }
+
+    function baixaControleFinanceiro(codigo)
+    {
+        $("select#localLancamento").prop('selectedIndex', 1);
+
+        let retornaBaixaContaPagar = editarAjaxResponsabilidade('/Gestor/contasPagar/baixaContaPagar/<?php echo date(Y);?>/127/codigo/' + codigo);
+        retornaBaixaContaPagar.done(function (data)
+        {
+
+            var valorRetorno = JSON.parse(data);
+            selecionaLancamentoLocal(2, valorRetorno.codigo_contaBancaria);
+            let ano = new Date().getFullYear();
+            consultaPopulaSelect('codigo_formaPagamento', '/Gestor/contasPagar/selecionaFormaPagamentoBaixa/' + ano + '/127', valorRetorno.codigo_formaPagamento); //Este null referese ao que esta selecionado 
+
+            $('#codigo_controleFinanceiro').val(valorRetorno.codigo);
+            $('#idPessoa').val(valorRetorno.Pessoa);
+            $('#ValorPago').val(number_format(valorRetorno.totalDebito, 2, ',', '.'));
+
+            $('#Haver').removeClass('disabled');
+            $('.ios-ui-select').removeClass('disabled');
+            if (valorRetorno.origem == 6)
+            {
+                $('#Haver').addClass('disabled');
+                $('.ios-ui-select').addClass('disabled');
+            }
+
+            $('#formulario').modal('show');
+        });
+    }
+    /*********************************************/
+
+    function selecionaLancamentoLocal(codigo = 1, selecionado = null)
+    {
+        if (codigo == 1)
+        {
+            $('#labelBancoCaixa').text('Caixa');
+        } else
+        {
+            $('#labelBancoCaixa').text('Conta');
+        }
+
+        let caixa = consultaPopulaSelect('idConta', '/Gestor/contasPagar/lancamentoLocal/<?php echo date(Y);?>/127/tipoLocal/' + codigo, selecionado, true); //Este null referese ao que esta selecionado 
+        caixa.done(function (data)
+        {
+
+            if (codigo == 1)
+            {
+                if (data.length == 0)
+                {
+                    notifica("warning", "", "Não é possível realizar lançamentos no caixa porque todos estão fechados!", 4000);
+                    $('#codigo_aberturaCaixa').val();
+                } else
+                {
+                    $('#codigo_aberturaCaixa').val(data[0].codigoAbertura);
+                }
+            }
+        });
+    }
+
+    $('#idConta').change(function ()
+    {
+        let codigo = $(this).val();
+        let retornaAberturaLancamento = editarAjaxResponsabilidade('/Gestor/contasPagar/lancamentoCaixaAberto/<?php echo date(Y);?>/127/codigo/' + codigo);
+        retornaAberturaLancamento.done(function (data)
+        {
+            var valorRetorno = JSON.parse(data);
+            $('#codigo_aberturaCaixa').val(valorRetorno.codigo);
+        });
+    });
+
+    function deletarRegistroDocumento(codigo, codigo_titulo)
+    {
+        $('#modalDeletarDocumento input[name="codigo"]').val(codigo);
+        $('#modalDeletarDocumento input[name="codigo_titulo"]').val(codigo_titulo);
+        $('#modalDeletarDocumento').modal({ show: true });
+    }
+
+    function formataData(d)
+    {
+        let data = new Date(d);
+        return data.toLocaleDateString('pt-BR');
+    }
+
+    function fNotificaUpload(o)
+    {
+        let codigo = 0;
+
+        if (o.codigo_titulo == null || o.codigo_titulo == 'undefined')
+        {
+            codigo = $('#modalRealizarUpload input[name="codigo_titulo"]').val();
+        }
+        else
+        {
+            codigo = o.codigo_titulo;
+        }
+
+        if (o.acao != 'undefined')
+        {
+            if (o.acao == 'delete')
+            {
+                $('#modalDeletarDocumento input[name="codigo"]').val('');
+                $('#modalDeletarDocumento').modal('hide');
+            }
+        }
+
+        $('label[for="fileUpload"]').text('Selecionar documento');
+
+        carregaListaDocumentos(codigo);
+    }
+
+    function carregaListaDocumentos(codigo_titulo)
+    {
+
+        let ano = new Date().getFullYear();
+
+        editarAjaxResponsabilidadePortal("/Gestor/contasPagar/consultaDocumentosAnexados/" + ano + "/127", codigo_titulo)
+            .done(response =>
+            {
+                if (response.length > 1)
+                {
+                    let obj = JSON.parse(response);
+                    let linhaDocumentos = '';
+
+                    if (obj.length > 0)
+                    {
+                        $('.table_lista_documentos').css('display', 'inline-table');
+                        $('.table_lista_documentos .lista_documentos').remove();
+                    }
+                    else
+                    {
+                        $('.table_lista_documentos').css('display', 'inline-table');
+                        $('.table_lista_documentos .lista_documentos').remove();
+                        $('.table_lista_documentos tbody').html(`
+                            <tr class="lista_documentos">
+                                <td colspan="3" class="text-center">Nenhum anexo encontrado</td>
+                            </tr>
+                        `);
+                        return;
+                    }
+
+                    obj.forEach((v, i) =>
+                    {
+                        linhaDocumentos += `
+                            <tr class="lista_documentos">
+                                <td>${v.nome_arquivo}</td>
+                                <td  width="125px">${formataData(v.data_cadastro)}</td>
+                                <td class="text-center" width="125px">
+                                    <a href="/Gestor/contasPagar/consultaExibeArquivo/${ano}/127/arquivo/${v.codigo}" target="_blank" class="btn btn-outline-secondary btn-sm" title="Baixar">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+
+                                    <buttom type="button" class="btn btn-outline-secondary btn-sm" title="Remover"
+                                    onclick="deletarRegistroDocumento(${v.codigo}, ${v.codigo_titulo})">
+                                        <i class="fas fa-times"></i>
+                                    </buttom>
+                                </td>
+                            </tr>`;
+                    });
+
+                    $('.table_lista_documentos tbody').html(linhaDocumentos);
+                }
+            });
+
+        $('#modalRealizarUpload input[name="codigo_titulo"]').val(codigo_titulo);
+    }
+
+    function submitModalTipoPessoa()
+    {
+        var selectBoxModal = $('#selectBoxModalPessoa').val();
+        if (selectBoxModal != false && selectBoxModal != '')
+        {
+            $('#pessoaTipoModal').val(selectBoxModal);
+            $('#formFiltroContasPagar').submit();
+        }
+    }
+
+    function verificaDadosModalPessoa()
+    {
+        var valorTipoPessoa = $('#pessoaTipoModal').val();
+        if (valorTipoPessoa == false || valorTipoPessoa == '')
+        {
+            $('#tipoDepessoaModal').modal('show');
+        }
+    }
+
+    carregarTotaisContasPagar();
+    verificaDadosModalPessoa();
+</script>

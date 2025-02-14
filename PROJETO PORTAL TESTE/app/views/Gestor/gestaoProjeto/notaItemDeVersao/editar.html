@@ -1,0 +1,324 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+
+    function formataTxt($txt)
+    {
+        $t = strip_tags(trim($txt));
+        return $t;
+    }
+?>
+
+<link href="/public/css/bootstrap-select.css?v2.0.2.3" rel="stylesheet">
+<link href="/public/css/froala_editor.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+<style>
+    .froala-editor.f-basic {
+        z-index: 10;
+    }
+
+    .containerConteudoParticipante {
+        overflow: scroll;
+        height: 320px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Itens de Versão -
+            <?php echo $view_lista['codigo']; ?>
+        </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Edição</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/notasDeVersao/notaItemDeVersaoLista');?>"
+                    class="btn btn-success"><i class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="formRequestSolicitacao" class="GestorCrudd"
+                    action="/Gestor/notasDeVersao/notaItemDeVersaoUpdate/<?php echo date('Y') ?>/172/codigo/<?php echo $this->GetParam('codigo');?>"
+                    method="post">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <label>Título *</label>
+                                <input type="hidden" name="nvCodigo"
+                                    value="<?php echo $this->criptografaParametro($view_lista['nvCodigo']);?>">
+                                <input type="text" name="titulo" class="form-control"
+                                    value="<?php echo $view_lista['titulo']?>">
+                                <span class="help-block"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group">
+                                <label>Vincular Projeto *</label>
+                                <select name="projetos[]" id="" class="form-control" data-live-search="true" multiple>
+                                    <option value="">selecionar</option>
+                                    <?php foreach($view_projetos as $lista): ?>
+                                    <option <?php echo $this->
+                                        selectedMultiplo($lista['codigo'],$view_ArrayProjetosListar); ?> value="
+                                        <?php echo $lista['codigo']?>">
+                                        <?php echo $lista['nome']?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <span class="help-block"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group">
+                                <label>Observação *</label>
+                                <input type="hidden" value="<?php echo $view_lista['codigotexto']?>"
+                                    name="Id_texto_vinculado_codigo">
+                                <textarea class="form-control cadastrarItemNota" id="edit" name="Id_texto_vinculado"><?php echo (strtotime($view_lista["data_cadastro"]) < 1638846000) ? formataTxt($view_lista["texto"]) : $view_lista["texto"]; ?></textarea>
+                                <span class="help-block"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <button type="button" id="btn-adicionar-anexo" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-upload"></i>
+                                    Anexar Imagem
+                                </button>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="table-responsive ">
+                                    <div class="dataTables_wrapper dt-bootstrap4">
+                                        <table
+                                            class="display nowrap table table-hover table-bordered table-striped tabela"
+                                            cellspacing="0" tableexport-key="tableexport-1">
+                                            <thead>
+                                                <tr>
+                                                    <th class="">Imagem</th>
+                                                    <th class="">Título</th>
+                                                    <th class=""></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                    $bucket = model::configuracao()['bucketAction'];
+                                                    $link = $bucket['protocolo'].$bucket['urlPublica']."/".$bucket['bucketPastaGestaoProjeto'];
+
+                                                    foreach($view_anexosImagem as $anexoImagem):
+                                                ?>
+                                                <tr>
+                                                    <td width="5%"
+                                                        onclick="abriModalImg('<?php echo $anexoImagem[titulo];?>', '<?php echo $link.$anexoImagem[link_imagem]?>')">
+                                                        <img src="<?php echo $link.$anexoImagem['link_imagem']?>"
+                                                            alt="<?php echo $anexoImagem['titulo'];?>"
+                                                            class="img-fluid" />
+                                                    </td>
+                                                    <td>
+                                                        <a target="_blank"
+                                                            href="<?php echo $link.$anexoImagem['link_imagem']?>">
+                                                            <?php echo $anexoImagem['titulo'];?>
+                                                        </a>
+                                                    </td>
+                                                    <td width="100px" class="text-center">
+                                                        <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                            onclick="editarAnexoTarefa('<?php echo $anexoImagem[codigo]?>', '<?php echo $anexoImagem[titulo]?>')">
+                                                            <i class="fas fa-pencil-alt"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                            onclick="removerAnexoTarefa('/Gestor/notasDeVersao/anexoImagemApagar/<?php echo date(Y)?>/172/codigo/<?php echo $anexoImagem[codigo]?>')">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <?php
+                                                    endforeach;
+                                                ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 form-group btn-acoes-form mt-3">
+                                <button type="submit" class="btn btn-info btn-salvar" form="formRequestSolicitacao">
+                                    <i class="mdi mdi-account-check"></i>
+                                    Salvar
+                                </button>
+
+                                <a href="<?php echo $this->getEstadoUrl('/notasDeVersao/notaItemDeVersaoLista'); ?>"
+                                    class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="/Gestor/notasDeVersao/uploadAnexoImagem/<?php echo date('Y'); ?>/172" method="POST"
+    enctype="multipart/form-data" class="GestorCrudd">
+    <input type="hidden" name="codigo_itemNotaVersao" id="codigo_itemNotaVersao"
+        value="<?php echo $this->getParam(codigo); ?>" />
+
+    <div class="modal fade" id="modalAnexarImagem" tabindex="-1" role="dialog" aria-labelledby="modalAnexarImagem"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAnexarImagemTitle">Anexar Imagem</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12 mb-2">
+                            <div class="form-group">
+                                <label class="" for="titulo">Título do arquivo</label>
+                                <input type="text" name="titulo" id="titulo" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-12 bloco-anexo-tarefa">
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" name="arquivo" class="custom-file-input" id="fileUpload">
+                                    <label class="custom-file-label" for="fileUpload">Selecionar arquivo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <img src="/public/img/loading.gif" height="30" class="ml-2 loand">
+                    <button type="submit" class="btn btn-info bt-submit">Enviar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="modal" tabindex="-1" id="imgModal">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 0px;">
+        <div class="modal-content" style="background: transparent; border:none; box-shadow: none;">
+            <div class="modal-header" style="background-color: #fff; border-radius: 3px;">
+                <h4 class="modal-title">Imagem</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body" style="padding: 20px 0;">
+                <img src="#" alt="#" class="img-responsive" style="margin: 0; width: 100%" />
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+<script>
+    var ano = new Date().getFullYear();
+
+    $(function ()
+    {
+        const options = {
+            inlineMode: false,
+            borderColor: "#ccc",
+            editorClass: "form-control",
+            height: 400,
+            language: "pt_br",
+            plainPaste: true,
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'indent', 'createLink', 'table', 'undo', 'redo', 'insertHorizontalRule', 'removeFormat', 'fullscreen']
+        };
+
+        $('#edit').editable(options);
+        $('.froala-element').on('keyup', function ()
+        {
+            $('#edit').val($(this).html());
+        });
+    });
+
+    function removerAnexoTarefa(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+
+        $("#formModalConfirmaDelete").attr("method", "POST");
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    $("#btn-adicionar-anexo").on("click", function ()
+    {
+        $("#modalAnexarImagem").parent().attr("action", "/Gestor/notasDeVersao/uploadAnexoImagem/" + ano + "/172");
+        $("#titulo").val("");
+        $(".bloco-anexo-tarefa").removeClass("d-none");
+        $("#modalAnexarImagem").modal("show");
+    })
+
+    function editarAnexoTarefa(codigo, titulo)
+    {
+        $("#modalAnexarImagem").parent().attr('action', '/Gestor/notasDeVersao/anexoImagemEditar/' + ano + '/172/codigo/' + codigo);
+        $('#titulo').val(titulo);
+        $(".bloco-anexo-tarefa").addClass("d-none");
+        $("#modalAnexarImagem").modal("show");
+    }
+
+    $("input[type='file']#fileUpload").change(function ()
+    {
+        let fileName = $(this).val();
+        let souceReplace = "C:\\fakepath\\";
+
+        if (fileName.indexOf(souceReplace))
+        {
+            fileName.replace(souceReplace, '');
+        }
+
+        fileName = fileName.substring(fileName.lastIndexOf('\\') + 1, fileName.length);
+
+        setTimeout(() => { $("label[for='fileUpload']").html(`${fileName}`); }, 5);
+    });
+
+    function abriModalImg(titulo, url)
+    {
+        $("#imgModal .modal-title").text(titulo);
+        $("#imgModal .modal-body img").attr("src", url);
+        $("#imgModal").modal("show");
+    }
+</script>

@@ -1,0 +1,284 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <div class="pull-right"><a href="#myModalNovo" class="btn btn-success"  data-toggle="modal" data-target="#myModalNovo" onclick='Adicionar("formPlanoPagamento")'><span class="glyphicon glyphicon-plus"></span> Novo</a></div>
+      
+      <strong><span class="glyphicon glyphicon-list"></span> Planos de pagamento</strong>
+
+    </div>
+    <br>          
+
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th class="text-center">Parcela(s)</th>
+          <th class="text-center">Entrada</th>
+          <th class="text-center">Editar</th>
+          <th class="text-center">Status</th>
+          <th class="text-center">Ação</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <?php foreach ($view_listaPlanoPagamento as $lista ){
+
+          if( $lista['entrada'] == 0 ){ $entrada = "Não"; }
+            else if( $lista['entrada'] == 1 ){ $entrada = "Sim"; }
+
+        ?>
+        <tr>
+        <td><?php echo $lista['descricao'] ?></td>
+        <td class="text-center"><?php echo $lista['qt_parcela'] ?></td>
+        <td class="text-center"><?php echo $entrada ?></td>
+        <td class="text-center"><a href="/planoPagamento/editar/<?php echo date('Y') ?>/28/cod/<?php echo $lista['codigo'] ?>"><h6><span class="glyphicon glyphicon-edit"></span></h6></a>
+          </td>
+         <td class="text-center">
+          <?php if ($lista['status'] == 1) {
+            $acao = '<span class="glyphicon glyphicon-remove-circle"></span> Desativar';
+            $valor = 0;
+            $btn = 'btn-primary';
+            $status = 'Ativo';
+            $msg = 'Esta alteração poderá interferir no funcionamento do módulo comercial do sistema';
+          }
+          else{
+            $acao = '<span class="glyphicon glyphicon-ok-circle"></span> Ativar';
+            $valor = 1;
+            $btn = 'btn-danger';
+            $status = 'Inativo';
+            $msg = 'Este status voltará a ser visualizado no módulo de comercial';} ?> 
+
+            <div class="btn <?php echo $btn ?> btn-xs"><?php echo $status; ?></div>
+          </td>
+          <td class="text-center">                    
+            <a href="#" data-toggle="modal" data-target="#myModalSt<?php echo $lista['codigo'] ?>" onclick="Status('formPlanoPagamentoSt',<?php echo $lista['codigo']?>, <?php echo $valor; ?>);"><div class="btn btn-default btn-xs"><?php echo $acao; ?></div></a>
+          </td>
+          </tr>
+
+      <?php } ?>
+    </tbody>
+  </table><!--fim da tabela de dados-->
+
+  <!-- Modal Novo Cadastro -->
+
+<form name="formPlanoPagamento" id="formPlanoPagamento"  class="form-horizontal crud" action="#" param="POST,/planoPagamento/gravar/<?php echo date('Y') ?>/28,/planoPagamento/index/<?php echo date('Y') ?>/28" method="post">
+
+<div class="modal fade" id="myModalNovo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog" style="width: 65%">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Cadastro de plano de pagamento</h4>
+      </div>
+      <div class="modal-body">
+
+      <div class="alert" style="display: none;"></div>
+       
+<fieldset>
+
+<!-- Text input-->
+<div class="form-group">
+  <div class="col-md-7">
+    <label class="control-label" for="descricao">Descrição *</label>  
+      <input id="descricao" name="descricao" type="text" placeholder="ex: Avista, Boleto Bancário, Cheque 30/60" class="form-control input-md"  maxlength="80">
+    <span class="help-block"> </span>  
+  </div>
+  <div class="col-md-2">
+    <label class="control-label" for="entrada">Entrada *</label>
+      <select id="entrada" name="entrada" class="form-control">
+        <option value="0">Não</option>
+        <option value="1">Sim</option>
+      </select>
+    <span class="help-block"> </span>
+  </div>
+  <div class="col-md-3">
+    <label class="control-label" for="qtParcela">Quantidade Parcela(s) *</label>
+      <select id="qtParcela" name="qtParcela" class="form-control">
+        <option value="-1">selecione</option>
+          <?php for($i = 0; $i<=24; $i++){?>
+            <option value="<?php echo $i ?>"><?php echo $i ?></option>
+          <?php }?>
+      </select>
+    <span class="help-block"> </span>
+  </div>
+</div>
+
+<div class="form-grupo">
+  <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" width="100%">
+        <thead>
+          <tr>
+            <th>Parcela</th>
+            <th>Forma de Pagamento</th>
+            <th class="text-center">Dias</th>
+          </tr>
+        </thead>
+        <tbody class="listaParcela">
+          
+        </tbody>
+      </table>
+</div>
+
+
+</fieldset>
+    
+    </div>
+      
+      <div class="modal-footer">
+        
+      <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+      </span>
+     
+      <input class="btn btn-success bt-submit" type="submit" value="Salvar">
+        <button type="reset" class="btn btn-default">Limpar</button>
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</form>
+
+
+<!-- Modal Validação para ativar/desativar-->
+<form name="formPlanoPagamentoSt" id="formPlanoPagamentoSt"  class="form-horizontal crud" action="#" method="post">
+          <div class="modal fade dit" id="" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                  <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+                </div>
+                <div class="modal-body">
+                <div class="alert" style="display: none;"></div>
+                  <h4 class="alert-heading">Deseja realmente alterar o status?</h4>
+                </div>
+                <div class="modal-footer">
+                <span class="loand">
+                  <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                </span>
+
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Não</button>
+                <input type="submit" id="btExcluir" class="btn btn-primary bt-submit" value="Sim">
+                </div>
+              </div>
+            </div>
+          </div>
+</form>
+<!--fim do modal de validação de ativar/desativar-->
+
+
+
+</div>
+
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script type="text/javascript">
+    $('#datatable').dataTable({
+            "iDisplayLength": 25,
+            "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+            "sPaginationType": "full_numbers",
+            "oLanguage": {
+            "sPaginationType": "full_numbers",          
+            "sProcessing":   "Processando...",
+            "sLengthMenu":   "Mostrar _MENU_ registros",
+            "sZeroRecords":  "Não foram encontrados resultados",
+            "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+            "sInfoEmpty":    "0 a 0 de 0 registros",
+            "sInfoFiltered": "(total _MAX_)",
+            "sInfoPostFix":  "",
+            "sSearch":       "Buscar:",
+            "sUrl":          "",
+            "oPaginate": {
+                "sFirst":    "<<",
+                "sPrevious": "Anterior",
+                "sNext":     "Seguinte",
+                "sLast":     ">>"
+            }
+        }
+    });
+</script>
+
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+      $('#qtParcela, #entrada').change(function(){
+        
+        $('.listaParcela tr').remove();
+
+        var qtParcela = $('#qtParcela').val();
+
+        var diaVencimento = 30;
+
+        $.getJSON('/system/lib/ajax/formaPagamento.php',{
+            ajax: 'true'
+          }, function(j){
+            
+          var fp =  '<option value="0">selecione a forma de pagamento</option>';
+             
+          for (var f = 0; f < j.length; f++) {
+            fp += '<option value="' + j[f].codigo + '">' + j[f].nome + '</option>';
+          }
+          
+          
+          if( qtParcela == 0 ){
+            
+            $('.listaParcela').append('<tr><th class="text-center" style="width: 3%;"><input type="hidden" name="nParcela[]" value="1"></th><th style="width: 25%;"><select name="formaPagamento[]" class="form-control">'+fp+'</select></th><th class="text-center" style="width: 2%;">0</th></tr>');
+          }
+
+          else if( $('#entrada').val() == 1 ){
+            
+            var fpf = '<option value="' + j[0].codigo + '">' + j[0].nome + '</option>';
+            $('.listaParcela').append('<tr><th class="text-center" style="width: 3%;"><input type="hidden" name="nParcela[]" value="1">1ª</th><th style="width: 25%;"><select name="formaPagamento[]" class="form-control">'+fpf+'</select></th><th class="text-center" style="width: 2%;">0</th></tr>');
+
+            var dias = 0
+            for (var i = 2; i <= qtParcela; i++) {
+            dias = dias + parseInt(diaVencimento);
+            $('.listaParcela').append('<tr><th class="text-center" style="width: 3%;"><input type="hidden" name="nParcela[]" value="'+i+'">'+i+'ª</th><th style="width: 25%;"><select name="formaPagamento[]" class="form-control">'+fp+'</select></th><th class="text-center" style="width: 2%;">'+dias+'</th></tr>');
+            }
+          
+          }
+          else{
+
+            var dias = 0
+            for (var i = 1; i <= qtParcela; i++) {
+            dias = dias + parseInt(diaVencimento);
+            $('.listaParcela').append('<tr><th class="text-center" style="width: 3%;"><input type="hidden" name="nParcela[]" value="'+i+'">'+i+'ª</th><th style="width: 25%;"><select name="formaPagamento[]" class="form-control">'+fp+'</select></th><th class="text-center" style="width: 2%;">'+dias+'</th></tr>');
+            }
+
+          }
+          
+        });
+      });
+    });
+</script>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    var datatime  =  new Date();
+    var curr_year =  datatime.getFullYear();
+    
+    function Adicionar(id){
+      $('form').removeClass('form1 form2 form3 form4');
+      $('#'+id+'').addClass('form1');
+    };
+
+    function Status(id, a, st){
+      
+      $('form').removeClass('form1 form2 form3 form4');
+      $('#'+id+'').addClass('form2');
+      $('.dit').attr('id','myModalSt'+a);
+      $('#'+id+'').attr('param','POST, /planoPagamento/atualizaStatus/'+curr_year+'/28/cod/'+a+'/status/'+st+', /planoPagamento/index/'+curr_year+'/28"');
+        
+    };
+
+</script>

@@ -1,0 +1,363 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <div class="pull-right"><a href="#NovaPagina" class="btn btn-success"  data-toggle="modal" data-target="#NovaPagina"><span class="glyphicon glyphicon-plus"></span> Novo</a></div>
+      <strong><span class="glyphicon glyphicon-list"></span> Páginas do sistema</strong>
+
+    </div>
+    <br>          
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Url</th>
+          <th>Tipo</th>
+          <th>App</th>
+          <th>Editar</th>
+          <th>Status</th>
+          <th class="text-center">Ação</th> 
+        </tr>
+      </thead>
+
+      <tbody>
+       <?php foreach ($view_listaPagina as $pagina){?> 
+       <tr>
+        <td><?php echo $pagina['icone'] ?> <strong><?php echo $pagina['nome'] ?></strong></td>
+        <td><?php echo $pagina['url'] ?></td>
+        <td>
+          <?php
+          if ($pagina['tipo_link'] == 1) {
+           echo '<p class="text-primary">Página do sistema</p>'; 
+         }
+         else echo '<p class="text-success">Link Externo</p>';
+         ?>
+       </td>
+       <td><?php echo $pagina['aplicacao'] ?></td>
+       <td class="text-center"><a href="#Editar<?php echo $pagina['codigo'] ?>" data-toggle="modal" data-target="#Editar<?php echo $pagina['codigo'] ?>"><h6><span class="glyphicon glyphicon-edit"></span></h6></a></td>
+
+       <td class="text-center">
+        <?php if ($pagina['status'] == 1) {
+          $acao = '<span class="glyphicon glyphicon-remove-circle"></span> Desativar';
+          $valor = 0;
+          $btn = 'btn-primary';
+          $status = 'Ativo';
+          $msg = 'Esta página não será mais visualizada no sistema';
+        }
+        else{$acao = '<span class="glyphicon glyphicon-ok-circle"></span> Ativar'; $valor = 1; $btn = 'btn-danger'; $status = 'Inativo'; $msg = 'Esta página será visualizada no sistema';} ?>                      
+        <div class="btn <?php echo $btn ?> btn-xs"><?php echo $status; ?></div>
+      </td>
+
+      <td class="text-center">                    
+        <a href="#<?php echo $pagina['codigo'] ?>" data-toggle="modal" data-target="#<?php echo $pagina['codigo'] ?>"><div class="btn btn-default btn-xs"><?php echo $acao; ?></div></a>
+      </td>
+       <!-- Modal Validação para ativar/desativar-->
+                    <div class="modal fade" id="<?php echo $pagina['codigo'] ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+                          </div>
+                          <div class="modal-body">
+                            <h4 class="alert-heading">Deseja realmente alterar o status?</h4>
+                                                <p><?php echo $msg ?>!</p>
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                            <a href="/gerenciaPagina/atualizaStatus/<?php echo date('Y') ?>/8/codPagina/<?php echo $pagina['codigo'] ?>/status/<?php echo $valor ?>" class="btn btn-primary">Sim</a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!--fim do modal de validação de ativar/desativar-->
+
+    </tr>
+    <!-- Modal editar pagina -->
+    <div class="modal fade" id="Editar<?php echo $pagina['codigo'] ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog" style="width: 80%; max-width:800px;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="myModalLabel">Alterar página</h4>
+          </div>
+          <div class="modal-body">
+
+
+            <form class="form-horizontal" action="/gerenciaPagina/alterar/<?php echo date('Y') ?>/8/codPagina/<?php echo $pagina['codigo'] ?>" method="post">
+              <fieldset>
+                <!-- Text input-->
+                <div class="form-group">
+                  <label class="col-md-3 control-label" for="nome">Nome da Página</label>  
+                  <div class="col-md-8">
+                    <input id="nome" name="nome" type="text" value="<?php echo $pagina['nome'] ?>" class="form-control input-md" required="">
+                    <span class="help-block"> </span>  
+                  </div>
+                </div>
+
+                <!-- Text input-->
+                <div class="form-group">
+                  <label class="col-md-3 control-label" for="url">URL</label>
+                  <div class="col-md-8">
+                    <input id="url" name="url" type="text" value="<?php echo $pagina['url'] ?>" class="form-control input-md" required="">
+                    <span class="help-block"> </span>
+                  </div>
+                </div>
+
+                <!-- Text input-->
+                <div class="form-group">
+                  <label class="col-md-3 control-label" for="icone">Imagem ícone</label>
+                  <div class="col-md-8">
+                    <input id="icone" name="icone" type="text" class="form-control input-md" value="<?php echo htmlspecialchars($pagina['icone'], ENT_QUOTES); ?>">
+                    <span class="help-block"> </span>
+                  </div>
+                </div>
+
+                <!-- Select Basic -->
+                <div class="form-group">
+                  <label class="col-md-3 control-label" for="local">Local de visualização</label>
+                  <div class="col-md-8">
+                    <select id="local" name="local" class="form-control" required>
+                      <option value="<?php echo $pagina['codigo_visualizacao'] ?>">selecione</option>
+                      <option value="0" <?php echo ($pagina['codigo_visualizacao'] == '0') ? 'selected':''; ?> >Nenhum</option>
+                      <option value="1" <?php echo ($pagina['codigo_visualizacao'] == '1') ? 'selected':''; ?> >Menu de perfil</option>
+                      <option value="2" <?php echo ($pagina['codigo_visualizacao'] == '2') ? 'selected':''; ?> >Topo direito</option>
+                      <option value="3" <?php echo ($pagina['codigo_visualizacao'] == '3') ? 'selected':''; ?> >Menu de configurações</option>
+                      <option value="4" <?php echo ($pagina['codigo_visualizacao'] == '4') ? 'selected':''; ?> >Menu Principal</option>
+                      <option value="5" <?php echo ($pagina['codigo_visualizacao'] == '5') ? 'selected':''; ?> >Módulo SCEIn</option>
+                    </select>
+                    <span class="help-block"> </span>
+                  </div>
+                </div>
+
+
+           <!-- Select Basic -->
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="local">App WEB</label>
+            <div class="col-md-8">
+              <select id="app" name="app" class="form-control" required>
+                
+              <?php foreach ($view_listaAppWeb as $webApp) { ?>
+                <option value="<?php echo $webApp['codigo']; ?>" <?php echo ($webApp['codigo'] == $pagina['codigoWeb'] ) ? 'selected':''; ?> ><?php echo $webApp['aplicacao']; ?></option>
+              <?php } ?>
+              </select>
+              <span class="help-block"> </span>
+            </div>
+          </div>
+
+                <div class="form-group">
+                  <?php 
+                  if ($pagina['tipo_link'] == 1) {
+                    $ck1 = 'checked';
+                    $ck2 = ''; 
+                  }
+                  if ($pagina['tipo_link'] == 2) {
+                    $ck2 = 'checked';
+                    $ck1 = '';
+                  }?>
+                  <label class="col-md-3 control-label" for="local">Tipo de página</label>
+                  <div class="col-md-8">
+                    <label class="radio line">
+                      <input type="radio" name="tipo_link" value="1" <?php echo $ck1; ?> />
+                      Interna do sistema
+                    </label>
+                    <label class="radio line">
+                      <input type="radio" name="tipo_link" value="2" <?php echo $ck2; ?> />
+                      Externa
+                    </label> 
+                    <span class="help-block"> </span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                 <?php 
+                 if ($pagina['target'] == '_self') {
+                  $ckTarget1 = 'checked'; 
+                  $ckTarget2 = '';
+                }
+                if ($pagina['target'] == '_blank') {
+                  $ckTarget2 = 'checked';
+                  $ckTarget1 = '';
+                }?>
+                <label class="col-md-3 control-label" for="local">Abrir link</label>
+                <div class="col-md-8">
+                 <label class="radio line">
+                  <input type="radio" name="target" value="_self" <?php echo $ckTarget1; ?>/>
+                  Na mesma página
+                </label>
+                <label class="radio line">
+                  <input type="radio" name="target" value="_blank" <?php echo $ckTarget2; ?>/>
+                  Em outra página
+                </label> 
+                <span class="help-block"> </span>
+              </div>
+            </div>
+
+          </fieldset>
+        </div>
+        <div class="modal-footer">
+          <input class="btn btn-success bt-submit" type="submit" value="Salvar">
+          <button type="reset" class="btn btn-default">Limpar</button>
+          <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+        </div>
+
+      </form>      
+
+    </div>
+  </div>
+</div>
+<!-- fim Modal editar pagina -->  
+<?php } ?>
+</tbody>
+</table><!--fim da tabela de dados-->  
+</div>
+
+</div>
+
+<!-- Modal Novo Cadastro -->
+<div class="modal fade" id="NovaPagina" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Cadastro de página</h4>
+      </div>
+      <div class="modal-body">
+
+
+       <form class="form-horizontal" action="/gerenciaPagina/gravar/<?php echo date('Y') ?>/8" method="post">
+        <fieldset>
+
+
+          <!-- Text input-->
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="nome">Nome da Página</label>  
+            <div class="col-md-8">
+              <input id="nome" name="nome" type="text" placeholder="informe o nome que aparecerá no menu" class="form-control input-md" required="">
+              <span class="help-block"> </span>  
+            </div>
+          </div>
+
+          <!-- Text input-->
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="url">URL</label>
+            <div class="col-md-8">
+              <input id="url" name="url" type="text" placeholder="ex: NomedoController/index ou http://www.rensoftware.com.br" class="form-control input-md" required="">
+              <span class="help-block"> </span>
+            </div>
+          </div>
+
+          <!-- Text input-->
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="icone">Imagem ícone</label>
+            <div class="col-md-8">
+              <input id="icone" name="icone" type="text" placeholder="ex: imagem em bit, tag IMG, span..." class="form-control input-md" required="">
+              <span class="help-block"> </span>
+            </div>
+          </div>
+
+          <!-- Select Basic -->
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="local">Local de visualização</label>
+            <div class="col-md-8">
+              <select id="local" name="local" class="form-control" required>
+                <option value="">selecione</option>
+                <option value="0">Nenhum</option>
+                <option value="1">Topo esquerdo</option>
+                <option value="2">Topo direito</option>
+                <option value="3">Menu de configurações</option>
+                <option value="4">Menu vertical esquerdo</option>
+                <option value="5">Módulo SCEIn</option>
+              </select>
+              <span class="help-block"> </span>
+            </div>
+          </div>
+
+           <!-- Select Basic -->
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="local">App WEB</label>
+            <div class="col-md-8">
+              <select id="local" name="local" class="form-control" required>
+                <option value="">selecione</option>
+              <?php foreach ($view_listaAppWeb as $webApp) { ?>
+                <option value="<?php echo $webApp['codigo']; ?>"><?php echo $webApp['aplicacao']; ?></option>
+              <?php } ?>
+              </select>
+              <span class="help-block"> </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="local">Tipo de página</label>
+            <div class="col-md-8">
+              <label class="radio line">
+                <input type="radio" name="tipo_link" value="1" required/>
+                Interna do sistema
+              </label>
+              <label class="radio line">
+                <input type="radio" name="tipo_link" value="2"/>
+                Externa
+              </label> 
+              <span class="help-block"> </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-md-3 control-label" for="local">Abrir link</label>
+            <div class="col-md-8">
+              <label class="radio line">
+                <input type="radio" name="target" value="_self" checked/>
+                Na mesma página
+              </label>
+              <label class="radio line">
+                <input type="radio" name="target" value="_blank"/>
+                Em outra página
+              </label> 
+              <span class="help-block"> </span>
+            </div>
+          </div>
+
+        </fieldset>
+      </div>
+      <div class="modal-footer">
+        <input class="btn btn-success bt-submit" type="submit" value="Salvar">
+        <button type="reset" class="btn btn-default">Limpar</button>
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+      </div>
+
+    </form>      
+    
+  </div>
+</div>
+</div>
+<!-- fim Modal Novo Cadastro -->      
+<?php include_once "inc/footer.html"; ?>
+<script type="text/javascript">
+  $('#datatable').dataTable({
+      "bPaginate": false,
+      "bLengthChange": false,
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+  });
+</script>

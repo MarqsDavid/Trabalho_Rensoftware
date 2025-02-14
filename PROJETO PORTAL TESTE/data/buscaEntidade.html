@@ -1,0 +1,257 @@
+<?php include_once "inc/header.html"; ?>
+
+
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+  <h2 class="text-muted"><span class="glyphicon glyphicon-headphones"></span> Abrir novo atendimento</h2>
+  
+  <hr>
+
+      <div class="row">
+          <div class="col-md-12" id="radio">
+              <label class="radio-inline">
+                  <input type="radio" name="tipoEntidade" id="tipoEntidade1" value="clienteAtivo" checked> Cliente
+              </label>
+              <label class="radio-inline">
+                  <input type="radio" name="tipoEntidade" id="tipoEntidade2" value="clienteInativo"> Cliente inativo
+              </label>
+              <label class="radio-inline">
+                  <input type="radio" name="tipoEntidade" id="tipoEntidade3" value="unidadeAtivo"> Revenda
+              </label>
+          </div>
+      </div>
+      <div id="bs" class="row" style="margin-bottom: 10px;">
+    <div class="col-md-8">
+
+        <div class="input-group">
+            <input type="hidden" id="y" value="<?php echo date(Y) ?>">
+            <input type="search" class="form-control" id="busca" placeholder="Encontre a empresa ou pessoa solicitante. Pesquise pelo nome, razão, cnpj, telefone ou cidade">
+            <span class="input-group-btn">
+                <button class="btn btn-primary" type="button" id="botaoPesquisarSolicitante">
+                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar
+                </button>
+            </span>
+
+
+        </div>
+
+
+      </div> 
+      <div class="col-md-4">
+        <div class="pull-left">
+          <a href="/atendimento/index/<?php echo date('Y') ?>/53" class="btn btn-primary">Voltar</a>
+        </div>
+      </div>
+    </div>   
+    
+    <div class="row">
+
+        <div class="items col-md-12" id="Itens"></div>
+
+    </div>
+
+    <div id="naoEncontrado"></div>
+    
+    <div id="loading" style="display: none">
+            <br>
+            <br>
+            <center>
+              <img src="/public/img/loading.gif" width="40" height="40"><br><span class="text-muted">Pesquisando...</span>
+            </center>
+          </div>
+    </div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+
+    $('#botaoPesquisarSolicitante').on('click', function(){
+        $("#Itens").empty();
+        $('#loading').show();
+        readEntidade($('#busca').val(), getRadiochecked(), $('#y').val());
+    });
+
+    $('#busca').on('keypress', function(e){
+        if ( e.keyCode == 13 && this.value ) {
+
+            $("#Itens").empty();
+            $('#loading').show();
+            readEntidade($('#busca').val(), getRadiochecked(), $('#y').val());
+
+        }
+    });
+
+    function getRadiochecked(){
+
+        var res = null;
+
+        $.map( $('#radio input:checked'), function( val, i ) {
+            res =  val.value;
+        });
+
+        return res;
+
+    }
+
+  //* Metodo de consulta de entidade *//
+
+    function readEntidade(val, tipoEntidade, y){
+
+        $("#Itens").empty();
+        $("#naoEncontrado").hide();
+
+        if (val.length >= 4) {
+
+            if (val != null) {
+
+                var parametros = {
+                    dados: val,
+                    tipoEntidade: tipoEntidade
+                };
+
+                var resultado = consultaRead('/ajax/buscaEntidade/', JSON.stringify(parametros));
+
+                var chtml = '';
+
+                if(resultado.responseJSON != null){
+
+                    if (resultado.responseJSON.length <= 0) {
+                        $("#naoEncontrado").hide();
+                        $( "#naoEncontrado" ).html('<strong>Nenhum registro encontrado!</strong>').hide().fadeIn(500);
+                        $('#loading').hide();
+                    }
+                    else{
+
+
+                        $.each(resultado.responseJSON[0], function(i, item) {
+
+
+
+                            if ( parseInt(item.tipo_entidade)  == 1) {
+                                cor = '14d1ab';
+                                nomeTipoEntidade = 'Unidade';
+                            }
+                            if (parseInt(item.tipo_entidade) == 2) {
+                                cor = '1889d9';
+                                nomeTipoEntidade = 'Cliente';
+                            }
+                            if (parseInt(item.tipo_entidade) == 3) {
+                                cor = 'fd0e13';
+                                nomeTipoEntidade = 'Contabilidade';
+                            }
+                            if (parseInt(item.tipo_entidade) == 4) {
+                                cor = 'f1c202';
+                                nomeTipoEntidade = 'Parceiro';
+                            }
+                            if (parseInt(item.tipo_entidade) == 5) {
+                                cor = '21a20a';
+                                nomeTipoEntidade = 'Outras entidades';
+                            }
+
+                            var numeros = '';
+                            var funcResponsavel = '';
+                            var entidadeResponsavel = '';
+
+                            if(item.metaInfo == null){
+
+                                numeros = "";
+
+                            }
+                            else{
+
+                                if (item.nomeFuncionarioResponsavel) {
+                                    funcResponsavel = item.nomeFuncionarioResponsavel
+                                }
+                                if (item.nomeEntidadeResponsavel) {
+                                    entidadeResponsavel = item.nomeEntidadeResponsavel
+                                };
+
+                                numeros = '<span><strong>'+item.metaInfo+'</strong></span>; '
+                            }
+
+                            var statusCli = "";
+
+                            if(item.ativo == 0){
+                                statusCli = "<span class='text-danger'>(Inativo)</span>";
+                            }
+
+
+                            $( "#Itens" ).append( '<a href="/atendimento/novoAtendimento/'+y+'/53/id/'+item.codigoPessoa+'/cor/'+cor+'/token/'+item.token+'/tipP/'+getRadiochecked()+'">'+
+                            '<div class="info-block block-info clearfix eventosProspect result" style="border-left-color:#'+cor+';">'+
+                            '<h4 class="text-muted"><strong>'+item.entidade+'</strong> ('+nomeTipoEntidade+') <strong class="text-primary">'+item.cidade+'-'+item.uf+'</strong> '+statusCli+' </h4>'+
+                            '<hr class="hr-13">'+
+                            '<div class="row">'+
+                            '<div class="col-md-4">'+
+                            '<small>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Razão: <strong>'+item.razao+'</strong><br>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Cpf/Cnpj: <strong>'+item.cnpjCpf+'</strong><br>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Telefone: <strong>'+item.fone+'</strong>'+
+                            '</small>'+
+                            '</div>'+
+                            '<div class="col-md-4">'+
+                            '<small>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Endereço: <strong>'+item.endereco+'</strong><br>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Bairro: <strong>'+item.bairro+'</strong><br>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Cidade: <strong>'+item.cidade+'-'+item.uf+'</strong></small>'+
+                            '</div>'+
+                            '<div class="col-md-4">'+
+                            '<small>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> CEP: <strong>'+item.cep+'</strong><br>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Celular: <strong>'+item.celular+'</strong></small><br>'+
+                            '</div>'+
+                            '</div>'+
+                            '<div class="row">'+
+                            '<div class="col-md-12">'+
+                            '<small>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Telefones relacionados: '+numeros+
+                            '</small>'+
+                            '</div>'+
+                            '</div>'+
+                            '<div class="row">'+
+                            '<div class="col-md-4">'+
+                            '<small>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Func. Responsável: '+funcResponsavel+
+                            '</small>'+
+                            '</div>'+
+                            '<div class="col-md-8">'+
+                            '<small>'+
+                            '<span class="glyphicon glyphicon-play-circle text-muted"></span> Ent.Responsável: '+entidadeResponsavel+
+                            '</small>'+
+                            '</div>'+
+                            '</div>'+
+                            '</div>'+
+                            '</a>').hide().fadeIn(200);
+
+
+
+                        });
+
+                    }
+
+                }
+                else{
+
+                    $("#naoEncontrado").hide();
+                    $( "#naoEncontrado" ).html('<strong>Nenhum registro encontrado!</strong>').hide().fadeIn(500);
+                    $('#loading').hide();
+
+
+                }
+
+            }
+        }
+        else{
+
+            $("#Itens").empty();
+            $( "#naoEncontrado" ).html('<strong>Nenhum registro encontrado!</strong><p><small>Expecifique mais sua busca!</small></p>').hide().fadeIn(500);
+
+
+        }
+
+        $('#loading').hide();
+
+    }
+
+
+  
+</script>

@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Solicitação boleto Rensoftware</title>
+</head>
+
+<body style="font-family: Helvetica, Arial, Verdana, sans-serif; -khtml-border-radius:6px;-moz-border-radius:6px;-webkit-border-radius:6px;border-radius:6px;border:1px solid #ccc; max-width:830px; padding:5px;">
+<table width="836" border="0">
+    <tr>
+        <td width="830"><img src="http://portal.producao.s3.amazonaws.com/templateEmail/topoEmailBoleto.jpg" alt="topo" width="822" height="101" /></td>
+    </tr>
+    <tr>
+        <td align="center"  style="padding-top: 24px; color: #0E3E90; font-size: 24px; line-height: 32px; text-align:center; font-weight:none;">Solicitação boleto<strong> Rensoftware</strong></td>
+    </tr>
+    <tr>
+        <td><p>O cliente <strong><?php echo $view_dadosTitulo['nomeCliente'] ?></strong> da cidade de <strong><?php echo $view_dadosTitulo['nomeCidade'].' - '.$view_dadosTitulo['sigla'] ?></strong>,  portador do CPF/CNPJ <strong><?php echo $view_dadosTitulo['cnpjCpf'] ?></strong> realizou uma solicitação de boleto pelo ambiente web.
+            <?php
+
+                $conversao = new conversaoHelper();
+
+            ?>
+            <table align="center" class="table" style="border: 1px solid #ddd;">
+                <thead style="border: 1px solid #ddd;">
+                <tr style="border: 1px solid #ddd;">
+                    <th style="border: 1px solid #ddd;">Código</th>
+                    <th style="border: 1px solid #ddd;">Documento</th>
+                    <th style="border: 1px solid #ddd;">Código do cliente</th>
+                    <th style="border: 1px solid #ddd;">Emissão</th>
+                    <th style="border: 1px solid #ddd;">Vencimento</th>
+                    <th style="border: 1px solid #ddd;">Valor</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td style="border: 1px solid #ddd;"><?php echo $view_dadosTitulo['codigo_lancamento'] ?></td>
+                    <td style="border: 1px solid #ddd;"><?php echo $view_dadosTitulo['cod_tit'] ?></td>
+                    <td style="border: 1px solid #ddd; text-align: right;"><?php echo $view_dadosTitulo['codigoCliente'] ?></td>
+                    <td style="border: 1px solid #ddd;"><?php echo $conversao->ConvDate($view_dadosTitulo['data_emissao'])  ?></td>
+                    <td style="border: 1px solid #ddd;"><?php echo $conversao->ConvDate($view_dadosTitulo['data_vencimento'])  ?></td>
+                    <td style="border: 1px solid #ddd; text-align: right;"><?php echo number_format($view_dadosTitulo['valor'] , 2, ',', '.'); ?></td>
+                </tr>
+                </tbody>
+            </table>
+
+          </td>
+
+    </tr>
+
+    <?php if($view_dadosTitulo['observacao'] != null){?>
+
+    <br/>
+
+    <tr>
+        <td style="border-top:1px solid #ccc; padding-top:10px;">
+            <p style="font-size: 14px;"> Observação: </p>
+            <p style="font-size: 14px;"> <?php echo $view_dadosTitulo['observacao'] ?> </p>
+        </td>
+    </tr>
+
+
+    <?php }?>
+
+    <tr>
+        <td align="center" style="border-top:1px solid #ccc; padding-top:10px;">
+          <p style="font-size: 11px; text-align: justify;">AVISO LEGAL: Esta mensagem é destinada exclusivamente para a(s) pessoa(s) a quem é dirigida, podendo conter informações confidencial e/ou legalmente privilegiada. Se você não for destinatário desta mensagem, desde já fica notificado de abster-se a divulgar, copiar, distribuir, examinar ou, de qualquer forma, utilizar a informação contida nesta mensagem, por ser ilegal. Caso você tenha recebido esta mensagem por engano, pedimos que nos retorne este e-mail, promovendo, desde logo, a eliminação do seu conteúdo em sua base de dados, registros ou sistema de controle. Fica desprovida de eficácia e validade a mensagem que contiver vínculos obrigacionais, expedida por quem não detenha poderes de representação.<br />
+            </p></td>
+    </tr>
+</table>
+</body>
+</html>

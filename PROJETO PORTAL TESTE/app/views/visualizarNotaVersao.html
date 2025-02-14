@@ -1,0 +1,117 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Notas de versões de aplicativos</strong>
+    </div>
+    <!--aqui começa a div com os grupos de usuários-->     
+
+    <div class="row">
+      <div class="col-md-12">
+
+       <div class="tab-content faq-cat-content">
+        <div class="tab-pane active in fade" id="faq-cat-1">
+
+          <!--Grid com a lista de paginas-->
+          <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+            <thead>
+              <th>Nota de versão</th>
+            </tr>
+          </thead>
+          <tbody>
+          <?php foreach ($view_listaNotaVersao as $versao) {
+          $Source = array('.',);  
+          $Replace = array('',);
+          $idTab = str_replace($Source, $Replace, $versao['descricao']);
+          ?>
+          <tr>
+             <td>
+               <div class="panel-group" id="accordion-cat-<?php echo $idTab; ?>">
+                <div class="panel panel-default panel-faq">
+                  <div class="panel-heading">
+                    <a data-toggle="collapse" data-parent="#accordion-cat-<?php echo $idTab; ?>" href="#faq-cat-<?php echo $idTab; ?>-sub-<?php echo $idTab; ?>" class="collapsed">
+                      <h4 class="panel-title"><font><font>
+                       Versão: <strong><?php echo $versao['descricao']; ?></strong>
+                      </font></font><span class="pull-right"><i class="glyphicon glyphicon-plus"></i></span>
+                    </h4>
+                  </a>
+                </div>
+                <div id="faq-cat-<?php echo $idTab; ?>-sub-<?php echo $idTab; ?>" class="panel-collapse collapse" style="height: 0px;">
+                  <div class="panel-body">
+                  <div class="col-md-12">
+                  <div class="col-md-9"></div>
+                  <div class="pull-rigth col-md-3">
+                     Exportar 
+                  <a href="/notaVersaoAplicativo/exportaDados/<?php echo date('Y') ?>/16/tipo/doc" title="Exportar para DOC"><img src="/public/img/doc.png"></a>
+                  <a href="/notaVersaoAplicativo/exportaDados/<?php echo date('Y') ?>/16/tipo/pdf" title="Exportar para DOC"><img src="/public/img/doc.png"></a>
+                  </div>
+                  </div>
+
+                    <div><?php echo $versao['descricaoItem'] ?></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+       
+       <?php } ?>
+      </tbody>
+    </table><!--fim da Grid com a lista de páginas-->
+  </div>
+</div>
+</div>
+</div>  
+
+
+</div>     
+
+</div>
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#datatable').dataTable({
+      "bPaginate": false,
+      "bLengthChange": false,
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+
+    });
+  });
+</script>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('.collapse').on('show.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+    });
+    $('.collapse').on('hide.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+    });
+  }); </script>

@@ -1,0 +1,910 @@
+<?php 
+  include_once "app/views/Gestor/inc/header.html";
+
+    $conversor = new conversaoHelper();
+    $gestorSession = new GestorSession();
+    $parametroAba = $this->GetParam("tab");
+    $anoFiltro = $this->GetParam('ano_filtro') == false ? date('Y') : $this->GetParam('ano_filtro');
+
+    $valorMensalidadeCliente = number_format(array_sum(array_column($view_produtosAplicativos,'valor_mensalidadeCA')), 2, ',', '.');
+
+    $origemAcompanhamentoPedido = false;
+    
+    if (strpos($_SERVER['HTTP_REFERER'], "acompanharPedidoEasyren") > 0)
+    {
+      $origemAcompanhamentoPedido = true;
+    }
+
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+
+    $anoSelect = $filtro['ano'] != '' ? $filtro['ano'] : date('Y');
+    $mesSelect = $filtro['mes'] != '' ? $filtro['mes'] : date('m');
+
+  ?>
+  <style>
+  .input-back-ground{
+    background-color: #fff !important;
+  }
+  </style>
+<div class="row page-titles">
+  <div class="col-md-5 col-8 align-self-center">
+    <h3 class="text-themecolor m-b-0 m-t-0">Cliente</h3>
+
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item active">Informação</li>
+    </ol>
+  </div>
+  <div class="col-md-7 col-4 align-self-center col-12">
+    <div class="d-flex m-t-10 justify-content-end">
+      
+      <button class="btn btn-secondary" onclick="liberacaoPorNegociacao( '<?php echo $view_res[0][codigo]; ?>' )" type="button"><i class="mdi mdi-file-document-box"></i> Liberação por Negociação </button>
+      &nbsp;&nbsp;
+      <button class="btn btn-secondary" onclick="calcularLicenca( '<?php echo $view_res[0][codigo]; ?>' )"><i class="mdi mdi-file-document-box"></i> Calcular Licença </button>
+      &nbsp;&nbsp;
+      <button class="btn btn-secondary" type="button" data-toggle="modal"
+      data-target="#alteracao"><i class="mdi mdi-file-document-box"></i> Alterar </button>
+
+      <div class="d-flex m-r-20 m-l-10">
+
+        <a href="<?php echo ($origemAcompanhamentoPedido == false) ? $this->getEstadoUrl('/sistemaLiberador/index_action') : $_SERVER['HTTP_REFERER']; ?>"
+          class="btn btn-success"><i class="mdi mdi-reply"></i> Voltar
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="row">
+
+  <div class="col-md-12">
+
+    <div class="card">
+
+      <div class="card-body" style="min-height: 659.5px !important">
+        
+        
+        <!-- start card cliente -->
+        <div class="row">
+
+          <div class="col-md-12">
+
+            <div class="row">
+
+              <div class="form-group col-md-2">
+                <div>
+                  <label for="codigo_cliente">Código</label>
+                  <input id="codigo_cliente" name="codigo_cliente" type="text" maxlength="60" disabled value="<?php echo $view_res[0]['codigo']; ?>" class="form-control">
+                </div>
+              </div>
+
+              <div class="form-group col-md-2">
+                <label for="cpfcnpj_cliente">CPF/CNPJ</label>
+                <input id="cpfcnpj_cliente" name="cpfcnpj_cliente" disabled type="text" value="<?php echo $view_res[0]['cnpjCpf']; ?>" class="form-control">
+              </div>
+
+              <div class="form-group col-md-4">
+                <label for="nomeempresa_cliente">Nome da Empresa</label>
+                <input id="nomeempresa_cliente" name="nomeempresa_cliente" disabled type="text" value="<?php echo $view_res[0]['nome']; ?>" class="form-control">
+              </div>
+              
+              <div class="form-group col-md-4">
+                <label for="razao_cliente">Razão</label>
+                <input id="razao_cliente" name="razao_cliente" disabled type="text" value="<?php echo $view_res[0]['razao']; ?>" class="form-control">
+              </div>
+              
+              <div class="form-group col-md-4">
+                <label for="email_cliente">E-mail</label>
+                <input id="email_cliente" name="email_cliente" disabled type="text" value="<?php echo $view_res[0]['email']; ?>" class="form-control">
+              </div>
+
+              <div class="form-group col-md-2">
+                <label for="cidade_cliente">Cidade</label>
+                <input id="cidade_cliente" name="cidade_cliente" disabled type="text" value="<?php echo $view_res[0]['nomeCidade']; ?> - <?php echo $view_res[0]['ufSigla']; ?>" class="form-control">
+              </div>
+              
+              <div class="form-group col-md-2">
+                <label for="telefone_cliente">Telefone</label>
+                <input id="telefone_cliente" name="telefone_cliente" disabled type="text" value="<?php echo $view_res[0]['fone']; ?>" class="form-control">
+              </div>
+              
+              <div class="form-group col-md-2">
+                <label for="contato_cliente">Contato</label>
+                <input id="contato_cliente" name="contato_cliente" disabled type="text" value="<?php echo $view_res[0]['contato']; ?>" class="form-control">
+              </div>
+                          
+              <div class="form-group col-md-2">
+                <label for="dataCad_cliente">Data de Cadastro</label>
+                <input id="dataCad_cliente" name="dataCad_cliente" disabled type="text" value="<?php echo $this->converteData->ConvDate($view_res[0]['data_cad']); ?>" class="form-control">
+              </div>
+
+            </div>
+
+          </div>
+          
+        </div>
+
+        <!-- end card cliente -->
+
+        <div class="row">
+
+          <div class="col-md-12">
+            <div style="margin-top: 10px">
+              <ul class="nav nav-tabs customtab3" role="tablist">
+                <li class="nav-item">
+                  <a class="nav-link <?php echo ($parametroAba == 'produtos' || !($parametroAba) ? 'active' : ''); ?> abaProdutos"
+                    data-toggle="tab" href="#abaClienteProdutosLink" role="tab" aria-selected="false"><span
+                      class="hidden-sm-up"></span> <span class="hidden-xs-down"> Produtos </span></a> </li>
+                <li class="nav-item"> 
+                  <a class="nav-link <?php echo ($parametroAba == 'financeiro') ? 'active' : '' ; ?> show abaFinanceiro"
+                    data-toggle="tab" id="linkTitulos" href="#abaClienteTitulosLink" role="tab" aria-selected="true"><span
+                      class="hidden-sm-up"></span> <span class="hidden-xs-down"> Títulos </span></a> </li>
+                
+                <li class="nav-item"> 
+                  <a class="nav-link <?php echo ($parametroAba == 'liberacao') ? 'active' : ''; ?> abaLiberacao"
+                    data-toggle="tab" href="#abaClienteLiberacaoPorNegociacaoLink" role="tab" aria-selected="false"><span
+                      class="hidden-sm-up"></span> <span class="hidden-xs-down"> Liberação por Negociação </span>
+                  </a> 
+                </li>
+                <!-- <li class="nav-item">
+                  <a class="nav-link <?php echo ($parametroAba == 'estacoes') ? 'active': ''; ?> abaEstacoes"
+                    data-toggle="tab" href="#abaClienteEstacoesLink" role="tab" aria-selected="false"><span
+                      class="hidden-sm-up"></span> <span class="hidden-xs-down"> Estações </span></a> </li> -->
+                
+                <li class="nav-item">
+                  <a class="nav-link <?php echo ($parametroAba == 'logs') ? 'active': ''; ?> abaLogs"
+                    data-toggle="tab" href="#abaClienteLogsLink" role="tab" aria-selected="false"><span
+                      class="hidden-sm-up"></span> <span class="hidden-xs-down"> Logs</span></a> </li>
+
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="tab-content">
+              <div class="tab-pane <?php echo ($parametroAba == 'produtos' || !($parametroAba) ? 'active' : '' ); ?> show" id="abaClienteProdutosLink" role="tabpanel">
+             
+                <div class="table-responsive m-t-10">
+                  <div class="dataTables_wrapper dt-bootstrap4">
+                    <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                        cellspacing="0" tableexport-key="tableexport-1">
+                      <thead>
+                        <tr>
+                          <th>Código</th>
+                          <th>Produto</th>
+                          <th>Quantidade</th>
+                          <th>Data de Cadastro</th>
+                          <th>Regime</th>
+                          <th width="203"></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <?php
+                        if(count($view_app) > 0){
+                        foreach($view_app as $app){ ?>
+                          <tr>
+                            <td><?php echo $app['codigo']; ?></td>
+                            <td><?php echo $app['nome']; ?></td>
+                            <td><?php echo $app['quantidade_maquinas']; ?></td>
+                            <td><?php echo $app['data_cad']; ?></td>
+                            <td><?php echo $app['regime']; ?></td>
+                            <td>
+                                <button type="button" onclick="gerarChaveProduto('<?php echo $view_res[0][codigo]; ?>', '<?php echo $app[codigo]; ?>')" class="btn btn-secondary btn-sm"><i class="mdi mdi-file-document-box"></i> Gerar Chave do Produto </button>
+                                <!-- <button class="btn btn-secondary btn-sm" type="button" data-toggle="modal"
+                                data-target="#gerarChavedoProduto"><i class="mdi mdi-file-document-box"></i> Gerar Chave do Produto </button> -->
+                            </td>
+                          </tr>
+                          <?php }} else { ?>
+                            <tr>
+                              <td colspan="5" class="text-center">Sem resultado</td>
+                            </tr>
+                          <?php } ?>
+                      </tbody>
+                    </table>
+                  </div>
+              </div>
+              </div>
+
+              <!-- start titulos -->
+              <div class="tab-pane <?php echo ($parametroAba == 'financeiro') ? 'active' : ''; ?> show" id="abaClienteTitulosLink" role="tabpanel">
+
+                <br>
+
+                <form action="" method="get">
+
+                  <div class="row">
+                    <?php $dataMesAno = $this->listaAnoFiltro(2, 'desc'); ?>
+                    <div class="col-md-2">
+                      <select name="ano" class="form-control" aria-hidden="false">
+                        <?php foreach($dataMesAno as $ano): ?>
+                          <option value="<?php echo $ano ?>" <?php echo ($anoSelect == $ano) ? 'selected' : ''; ?> >
+                            <?php echo $ano ?>
+                          </option>
+                        <?php endforeach; ?>
+                      </select>
+                    </div>
+                    
+                    <div class="col-md-2">
+                      <?php $mesesList = [
+                        "01" => "Janeiro",
+                        "02" => "Fevereiro",
+                        "03" => "Março",
+                        "04" => "Abril",
+                        "05" => "Maio",
+                        "06" => "Junho",
+                        "07" => "Julho",
+                        "08" => "Agosto",
+                        "09" => "Setembro",
+                        "10" => "Outubro",
+                        "11" => "Novembro",
+                        "12" => "Dezembro",
+                      ]; ?>
+                      <select name="mes" class="form-control" aria-hidden="false">
+                        <?php foreach( $mesesList as $k => $m ){ ?>
+                          <option value="<?php echo $k; ?>" <?php echo ($mesSelect == $k ? 'selected':''); ?>><?php echo $m; ?></option>
+                        <?php } ?>
+                      </select>
+                    </div>
+                      
+                    <div class="col-md-3">
+                      <button type="submit" class="btn btn-outline-secondary">
+                        <i class="fas fa-search"></i> Buscar 
+                      </button>
+                    </div>
+    
+                  </div>
+                </form>
+                
+                <div class="table-responsive m-t-10">
+                  <div class="dataTables_wrapper dt-bootstrap4">
+                    <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                        cellspacing="0" tableexport-key="tableexport-1">
+                      <thead>
+                        <tr>
+                          <th>Título</th>
+                          <th>Emissão</th>
+                          <th class="text-right">Valor R$</th>
+                          <th>Vencimento</th>
+                          <th>Dias</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <?php 
+                        if(count($view_fin) > 0){
+                        foreach($view_fin as $fin){ ?>
+                          <tr>
+                            <td><?php echo $fin['codigo']; ?></td>
+                            <td><?php echo $this->converteData->ConvDate($fin['emissao']); ?></td>
+                            <td class="text-right"><?php echo number_format($fin['valor'],2,',','.'); ?></td>
+                            <td><?php echo $this->converteData->ConvDate($fin['data_vencimento']); ?></td>
+                            <td><?php echo ($fin['dias'] < 0 ? 0 : $fin['dias']); ?></td>
+                          </tr>
+                          <?php }} else { ?>
+                            <tr>
+                              <td colspan="5" class="text-center">Sem resultado</td>
+                            </tr>
+                          <?php } ?>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                
+              </div>
+              <!-- end titulos -->
+              
+              <div class="tab-pane <?php echo ($parametroAba == 'liberacao') ? 'active' : ''; ?> show" id="abaClienteLiberacaoPorNegociacaoLink" role="tabpanel">
+                  <div class="table-responsive m-t-10">
+                      <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                          <thead>
+                            <tr>
+                              <th>Código</th>
+                              <th>Data</th>
+                              <th>Hora</th>
+                              <th>Observação</th>
+                              <th>Tipo</th>
+                              <th>Valor</th>
+                              <th>Dias</th>
+                              <th>Usuário</th>
+                              <th width="137">Data Liberação</th>
+                              <th width="137">Hora Liberação</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <?php
+                            if(count($view_liberacaoProNegociacao) > 0){
+                            foreach($view_liberacaoProNegociacao as $libNeg){ ?>
+                              <tr>
+                                <td><?php echo $libNeg['CODIGO']; ?></td>
+                                <td><?php echo $this->converteData->ConvDate($libNeg['DATA']); ?></td>
+                                <td><?php echo $libNeg['HORA']; ?></td>
+                                <td><?php echo $libNeg['OBSERVACAO']; ?></td>
+                                <td><?php echo $libNeg['TIPO']; ?></td>
+                                <td><?php echo number_format($libNeg['VALOR_ABERTO'],2,',','.'); ?></td>
+                                <td><?php echo $libNeg['DIAS_LIBERAR']; ?></td>
+                                <td><?php echo $libNeg['NOMEUSUARIO']; ?></td>
+                                <td><?php echo $this->converteData->ConvDate($libNeg['DATA_LIBEROU']); ?></td>
+                                <td><?php echo $libNeg['HORA_LIBEROU']; ?></td>
+                              </tr>
+                              <?php }} else { ?>
+                                <tr>
+                                  <td colspan="10" class="text-center">Sem resultado</td>
+                                </tr>
+                              <?php } ?>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+              </div>
+              
+              <!-- estacoes desativado  -->
+              <!-- <div class="tab-pane <?php echo ($parametroAba == 'estacoes') ? 'active' : ''; ?> show" id="abaClienteEstacoesLink" role="tabpanel">
+                
+                  <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                      <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                          cellspacing="0" tableexport-key="tableexport-1">
+                        <thead>
+                          <tr>
+                            <th>MAC Estação</th>
+                            <th>Nome Estação</th>
+                            <th>Sistema</th>
+                            <th>IP Local</th>
+                            <th>Data exe.</th>
+                            <th>Versão exe.</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <?php 
+                          if(count($view_estacoesCliente) > 0){
+                          foreach($view_estacoesCliente as $estacoes){ ?>
+                            <tr>
+                              <td><?php echo $estacoes['IDESTACAO']; ?></td>
+                              <td><?php echo $estacoes['NOMEESTACAO']; ?></td>
+                              <td><?php echo $estacoes['SISTEMA']; ?></td>
+                              <td><?php echo $estacoes['IPLOCAL']; ?></td>
+                              <td><?php echo $estacoes['DATAEXE']; ?></td>
+                              <td><?php echo $estacoes['VERSAOEXE']; ?></td>
+                            </tr>
+                          <?php }} else { ?>
+                            <tr>
+                              <td colspan="6" class="text-center">Sem resultado</td>
+                            </tr>
+                          <?php } ?>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+              </div> -->
+
+              <div class="tab-pane <?php echo ($parametroAba == 'logs') ? 'active' : ''; ?> show" id="abaClienteLogsLink" role="tabpanel">
+                
+                  <form method="get" class="">
+
+                      <div class="row">
+                          
+                          <div class="col-sm-12 col-md-2">
+                            <label for="log_dataInicial" class="small">Data Inicial</label>
+                            <input type="text" id="log_dataInicial" name="log_dataInicial" value="<?php echo $filtro['log_dataInicial'] ? $filtro['log_dataInicial'] : date('01/m/Y',strtotime('-3 month')); ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                          </div>
+                          <div class="col-sm-12 col-md-2">
+                            <label for="log_dataFinal" class="small">Data Final</label>
+                            <input type="text" id="log_dataFinal" name="log_dataFinal" value="<?php echo $filtro['log_dataFinal'] ? $filtro['log_dataFinal'] : date('d/m/Y'); ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                          </div>
+                          
+                          <div class="col-sm-12 col-md-8">
+                              <label for="log_acao" class="small">Ação</label>
+                              <select name="log_acao" id="log_acao" class="form-control" aria-hidden="false">
+                                <option value="">Todos</option>
+                                <?php foreach($view_listAcoes as $listAcoes){ ?>  
+                                  <option value="<?php echo $listAcoes['acao']; ?>" <?php echo ($listAcoes['acao'] == $filtro['log_acao'] ? 'selected' : '') ?>><?php echo $listAcoes['acao'] ?></option>
+                                <?php } ?>  
+                              </select>
+                          </div>
+                          
+                          <!-- <div class="col-sm-12 col-md-4">
+                              <label for="sAtivoFiltro" class="small">Produto</label>
+                              <select name="log_produto" class="form-control" aria-hidden="false">
+                                <option value="">Todos</option>
+                              </select>
+                          </div> -->
+
+                        </div>
+                        
+                        <div class="row">
+
+                          <div class="col-sm-12 col-md-12" style="text-align: end; margin-top: 18px;">
+                            <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                              Pesquisar
+                            </button>
+                          </div>
+
+                        </div>
+                      
+                  </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4" style="max-height: 300px;">
+                      <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                          cellspacing="0" tableexport-key="tableexport-1">
+                        <thead>
+                          <tr>
+                            <th>Código</th>
+                            <th>Origem</th>
+                            <th>Ação</th>
+                            <th>Usuário</th>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Chave Gerada</th>
+                            <th>IP Origem</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <?php 
+                          if(count($view_logCliente) > 0){
+                          foreach($view_logCliente as $logCliente){ ?>
+                            <tr>
+                              <td><?php echo $logCliente['CODIGO']; ?></td>
+                              <td><?php echo $logCliente['ORIGEM']; ?></td>
+                              <td><?php echo $logCliente['ACAO']; ?></td>
+                              <td><?php echo $logCliente['USUARIO']; ?></td>
+                              <td><?php echo $this->converteData->ConvDate($logCliente['DATA']); ?></td>
+                              <td><?php echo $logCliente['HORA']; ?></td>
+                              <td><?php echo $logCliente['CHAVE_LIBERACAO']; ?></td>
+                              <td><?php echo $logCliente['IPCLIENTE']; ?></td>
+                            </tr>
+                          <?php } } else { ?>
+                            <tr>
+                              <td colspan="7" class="text-center">Sem resultado</td>
+                            </tr>
+                          <?php } ?>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="modal fade" id="liberacaoPorNegociacaoModal" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Liberação por Negociação</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="/Gestor/sistemaLiberador/liberacaoPorNegociacao/<?php echo date('Y'); ?>/166" method="post" class="GestorCrudd">
+              <div class="modal-body">
+                  <div class="row">
+
+                    <div class="col-md-12">
+      
+                      <div class="row">
+						            <div class="col-sm-12 col-md-8">
+                          <label for="tipoLiberacao" class="small">Tipo de Liberação</label>
+                          <select id="tipoLiberacao" name="tipoLiberacao" class="form-control">
+                              <option value="AUTOMATICA">Automático pela Internet</option>
+                              <option value="CHAVE">Chave de Liberação</option>
+                          </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                          <label for="diasParaLiberar">Dias Para Liberar</label>
+                            <input  name="cliente" type="hidden" value="<?php echo $view_res[0][codigo]; ?>" class="form-control">
+                            <input id="diasParaLiberar" name="diasParaLiberar" onkeydown="return false" type="number" class="form-control" maxlength="1" max="5" min="1" autocomplete="off">
+                        </div>
+                        
+                        <div class="form-group col-md-12">
+                          <label for="observacao">Observação</label>
+                          <textarea id="observacao" name="observacao" class="form-control" cols="30" rows="4"></textarea>
+                        </div>
+      
+                      </div>
+      
+                    </div>
+                    
+                  </div>
+              </div>
+
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-info bt-info">
+                  <img src="/public/img/loading.gif" width="20" class="bt-preloader mr-1 d-none">Gerar Liberação</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+              </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="liberacaoPorNegociacaoChaveModal" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Chave de Liberação por Negociação</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="campo"> </label>
+                            <input type="text" id="campo" name="campo" class="form-control liberacaoPorNegociacaoChaveInput input-back-ground" readonly>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" form="enviarEmailBoletoCliente" class="btn btn-info" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="calcularLicenca" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Chave de Liberação</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="input"> </label>
+                            <input type="text" name="input"  id="input" class="form-control calcularLicencaInput  text-center input-back-ground" readonly>
+                        </div>
+                        <div class="form-group col-md-12" id="telefoneGroup" style="display: none;">
+                          <input type="text" name="telefone" id="telefone" class="form-control text-center input-back-ground" placeholder="Insira o whatsapp">
+                        </div>
+                    </div>
+                    <div class="col-lg-12" style="text-align: right;">
+                      <button type="button" class="btn btn-success btn-sm" id="enviarWhats" onclick="mostrarInputTelefone()">
+                        <span>Enviar para o WhatsApp</span>
+                      </button>
+                      <button type="button" class="btn btn-success btn-sm" id="execCopy" onclick="copiarTexto()">
+                        <span>Copiar</span>
+                      </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" form="enviarEmailBoletoCliente" class="btn btn-info" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal enviar para o whatsApp -->
+<form action="/Gestor/sistemaLiberador/enviarChaveApiWhats/<?php echo date('Y'); ?>/166" method="post" class="GestorCrudd">
+    <div class="modal fade" id="enviarWhatsAppModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Chave de Liberação</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+     
+            <div class="modal-body">
+                <div class="row">
+                  <input type="hidden" name="chaveGerada"  id="input" class="form-control chaveGerada text-center input-back-ground" readonly>
+                  <div class="form-group col-md-12" id="telefoneGroup">
+                      <input type="text" class="form-control cell_br text-center input-back-ground" autocomplete="off" id="telefone" name="whatsApp" maxlength="15" placeholder="Insira o whatsapp" required>
+                  </div>
+
+                  <div class="col-lg-12 text-center">
+                    <button type="submit" class="btn btn-success btn-sm" id="enviarWhats">
+                      <span><img src="/public/img/loading.gif" width="20" class="bt-preloader mr-1 d-none"> Enviar para o WhatsApp</span>
+                    </button>
+                  </div>
+
+                </div>
+            </div>
+  
+            <div class="modal-footer">
+              
+            </div>
+        </div>
+    </div>
+</div>
+</form>
+
+<!-- Modal enviar para o whatsApp -->
+
+
+
+
+
+<div class="modal fade" id="alteracao" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          
+          <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Alteração de Dados</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+
+          <form action="/Gestor/sistemaLiberador/alterarDados/<?php echo date('Y');?>/166/cliente/<?php echo $view_res[0]['codigo']; ?>" method="post" class="GestorCrudd">
+            <div class="modal-body">
+              <div class="row">
+                <div class="form-group col-md-12">
+                  <label for="telefone"> Telefone</label>
+                  <input type="text" id="telefone" name="telefone" class="form-control cell_br" value="<?php echo $view_res[0]['fone']; ?>">
+                </div>
+                <div class="form-group col-md-12">
+                  <label for="contato"> Contato</label>
+                  <input type="text" id="contato" name="contato" class="form-control" value="<?php echo $view_res[0]['contato']; ?>">
+                </div>
+                <div class="form-group col-md-12">
+                  <label for="email"> E-mail</label>
+                  <input type="email" id="email" name="email" class="form-control" value="<?php echo $view_res[0]['email']; ?>" autocomplete="email">
+                </div>
+                <!-- <div class="form-group col-md-12">
+                  <label for=""> Mac Servidor</label>
+                  <input type="text" name="mecServidor" maxlength="12" class="form-control" value="<?php echo $view_res[0]['mac_server']; ?>">
+                </div> -->
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-info">Alterar</button>
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+          </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="gerarChavedoProduto" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Gerar Chave do Produto</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+              <form>
+                <div class="row">
+                  <div class="form-group col-md-12">
+                      <label for="chave"> Chave</label>
+                      <input type="text" id="chave" name="chave" class="form-control gerarChavedoProdutoInput input-back-ground" readonly>
+                  </div>
+                  
+                  <div class="form-group col-md-12">
+                    <label for="numerowhts"> <a href="javascript:;" onclick="adicionarNumeroWhat()">Enviar Chave por whatsapp</a></label>
+                    <div class="input-group mb-3 adicionarNumeroWhat">
+                      <input type="text" id="numerowhts" class="form-control" value="+55991122122" aria-describedby="basic-addon2">
+                      <div class="input-group-append">
+                        <button class="btn btn-outline-secondary" type="button">Enviar</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" form="enviarEmailBoletoCliente" class="btn btn-info" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modalpreload" role="dialog" tabindex="-1">
+  <div class="modal-dialog" role="document" data-backdrop="static" data-keyboard="false">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">Aguarde...</span>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="text-center mt-3 mb-4">
+          <img src="/public/img/loading.gif" width="70">
+          <p>Sincronizando...</p>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+
+
+
+function copiarTexto() {
+  /* Selecionamos por ID o nosso input */
+  var textoCopiado = document.getElementById("input");
+
+  /* Deixamos o texto selecionado (em azul) */
+  textoCopiado.select();
+  textoCopiado.setSelectionRange(0, 99999); /* Para mobile */
+
+  /* Copia o texto que está selecionado */
+  document.execCommand("copy");
+
+  //alert("Texto copiado: " + textoCopiado.value);
+}
+
+function mostrarInputTelefone() {
+    //document.getElementById('telefoneGroup').style.display = 'block';
+    $("#enviarWhatsAppModal").modal("show");
+    $("#calcularLicenca").modal("hide");
+}
+
+
+  $('.abaFinanceiro').click(function (){
+    let subTab = 'financeiro';
+    let parametros = { tab: subTab };
+    adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+  });
+  $('.abaLiberacao').click(function (){
+    let subTab = 'liberacao';
+    let parametros = { tab: subTab };
+    adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+  });
+  $('.abaProdutos').click(function (){
+    let subTab = 'produtos';
+    let parametros = { tab: subTab };
+    adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+  });
+  
+  $('.abaLogs').click(function (){
+    let subTab = 'logs';
+    let parametros = { tab: subTab };
+    adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+  });
+
+  const ano = new Date().getFullYear();
+  $('.adicionarNumeroWhat').css("display","none");
+  function adicionarNumeroWhat()
+  {
+    $('.adicionarNumeroWhat').slideToggle();
+  }
+
+  function liberacaoPorNegociacao( cliente )
+  {
+
+    
+    $('#liberacaoPorNegociacaoModal').modal('show');
+  }
+  
+  function calcularLicenca( cliente )
+  {
+   
+    let url = "/Gestor/sistemaLiberador/calcularLicenca/"+ano+"/166";
+    let response = editarAjaxResponsabilidade(url, {
+      cliente,
+      
+    });
+
+  
+    modalEfeito('.modalpreload','abrir');
+
+    response.done(function (data)
+      {
+        modalEfeito('.modalpreload','fechar', 400);
+        var res = JSON.parse(data);
+
+        //console.log(res);
+        if(res.tipo == 1)
+        {
+
+          //console.log(res.tipo);
+          
+          $('.calcularLicencaInput').val(res.dados.chave);
+          $('.chaveGerada').val(res.dados.chave);
+          $('#calcularLicenca').modal('show');
+        } else {
+          notifica('error', res.msg, res.texto, 8000, null);
+        }
+      });
+
+  }
+  
+  function gerarChaveProduto( cliente, aplicativo )
+  {
+    let url = "/Gestor/sistemaLiberador/gerarChaveDoProduto/"+ano+"/166";
+    let response = editarAjaxResponsabilidade(url, {
+      cliente, aplicativo
+    });
+    modalEfeito('.modalpreload','abrir');
+    response.done(function (data)
+    {
+      var res = JSON.parse(data);
+      if(res.tipo == 2)
+      {
+        $('.gerarChavedoProdutoInput').val(res.dados.chave);
+        $('#gerarChavedoProduto').modal('show');
+      } else {
+        notifica('error', res.msg, '', 8000, null);
+      }
+      modalEfeito('.modalpreload','fechar', 400);
+    });
+  }
+
+  <?php 
+    $gestorsession = new GestorSession();
+    if($gestorsession->has('executarliberacaoNegociacaoChave')){
+      ?> liberacaoNegociacaoChave( '<?php echo $gestorsession->get(executarliberacaoNegociacaoChave); ?>' );<?php
+      $gestorsession->destroy('executarliberacaoNegociacaoChave');
+    }
+  ?>;
+
+  function liberacaoNegociacaoChave( chave )
+  {
+    
+    $('#liberacaoPorNegociacaoChaveModal').modal('show');
+    $('.liberacaoPorNegociacaoChaveInput').val(chave);
+  }
+  
+  function modalEfeito(modal, tipo = 'abrir', tempo = 200, titulo = "Aguarde...")
+  { // abrir - fechar
+    if( tipo == 'abrir' )
+    {
+      $(modal).modal('show');
+    } else {
+      setTimeout(() => {
+        $(modal).modal('hide');
+      }, tempo);
+    }
+  }
+
+
+  // Adiciona um event listener de clique ao link
+  document.getElementById('linkTitulos').addEventListener('click', function(event) {
+    event.preventDefault(); // Evita que o link abra normalmente
+    // Obtém o ano atual para sua rota
+    var anoAtual = new Date().getFullYear();
+    // Monta a URL da sua rota com o ano atual e o código do cliente
+    var url = "/Gestor/sistemaLiberador/informacao/" + anoAtual + "/166/codigo/173/tab/financeiro";
+    
+    // Faz a requisição GET quando o link é clicado
+    fetch(url)
+      .then(response => response.text())
+      .then(data => console.log(data)) // Apenas um exemplo, você pode manipular os dados recebidos aqui
+      .catch(error => console.error('Erro:', error));
+  });
+
+
+  $('#enviarWhats').on('click', function() {
+      $('#loadingGif').toggleClass("d-none");
+      $("#enviarWhatsAppModal").modal("hide");
+  });
+
+
+</script>

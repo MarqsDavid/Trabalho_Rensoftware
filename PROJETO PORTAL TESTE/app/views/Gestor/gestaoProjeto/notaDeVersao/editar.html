@@ -1,0 +1,123 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<style>
+    [type=radio].with-gap:checked+label:after,
+    [type=radio].with-gap:checked+label:before,
+    [type=radio]:checked+label:after {
+        background-color: #346ef5;
+        border: 2px solid #346ef5;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Notas de Versão</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <ul class="list-inline lista_submenu_pagina">
+                    <li class="px-0 barra_separacao">
+                        <a href="#" class="text-muted disabled">Notas de Versão</a>
+                    </li>
+                    <li class="px-0 barra_separacao">
+                        <a href="/Gestor/solicitacoes/index/<?php echo date('Y'); ?>/168" class="text-muted">Solicitações</a>
+                    </li>
+                    <li class="px-0">
+                        <a href="/Gestor/releases/index/<?php echo date('Y'); ?>/169" class="text-muted">Releases</a>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/notasDeVersao/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form name="" class="GestorCrudd"
+                    action="/Gestor/notasDeVersao/update/<?php echo date(Y)?>/172/cod/<?php echo $this->criptografaParametro($view_editarVersao[0]['codigo']) ?>"
+                    method="post" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label>Título*</label>
+                            <input type="text" name="titulo" class="form-control"
+                                value="<?php echo $view_editarVersao[0]['titulo'] ?>">
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label>Observação*</label>
+                            <textarea name="observacao" id="" cols="30" rows="5" class="form-control input-md"
+                                maxlength=""><?php echo $view_editarVersao[0]['observacao'] ?></textarea>
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="col-md-2 form-group">
+                            <label for="status">Publicação *</label>
+                            <select id="status" name="status" class="form-control"
+                                onchange="alternaSelecianaAtivoInatino()">
+                                <option value="1" <?php echo ($view_editarVersao[0]['status'] == '1' ) ? 'selected' : '' ;
+                                    ?> >Sim</option>
+                                <option value="0" <?php echo ($view_editarVersao[0]['status'] == '0' ) ? 'selected' : '' ;
+                                    ?> >Não</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 form-group">
+                            <label>Data da Publicação *</label>
+                            <input name="data_publicacao" id="data_publicacao" type="text"
+                                value="<?php echo (strtotime($view_editarVersao[0]['data_publicacao']) > 0) ? date('d/m/Y',strtotime($view_editarVersao[0]['data_publicacao'])) : '' ?>"
+                                class="form-control datepicker" onkeypress="mascara(this,mask_data)" maxlength="10"
+                                autocomplete="off">
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="form-group col-md-12 btn-acoes-form mt-3">
+                            <button type="submit" class="btn btn-info btn-salvar">
+                                <i class="mdi mdi-account-check"></i>
+                                Salvar
+                            </button>
+
+                            <a href="<?php echo $this->getEstadoUrl('/notasDeVersao/index_action'); ?>"
+                                class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script>
+    // $('.datepicker').datepicker({
+    //     format: "dd/mm/yyyy",
+    //     language: "pt-BR",
+    //     forceParse: false,
+    //     autoclose: true
+    // });
+
+    function alternaSelecianaAtivoInatino()
+    {
+        $('#data_publicacao').attr('disabled', true);
+
+        if ($("#status").val() == "1")
+        {
+            $('#data_publicacao').attr('disabled', false);
+        }
+    }
+
+    alternaSelecianaAtivoInatino();
+</script>

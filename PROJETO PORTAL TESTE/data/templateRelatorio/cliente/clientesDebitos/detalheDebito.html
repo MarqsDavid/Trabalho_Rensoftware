@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Relatório</title>
+
+    <style>
+        @page {
+            margin: 5px;
+            padding:0px;
+        }
+        table tr td{
+            border: 1px solid #B1B1B1;
+        }
+        .noborder{
+            border-top: 0px;
+            border-bottom: 0px;
+            border-left: 0px;
+            border-right: 0px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<table width="100%" border="0" align="center">
+
+    <tr>
+        <td colspan="5" align="center" class="noborder">
+            <img src="http://portal.producao.s3.amazonaws.com/modelosdocumentos/headerFooterDocs/topoRenProposta.jpg" />
+        </td>
+    </tr>
+    <tr>
+        <td colspan="5" align="center" class="noborder">
+            <p>
+            <h2>Detalhe débitos cliente</h2>
+            <span><?php echo $view_detalheDebito[0]['nome'] ?></span><br/>
+            <small><?php echo $view_detalheDebito[0]['cnpjCpf'] ?></small>
+            </p>
+            <br/>
+        </td>
+    </tr>
+
+    <tr>
+        <th>Data emissão</th>
+        <th>Data vencimento</th>
+        <th style="text-align: right;">R$ Valor débito</th>
+        <th style="text-align: right;">R$ Valor recebido</th>
+        <th style="text-align: right;">R$ Valor restante</th>
+    </tr>
+
+    <?php foreach($view_detalheDebito as $listaDebito){?>
+
+    <tr class="tr">
+
+        <?php $converte = new conversaoHelper() ?>
+        <td><?php echo $converte->ConvDate($listaDebito['data_emissao']) ?></td>
+        <td><?php echo $converte->ConvDate($listaDebito['data_vencimento']) ?></td>
+        <td style="text-align: right">R$ <?php echo number_format($listaDebito['valor'] , 2, ',', '.'); ?></td>
+        <td style="text-align: right">R$ <?php echo number_format($listaDebito['valor_recebido'] , 2, ',', '.'); ?></td>
+        <td style="text-align: right">R$ <?php echo number_format($listaDebito['valor_restante'] , 2, ',', '.'); ?></td>
+    </tr>
+
+    <?php } ?>
+
+</table>
+
+<page_footer>
+    <div style="margin-bottom:10mm; width:180mm;"><small style="font-size:9.5pt; color:#333333;">Data: <?php echo date('d/m/Y H:m:s') ?> | Usuário: <?php print_r($_SESSION['dataEntidade'][0]['nome']) ?></small></div>
+</page_footer>
+
+</body>
+</html>

@@ -1,0 +1,1257 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+    $filter_statusPanel = $filtro['statusPanel'];
+    $statusValidade = explode(",", $filter_statusPanel);
+    
+    array_shift($filtro);
+    
+    $filtroBlocoLink = http_build_query($filtro);
+    $cardLead = '16.37%';
+    $matriz = false;
+
+    if ($_SESSION['dataEntidade'][0]['codigoEntidade'] == 1 && $this->verificaAction(94)) 
+    {
+        $matriz = true;
+        $cardLead = '13.93%';
+    }
+
+?>
+
+<style>
+    .panel-group {
+        display: block;
+        width: 100%;
+        padding: 0px;
+        margin: -4px 0px 10px 0px;
+    }
+
+    .panel-group .panel {
+        display: inline-block !important;
+        width: <?php echo $cardLead ?>;
+        border-radius: 2px;
+        cursor: pointer;
+    }
+
+    .panel-group .panel a {
+        text-decoration: none;
+    }
+
+    .panel-group .panel-body {
+        padding: 12px 0px;
+    }
+
+    .tituloPanel {
+        font-weight: 600;
+        color: #555;
+        margin-top: 7px;
+        margin-bottom: 0px;
+    }
+
+    .card-filtro-opaco {
+        opacity: 0.7;
+        border: #ddd 0.5px solid;
+        background-color: rgba(238, 238, 238, 0.58);
+    }
+
+    .card-filtro-ativa {
+        opacity: 1;
+        border: #1c55e0 0.5px solid;
+        border-top-width: 4px;
+        background-color: rgba(238, 238, 238, 0.58);
+    }
+
+    .card-filtro-opaco:hover {
+        opacity: 0.9;
+        border: #1c55e0 0.5px solid;
+        background-color: #e4e4e4;
+    }
+
+    .card-filtro-ativa .tituloPanel {
+        color: #1c55e0;
+    }
+
+    .form_busca_prospect label {
+        font-weight: 600 !important;
+        margin-bottom: 0px !important;
+    }
+
+    .form_busca_prospect div.row {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .form_busca_prospect div.row div.col-sm-12 {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .badge_btn {
+        min-width: 10px;
+        padding: 2px 5px;
+        font-size: 7pt;
+        border-radius: 50% !important;
+    }
+
+    .badge {
+        min-width: 10px;
+        width: 100%;
+        padding: 2px 5px;
+        font-size: 7pt;
+        border-radius: 2px;
+    }
+
+    table thead {
+        background-color: #e4e4e4;
+    }
+
+    .btn_icons {
+        height: 28px;
+        width: 31px;
+        color: #555;
+    }
+
+    .btn_icons:hover {
+        color: #fff;
+        border: 0.5px solid #999;
+        background-color: #aaa;
+    }
+
+    .btn_block {
+        display: inline-block;
+        width: 48%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .text-labels-card {
+        color: #333333;
+        font-size: 13px;
+    }
+
+    .btn_block_22 {
+        width: 34px !important;
+    }
+</style>
+
+<?php
+
+// Totalizadores
+$totalLeads       = 0;
+$totalTreinamentoPrevistoLeads = 0;
+$totalMensalidadePrevistaLeads = 0;
+
+$totalProspectado = 0;
+$totalTreinamentoPrevistoProspectado = 0;
+$totalMensalidadePrevistaProspectado = 0;
+
+$totalNegociacao  = 0;
+$totalAdesaoNegociacao      = 0;
+$totalMensalidadeNegociacao = 0;
+
+$totalPropostas   = 0;
+$totalAdesaoPropostas      = 0;
+$totalMensalidadePropostas = 0;
+
+$totalPedidos     = 0;
+$totalAdesaoPedidos      = 0;
+$totalMensalidadePedidos = 0;
+
+$totalContratos   = 0;
+$totalAdesaoContratos      = 0;
+$totalMensalidadeContratos = 0;
+
+$totalConcluido   = 0;
+$totalAdesaoConcluido      = 0;
+$totalMensalidadeConcluido = 0;
+
+foreach ($view_totalStatus as $status) {
+    if ($status['codigo'] == 0) 
+    {
+        if ($filtro['tipoData'] == 'fechamento' || !empty($filtro['codigoProspect']) || !empty($filtro['codigoPedido'] || $filtro['tipoCliente'] > 0)) 
+        {
+            $totalLeads += 0;    
+            $totalTreinamentoPrevistoLeads += 0;
+            $totalMensalidadePrevistaLeads += 0;
+        } 
+        else 
+        {
+            $totalLeads += $status['total'];
+            $totalTreinamentoPrevistoLeads += $status['valorPrevistroTreinamento'];
+            $totalMensalidadePrevistaLeads += $status['valor_previsto'];
+        }
+    }
+    
+    if ($status['codigo'] == 1 || $status['codigo'] == 2) 
+    {
+        $totalProspectado += $status['total'];
+        $totalTreinamentoPrevistoProspectado += $status['valorPrevistroTreinamento'];
+        $totalMensalidadePrevistaProspectado += $status['valor_previsto'];
+    }
+
+    if ($status['codigo'] == 3) 
+    {
+        $totalNegociacao += $status['total'];
+        $totalAdesaoNegociacao      += $status['valorPrevistroTreinamento'];
+        $totalMensalidadeNegociacao += $status['valor_previsto'];
+    }
+
+    if ($status['codigo'] == 4 || $status['codigo'] == 5 || $status['codigo'] == 6) 
+    {
+        $totalPropostas += $status['total'];
+        $totalAdesaoPropostas      += $status['total_adesao'];
+        $totalMensalidadePropostas += $status['total_mensalidade'];
+    }
+
+    if ($status['codigo'] == 7 || $status['codigo'] == 8 || $status['codigo'] == 9) 
+    {
+        $totalPedidos += $status['total'];
+        $totalAdesaoPedidos      += $status['total_adesao'];
+        $totalMensalidadePedidos += $status['total_mensalidade'];
+    }
+
+    if ($status['codigo'] == 10 || $status['codigo'] == 11 || $status['codigo'] == 12 || $status['codigo'] == 13) 
+    {
+        $totalContratos += $status['total'];
+        $totalAdesaoContratos      += $status['total_adesao'];
+        $totalMensalidadeContratos += $status['total_mensalidade'];
+    }
+
+    if ($status['codigo'] == 14) 
+    {
+        $totalConcluido += $status['total'];
+        $totalAdesaoConcluido      += $status['total_adesao'];
+        $totalMensalidadeConcluido += $status['total_mensalidade'];
+    }
+}
+?>
+
+<div class="row form-group">
+    <?php
+        $data = [];
+        
+        for( $i = date('Y'); $i >= 2014; $i-- )
+        {
+            $data[] = $i;
+        }
+        
+        $anoSelect = (isset($filtro['ano']) && $filtro['ano'] != '' ? $filtro['ano'] : date('Y'));
+    ?>
+
+    <div class="col-md-2">
+        <label> Ano </label>
+        <input type="hidden" form="formRequest" name="statusPanel" id="statusPanel"
+            value="<?php echo $view_configuracao['status_ativo'] ?>" />
+        <input type="hidden" form="formRequest" name="q">
+        <select name="ano" onchange="atualizarForm()" class="form-control selectpicker" data-live-search="true" form="formRequest">
+            <?php foreach($data as $d) : ?>
+                <option value="<?php echo $d; ?>" <?php echo ($anoSelect==$d ? 'selected' :''); ?>>
+                    <?php echo $d; ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label> Tipo Cliente </label>
+
+        <input type="hidden" form="formRequest" name="q">
+
+        <select name="tipoCliente" onchange="atualizarForm()" class="form-control selectpicker" data-live-search="true" form="formRequest">
+            <?php if ($this->verificaAction(104) && $this->verificaAction(105)) : ?>
+                <option value="-1" <?php echo ($filtro['tipoCliente']=="-1" ) ? "selected" : "" ; ?> >Todos</option>
+            <?php endif; ?>
+
+            <?php if ($this->verificaAction(104)) : ?>
+                <option value="1" <?php echo ($filtro['tipoCliente'] == "1" ) ? "selected" : "" ; ?> >SCE</option>
+            <?php endif; ?>
+
+            <?php if ($this->verificaAction(105)) : ?>
+                <option value="2" <?php echo ($filtro['tipoCliente'] == "2" ) ? "selected" : "" ; ?> >EasyRen</option>
+            <?php endif; ?>
+        </select>
+
+        <script>
+            function atualizarForm()
+            {
+                $('#formRequest').submit();
+            }
+        </script>
+    </div>
+</div>
+
+<div class="panel-group">
+
+    <?php if ($matriz) : ?>
+    <div class="panel <?php echo ($view_configuracao['status_ativo'] == 0) ? 'card-filtro-ativa' : 'card-filtro-opaco'; ?>"
+        id="panelLead">
+        <a href="<?php printf('/prospects/home/%s/24/?statusPanel=%s%s', date('Y'), '0', '&' . $filtroBlocoLink); ?>">
+            <div class="panel-body text-center">
+                <h5 class="tituloPanel">Leads</h5>
+                <h3 class="text-azul">
+                    <span class="totalItens">
+                        <?php echo $totalLeads ?>
+                    </span>
+                </h3>
+
+                <!-- <h5 class="">Treinamento Previsto</h5> -->
+                <h5 class="text-azul" title="treinamento Previsto">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Treinamento</strong></span> <br />
+                        R$
+                        <?php echo number_format($totalTreinamentoPrevistoLeads,2,',','.'); ?>
+                    </span>
+                </h5>
+
+                <!-- <h5 class="">Mensalidade Prevista</h5> -->
+                <h5 class="text-azul" title="Mensalidade Prevista">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Mensalidade</strong></span><br /> R$
+                        <?php echo number_format($totalMensalidadePrevistaLeads,2,',','.'); ?>
+                    </span>
+                </h5>
+
+
+            </div>
+        </a>
+    </div>
+    <?php endif; ?>
+
+    <div class="panel <?php echo ($view_configuracao['status_ativo'] == '1,2') ? 'card-filtro-ativa' : 'card-filtro-opaco'; ?>"
+        id="panelProspeccao">
+        <a
+            href="<?php printf('/prospects/home/%s/24/?statusPanel=%s%s', date('Y'), '1%2C2', '&' . $filtroBlocoLink); ?>">
+            <div class="panel-body text-center">
+                <h5 class="tituloPanel">Prospecção</h5>
+                <h3 class="text-azul">
+                    <span class="totalItens">
+                        <?php echo $totalProspectado ?>
+                    </span>
+                </h3>
+
+                <!-- <h5 class="">Treinamento Previsto</h5> -->
+                <h5 class="text-azul" title="treinamento Previsto">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Treinamento</strong></span><br />R$
+                        <?php echo number_format($totalTreinamentoPrevistoProspectado,2,',','.'); ?>
+                    </span>
+                </h5>
+
+                <!-- <h5 class="">Mensalidade Prevista</h5> -->
+                <h5 class="text-azul" title="Mensalidade Prevista">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Mensalidade</strong></span><br />R$
+                        <?php echo number_format($totalMensalidadePrevistaProspectado,2,',','.'); ?>
+                    </span>
+                </h5>
+
+            </div>
+        </a>
+    </div>
+
+    <div class="panel <?php echo ($view_configuracao['status_ativo'] == 3) ? 'card-filtro-ativa' : 'card-filtro-opaco'; ?>"
+        id="panelNegociacao">
+        <a href="<?php printf('/prospects/home/%s/24/?statusPanel=%s%s', date('Y'), '3', '&' . $filtroBlocoLink); ?>">
+            <div class="panel-body text-center">
+                <h5 class="tituloPanel"> Negociação </h5>
+
+                <h3 class="text-azul" title="treinamento Previsto">
+                    <span class="totalItens">
+                        <?php echo $totalNegociacao ?>
+                    </span>
+                </h3>
+                <!-- <h5 class="">Treinamento</h5> -->
+                <h5 class="text-azul" title="Mensalidade Prevista">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Treinamento</strong></span><br />R$
+                        <?php echo number_format($totalAdesaoNegociacao,2,',','.'); ?>
+                    </span>
+                </h5>
+                <!-- <h5 class="">Mensalidade</h5> -->
+                <h5 class="text-azul">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Mensalidade</strong></span><br />R$
+                        <?php echo number_format($totalMensalidadeNegociacao,2,',','.'); ?>
+                    </span>
+                </h5>
+            </div>
+        </a>
+    </div>
+
+    <div class="panel <?php echo ($view_configuracao['status_ativo'] == 4) ? 'card-filtro-ativa' : 'card-filtro-opaco'; ?>"
+        id="panelProposta">
+        <a
+            href="<?php printf('/prospects/home/%s/24/?statusPanel=%s%s', date('Y'), '4%2C5%2C6', '&' . $filtroBlocoLink); ?>">
+            <div class="panel-body text-center">
+                <h5 class="tituloPanel"> Propostas </h5>
+
+                <h3 class="text-azul">
+                    <span class="totalItens">
+                        <?php echo $totalPropostas ?>
+                    </span>
+                </h3>
+
+                <!-- <h5 class="">Treinamento</h5> -->
+                <h5 class="text-azul" title="treinamento Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Treinamento</strong></span><br />R$
+                        <?php echo number_format($totalAdesaoPropostas,2,',','.'); ?>
+                    </span>
+                </h5>
+
+                <!-- <h5 class="">Mensalidade</h5> -->
+                <h5 class="text-azul" title="Mensalidade Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Mensalidade</strong></span><br />R$
+                        <?php echo number_format($totalMensalidadePropostas,2,',','.'); ?>
+                    </span>
+                </h5>
+            </div>
+        </a>
+    </div>
+
+    <div class="panel <?php echo ($view_configuracao['status_ativo'] == 7) ? 'card-filtro-ativa' : 'card-filtro-opaco'; ?>"
+        id="panelPedido">
+        <a
+            href="<?php printf('/prospects/home/%s/24/?statusPanel=%s%s', date('Y'), '7%2C8%2C9', '&' . $filtroBlocoLink); ?>">
+            <div class="panel-body text-center">
+                <h5 class="tituloPanel"> Pedidos </h5>
+
+                <h3 class="text-azul">
+                    <span class="totalItens">
+                        <?php echo $totalPedidos ?>
+                    </span>
+                </h3>
+                <!-- <h5 class="">Treinamento</h5> -->
+                <h5 class="text-azul" title="treinamento Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Treinamento</strong></span><br />R$
+                        <?php echo number_format($totalAdesaoPedidos,2,',','.'); ?>
+                    </span>
+                </h5>
+
+                <!-- <h5 class="">Mensalidade</h5> -->
+                <h5 class="text-azul" title="Mensalidade Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Mensalidade</strong></span><br />R$
+                        <?php echo number_format($totalMensalidadePedidos,2,',','.'); ?>
+                    </span>
+                </h5>
+            </div>
+        </a>
+    </div>
+
+    <div class="panel <?php echo ($view_configuracao['status_ativo'] == 10) ? 'card-filtro-ativa' : 'card-filtro-opaco'; ?>"
+        id="panelValidacaoContrato">
+        <a
+            href="<?php printf('/prospects/home/%s/24/?statusPanel=%s%s', date('Y'), '10%2C11%2C12%2C13', '&' . $filtroBlocoLink); ?>">
+            <div class="panel-body text-center">
+                <h5 class="tituloPanel"> Contratos </h5>
+
+                <h3 class="text-azul">
+                    <span class="totalItens">
+                        <?php echo $totalContratos ?>
+                    </span>
+                </h3>
+                <!-- <h5 class="">Treinamento</h5> -->
+                <h5 class="text-azul" title="treinamento Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Treinamento</strong></span><br />R$
+                        <?php echo number_format($totalAdesaoContratos,2,',','.'); ?>
+                    </span>
+                </h5>
+
+                <!-- <h5 class="">Mensalidade</h5> -->
+                <h5 class="text-azul" title="Mensalidade Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Mensalidade</strong></span><br />R$
+                        <?php echo number_format($totalMensalidadeContratos,2,',','.'); ?>
+                    </span>
+                </h5>
+            </div>
+        </a>
+    </div>
+
+    <div class="panel <?php echo ($view_configuracao['status_ativo'] == 14) ? 'card-filtro-ativa' : 'card-filtro-opaco'; ?>"
+        id="panelPedidoConcluido">
+        <a href="<?php printf('/prospects/home/%s/24/?statusPanel=%s%s', date('Y'), '14', '&' . $filtroBlocoLink); ?>">
+            <div class="panel-body text-center">
+                <h5 class="tituloPanel"> Concluídos </h5>
+
+                <h3 class="text-azul">
+                    <span class="totalItens">
+                        <?php echo $totalConcluido ?>
+                    </span>
+                </h3>
+                <!-- <h5 class="">Treinamento</h5> -->
+                <h5 class="text-azul" title="treinamento Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Treinamento</strong></span><br />R$
+                        <?php echo number_format($totalAdesaoConcluido,2,',','.'); ?>
+                    </span>
+                </h5>
+
+                <!-- <h5 class="">Mensalidade</h5> -->
+                <h5 class="text-azul" title="Mensalidade Proposta">
+                    <span class="totalItens"><span class="text-labels-card"><strong>Mensalidade</strong></span><br />R$
+                        <?php echo number_format($totalMensalidadeConcluido,2,',','.'); ?>
+                    </span>
+                </h5>
+            </div>
+        </a>
+    </div>
+</div> <!-- ./panel-group -->
+
+<div class="row">
+    <div class="col-md-12">
+        <form method="GET" action="<?php printf('/prospects/home/%s/24/', date('Y')); ?>"
+            class="form_busca_prospect form-horizontal" id="formRequest">
+
+            <!-- <input type="hidden" name="statusPanel" id="statusPanel" value="<?php echo $view_configuracao['status_ativo'] ?>" /> -->
+
+            <div class="row form-group">
+                <div class="col-sm-12 col-md-8">
+                    <label for="tNomeCliente"> Nome do Cliente </label>
+                    <input type="text" class="form-control" id="tNomeCliente" value="<?php echo $filtro['buscarProspect']; ?>" maxlength="75" name="buscarProspect" placeholder="Nome ou CNPJ/CPF" autocomplete="off">
+                </div>
+
+                <?php if ($view_configuracao['status_ativo'] == 0) : ?>
+                    <div class="col-sm-12 col-md-4">
+                        <label for="tVLeadProspect"> Status </label>
+                        <select name="visualizaLeadProspect" id="tVLeadProspect" class="form-control selectpicker" data-live-search="true">
+                            <option value="0" <?php echo ($filtro['visualizaLeadProspect']==0) ? 'selected' : '' ; ?> >Todos</option>
+                            <option value="1" <?php echo ($filtro['visualizaLeadProspect']==1) ? 'selected' : '' ; ?> >Qualificados</option>
+                            <option value="2" <?php echo (!isset($filtro['visualizaLeadProspect']) || $filtro['visualizaLeadProspect']==2) ? 'selected' : '' ; ?> >Não Qualificados</option>
+                        </select>
+                    </div>
+                <?php else: ?>
+                    <div class="col-sm-12 col-md-4">
+                        <label for="tVLeadProspect"> Status </label>
+                        <select name="statusPedidoProspect" id="statusPedidoProspect" class="form-control selectpicker" data-live-search="true">
+                            <option value="0" <?php echo (empty($filtro['statusPedidoProspect']) || $filtro['statusPedidoProspect'] == 0) ? 'selected' : '' ; ?> >Todos</option>
+                            
+                            <?php foreach ($view_listaStatusProspect as $index => $item) : ?>
+                                <?php if (in_array($item["codigo"], $statusValidade)) : ?>
+                                    <option value="<?php echo $item['codigo']; ?>" <?php echo ($item['codigo'] == $filtro['statusPedidoProspect']) ? 'selected' : '' ; ?> ><?php echo $item['descricao']; ?></option>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-sm-12 col-md-2">
+                    <a href="<?php printf('/prospects/novo/%s/24/status/2', date('Y')); ?>" class="btn btn-success">
+                        <i class="glyphicon glyphicon-plus"></i> Criar Novo Prospect
+                    </a>
+                </div>
+
+                <?php if ($view_configuracao['status_ativo'] == 0 && $view_configuracao_sincroniza['sicronizar_leads_facebook'] == '1') : ?>
+                <div class="col-sm-12 col-md-2 pull-right">
+                    <a href="<?php printf('/prospects/home/%s/24/?statusPanel=%s&sincroniza=%s', date('Y'), 0, 1); ?>"
+                        class="btn btn-block btn-default btn_sincronizar" title="Sincronizar leads de campanhas">
+                        <i class="fa fa-refresh"></i> Sincronizar
+                    </a>
+                </div>
+                <?php endif; ?>
+
+                <div class="col-sm-12 col-md-2 pull-right">
+                    <button type=" submit" class="btn btn_block btn-primary" style="width: 46%;">
+                        <span class="glyphicon glyphicon-search"></span> Buscar
+                    </button>
+
+                    <a title="Limpar Filtros"
+                        href="<?php printf('/prospects/home/%s/24/?statusPanel=%s', date('Y'), $view_configuracao['status_ativo']); ?>"
+                        class="btn btn_block btn-default btn_icons_n" style="width: 24%;">
+                        <span class="fa fa-remove"></span>
+                    </a>
+
+                    <a title="Mais Filtros" href="#!"
+                        class="btn btn_block btn-default btn_icons_n btnModalFiltrarProspects" data-toggle="modal"
+                        data-target="#modalFiltrosPesquisa" style="width: 24%;">
+                        <span class="fa fa-filter"></span>
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-12" style="margin-top: 10px;">
+        <table class="table table-hover table-bordered table-responsive centraliza_info">
+            <thead>
+                <tr>
+                    <th width="15px"> &nbsp; </th>
+
+                    <?php if ($view_configuracao['status_ativo'] == 0) : ?>
+
+                    <th>Lead</th>
+
+                    <?php else:  ?>
+
+                    <th>Pedido</th>
+                    <th>Prospect</th>
+                    <th>Revenda</th>
+
+                    <?php endif; ?>
+
+                    <th>Cliente</th>
+                    <th class="text-center" title="A: Treinamento M: Mensalidade" width="150">Valores</th>
+                    <th>Cidade</th>
+                    <th class="text-center" width="144">Data</th>
+                    <th>Status</th>
+                    <th> &nbsp; </th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <?php foreach($view_listaIndicados['dados'] as $contato): ?>
+
+                <tr>
+                    <td>
+                        <span class="badge badge_btn badge-light"
+                            style="vertical-align: middle; background-color: <?php echo $contato['status_cor'] ?>">
+                            &nbsp;
+                        </span>
+                    </td>
+
+                    <?php if ($view_configuracao['status_ativo'] == 0) : ?>
+                    <td width="70px">
+                        <?php echo $contato['codigo'] ?>
+                    </td>
+                    <?php else: ?>
+
+                    <td width="70px">
+                        <?php echo $contato['pedido_codigo']; ?>
+                        <?php
+                                if ($contato['pedido_status'] >= 4)
+                                {
+                                    echo "<br />"; 
+                                    $resultado = "";
+                                    if ($contato['pedidoEasyRen'] == "s") 
+                                    {
+                                        $resultado = "EasyRen";
+                                    }
+                                    elseif ($contato['pedidoEasyRen'] == "n")
+                                    {
+                                        $resultado = "SCE";
+                                    }
+                                    echo $resultado;
+                                }
+                            ?>
+                    </td>
+
+                    <td width="70px">
+                        <?php echo $contato['codigo']; ?>
+                        <small>
+                            <?php echo $contato['origem_indicacao_descricao']; ?>
+                        </small>
+                    </td>
+                    <td width="90px">
+                        <?php if ($contato['unidade_codigo'] == 1 && $contato['funcionario_codigo'] > 1) :  ?>
+                        <?php $func = explode(' ', $contato['funcionario_nome'])[0]; ?>
+                        <?php echo "{$func} - {$contato['unidade_nome']}"; ?>
+                        <?php else: ?>
+                        <?php echo ($contato['unidade_codigo'] == 0) ? '<b>Não informado</b>' : $contato['unidade_nome']; ?>
+                        <?php endif; ?>
+                    </td>
+                    <?php endif; ?>
+
+                    <td>
+                        <?php echo $contato['nome_cliente'] ?><br>
+                        <?php if (!empty($contato['plano_Site'])): ?>
+                         <strong>Plano:</strong> <?php echo $contato['plano_Site'] ?><br>
+                        <?php endif; ?>
+                        <?php echo $contato['cpfCnpj'] ?>
+                        
+
+                    </td>
+                    <?php $arrFilter = ['4,5,6','7,8,9','10,11,12,13','14']; ?>
+                    <td width="100px" class="text-center" title="A: Treinamento M: Mensalidade">
+                        Treinamento Previsto<br>R$
+                        <?php echo number_format($contato['valorPrevistroTreinamento'], 2, ',', '.') ?><br>
+                        Mensalidade Prevista<br>R$
+                        <?php echo number_format($contato['valor_previsto'], 2, ',', '.') ?>
+                        <?php if( in_array($filter_statusPanel, $arrFilter) ){ ?>
+                        <hr style="margin-top: 2px;margin-bottom: 2px;border: 0;border-top: 1px solid #363434;">
+                        Treinamento Proposta <br>R$
+                        <?php echo number_format($contato['pedido_adesao'], 2, ',', '.') ?><br>
+                        Mensalidade Proposta<br>R$
+                        <?php echo number_format($contato['pedido_mensalidade'], 2, ',', '.') ?>
+                        <?php } ?>
+                    </td>
+
+                    <td width="90px">
+                        <?php echo strtoupper($contato['cidade_nome']) ?> -
+                        <?php echo strtoupper($contato['uf_sigla']) ?>
+                    </td>
+                    <td width="92px" class="text-center">
+                        Cadastro<br />
+                        <?php echo date('d/m/Y', strtotime($contato['cadastro'])) ?><br />
+                        Alteração<br />
+                        <?php echo date('d/m/Y', strtotime($contato['alteracao'])) ?><br />
+                        <hr style="margin-top: 2px;margin-bottom: 2px;border: 0;border-top: 1px solid #363434;">
+                        Fechamento Previsto<br />
+                        <?php echo date('d/m/Y', strtotime($contato['data_previsao_fechamento'])) ?>
+                    </td>
+                    <td width="100px">
+                        <?php 
+                            if ($contato['status_codigo'] == 0 && $contato['status'] == 0 && $view_configuracao['status_ativo'] == 0 && $matriz) 
+                            {
+                                $labelStatus = 'Não Qualificado';
+                                $cor = '#6f6f6f';
+                                $estaQualificado = false;
+                            } 
+                            else if ($contato['status_codigo'] == 1 && $contato['status'] == 1 && $view_configuracao['status_ativo'] == 0 && $matriz) 
+                            {
+                                $labelStatus = 'Qualificado';
+                                $cor = '#078835';
+                                $estaQualificado = true;
+                            } 
+                            else 
+                            {
+                                if ($contato['status_codigo'] == 5) 
+                                {
+                                    $labelStatus = 'Fecham. Positivo';
+                                } 
+                                else if ($contato['status_codigo'] == 6) 
+                                {
+                                    $labelStatus = 'Fecham. Negativo';
+                                } 
+                                else 
+                                {
+                                    $labelStatus = $contato['status_descricao'];
+                                } 
+
+                                $cor = $contato['status_cor'];
+                                $estaQualificado = false;
+                            }
+                        ?>
+                        <span class="badge badge-info badge-xs" style="background-color: <?php echo $cor; ?>">
+                            <?php echo $labelStatus ?>
+                        </span>
+                    </td>
+                    <td class="text-center" style="min-width: 115px;">
+                        <?php if ($contato["status_codigo"] == 0) : ?>
+                        <button class="btn btn-default btn-sm btn_icons btnleadIindicacao"
+                            data-nome="<?php echo $contato['nome_cliente'] ?>"
+                            data-url="<?php printf('/gerenciarContato/realizarIndicacao/%s/33/?id=%s&retorno=true', date('Y'), $this->criptografaParametro($contato['codigo'])); ?>"
+                            title="Qualificar Lead">
+                            <i class="fa fa-thumb-tack"></i>
+                        </button>
+                        <?php elseif ($contato["status_codigo"] == 1) : ?>
+                        <button class="btn btn-default btn-sm btn_icons btnAtivaModalIndicacaoRevenda"
+                            data-codigo="<?php echo $contato['codigo'] ?>"
+                            data-pedido="<?php echo $contato['pedido_codigo'] ?>"
+                            data-url="<?php printf('/prospects/prospectar/%s/24/cod/%s/vendedor/%s/pedido/%s', date('Y'), $contato['codigo'], $contato['funcionario_codigo'], $contato['pedido_codigo']); ?>"
+                            title="Indicar p/ Prospecção">
+                            <i class="fa fa-thumb-tack"></i>
+                        </button>
+                        <?php else : ?>
+                        <a href='<?php printf("/eventosProspect/index/%s/21/cod/%s/status/%s/pedido/%s", date("Y"), $contato["codigo"], $contato["status_codigo"], $contato["pedido_codigo"]); ?>'
+                            class="btn btn-default btn-sm btn_icons" title="Atividades">
+                            <i class="fa fa-thumb-tack"></i>
+                        </a>
+                        <?php endif; ?>
+
+                        <?php if ($contato["status_codigo"] == 0 || $view_configuracao['status_ativo'] == 0) : ?>
+                        <a href='<?php printf("/gerenciarContato/detalhe/%s/33/id/%s", date("Y"), $this->criptografaParametro($contato["codigo"])); ?>'
+                            class="btn btn-default btn-sm btn_icons" title="Detalhes">
+                            <i class="fa fa-list"></i>
+                        </a>
+                        <?php else: ?>
+                        <div class="dropdown" style="display: inline-block;">
+                            <button class="btn btn-default btn-sm btn_icons dropdown-toggle" type="button"
+                                id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true"
+                                aria-expanded="false" title="Opções">
+                                <i class="fa fa-chevron-down"></i>
+                            </button>
+
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton"
+                                style="left: auto; right: 0px; text-align: left;">
+                                <?php if ($contato["status_codigo"] == 1) : ?>
+                                <a href='<?php printf("/indicacaoCliente/editar/%s/23/cod/%s/status/%s/", date("Y"), $contato["codigo"], $contato["status_codigo"]); ?>'
+                                    class="btn dropdown-item">
+                                    <i class="fa fa-user"></i>
+                                    Editar Indicação
+                                </a>
+                                <?php else : ?>
+                                <a href='<?php printf("/prospects/editar/%s/24/cod/%s/status/%s/codResp/%s", date("Y"), $contato["codigo"], $contato["status_codigo"], $contato["pedido_codigo"]); ?>'
+                                    class="btn dropdown-item">
+                                    <i class="fa fa-user"></i>
+                                    Editar Prospect
+                                </a>
+                                <?php endif; ?>
+
+                                <br />
+
+                                <?php if (in_array($contato['status_codigo'], [4, 6])) : ?>
+                                <a href='<?php printf("/proposta/editar/%s/25/codProposta/%s/codProspect/%s/codFP/%s", date("Y"), $contato["pedido_codigo"], $contato["codigo"], 1); ?>'
+                                    class="btn dropdown-item">
+                                    <i class="fa fa-file"></i>
+                                    Editar Proposta
+                                </a>
+                                <?php elseif (in_array($contato['status_codigo'], [7, 9])) : ?>
+                                <a href='<?php printf("/meusPedidos/editar/%s/26/codProposta/%s/codProspect/%s/codFP/%s/codUnid/%s/codUser/0", date("Y"), $contato["pedido_codigo"], $contato["codigo"], 1, $contato["unidade_codigo"]); ?>'
+                                    class="btn dropdown-item">
+                                    <i class="fa fa-files-o"></i>
+                                    Editar Pedido
+                                </a>
+                                <?php endif; ?>
+
+                                <?php if( ($filter_statusPanel == 3 || $filter_statusPanel == 4) && $contato['valorMenorTabelaPreco'] == 'n' && $this->verificaAction(107) == true ){ ?>
+                                <a onclick="acaoConfirma('outros', '/prospects/valorMenorQueTabelaPreco/<?php echo date(Y); ?>/24/codigo/<?php echo $contato[pedido_codigo]; ?>', null, true)"
+                                    class="btn dropdown-item">
+                                    <i class="fa fa-file-o"></i>
+                                    Desbloquear proposta com valor menor
+                                </a>
+                                <?php } else if( ($filter_statusPanel == 3 || $filter_statusPanel == 4) && $contato['valorMenorTabelaPreco'] == 's' && $this->verificaAction(107) == true ){ ?>
+                                <a onclick="acaoConfirma('outros', '/prospects/valorMenorQueTabelaPreco/<?php echo date(Y); ?>/24/codigo/<?php echo $contato[pedido_codigo]; ?>', null, true)"
+                                    class="btn dropdown-item">
+                                    <i class="fa fa-file-o"></i>
+                                    Bloquear proposta com valor menor
+                                </a>
+                                <?php } ?>
+
+                                <?php if($contato['status_codigo'] == 9) { ?>
+                                <a href="/meusPedidos/alterarStatus/2021/26/codProspect/<?php echo $contato['codigo']; ?>/codPedido/<?php echo $contato['pedido_codigo']; ?>/codUnid/<?php echo $contato['unidade_codigo']; ?>/codFP/<?php echo $contato['codigo_plano_pagamento']; ?>"
+                                    class="btn dropdown-item">
+                                    <i class="fa fa-file-o"></i>
+                                    Voltar pedido p/ proposta
+                                </a>
+                                <?php } ?>
+
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+            <?php if (count($view_listaIndicados['dados']) < 1) : ?>
+
+            <tfoot>
+                <tr>
+                    <td class="text-center" colspan="15"><i class="fa fa-search"></i> <b>Nenhum registro encontrado para
+                            sua busca </b></td>
+                </tr>
+            </tfoot>
+
+            <?php endif; ?>
+        </table>
+    </div>
+
+    <div class="col-md-12">
+        <div id="paginacao">
+            <nav aria-label="Page navigation">
+                <?php echo ($view_listaIndicados['paginacao']); ?>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalFiltrosPesquisa" tabindex="-1" role="dialog" aria-labelledby="modalFiltrosPesquisa">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <form method="get" action="<?php printf('/prospects/home/%s/24/', date('Y')); ?>" id="formBuscaProspect"
+                class="form-horizontal form_ambiente">
+
+                <input type="hidden" name="statusPanel" value="<?php echo $view_configuracao['status_ativo'] ?>" />
+
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <h4 class="modal-title" id="modalFiltrosPesquisaTitle"> Filtro Avançado </h4>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label for="tPedidoModal"> Pedido </label>
+                            <input type="text" class="form-control" id="tPedidoModal" maxlength="12" name="codigoPedido"
+                                value="<?php echo $filtro['codigoPedido']; ?>" autocomplete="off">
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label for="tProspectModal"> Prospect </label>
+                            <input type="text" class="form-control" id="tProspectModal" maxlength="12"
+                                value="<?php echo $filtro['codigoProspect']; ?>" name="codigoProspect"
+                                autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label for="tNomeClienteModal"> Nome do Cliente </label>
+                            <input type="text" class="form-control" id="tNomeClienteModal" maxlength="75"
+                                name="buscarProspect" value="<?php echo $filtro['buscarProspect']; ?>"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label for="tNomeClienteModal"> Origem indicação </label>
+                            <select name="indicacao" id="origemIndicacaoId" class="form-control selectpicker">
+                                <option value="">Selecione uma origem</option>
+                            </select>
+                        </div>
+
+
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label for="tRevenda"> Revenda</label>
+                            <select name="unidade" id="tRevenda" class="form-control selectpicker"
+                                data-live-search="true">
+                                <?php if(count($view_listaUnidades) > 1){ ?>
+                                <option value="">Todos</option>
+                                <?php } ?>
+                                <?php foreach ($view_listaUnidades as $unidade) : ?>
+                                <?php if (!in_array($unidade['codigo'], $start)) : ?>
+                                <option value="<?php echo $unidade['codigo']; ?>" <?php echo
+                                    ($unidade['codigo']==$filtros['unidade']) ? 'selected' : '' ; ?>>
+                                    <?php echo $unidade['nome'] ?>
+                                </option>
+                                <?php endif; ?>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 form-group">
+                            <label for="tVendedor"> Vendedor </label>
+                            <select name="vendedor" id="tVendedor" class="form-control selectpicker"
+                                data-live-search="true">
+                                <option value="0"> Todos </option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-6">
+                            <label class="control-label" for="tipoDataFiltro">Data</label>
+
+                            <select id="tipoDataFiltro" name="tipoData" class="form-control selectpicker"
+                                data-live-search="true">
+                                <option value="alteracao" <?php echo ('alteracao'==$filtro['tipoData']) ? 'selected'
+                                    : '' ; ?>>Data Movimentação
+                                </option>
+                                <option value="cadastro" <?php echo ('cadastro'==$filtro['tipoData']) ? 'selected' : ''
+                                    ; ?>>Data Cadastro
+                                </option>
+                                <option value="fechamento" <?php echo ('fechamento'==$filtro['tipoData']) ? 'selected'
+                                    : '' ; ?>>Data Previsão de Fechamento
+                                </option>
+                            </select>
+
+                            <span class="help-block"> </span>
+                        </div>
+
+                        <div class="col-sm-12 col-md-3 form-group">
+                            <label class="control-label" for="data">De</label>
+                            <input id="data" name="dataCadDe"
+                                value="<?php echo !empty($filtro['dataCadDe']) ? $filtro['dataCadDe'] : ''; ?>"
+                                placeholder="ex: <?php echo date('01/m/Y'); ?>" type="text"
+                                class="form-control input-md datepicker" autocomplete="off" maxlength="10"
+                                onkeypress="mascara(this,mask_data)">
+                            <span class="help-block"> </span>
+                        </div>
+
+                        <div class="col-sm-12 col-md-3 form-group">
+                            <label class="control-label" for="dataFim">Até</label>
+                            <input id="dataFim" name="dataCadAte"
+                                value="<?php echo !empty($filtro['dataCadAte']) ? $filtro['dataCadAte'] : ''; ?>"
+                                placeholder="ex: <?php echo date('d/m/Y'); ?>" type="text"
+                                class="form-control input-md datepicker" autocomplete="off" maxlength="10"
+                                onkeypress="mascara(this,mask_data)">
+                            <span class="help-block"> </span>
+                        </div>
+                    </div><!-- ./row -->
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="glyphicon glyphicon-search"></i> Buscar
+                    </button>
+
+                    <a href="<?php printf('/prospects/home/%s/24/?statusPanel=%s', date('Y'), (isset($filtro['statusPanel']) ? $filtro['statusPanel'] : '0')); ?>"
+                        class="btn btn-default">
+                        <span class="glyphicon glyphicon-remove"></span> Limpar Filtros
+                    </a>
+
+                    <button type="button" class="btn btn-default" data-dismiss="modal"> Cancelar </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div><!-- #/filtrosPesquisa -->
+
+<div class="modal fade difC" id="modalIniciarProspeccao" tabindex="-1" role="dialog"
+    aria-labelledby="modalIniciarProspeccao" aria-hidden="true">
+    <form name="formProspectarCon" id="formProspectarCon" class="crud" action="#" method="post">
+
+        <input type="hidden" name="cod" id="codRegProspctar">
+        <input type="hidden" name="pedido" id="codigoProspectar">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+
+                    <h4 class="modal-title" id="modalIniciarProspeccaoTitle">Prospectar</h4>
+                </div>
+
+                <div class="modal-body">
+                    <div class="alert" style="display: none;"></div>
+                    <h4 class="alert-heading">Deseja prospectar este cliente?</h4>
+                </div>
+
+                <div class="modal-footer">
+
+                    <span class="loand">
+                        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                    </span>
+
+                    <button type="submit" class="btn btn-primary" id="btConcluir"> Sim </button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal"> Não </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div><!-- #/modalIniciarProspeccao -->
+
+<div class="modal fade" id="leadIindicacao" tabindex="-1" role="dialog" aria-labelledby="leadIindicacao">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+                <h4 class="modal-title" id="indicacaoParaRevendaLeadTitle">Qualificar Lead</h4>
+            </div>
+
+            <div class="modal-body">
+                <h5>Deseja qualificar <strong id="leadIindicacaoNomeLead"></strong> para prospecção?</h5>
+
+                <br />
+
+                <div class="form-group">
+                    <label for="recipient-name" class="control-label">Revenda *</label>
+
+                    <select name="selecionarRevendaParaEncaminharLead" class="form-control selectpicker"
+                        data-live-search="true" id="selecionarRevendaParaEncaminharLead">
+                        <option value="">Todos</option>
+                        <?php foreach ($view_listaUnidades as $unidade) : ?>
+                        <?php if (!in_array($unidade['codigo'], $start)) : ?>
+                        <option value="<?php echo $unidade['codigo']; ?>" <?php echo
+                            ($unidade['codigo']==$filtros['unidade']) ? 'selected' : ($unidade['codigo']==1 ? 'selected'
+                            : '' ); ?>>
+                            <?php echo $unidade['nome'] ?>
+                        </option>
+                        <?php endif; ?>
+                        <?php endforeach; ?>
+                    </select>
+
+                    <input type="hidden" name="codigoProspectEmcaminhado" id="codigoProspectEmcaminhado">
+                </div>
+
+                <div class="form-group">
+                    <label for="message-text" class="control-label">Vendedor *</label>
+
+                    <select name="selecionarVendedorParaEncaminharLead" class="form-control selectpicker"
+                        data-live-search="true" id="selecionarVendedorParaEncaminharLead">
+                        <option value="0"> Selecione o Vendedor </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <a href="" id="btnConfirmaEnvio" class="btn btn-primary">
+                    <i class="glyphicon glyphicon-check"></i> Qualificar
+                </a>
+
+                <button type="button" class="btn btn-default" data-dismiss="modal"> Não </button>
+            </div>
+        </div>
+    </div>
+
+    </form>
+
+</div><!-- #/indicacaoParaRevenda -->
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+
+<script>
+    let ano = new Date().getFullYear();
+    let whereConsulta = '<?php echo $view_configuracao["whereConsult"]; ?>';
+    let revenda = '<?php echo (isset($filtro["unidade"]) && !empty($filtro["unidade"]) && $filtro["unidade"] != 0) ? $filtro["unidade"] : 1; ?>';
+    let vendedor = '<?php echo (isset($filtro["vendedor"]) && !empty($filtro["vendedor"]) && $filtro["vendedor"] != 0) ? $filtro["vendedor"] : false; ?>';
+
+    $(window).on('load', function ()
+    {
+        $('.selectpicker').selectpicker({
+            'selectedText': 'cat'
+        });
+    });
+
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+    });
+
+    $('#data').validaData();
+
+    consultaPopulaSelect('selecionarVendedorParaEncaminhar', '/prospects/selecionaVendedoresAtivosDeUnidade/' + ano + '/24/codigoRevenda/' + revenda, vendedor, false);
+    consultaPopulaSelect('selecionarVendedorParaEncaminharLead', '/prospects/selecionaVendedoresAtivosDeUnidade/' + ano + '/24/codigoRevenda/' + revenda, vendedor, false);
+
+    $('#tRevenda').change(function ()
+    {
+        let codigo = $(this).val();
+        $('#tVendedor').html('<option value="0"> Todos </option>');
+        consultaPopulaSelect('tVendedor', '/prospects/selecionaVendedoresAtivosDeUnidade/' + ano + '/24/codigoRevenda/' + codigo, false, false);
+    });
+
+    $('#selecionarRevendaParaEncaminhar').change(function ()
+    {
+        let codigo = $(this).val();
+        consultaPopulaSelect('selecionarVendedorParaEncaminhar', '/prospects/selecionaVendedoresAtivosDeUnidade/' + ano + '/24/codigoRevenda/' + codigo, false, true);
+    });
+
+    $('#selecionarRevendaParaEncaminharLead').change(function ()
+    {
+        let codigo = $(this).val();
+        let url = $('#leadIindicacao a#btnConfirmaEnvio').attr('href');
+
+        if (url != undefined && url != '')
+        {
+            let separador = url.split('&revenda');
+            separador[0] += "&revenda=" + codigo;
+            $('#leadIindicacao a#btnConfirmaEnvio').attr('href', separador[0]);
+        }
+
+        consultaPopulaSelect('selecionarVendedorParaEncaminharLead', '/prospects/selecionaVendedoresAtivosDeUnidade/' + ano + '/24/codigoRevenda/' + codigo, false, true);
+    });
+
+    $('#selecionarVendedorParaEncaminharLead').change(function ()
+    {
+        let url = $('#leadIindicacao a#btnConfirmaEnvio').attr('href');
+        let codigo = $('#selecionarVendedorParaEncaminharLead option:selected').val();
+
+        if (url != undefined && url != '')
+        {
+            let separador = url.split('&vendedor');
+            separador[0] += "&vendedor=" + codigo;
+
+            $('#leadIindicacao a#btnConfirmaEnvio').attr('href', separador[0]);
+        }
+    });
+
+    $('.btnAtivaModalIndicacaoRevenda').click(function (e)
+    {
+        e.preventDefault;
+
+        let codigo = $(this).data('codigo');
+        let pedido = $(this).data('pedido');
+        let url = $(this).data('url');
+
+        $('#formProspectarCon input[name="cod"]').val(codigo);
+        $('#formProspectarCon input[name="pedido"]').val(pedido);
+        $('form#formProspectarCon').attr('action', url);
+
+        $('#modalIniciarProspeccao').modal({
+            show: true,
+        });
+    });
+
+    $('.btnleadIindicacao').click(function (e)
+    {
+        e.preventDefault;
+
+        let url = $(this).data('url');
+        let nome = $(this).data('nome');
+
+        $('#leadIindicacao strong#leadIindicacaoNomeLead').text(nome);
+        $('#leadIindicacao a#btnConfirmaEnvio').attr('href', url);
+
+        $('#leadIindicacao').modal({
+            show: true,
+        });
+    });
+
+    $('.loand').hide();
+
+    $('.crud').submit(function (e)
+    {
+        $('.loand').show();
+
+        e.preventDefault();
+
+        var dados = $(this).serialize();
+
+        $.ajax({
+            url: $(this).attr('action'),
+            type: $(this).attr('method'),
+            data: dados,
+            cache: false,
+            success: function (result)
+            {
+
+                let year = new Date().getFullYear();
+
+                var icone = '<span class="glyphicon glyphicon-ok"></span>';
+                $('.alert').attr('style', 'display: block;');
+                $('.alert').attr('class', 'alert alert-success fade in');
+
+                if ($(".alert-descricao").length >= 1)
+                {
+                    $('.alert-descricao').remove();
+                }
+
+                $('.alert').append('<div class="alert-descricao">' + icone + ' ' + ' Concluído com sucesso! ' + '</div>');
+
+                $('input[type="submit"], input[type=""], input[type="reset"], button[type="button"], .form-group, .nav, .nav-tabs, #colorSelector, input, label, textarea, select, radios, small, h4').remove();
+                $('.modal-footer button[type="submit"]').remove();
+
+                $('.modal-footer').html('<a href="/prospects/home/' + year + '/24/?statusPanel=1%2C2&visualizaLeadProspect=N&codigoPedido=&codigoProspect=&buscarProspect=&unidade=&vendedor=0&dataCadDe=&dataCadAte=" class="btn btn-default"> Fechar </a>');
+
+                setTimeout(function ()
+                {
+                    let anoAtual = new Date().getFullYear();
+                    location.reload();
+                    //window.location.href = '/prospects/home/' + anoAtual + '/24/?statusPanel=1%2C2&visualizaLeadProspect=N&codigoPedido=&codigoProspect=&buscarProspect=&unidade=&vendedor=0&dataCadDe=&dataCadAte=';
+                }, 3000);
+            },
+            beforeSend: function ()
+            {
+                $('.bt-submit').attr('disabled', 'disabled');
+                $('.bt-submit').attr('type', '');
+                $('.loand').show();
+            },
+            complete: function (msg)
+            {
+                $('.bt-submit').prop("disabled", false);
+                $('.bt-submit').attr('type', 'submit');
+                $('.loand').hide();
+            }
+        });
+
+        return false;
+    });
+
+    function atualizarForm()
+    {
+        $('#formRequest').submit();
+    }
+
+    function somenteNumeros(e)
+    {
+        var charCode = e.charCode ? e.charCode : e.keyCode;
+
+        if (charCode != 8 && charCode != 9 && charCode != 13)
+        {
+            if (charCode < 48 || charCode > 57)
+            {
+                return false;
+            }
+        }
+    }
+
+    var irigemIndicacaoSelecionado = '<?php echo (isset($filtro[indicacao]) ? $filtro[indicacao] : null)  ?>';
+    consultaPopulaSelect('origemIndicacaoId', '/prospects/origemIndicacao/' + ano + '/24/', irigemIndicacaoSelecionado, false);
+</script>

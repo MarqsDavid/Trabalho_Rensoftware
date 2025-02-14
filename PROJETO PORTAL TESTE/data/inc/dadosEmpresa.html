@@ -1,0 +1,143 @@
+<?php foreach ($view_perfilEmpresa as $lista): ?>
+ 
+<!-- Text input-->
+<div class="form-group">
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Nome Razão</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['razao'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Nome Fantasia</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['nome'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">Pessoa</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php if ($lista['tipo_pessoa'] == 1) echo "Jurídico"; else echo "Fisica" ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">CNPJ</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['cnpjCpf'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Endereço</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['endereco'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+   <div class="col-md-6">
+  <label class="control-label" for="nome">Bairro</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['bairro'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">CEP</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['cep'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">Cidade</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['cidade'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-1">
+  <label class="control-label" for="nome">UF</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['uf'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-5">
+  <label class="control-label" for="nome">Telefone</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['fone'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Celular</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['celular'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Email</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['email'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <?php if ($lista['unidade']): ?>
+   <div class="col-md-6">
+  <label class="control-label" for="nome">Revenda</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['unidade'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div> 
+  <?php endif ?>
+
+  <?php if ($lista['contabilidade']): ?>
+   <div class="col-md-6">
+  <label class="control-label" for="nome">Contabilidade</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $lista['contabilidade'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div> 
+  <?php endif ?>
+
+</div>
+
+<?php endforeach ?>
+
+<?php if ($lista['tipo_entidade'] == 2): ?>
+ <div class="row" style="clear:both">
+ <div class="col-md-12">
+   <br>
+  <div class="col-xs-12 col-sm-12 box-heading">
+    <h4 class="text-primary"><div class="fs1" aria-hidden="true" data-icon=""> Lista de aplicativos</div></h4>
+  </div>
+   <br>
+     <div class="col-md-12">
+        <!-- Table -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Aplicativo</th>
+            <th>Licenças</th>
+          </tr>
+        </thead>
+        <tbody>
+         <?php foreach ($view_aplicativos as $app): ?>
+           <tr>
+            <td style="width:8%">
+              <?php
+                   
+                   $bucketLocal = model::configuracao()['bucketLocal'];
+                   $bucket      = model::configuracao()['bucketAction'];
+
+                   if ($app['imagem'] == "") {
+                      $bucketLocal['imgPadrao'];
+                   }if($app['imagem'] != "") {
+                     $img = $this->protocolo().$bucket['bucketIcone'].".".$bucket['urlPublica']."/".$bucket['pastaIcone']."/".$app['imagem'];
+                  }
+                  ?>
+
+                  <img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;">
+            </td>
+            <td style="vertical-align: middle"><strong class="text-muted"><?php echo $app['nome'] ?></strong></td>
+            <td style="vertical-align: middle"><span class="fs1 text-info" aria-hidden="true" data-icon=""></span> <a class="btn btn-default"><strong><?php echo $app['quantidade_maquinas'] ?></strong></a></td>
+          </tr> 
+         <?php endforeach ?>
+        </tbody>
+      </table>
+     </div>
+ </div>
+
+  </div> 
+<?php endif ?>

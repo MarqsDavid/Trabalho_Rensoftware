@@ -1,0 +1,329 @@
+<?php include_once "app/views/Gestor/inc/headerRelatorios.html";?>
+
+<link rel="stylesheet" href="/public/gestor/assets/plugins/chartist-js/dist/chartist.min.css">
+
+<style>
+    .badge {
+        width: 85px;
+    }
+
+    @media print {
+        .tabela {
+            width: 98%;
+            margin-left: 1%;
+        }
+
+        .card-body h3 {
+            text-align: center;
+        }
+
+        .badge {
+            border-color: transparent !important;
+        }
+    }
+</style>
+
+<br />
+
+<div class="row">
+    <!-- Relatório Ações Consultores -->
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-acaoes-consultores">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 class="m-b-0 m-t-0"> Relatório Ações de Vendas Gráficos
+
+                            <span style="display: block; font-size: 11pt;">
+                                <?php echo date('d/m/Y', strtotime($view_filtro['dataInicial'])) . ' - ' . date('d/m/Y', strtotime($view_filtro['dataFinal'])); ?>
+                            </span>
+                        </h3>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <!-- button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx" id="excel">Excel</button -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <tbody>
+                                <tr>
+                                    <th class="text-center">Prospectado</th>
+                                    <th class="text-center">Negociação</th>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="chart_prospeccao ct-perfect-fourth">
+                                            <div>
+                                    </td>
+
+                                    <td>
+                                        <div class="chart_negociacao ct-perfect-fourth">
+                                            <div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-center">Propostas</th>
+                                    <th class="text-center">Pedidos</th>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="chart_propostas">
+                                            <div>
+                                                <br />
+                                                <div class="chart_fechamento_positivo">
+                                                    <div>
+                                                        <br />
+                                                        <div class="chart_fechamento_negativo">
+                                                            <div>
+                                    </td>
+
+                                    <td>
+                                        <div class="chart_pedidos">
+                                            <div>
+                                                <br />
+                                                <div class="chart_pedidos_aprovados">
+                                                    <div>
+                                                        <br />
+                                                        <div class="chart_pedidos_reprovados">
+                                                            <div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th colspan="2" class="text-center">Contratos</th>
+                                </tr>
+
+                                <tr>
+                                    <td colspan="2">
+                                        <div class="chart_contratos">
+                                            <div>
+                                                <!-- br />
+                                                <div class="chart_contratos_aprovados">
+                                                    <div>
+                                                        <br />
+                                                        <div class="chart_contratos_reprovados">
+                                                            <div -->
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    /**
+     * Variaveis
+    */
+    const consultoresNomes = [];
+    const consultoresAcoesProspeccao = [];
+    const consultoresAcoesNegociacao = [];
+    const consultoresAcoesPropostaGerada = [];
+    const consultoresAcoesFechamentoPositivo = [];
+    const consultoresAcoesFechamentoNegativo = [];
+    const consultoresAcoesPedidoGerado = [];
+    const consultoresAcoesPedidoAprovado = [];
+    const consultoresAcoesPedidoReprovado = [];
+    const consultoresAcoesContratoGerado = [];
+    const consultoresAcoesContratoAprovado = [];
+    const consultoresAcoesContratoReprovado = [];
+</script>
+
+<?php foreach($view_listaProspeccaoStatus as $key => $value) : ?>
+
+<script>
+    /***/
+    consultoresNomes.push('<?php echo str_word_count($value["funcionarioNome"], 2)[0] ?>');
+    consultoresAcoesProspeccao.push('<?php echo $value["prospectado"] ?>');
+    consultoresAcoesNegociacao.push('<?php echo $value["negociacao"] ?>');
+    consultoresAcoesPropostaGerada.push('<?php echo $value["propostaGerada"] ?>');
+    consultoresAcoesFechamentoPositivo.push('<?php echo $value["fechamentoPositivo"] ?>');
+    consultoresAcoesFechamentoNegativo.push('<?php echo $value["fechamentoNegativo"] ?>');
+    consultoresAcoesPedidoGerado.push('<?php echo $value["pedidoGerado"] ?>');
+    consultoresAcoesPedidoAprovado.push('<?php echo $value["pedidoAprovado"] ?>');
+    consultoresAcoesPedidoReprovado.push('<?php echo $value["pedidoReprovado"] ?>');
+    consultoresAcoesContratoGerado.push('<?php echo $value["contratoGerado"] ?>');
+    consultoresAcoesContratoAprovado.push('<?php echo $value["contratoAprovado"] ?>');
+    consultoresAcoesContratoReprovado.push('<?php echo $value["contratoReprovado"] ?>');
+    /***/
+</script>
+
+<?php endforeach; ?>
+
+<script src="/public/gestor/assets/plugins/chartist-js/dist/chartist.min.js"></script>
+
+<script>
+    /***/
+    var dadosProspeccao = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesProspeccao
+        ]
+    };
+
+    var dadosNegociacao = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesNegociacao
+        ]
+    };
+
+    var dadosPropostas = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesPropostaGerada
+        ]
+    };
+
+    var dadosFechaPositivo = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesFechamentoPositivo
+        ]
+    };
+
+    var dadosFechaNegativo = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesFechamentoNegativo
+        ]
+    };
+
+    var dadosPedidos = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesPedidoGerado
+        ]
+    };
+
+    var dadosPedidosAprovados = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesPedidoAprovado
+        ]
+    };
+
+    var dadosPedidosReprovados = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesPedidoReprovado
+        ]
+    };
+
+    /*
+    var dadosContratos = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesContratoGerado
+        ]
+    };
+
+    var dadosContratosAprovados = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesContratoAprovado
+        ]
+    };
+
+    var dadosContratosReprovados = {
+        labels: consultoresNomes,
+        series: [
+            consultoresAcoesContratoReprovado
+        ]
+    };
+    */
+    /***/
+
+    /***/
+    new Chartist.Line('.chart_prospeccao', dadosProspeccao);
+    new Chartist.Line('.chart_negociacao', dadosNegociacao);
+    /***/
+
+    var options = {
+        seriesBarDistance: 15
+    };
+
+    var responsiveOptions = [
+        ['screen and (min-width: 641px) and (max-width: 1024px)', {
+            seriesBarDistance: 10,
+            axisX: {
+                labelInterpolationFnc: function (value) {
+                    return value;
+                }
+            }
+        }],
+        ['screen and (max-width: 640px)', {
+            seriesBarDistance: 5,
+            axisX: {
+                labelInterpolationFnc: function (value) {
+                    return value[0];
+                }
+            }
+        }]
+    ];
+
+    /***/
+    new Chartist.Bar('.chart_propostas', dadosPropostas, options, responsiveOptions);
+    new Chartist.Bar('.chart_fechamento_positivo', dadosFechaPositivo, options, responsiveOptions);
+    new Chartist.Bar('.chart_fechamento_negativo', dadosFechaNegativo, options, responsiveOptions);
+    new Chartist.Bar('.chart_pedidos', dadosPedidos, options, responsiveOptions);
+    new Chartist.Bar('.chart_pedidos_aprovados', dadosPedidosAprovados, options, responsiveOptions);
+    new Chartist.Bar('.chart_pedidos_reprovados', dadosPedidosReprovados, options, responsiveOptions);
+    //new Chartist.Bar('.chart_contratos', dadosContratos, options, responsiveOptions);
+    //new Chartist.Bar('.chart_contratos_aprovados', dadosContratosAprovados, options, responsiveOptions);
+    //new Chartist.Bar('.chart_contratos_reprovados', dadosContratosReprovados);
+    /***/
+
+    var contratos = consultoresAcoesContratoGerado.reduce(function (a, b) {
+        return parseInt(a) + parseInt(b);
+    });
+
+    var contratosAprovados = consultoresAcoesContratoAprovado.reduce(function (a, b) {
+        return parseInt(a) + parseInt(b);
+    });
+
+    var contratosReprovados = consultoresAcoesContratoReprovado.reduce(function (a, b) {
+        return parseInt(a) + parseInt(b);
+    });
+
+    var totaisContratos = {
+        series: [
+            contratos,
+            contratosAprovados,
+            contratosReprovados,
+        ]
+    };
+
+    var sum = function (a, b) { return a + b; }
+
+
+    new Chartist.Pie('.chart_contratos', totaisContratos, {
+        labelInterpolationFnc: function (value) {
+            return Math.round(value / totaisContratos.series.reduce(sum) * 100) + '%';
+        }
+    });
+    /***/
+</script>

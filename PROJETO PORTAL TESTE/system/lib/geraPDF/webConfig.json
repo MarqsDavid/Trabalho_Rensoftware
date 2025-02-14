@@ -1,0 +1,210 @@
+[{"conexaoDbLocal":
+           {
+            "host"   : "mysql:host=127.0.0.1;dbname=rensoftware_portal",
+            "usuario": "root",
+            "senha"  : "1"
+            }
+
+   ,"conexaoDbTeste":
+           {
+            "host"   : "mysql:host=test.c3rnictuhkhb.us-west-2.rds.amazonaws.com;dbname=rensoftware_portal",
+            "usuario": "usertestren",
+            "senha"  : "42i224s5Xu"
+            }
+
+   ,"conexaoDb":
+           {
+            "host"   : "mysql:host=127.0.0.1;dbname=rensoftware_portal",
+            "usuario": "root",
+            "senha"  : "1"
+            }
+
+  ,"versaoSistema":
+           {
+            "tipo"     : 0,
+            "v"        : "1.0.1.2",
+            "descricao": "Teste" 
+            }
+   ,"autenticacaoControllers":
+           {
+            "email"    : "supadmin@rensoftware.com.br",
+            "senha"    : "1"
+            }
+  ,"urlAppExterna":
+            {
+            "vcontrol" : "http://vcontrol.rensoftware.com.br/vcontrol/logincript",
+            "sendSms"  : "http://vcontrol.rensoftware.com.br/portalsendsms/logincript",
+            "icontabil": "http://sifiscal.rensoftware.com.br/integracao/"
+            }
+
+   ,"urlLogautApps":
+            {
+            "vcontrol" : "http://vcontrol.rensoftware.com.br/vcontrol/logout",
+            "sendSms"  : "http://vcontrol.rensoftware.com.br/portalsendsms/logout",
+            "icontabil": "http://sifiscal.rensoftware.com.br/integracao/sair"
+            }
+
+  ,"urlApi":
+            {
+            "sms"  : "http://vcontrol.rensoftware.com.br/portalsendsms/api/v1/envio/enviar",
+            "email": "http://vcontrol.rensoftware.com.br/portalsendsms/api/v1/email/enviar"
+            }
+
+  ,"autenticaApiSms":
+            {
+            "token_app": "A4fol741q9u8g5l6nxl65"
+            }
+
+  ,"autenticaApiEmail":
+            {
+            "token_app": "A4fol741q9u8g5l6nxl65"
+            }
+
+  ,"credencialAws":
+            {
+            "key"   : "AKIAIRLMRAJ3Q2Q4BUXA",
+            "secret": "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",
+            "region": "us-west-2"
+            }
+
+    ,"bucketLocal":
+            {
+            "imgPadrao": DIR_APLICACAO."/public/img/padrao.jpg"
+            }        
+   ,"bucketAction":
+            {
+            "protocolo": "http://",
+            "urlPublica": "s3.amazonaws.com",
+
+            "downloadApp"     : "vcontrol.test",
+            "downloadAppPasta": "anexos/arquivos/",
+            "arquivoApp"      : "vcontrol.test/anexos/arquivos",
+            
+            "iconeApp"   : "portal.test/imgaplicativo",
+            "pastaIcone" : "imgaplicativo",
+            "bucketIcone": "portal.test",
+
+            "perfilUsuario": "portal.test/perfil",
+            "bucketPerfil" : "portal.test",
+            "pastaPerfil"  : "perfil",
+
+            "noticia"      : "portal.test/imgnoticia",
+            "bucketNoticia": "portal.test",
+            "pastaNoticia" : "imgnoticia",
+
+            "anexoPedido": "portal.privado.test", 
+
+            "modeloDocumento"      : "portal.test",
+            "bucketModeloDocumento": "portal.test",
+            "pastaModeloDocumento" : "modelosdocumentos",
+
+            "cabecalhoDocumentos"     : "portal.test",
+            "pastaCabecalhoDocumentos": "modelosdocumentos/headerFooterDocs",
+
+            "arquivosDicasSolucoes"     : "arquivosDicasSolucoes",
+
+            "anexoAtendimento"     : "anexoAtendimento"
+            }
+    ,"webSocket":
+            {
+            "socketStart": true,
+            "socketKey": "zHcqFeghl5c0abPC5Hku81qGklyliFUiwdlv3M2z",
+            "socketHost": "222.222.3.187",
+            "socketDir": "system/helpers/webSocketServeHelper.php",
+            "portaNotificacao": 4444,
+            "portaChat": 4441
+            }
+    ,"habilitarNotificacao":
+            {
+            "email": false,
+            "sms": false
+            }
+
+    ,"startNotificacaoAuto":
+            {
+            "onOff": false
+            }
+    ,"startNotificacaoEmailSms":
+            {
+            "enviarEmailSms": true
+            }
+
+    ,"msgNovaIndicacaoProspect":
+            {
+            "titulo": "Olá <b>RnomeRevendaR<b>",
+            "assunto": "Nova indicação de prospect para você",
+            "msgEmail" : "Você recebeu uma nova indicação de prospect por <b>RnomeParceiroR.</b>Favor acesse seu ambiente Rensoftware para aceitar ou recusar.",
+            "msgSms" : "Rensoftware informa: Olá RnomeRevendaR. Você recebeu uma nova indicação de prospect por parte do parceiro RnomeParceiroR.",
+            "msgPopUp" : "RnomeParceiroR realizou uma indicação de prospect.",
+            "enviarEmail": true,
+            "enviarSms"  : true
+            }
+
+    ,"msgRespostaIndicacaoProspect":
+            {
+            "titulo": "Olá <b>RnomeParceiroR</b>",
+            "assunto": "A revenda RrespostaR a indicação de prospect",
+            "msgEmail" : "A revenda <b>RnomeRevendaR RrespostaR</b> a indicação do prospect <b>RclienteR</b>. Acesse seu ambiente Rensoftware e saiba mais.",
+            "msgSms" : "Rensoftware informa: Olá RnomeParceiroR. A revenda RnomeRevendaR RrespostaR a indicação do prospect RclienteR.",
+            "enviarEmail": false,
+            "enviarSms"  : true
+            }
+
+    ,"msgNovoProspect":
+            {
+            "titulo": "Novo <b>prospect</b>",
+            "assunto": "A revenda RnomeRevendaR cadastrou um novo prospect",
+            "msgEmail" : "A revenda <b>RnomeRevendaR</b> realizou o cadastro do prospect <b>RclienteR</b>. Acesse seu ambiente Rensoftware e saiba mais.",
+            "msgSms" : "Rensoftware informa: A revenda RnomeRevendaR realizou o cadastro do prospect RclienteR",
+            "enviarEmail": false,
+            "enviarSms"  : false
+            }
+
+    ,"msgPedidoGerado":
+            {
+            "titulo": "<b>Pedido RacaoR</b>",
+            "assunto": "Pedido aguardando validação",
+            "msgEmail" : "O pedido nº <b>RpedidoR</b> foi RacaoR e está aguardando validação. Acesse seu ambiente Rensoftware e saiba mais.",
+            "msgSms" : "Rensoftware informa: O pedido nº RpedidoR foi RacaoR e está aguardando validação"
+            }
+
+    ,"msgValidaPedido":
+            {
+            "titulo": "Pedido <b>RstatusR</b>",
+            "assunto": "Pedido RstatusR pela matriz",
+            "msgEmail" : "O pedido referente ao cliente <b>RclienteR</b> foi RstatusR pela matriz. Acesse seu ambiente Rensoftware e saiba mais.<br><b>Nº Pedido: RnumeroPedidoR</b>",
+            "msgSms" : "Rensoftware informa: O pedido referente ao cliente RclienteR foi RstatusR pela matriz.",
+            "enviarEmail": false,
+            "enviarSms"  : false
+            }
+
+    ,"msgValidaAnexo":
+            {
+            "titulo": "Olá <b>RnomeRevendaR<b>",
+            "assunto": "Contrato RstatusR pela matriz",
+            "msgEmail" : "O contrato referente ao pedido <b>RnumeroPedidoR</b> foi <b>RstatusR</b> pela matriz. <b>RmotivoReprovaR</b>",
+            "msgSms" : "Rensoftware informa: O contrato referente ao pedido RnumeroPedidoR foi RstatusR pela matriz.",
+            "enviarEmail": false,
+            "enviarSms"  : false
+            }
+    ,"msgNovoAtendimento":
+            {
+            "titulo": "Olá",
+            "assunto": "Existe um novo atendimento protocolo: RprotocoloR, em aberto",
+            "msgEmail" : "Existe um novo atendimento protocolo: RprotocoloR, em aberto para RatendenteR",
+            "msgSms" : "Rensoftware informa: Existe um novo atendimento protocolo: RprotocoloR, aberto para RatendenteR",
+            "msgPopUp" : "Novo atendimento protocolo: RprotocoloR, aberto para RatendenteR.",
+            "enviarEmail": true,
+            "enviarSms"  : true
+            }
+    ,"msgNovoDicaSolucao":
+            {
+            "titulo": "Olá",
+            "assunto": "Nova dica e solução de problema aguardando aprovação",
+            "msgEmail" : "Existe uma nova dica ou solução de problema aguardando aprovação: RproblemaR",
+            "msgSms" : "Rensoftware informa: Nova dica e solução de problema aguardando aprovação: RproblemaR",
+            "msgPopUp" : "Nova dica e solução de problema aguardando aprovação. RproblemaR",
+            "enviarEmail": true,
+            "enviarSms"  : true
+            }       
+}]

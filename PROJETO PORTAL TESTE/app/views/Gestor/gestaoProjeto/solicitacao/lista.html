@@ -1,0 +1,549 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    
+    $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['filtroSolicitacao'];
+    $ordenacao = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['ordenacao'];
+?>
+
+<style>
+    .searchSolicitacao label {
+        font-size: 10pt;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border-radius: 0px 4px 4px 0px;
+    }
+
+    .select2-container {
+        min-width: 140px;
+    }
+
+    .cursorLink {
+        cursor: pointer;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Solicitações</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <ul class="list-inline lista_submenu_pagina">
+                    <li class="px-0 barra_separacao">
+                        <a href="#" class="text-muted disabled">Solicitações</a>
+                    </li>
+                    <li class="px-0 barra_separacao">
+                        <a href="/Gestor/releases/index/<?php echo date('Y'); ?>/169" class="text-muted">Releases</a>
+                    </li>
+                    <li class="px-0">
+                        <a href="/Gestor/notasDeVersao/index/<?php echo date('Y'); ?>/172" class="text-muted">Notas de Versão</a>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <?php if ($this->VerificaActionGestor(48)): ?>
+                    <button disabled type="button"
+                        class="btn btn-outline-secondary mr-2 desabilitarBotaoDeAdicionarNRelease" data-toggle="modal"
+                        data-target="#myModal">
+                        <i class="fa fa-plus"></i>
+                        Adicionar na Release
+                    </button>
+                <?php endif; ?>
+
+                <?php if ($this->VerificaActionGestor(47)): ?>
+                    <a href="/Gestor/solicitacoes/novo/<?php echo date('Y') ?>/168" class="btn btn-success">
+                        <i class="fa fa-plus"></i>
+                        Novo
+                    </a>
+                <?php else: ?>
+                    <a href="#" class="btn btn-success disabled"><i class="fa fa-plus"></i> Novo</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="" method="get" class="searchSolicitacao">
+                    <div class="row">
+                        <div class="col-md-4 form-group">
+                            <label for="status">Status</label>
+                            <select id="statusForm" name="filtroSolicitacao[status]" class="form-control">
+                                <option value="0">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 form-group">
+                            <label>Eventos</label>
+                            <select id="eventosSolicitacaoFiltrosForm" name="filtroSolicitacao[eventos_solicitacao]"
+                                class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 form-group">
+                            <label for="status">Data Inicial</label>
+                            <input id="dataCadastroInicio" name="filtroSolicitacao[dataCadastroInicio]"
+                                autocomplete="off" type="text" placeholder="De" class="form-control datepicker"
+                                value="<?php echo $filtro['dataCadastroInicio'] ?>" maxlength="10"
+                                onkeypress="mascara(this, mask_data)">
+                        </div>
+
+                        <div class="col-md-2 form-group">
+                            <label for="status">Data Final</label>
+                            <input id="dataCadastroFinal" name="filtroSolicitacao[dataCadastroFinal]" autocomplete="off"
+                                type="text" placeholder="Até" class="form-control datepicker"
+                                value="<?php echo $filtro['dataCadastroFinal'] ?>" maxlength="10"
+                                onkeypress="mascara(this, mask_data)">
+                        </div>
+
+                        <div class="col-md-4 form-group">
+                            <label>Projeto</label>
+                            <select name="filtroSolicitacao[projeto]" class="form-control">
+                                <option value="2" <?php echo ($filtro["projeto"]=="2" ) ? "selected" : "" ; ?> >2 - SCE
+                                    Rensoftware</option>
+                                <option value="43" <?php echo ($filtro["projeto"]=="43" ) ? "selected" : "" ; ?> >43 -
+                                    EasyRen</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 form-group" id="clienteFiltroForm">
+                            <label for="revenda">Cliente</label>
+                            <select id="clienteForm" name="filtroSolicitacao[cliente]" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 form-group">
+                            <label for="revenda">Revenda</label>
+                            <select id="revendaForm" name="filtroSolicitacao[revenda]" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12 form-group">
+                            <label for="nome">Pesquisa</label>
+                            <div class="input-group">
+                                <input id="nome" name="filtroSolicitacao[nome]" type="text"
+                                    placeholder="Código ou Descrição" class="form-control"
+                                    value="<?php echo $filtro['nome'] ?>">
+
+                                <div class="input-group-append">
+                                    <button class="btn btn-info" type="submit">
+                                        <i class="fa fa-search"></i> Pesquisar
+                                    </button>
+                                    <select class="form-control" name="ordenacao">
+                                        <option value="1" <?php echo $ordenacao=="1" ? "selected" : "" ; ?> >Maior
+                                            código</option>
+                                        <option value="2" <?php echo $ordenacao=="2" ? "selected" : "" ; ?> >Menor
+                                            código</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <?php if ($this->VerificaActionGestor(48) && count($view_solicitacoes['dados'])) : ?>
+                                        <th width="35px" class="text-center">
+                                            <label>
+                                                <i class="elementoPrincipalSelect far fa-square"
+                                                    style="font-size: 12pt;"></i>
+                                                <input hidden type="checkbox" id="selecionarNaTabelaAdicionarRelease">
+                                            </label>
+                                        </th>
+                                    <?php endif; ?>
+                                    <th>Código</th>
+                                    <th width="340px">Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Evento</th>
+                                    <th>Status</th>
+                                    <th>Cadastro</th>
+                                    <th>Funcionário</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_solicitacoes['dados'] as $solicitacao) : ?>
+                                <tr class="linkSemFormatacao">
+                                    <?php if ($this->VerificaActionGestor(48) && count($view_solicitacoes['dados'])) : ?>
+                                        <td class="cursorLink p-0">
+                                            <label class="d-block p-3 cursorLink" for="select<?php echo $solicitacao['codigo']; ?>">
+                                                <i id="elemento<?php echo $solicitacao['codigo'];?>"
+                                                    class="classeelementosselecionados far fa-square"
+                                                    style="font-size: 12pt;"></i>
+                                                <input hidden id="select<?php echo $solicitacao['codigo']; ?>"
+                                                onchange="selecionaParaMudarOIcone(this)" type="checkbox"
+                                                class="selecionarNaTabela" value="<?php echo $solicitacao['codigo']; ?>"
+                                                name="adicinarReleaseNaTarefa[]" form="enviarSolicitacao">
+                                            </label>
+                                        </td>
+                                    <?php endif; ?>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(48) ? "<a class='d-block p-2' href='/Gestor/solicitacoes/editar/" . date('Y') . "/168/id/" . $this->criptografaParametro($solicitacao['codigo'])."'>" : "" ?>
+                                            <?php echo $solicitacao['codigo']; ?>
+                                        <?php echo $this->VerificaActionGestor(48) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(48) ? "<a class='d-block p-2' href='/Gestor/solicitacoes/editar/" . date('Y') . "/168/id/" . $this->criptografaParametro($solicitacao['codigo'])."'>" : "" ?>
+                                            <?php echo $solicitacao['nome']; ?>
+
+                                            <?php 
+                                                if ($solicitacao['releaseCodigo'] > 0) : 
+                                                $releaseNomeApresentacao = "{$solicitacao['releaseCodigo']} - {$solicitacao['releaseNome']}";
+                                            ?>
+                                                <p class="small text-darken-1 mb-0 mt-0" title="Release: <?php echo $releaseNomeApresentacao; ?>">
+                                                    <strong>Release: </strong> 
+                                                    <?php echo $releaseNomeApresentacao; ?>
+                                                </p>
+                                            <?php endif; ?>
+                                        <?php echo $this->VerificaActionGestor(48) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(48) ? "<a class='d-block p-2' href='/Gestor/solicitacoes/editar/" . date('Y') . "/168/id/" . $this->criptografaParametro($solicitacao['codigo'])."'>" : "" ?>
+                                            <?php echo $solicitacao['categoria']; ?>
+                                        <?php echo $this->VerificaActionGestor(48) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(48) ? "<a class='d-block p-2' href='/Gestor/solicitacoes/editar/" . date('Y') . "/168/id/" . $this->criptografaParametro($solicitacao['codigo'])."'>" : "" ?>
+                                            <?php echo isset($solicitacao['eventosSolicitacao']) ? $solicitacao['eventosSolicitacao'] : 'Não informado' ?>
+                                        <?php echo $this->VerificaActionGestor(48) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(48) ? "<a class='d-block p-2' href='/Gestor/solicitacoes/editar/" . date('Y') . "/168/id/" . $this->criptografaParametro($solicitacao['codigo'])."'>" : "" ?>
+                                            <?php echo $solicitacao['status'] ?>
+                                        <?php echo $this->VerificaActionGestor(48) ? "</a>" : "" ?>
+                                        
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(48) ? "<a class='d-block p-2' href='/Gestor/solicitacoes/editar/" . date('Y') . "/168/id/" . $this->criptografaParametro($solicitacao['codigo'])."'>" : "" ?>
+                                            <?php echo $this->converteData->ConvDate($solicitacao['data_cadastro']); ?>
+                                        <?php echo $this->VerificaActionGestor(48) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(48) ? "<a class='d-block p-2' href='/Gestor/solicitacoes/editar/" . date('Y') . "/168/id/" . $this->criptografaParametro($solicitacao['codigo'])."'>" : "" ?>
+                                            <?php echo ($solicitacao['funcionarioF']) ? $solicitacao['funcionarioF'] : 'Não informado'; ?>
+                                        <?php echo $this->VerificaActionGestor(48) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="text-center" width="90px">
+                                        <?php if ($this->VerificaActionGestor(48)) : ?>
+                                            <a href="/Gestor/solicitacoes/editar/<?php echo date(Y) ?>/168/id/<?php echo $this->criptografaParametro($solicitacao[codigo]); ?>"
+                                                class="btn btn-outline-secondary btn-sm">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="#" class="btn btn-outline-secondary btn-sm disabled"><i class="fas fa-edit"></i></a>
+                                        <?php endif; ?>
+
+                                        <?php if ($this->VerificaActionGestor(49)) : ?>
+                                            <a href="#" onclick="excluirSolicitacao('/Gestor/solicitacoes/excluir/<?php echo date(Y) ?>/168/id/<?php echo $this->criptografaParametro($solicitacao[codigo]); ?>')" class="btn btn-outline-secondary btn-sm">
+                                                <i class="fas fa-times"></i>
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="#" class="btn btn-outline-secondary btn-sm disabled"><i class="fas fa-times"></i></a>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_solicitacoes['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form class="GestorCrudd" id="enviarSolicitacao"
+    action="/Gestor/solicitacoes/adicionarReleaseTarefas/<?php echo date(Y)?>/168" method="post">
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Release</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label>Início Previsto *</label>
+                            <div>
+                                <input id="" autocomplete="off" required style="padding: 3px;" name="inicioPrevisto"
+                                    type="text" placeholder="" class="form-control datepicker"
+                                    onkeypress="mascara(this, mask_data)" maxlength="10">
+                            </div>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Fim Previsto *</label>
+                            <div>
+                                <input id="" autocomplete="off" required style="padding: 3px;" name="fimPrevisto"
+                                    type="text" placeholder="" class="form-control datepicker"
+                                    onkeypress="mascara(this, mask_data)" maxlength="10">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Release *</label>
+                            <div>
+                                <select name="release" required id="adicinarReleaseEmTarefas" class="form-control">
+                                    <option value="">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label>Projeto *</label>
+                            <select id="adicinarProjetosEmTarefas" name="projeto" class="form-control">
+                                <option value="2">2 - SCE Rensoftware</option>
+                                <option value="43">43 - EasyRen</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-select.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    var statusFiltroDefault = "<?php echo (isset($filtro['status'])) ? $filtro['status'] : '1'; ?>";
+    var statusFiltroModal = "<?php echo isset($filtro['status']) ? $filtro['status'] : '1'; ?>";
+    var revendaFiltro = "<?php echo($filtro['revenda']) ? $filtro['revenda'] : '0'; ?>";
+    var categoriaFiltro = "<?php echo($filtro['categoria']) ? $filtro['categoria'] : '0'; ?>";
+    var moduloFiltro = "<?php echo($filtro['modulo']) ? $filtro['modulo'] : '0' ?>";
+    var prioridadeFiltro = "<?php echo($filtro['prioridade']) ? $filtro['prioridade'] : '0' ?>";
+    var eventoFiltro = "<?php echo($filtro['eventos_solicitacao']) ? $filtro['eventos_solicitacao'] : '0' ?>";
+    var eventocliente = "<?php echo($filtro['cliente']) ? $filtro['cliente'] : '0' ?>";
+    var codigoNomeCliente = "<?php echo($filtro['cliente']) ? $filtro['cliente'] : 'null' ?>";
+    var projetoFiltro = "<?php echo !empty($filtro['projeto']) ? $filtro['projeto'] : 2; ?>";
+    var stringPesquisaForm = '%%';
+
+    if (eventocliente > 0)
+    {
+        consultaPopulaSelect('clienteForm', '/ajax/getClienteCodigo?codigo=' + eventocliente, codigoNomeCliente, false);
+    }
+
+    consultaPopulaSelect('clienteForm', '/ajax/getClientes?nome=' + stringPesquisaForm, null, false);
+    consultaPopulaSelect('filtroDefaultStatus', '/ajax/getStatusSolicitacao', statusFiltroModal, false);
+    consultaPopulaSelect('revendaForm', '/ajax/getRevendas', revendaFiltro, false);
+    consultaPopulaSelect('statusForm', '/ajax/getStatusSolicitacao', statusFiltroModal, false);
+    consultaPopulaSelect('eventosSolicitacaoFiltrosForm', '/ajax/geteventosSolicitacaoFiltrosLista', eventoFiltro, false);
+   
+    $('#selecionarNaTabelaAdicionarRelease').click(function ()
+    {
+        if ($(this).is(':checked'))
+        {
+            $(".elementoPrincipalSelect").addClass("fa-check-square").removeClass("fa-square");
+
+            $(".selecionarNaTabela").prop("checked", true);
+            $(".classeelementosselecionados").addClass("fa-check-square").removeClass("fa-square");
+        }
+        else
+        {
+            $(".elementoPrincipalSelect").removeClass("fa-check-square").addClass("fa-square");
+
+            $(".selecionarNaTabela").prop("checked", false);
+            $(".classeelementosselecionados").removeClass("fa-check-square").addClass("fa-square");
+        }
+
+        var checkboxSelecionado = $(".selecionarNaTabela:checked");
+        verificaSelecionadoNaTabela(checkboxSelecionado);
+    });
+
+    $('.soNumero').on('keyup', function (e)
+    {
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+
+    $('#enviarSolicitacao').on('shown.bs.modal', function (e)
+    {
+        carregaAdicionarEmReleases();
+    });
+
+    $('.selectpickerTodos').change(function ()
+    {
+        var tamanhoSelecionado = $(this).val();
+        var tamanhoNaoSelecionado = $('#selectpickerTodos option');
+
+        if (tamanhoSelecionado.length == tamanhoNaoSelecionado.length)
+        {
+            $('#marcarTodosOsSelect').prop('checked', true);
+            $('#marcarTodosOsSelect').next().addClass('checked');
+        }
+        else
+        {
+            $('#marcarTodosOsSelect').prop('checked', false);
+            $('#marcarTodosOsSelect').next().removeClass('checked');
+        }
+    });
+
+    $('#marcarTodosOsSelect').change(function ()
+    {
+        if ($(this).is(":checked"))
+        {
+            $('.selectpickerTodos option').prop("selected", true);
+        } else
+        {
+            $('.selectpickerTodos option').prop("selected", false);
+            $(".selectpickerTodos").val("0");
+        }
+        $('.selectpickerTodos').selectpicker('refresh');
+    });
+
+    $('#clienteFiltro input').on('keyup', function (e)
+    {
+        if (e.which == 13) // Verifica se a tecla enter foi precionada
+        {
+            var stringPesquisa = $('#clienteFiltro input').val();
+            if (stringPesquisa.length > 3)
+            {
+                consultaPopulaSelect('cliente', '/ajax/getClientes?nome=' + stringPesquisa);
+            }
+            else
+            {
+                $('#clienteFiltro .no-results').text('Digite pelo menos 4 caracteres')
+            } apiServidorDeLicenca
+        }
+    });
+
+    $('.soNumero').on('keyup', function (e)
+    {
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+
+    function verificaSelecionadoNaTabela(el)
+    {
+        if ($(el).length > 0)
+        {
+            $('.desabilitarBotaoDeAdicionarNRelease').prop("disabled", false);
+        } else
+        {
+            $('.desabilitarBotaoDeAdicionarNRelease').prop("disabled", true);
+        }
+    }
+
+    function carregaAdicionarEmReleases()
+    {
+        consultaPopulaSelect('adicinarReleaseEmTarefas', '/ajax/getReleasePopulaNaPaginaDeSolicitacao');
+    }
+
+    function carregaFiltros()
+    {
+        consultaPopulaSelect('revenda', '/ajax/getRevendas', revendaFiltro, false);
+        consultaPopulaSelect('categoria', '/ajax/getCategoriaSolicitacao', categoriaFiltro, false);
+        consultaPopulaSelect('modulo', '/ajax/getModuloSolicitacao', moduloFiltro, false);
+        consultaPopulaSelect('status', '/ajax/getStatusSolicitacao', statusFiltroModal, false);
+        consultaPopulaSelect('projeto', '/ajax/getProjetoPopulaNaPaginaDeSolicitacao', projetoFiltro, false);
+        consultaPopulaSelect('prioridade', '/ajax/getPrioridadeSolicitacao', prioridadeFiltro, false);
+        consultaPopulaSelect('eventosSolicitacaoFiltros', '/ajax/geteventosSolicitacaoFiltrosLista', eventoFiltro, false);
+
+        if (eventocliente > 0)
+        {
+            consultaPopulaSelect('cliente', '/ajax/getClienteCodigo?codigo=' + eventocliente);
+        }
+    }
+
+    function excluirSolicitacao(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    function redirecionaUrlPagina(url)
+    {
+        if (url)
+        {
+            window.location.href = url;            
+            return;
+        } 
+
+        window.location.reload;            
+    }
+
+    function selecionaParaMudarOIcone(el)
+    {
+        if ($(el).is(':checked'))
+        {
+            $('#elemento' + $(el).val() + "").removeClass("fa-square").addClass("fa-check-square");
+        }
+        else
+        {
+            $('#elemento' + $(el).val() + "").removeClass("fa-check-square").addClass("fa-square");
+        }
+
+        let checkboxSelecionado = $(".selecionarNaTabela:checked");
+        verificaSelecionadoNaTabela(checkboxSelecionado);
+    }
+
+    function clicarLinhaTabelaSelecionarCheckBox(valor)
+    {
+        $('#select' + valor + '').trigger('click');
+    }
+</script>

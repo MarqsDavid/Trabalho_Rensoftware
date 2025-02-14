@@ -1,0 +1,93 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Alterar Lançamentos Caixa</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Editar</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/lancamentoCaixa/index_action');?>" class="btn btn-success"><i class="mdi mdi-reply"></i>  Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="/Gestor/lancamentoCaixa/update/<?php echo date('Y');?>/129/codigo/<?php echo $this->getParam('codigo');?>" method="post" class="GestorCrudd">
+                    <div class="row">
+                        <div class="form-group col-md-3">
+                            <label id="" for="">Data Emissão *</label>
+                            <div class="input-group">
+                                <input type="text" disabled name="numeroDocumento" value="<?php echo $this->converteData->ConvDate($view_resultadoCaixaEditar['data_cad']);?>" class="form-control" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Forma de Pagamento *</label>
+                            <select class="form-control" name="codigo_formaPagamentoLancamento" id="selecionaFormaDePagamento" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Valor*</label>
+                            <input type="text" name="valorLancamento" value="<?php echo $view_resultadoCaixaEditar['valor'] ?>" class="form-control money" placeholder="0,00" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Caixa *</label>
+                            <select class="form-control" name="codigo_caixaLancamanto" id="codigo_caixaLancamanto" data-live-search="true" tabindex="-1" aria-hidden="true">
+                                <?php foreach($view_caixaAbertoListar as $caixa): ?>
+                                    <option value="<?php echo $caixa['codigo'];?>" <?php $this->selected($caixa['codigo'], $view_resultadoCaixaEditar['codigo_caixa']); ?>><?php echo $caixa['nome'];?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <input type="hidden" id="codigo_caixaAbertura" value="<?php echo $view_resultadoCaixaEditar['codigo_aberturaCaixa'] ?>" name="codigo_caixaAbertura">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Conta Despesa/Receita *</label>
+                            <select class="form-control" name="codigoDespesaReceita" id="codigoDespesaReceita" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Histórico *</label>
+                            <input type="text" name="historicoLancamento" value="<?php echo $view_resultadoCaixaEditar['historico'] ?>"class="form-control porcento" placeholder="0,00" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-12 btn-acoes-form">
+                            <button type="submit" class="btn btn-info btn-salvar"><i class="mdi mdi-account-check"></i>
+                                Salvar</button>
+                            <a href="<?php echo $this->getEstadoUrl('/lancamentoCaixa/index_action');?>" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+
+    var formaPagamentoCodigo = '<?php echo $view_resultadoCaixaEditar[codigo_formaPagamento] ?>';
+    var despesareceitaCodigo = '<?php echo $view_resultadoCaixaEditar[codigo_depesaReceita] ?>';
+
+    $('.money').mask('000.000.000.000,00', {reverse: true});
+    let ano = new Date().getFullYear();
+    consultaPopulaSelect('selecionaFormaDePagamento', '/Gestor/lancamentoCaixa/selecionaFormaPagamento/' + ano + '/129', formaPagamentoCodigo, null);
+    consultaPopulaSelect('codigoDespesaReceita', '/Gestor/lancamentoCaixa/contaDespesaReceita/' + ano + '/129', despesareceitaCodigo, null);
+
+    $('#codigo_caixaLancamanto').change(function() {
+        let codigo = $(this).val();
+        
+        let retornoCaixaAberto = editarAjaxResponsabilidade("/Gestor/lancamentoCaixa/selecionaCaixa/"+ano+"/129/codigo/"+codigo);
+        
+        retornoCaixaAberto.done(function (data) {
+            let valorRetorno = JSON.parse(data);
+            $('#codigo_caixaAbertura').val(valorRetorno.codigoAbertura);
+        });
+    });
+</script>

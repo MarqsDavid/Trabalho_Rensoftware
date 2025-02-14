@@ -1,0 +1,112 @@
+<?php include_once "inc/meta.html"; ?>
+
+    <br /><br />
+
+<div class="container pull-rigth">
+
+<div class="navbar navbar-fixed-top navbar-inverse" role="navigation">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="/"><img src="/public/img/logo-rensoftware.png" width="150"></a>
+        </div>
+        
+      </div><!-- /.container -->
+    </div>
+
+<div class="raw">
+    <h3 class="text-danger"><?php echo $this->getVersao(); ?></h3>
+  </div>
+
+
+
+<div class="col-xs-12 col-sm-12">
+      <div class="col-xs-12 col-sm-12 box-heading">
+        
+<strong><span class="glyphicon glyphicon-lock"></span> Redefinir senha</strong>
+        <br /><br />
+
+
+
+<?php  if( $this->GetParam('solicitar') == 1 ){?>
+
+<form  name="formRedefinirSenha" id="formRedefinirSenha" class="form-horizontal" action="/redefinirSenha/envio" method="post" onsubmit="return validCadRedefinirSenha();">
+
+<fieldset>     
+
+<div class="form-group">
+  <label class="col-md-3 control-label" for="email">E-mail</label>  
+  <div class="col-md-8">
+    <input id="email" name="email" type="email" class="form-control input-md" maxlength="80">
+  <span class="help-block"></span>  
+  </div>
+</div>
+
+<div class="modal-footer">
+        <input class="btn btn-success" type="submit" value="Enviar">
+        <button type="reset" class="btn btn-default">Limpar</button>
+        <a href="/login/index" class="btn btn-primary">Sair</a>
+</div>
+
+<span id="help-block" class="help-block"></span>
+
+</fieldset>
+       
+</form>
+
+
+<?php } 
+
+  if( $this->GetParam('novaSenha') == 1 ){?>
+
+<form  name="formAlteraSenha" id="formAlteraSenha" class="form-horizontal" action="/redefinirSenha/gravar/token/<?php echo $this->GetParam('token') ?>" method="post" onsubmit="return validaSenhaAlt();">
+
+<fieldset>
+
+<div class="form-group">
+  <label class="col-md-3 control-label" for="email">Nova senha:</label>  
+  <div class="col-md-8">
+    <input name="novaSenha" id="senha" type="password" class="form-control input-md" maxlength="64">
+  <span class="help-block"></span>  
+  </div>
+</div>
+
+<div class="form-group">
+  <label class="col-md-3 control-label" for="email">Repetir senha:</label>  
+  <div class="col-md-8">
+    <input  name="novaSenhap" id="confirmaSenha" type="password" class="form-control input-md" maxlength="64">
+  <span class="help-block"></span>  
+  </div>
+</div>
+
+<div class="modal-footer">
+        <input class="btn btn-success" type="submit" value="Salvar">
+        <button type="reset" class="btn btn-default">Limpar</button>
+        <a href="/login/index" class="btn btn-primary">Sair</a>
+</div>
+
+<span id="help-block" class="help-block"></span>
+
+</fieldset>
+       
+</form>
+
+</div>
+</div>
+
+</div>
+
+<?php } ?>
+
+<?php include_once "inc/footer.html"; ?>
+
+
+
+
+
+

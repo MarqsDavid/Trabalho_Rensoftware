@@ -1,0 +1,344 @@
+<?php include_once "inc/header.html"; ?>
+<link href="/public/css/clockface.css?v.2.49" type="text/css" rel="stylesheet" />
+
+    <div class="tab-pane active" id="A">
+          
+    <?php include_once "inc/sidebarLeft.html"; ?>
+      <br class="visible-xs">
+      <div class="col-xs-12 col-sm-12 zeroPadding">
+      <div class="col-xs-12 col-sm-12 box-heading">
+      
+      <div class="pull-right">
+   
+      </div>
+      
+      <strong><span class="glyphicon glyphicon-list"></span> Cadastrar prospect</strong> 
+      
+    </div>
+    <br>
+
+    <div class="alert" style="display: none;"></div>
+
+    <form  name="formNovoProspect" id="formNovoProspect" class="form-horizontal crud form1" action="#" 
+    param="POST,/prospects/gravar/<?php echo date('Y') ?>/24,/prospects/index/<?php echo date('Y') ?>/24" method="post" enctype="multipart/form-data">
+
+    <fieldset>
+
+<!-- Text input-->
+<div class="form-group">
+<div class="col-md-6">
+  <label class="control-label" for="cliente">Cliente *</label>  
+  <input id="cliente" name="cliente" type="text" placeholder="empresa do cliente" class="form-control input-md"  value="" maxlength="80" autocomplete="off" >
+  <span class="help-block"> </span>  
+  </div>
+
+  <div id="result"></div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="responsavel">Responsável *</label>  
+  <input id="responsavel" name="responsavel" type="text" placeholder="responsavel pela empresa do cliente" class="form-control input-md"  value="" maxlength="80" >
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="email">email *</label>
+  <input id="email" name="email" type="text" placeholder="email" class="form-control input-md"  value="">
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-4">
+    <label class="control-label" for="endereco">Endereço</label>
+    <input id="endereco" name="endereco" type="text" placeholder="" class="form-control input-md" maxlength="80">
+    <span class="help-block"> </span>
+  </div>
+
+  <div class="col-md-2">
+    <label class="control-label" for="numero">Número</label>
+    <input id="numero" name="numero" type="text" class="form-control input-md" maxlength="10" onkeypress="mascara(this,mask_soNumeros)">
+    <span class="help-block"> </span>
+  </div>
+
+  <div class="col-md-2">
+          <label class="control-label" for="cep">CEP</label>
+            <input id="cep" name="cep" type="text" class="form-control input-md" maxlength="10" onkeypress="mascara(this,mask_cep)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-4">
+          <label class="control-label" for="bairro">Bairro</label>
+            <input id="bairro" name="bairro" type="text" class="form-control input-md" maxlength="80">
+          <span class="help-block"> </span>
+        </div>
+
+  <div class="col-md-2">
+  <label class="control-label" for="estado">UF *</label>
+    <select id="estado" name="estado" class="form-control">
+      <option value="0">Selecione</option>
+      <?php foreach ($view_listaEstado as $listaUf) {?>
+        <option value="<?php echo $listaUf['codigo'] ?>"><?php echo $listaUf['sigla'] ?></option>
+      <?php }?>
+    </select>
+    <span class="help-block"> </span>
+  </div>
+
+  <div class="col-md-4">
+  <label class="control-label" for="cidade">Cidade *</label>
+    <span class="carregando"><img src="/public/img/loading.gif" width="30" height="30">carregando...</span>
+    <select id="cidade" name="cidade" class="form-control">
+      
+    </select>
+    <span class="help-block"> </span>
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="telefone">Telefone</label>
+  <input id="telefone" name="telefone" type="text" placeholder="telefone" class="form-control input-md"  value="" maxlength="16" onkeypress="mascara(this,mask_telefone)">
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="ramoAtividade">Ramo de atividade *</label>
+    <select id="ramoAtividade" name="ramoAtividade" class="form-control selectpicker" data-live-search="true">
+      <?php foreach ($view_listaRamoAtividade as $atividade): ?>
+        <option value="<?php echo $atividade['codigo'] ?>"><?php echo $atividade['nome'] ?></option>
+      <?php endforeach ?>
+    </select>
+    <span class="help-block"> </span>
+  </div>
+
+
+   <?php if ($this->getParam('status') <= 1) { ?>
+   <div class="col-md-6">
+  <label class="control-label" for="unidade">Revenda *</label>
+    <select id="unidade" name="unidade" class="form-control">
+      <option value="<?php echo $lista['codUnidade']; ?>"><?php echo $lista['unidade']; ?></option>
+      <?php foreach ($view_listaUnidade as $unidade) { ?>
+        <option value="<?php echo $unidade['codigo'] ?>"><?php echo $unidade['nome'] ?></option>
+     <?php } ?>
+    </select>
+    <span class="help-block"> </span>
+  </div>
+ <?php } ?>
+
+  <?php if ($this->getParam('status') == 2) { ?>
+  <div class="col-md-6">
+  <label class="control-label" for="vendedor">Vendedor *</label>
+    <select id="vendedor" name="vendedor" class="form-control" >
+    <!--se a view estiver com o parametro editar mostra no select de vendedor o vendedor cadastrado-->
+     <?php if($this->getParam('acao') == 'editar'){ ?>
+     <option value="<?php echo $lista['codFuncionario']; ?>"><?php echo $lista['nomeFuncionario']; ?></option>
+     <?php } ?>
+
+      <option value="<?php echo $_SESSION['userData']['codigo_funcionario']; ?>"><?php echo $_SESSION['dataEntidade'][0]['nome']; ?></option>
+      <?php foreach ($view_listaFuncionario as $vendedor) { ?>
+        <option value="<?php echo $vendedor['codigo'] ?>"><?php echo $vendedor['nome'] ?></option>
+     <?php } ?>
+    </select>
+    <span class="help-block"> </span>
+  </div>
+  <?php } ?>
+
+  <div class="col-md-6">
+  <label class="control-label" for="concorrente">Concorrente</label>
+    <select id="concorrente" name="concorrente" class="form-control">
+      <?php foreach ($view_listaConcorrente as $concorrente) { ?>
+        <option value="<?php echo $concorrente['codigo'] ?>"><?php echo $concorrente['nome'] ?></option>
+     <?php } ?>
+    </select>
+    <span class="help-block"> </span>
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="concorrente">Percepção</label>
+    <select id="percepcao" name="percepcao" class="form-control">
+      <?php foreach ($view_listaPercepcaoPedido as $percepcao): ?>
+          <option value="<?php echo $percepcao['codigo'] ?>"><?php echo $percepcao['nome'] ?></option>
+      <?php endforeach ?>
+    </select>
+    <span class="help-block"> </span>
+  </div>
+
+</div>
+
+<div class="form-group">
+  <div class="col-md-12">
+  <label class="control-label" for="observacao">Observação</label>                    
+    <textarea class="form-control" rows="4" id="observacao" name="observacao" maxlength="400"></textarea>
+  <span class="help-block"> </span> 
+  </div>
+  </div>
+
+  <div class="form-group">
+  <label class="col-md-12" for="radios">Lançar prospect na agenda?</label>
+    <div class="col-md-12"> 
+      <label class="radio-inline" for="radios-0">
+        <input type="radio" class="agendaF" name="lancarAgenda" id="radios-0" value="0" checked>
+        Não
+      </label> 
+      <label class="radio-inline" for="radios-1">
+        <input type="radio" class="agendaF" name="lancarAgenda" id="radios-1" value="1">
+        Sim
+      </label>
+    </div>
+  </div>
+
+  <div id="formAgenda" style="display:none;">
+
+  <div class="form-group">
+    <div class="col-md-12">
+      <label class="control-label" for="titulo">Título *</label>  
+      <input id="titulo" name="titulo" type="text" placeholder="Informe um título para o status" class="form-control input-md"  maxlength="80">
+      <span class="help-block"> </span>  
+    </div>
+
+    <div class="col-md-3">
+      <label class="control-label" for="data">Data *</label>  
+      <input id="data" name="data" type="text" class="form-control input-md datepicker" value="<?php echo date('d/m/Y') ?>" maxlength="10" onkeypress="mascara(this,mask_data)">
+      <span class="help-block"> </span>  
+    </div>
+
+    <div class="col-md-3">
+      <label class="control-label" for="hora">Horário *</label>
+      <input id="hora" name="hora" type="text" placeholder="ex: 10:10" class="form-control input-md"  maxlength="9" >
+      <span class="help-block"> </span>  
+    </div>
+  </div>
+
+  <div class="form-group">
+    <div class="col-md-12">
+      <label class="control-label" for="descricaoA">Descrição</label>                    
+      <textarea class="form-control" rows="4" id="descricaoA" name="descricaoA" maxlength="255"></textarea>
+      <span class="help-block"> </span> 
+    </div>
+  </div>
+
+  </div>
+
+  </fieldset>
+  
+  <div class="modal-footer">
+        
+      <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+      </span>
+     
+        <input class="btn btn-success bt-submit" type="submit" value="Salvar">
+        <button type="reset" class="btn btn-default">Limpar</button>
+        <button type="button" class="btn btn-primary" onclick='(location.href="/prospects/index/<?php echo date('Y') ?>/24")'>Sair</button>
+        
+        
+      </div> 
+
+    </form>
+
+</div>
+</div>
+
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap3-typeahead.js?v.2.49"></script>
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+      $('#estado').change(function(){
+        if( $(this).val() ) {
+          $('#cidade').hide();
+          $('.carregando').show();
+          $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+            
+            var options = '<option value="0">selecione a cidade</option>';
+            var options2 = '<option value="0">Nenhuma cidade encontrada</option>'; 
+            
+            if(j == null){
+              $('.carregando').hide();
+              $('#cidade').html(options2).show();
+            
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            $('#cidade').html(options).show();
+            $('.carregando').hide();
+
+            }
+          
+          });
+        } else {
+             $('#cidade').html('<option value="0">– Escolha um estado –</option>');
+        }
+      });
+    });
+</script>
+
+<script type="text/javascript">
+    $('#cliente').keyup(function(){
+
+        var array = [];
+
+        if( $(this).val().length >= 3 ) {
+
+          $.getJSON('/ajax/prospect/?search=',{nome: $(this).val(), ajax: 'true'}, function(j){
+
+              $.each(j, function(keyJ, valJ){
+                      array.push(valJ.nome + '&nbsp;&nbsp;<div class="label pull-right" style="vertical-align: middle;background:'+valJ.corStatus+';">'+valJ.descricaoStatus+'</div>');
+               });
+
+
+                $('#cliente').typeahead({
+                    source: function (query, process) {
+                        if(query.length > 1){
+                            return array;
+                        }
+                    }
+                });
+          });
+        }
+
+      });
+</script>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+
+<script type="text/javascript">
+
+    $('.selectpicker').selectpicker({
+        'selectedText': 'cat'
+    });
+
+</script>
+
+<script type="text/javascript">
+    
+  $('.agendaF').click(function(){
+      if($(this).attr("value")==0){
+        $("#formAgenda").hide();    
+      }
+      if($(this).attr("value")==1){
+        $("#descricaoA").html($('textarea#observacao').val());
+        $("#formAgenda").show();
+      }
+  });
+    
+</script>
+
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+    <script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+    <script type="text/javascript">
+    $('.datepicker').datepicker({
+    format: "dd/mm/yyyy",
+    language: "pt-BR",
+    forceParse:true,
+    autoclose: true
+    });
+</script>
+
+<script src="/public/js/clockface.js?v.2.49"></script>
+<script type="text/javascript">
+    $(function(){
+        $('#hora').clockface({
+            format: 'H:mm'
+        });
+    });
+</script>

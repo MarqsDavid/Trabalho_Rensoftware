@@ -1,0 +1,219 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $conversor = new conversaoHelper();
+    $filtroFuncionario = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);  
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Funcionários</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="/Gestor/funcionario/novo/<?php echo date('Y'); ?>/107" class="btn btn-success"><i
+                        class="mdi mdi-table-edit"></i> Criar Novo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4">
+                            <label for="sCargo" class="small">Cargo</label>
+                            <select name="cargo" id="sCargo" class="form-control">
+                                <option value="-1">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-8">
+                            <label for="" class="small">Pesquisa</label>
+                            <div class="input-group footable-filtering-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control"
+                                        placeholder="Código, Nome, Email ou CPF/CNPJ..."
+                                        value="<?php echo $filtroFuncionario['nome'];?>" maxlength="75" placeholder=""
+                                        name="nome" autocomplete="off">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                            Pesquisar</button>
+                                    </div>
+                                    <div class="input-group-append">
+                                        <a href="/Gestor/funcionario/index/<?php echo date('Y'); ?>/107"
+                                            class="btn btn-block btn-outline-secondary"><span
+                                                class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-4">
+                            <div class="form-group">
+                                <br><strong>Situação</strong><br>
+                                <input class="with-gap" name="ativo" type="radio" value="1" id="selecionaAtivoSim" <?php
+                                    echo (isset($filtroFuncionario['ativo']) && $filtroFuncionario['ativo']==1 ||
+                                    !isset($filtroFuncionario['ativo'])) ? 'checked' : '' ?>>
+                                <label for="selecionaAtivoSim">Ativo</label>
+
+                                <input class="with-gap" name="ativo" type="radio" value="0" id="selecionaAtivoNao" <?php
+                                    echo (isset($filtroFuncionario['ativo']) && $filtroFuncionario['ativo']==0)
+                                    ? 'checked' : '' ?>>
+                                <label for="selecionaAtivoNao">Inativo</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <!-- <th class="hidden-xs-only">CPF/CNPJ</th> -->
+                                    <!-- <th class="hidden-xs-only">E-mail</th> -->
+                                    <th class="text-right">Comissão</th>
+                                    <!-- <th class="hidden-xs-only">Telefone</th> -->
+                                    <th>Ativo</th>
+                                    <th>Unidade</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($view_resultadoFuncionario['dados'] as $funcionario) : ?>
+                                <tr>
+                                    <td>
+                                        <?php echo $funcionario['codigo'];?>
+                                    </td>
+                                    <td>
+
+                                        <?php echo $funcionario['nome'];?>
+                                        <br />
+
+                                        <?php 
+                                            $admissao = '';
+                                            $demissao = '';
+                                            
+                                            if (!empty($funcionario['admissao']) && $funcionario['admissao'] != '0000-00-00') 
+                                            {
+                                                $admissao = $conversor->ConvDate($funcionario['admissao']); 
+                                            }
+
+                                            if (!empty($funcionario['demissao']) && $funcionario['demissao'] != '0000-00-00') 
+                                            {
+                                                $demissao = $conversor->ConvDate($funcionario['demissao']); 
+                                            }
+
+                                            $filtroDataDemissao = '?data_demissao=S';
+                                            
+                                            if (isset($filtroFuncionario['nome'])) {
+                                                $filtroDataDemissao = sprintf('?nome=%s&ativo=%s&data_demissao=%s', $filtroFuncionario['nome'], $filtroFuncionario['ativo'], 'S');
+                                            }
+                                        ?>
+
+                                        <a class="small text-darken-1">
+                                            <!-- <i class="fa fa-calendar mr-1 text-darken-1"></i> -->
+                                            <strong>Admissão:</strong>
+                                            <?php echo $admissao; ?>
+                                        </a>
+
+                                        <?php if (!empty($demissao)): ?>
+                                        <br />
+
+                                        <a href="<?php echo $filtroDataDemissao; ?>" class="small text-darken-1">
+                                            <i class="fa fa-calendar mr-1 text-darken-1"></i>
+                                            Demissão:
+                                            <?php echo $demissao; ?>
+                                        </a>
+                                        <?php endif; ?>
+
+                                        <br>
+                                        <a class="small text-darken-1">
+                                            <!-- <i class="fa fa-calendar mr-1 text-darken-1"></i> -->
+                                            <strong>CPF:</strong>
+                                            <?php echo $funcionario['cnpj_cpf'];?>
+                                        </a>
+                                        <br>
+                                        <a class="small text-darken-1">
+                                            <!-- <i class="fa fa-calendar mr-1 text-darken-1"></i> -->
+                                            <strong>Telefone:</strong>
+                                            <?php echo $funcionario['fone'];?>
+                                        </a>
+                                        <br>
+                                        <div class="small text-darken-1" style=" margin-top: 0.3rem;">
+                                            <strong>E-mail:</strong> <?php echo $funcionario['email'];?>
+                                        </div>
+
+                                    </td>
+                                    <!-- <td class="hidden-xs-only" width="140px">
+                                        <?php echo $funcionario['cnpj_cpf'];?>
+                                    </td> -->
+                                    <!-- <td class="hidden-xs-only">
+                                        <?php echo $funcionario['email'];?>
+                                    </td> -->
+                                    <td class="text-right">
+                                        <?php echo number_format($funcionario['percentual_comissao'],2,',','.');?>%
+                                    </td>
+                                    <!-- <td class="hidden-xs-only">
+                                        <?php echo $funcionario['fone'];?>
+                                    </td> -->
+                                    <td class="hidden-xs-only">
+                                        <?php echo ($funcionario['status'] == 1) ? 'SIM':'NÃO';?>
+                                    </td>
+                                    <td class="hidden-xs-only">
+                                        <?php echo $funcionario['nomeUnidade'];?>
+                                    </td>
+                                    <td class="text-center" width="95px">
+                                        <a href="/Gestor/funcionario/editar/<?php echo date('Y');?>/107/codigo/<?php echo $funcionario['codigo']; ?>"
+                                            class="btn btn-outline-secondary btn-sm"><i class="fas fa-edit"></i></a>
+                                        <button
+                                            onclick="GestaoAcaoConfirma('deletar','/Gestor/funcionario/deletar/<?php echo date(Y);?>/107/codigo/<?php echo $funcionario[codigo]; ?>',false)"
+                                            class="btn btn-outline-secondary btn-sm" type="button"
+                                            title="Excluir este registro"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_resultadoFuncionario['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+
+/**/ jQuery(function ($)
+    {
+/**/      $(".ios").iosCheckbox();
+        /**/
+    });
+
+    let cargo = "<?php echo (isset($filtroFuncionario['cargo']) && !empty($filtroFuncionario['cargo'])) ? $filtroFuncionario['cargo'] : null; ?>";
+
+    consultaPopulaSelect('sCargo', '/ajax/getCargosGestor', cargo, false);
+</script>

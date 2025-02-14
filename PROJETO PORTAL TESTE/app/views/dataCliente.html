@@ -1,0 +1,402 @@
+<?php 
+    include_once "inc/header.html";
+
+    $conversao = new conversaoHelper();
+
+    $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+    $filtroPadrao = $filtro['filtroCliente'];
+?>
+
+<style>
+    .configDropDown.dropdown-menu {
+        left: auto !important;
+        right: 0 !important;
+    }
+
+    .control-label {
+        padding-top: 0 !important;
+    }
+</style>
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+
+            <div class="pull-right" style="width: 8%; padding-top: 5px;">
+                <?php if($filtroPadrao != []):?>
+                <a href="/cliente/index/<?php echo date('Y');?>/54?" class="btn btn-default pull-right">
+                    <span class="fa fa-remove"></span> Limpar Filtros
+                </a>
+                <?php endif; ?>
+            </div>
+
+            <strong><span class="glyphicon glyphicon-list"></span> Lista de Cliente</strong>
+
+        </div>
+        <br>
+        <div class="btn-group">
+            <button type="button" class="btn btn-default" data-toggle="dropdown">Relatórios</button>
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+                <span class="caret"></span>
+                <span class="sr-only">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu">
+                <li>
+                    <a href="/cliente/relatorioClienteDebito/<?php echo date('Y') ?>/54">Clientes em débito</a>
+                </li>
+            </ul>
+        </div>
+
+        <hr />
+
+        <form id="formFiltroCliente" name="formFiltroCliente" method="get" class="form-horizontal form_ambiente">
+            <div class="row form-group">
+                <div class="col-md-1">
+                    <label class="control-label" for="codigo">Código</label>
+                    <input style="padding: 3px" id="codigo" value="<?php echo $filtroPadrao['codigo']; ?>"
+                        name="filtroCliente[codigo]" type="text" placeholder="" class="form-control input-md soNumero">
+                    <span class="help-block"></span>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="control-label" for="cnpjCpf">CNPJ/CPF</label>
+                    <input id="cnpjCpf" name="filtroCliente[cnpjCpf]" value="<?php echo $filtroPadrao['cnpjCpf']; ?>"
+                        type="text" placeholder="" class="form-control input-md" maxlength="18">
+                    <span class="help-block"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="nome">Nome/Razão</label>
+                    <input id="nome" name="filtroCliente[nome]" value="<?php echo $filtroPadrao['nome']; ?>" type="text"
+                        placeholder="" class="form-control input-md">
+                    <span class="help-block"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="revenda">Revenda</label>
+                    <select id="revenda" name="filtroCliente[revenda]" class="form-control selectpicker"
+                        data-live-search="true">
+                        <option value="-1">Selecione</option>
+                        <?php foreach ($view_listaUnidades as $unidade) : ?>
+                        <option <?php $this->selected($unidade['codigo'], $filtroPadrao['revenda']); ?> value="
+                            <?php echo $unidade['codigo']; ?>" >
+                            <?php echo $unidade['nome']; ?>
+                        </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="tipoCliente">Tipo de cliente</label>
+                    <select id="tipoCliente" name="filtroCliente[tipoCliente]" class="form-control selectpicker" data-live-search="true">
+                        <option value="0" <?php echo (empty($filtroPadrao["tipoCliente"]) || $filtroPadrao["tipoCliente"] == "0") ? "selected" : ""; ?>>Todos</option>
+                        <option value="1" <?php echo $filtroPadrao["tipoCliente"] == "1" ? "selected" : ""; ?>>EasyRen</option>
+                        <option value="2" <?php echo $filtroPadrao["tipoCliente"] == "2" ? "selected" : ""; ?>>Enterprise</option>
+                    </select>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="control-label" for="estado">UF</label>
+                    <select id="estado" name="filtroCliente[estado]" class="form-control selectpicker" data-live-search="true">
+                        <option value="-1">Selecione</option>
+                        <?php foreach ($view_listaEstado as $listaEstado) : ?>
+                            <option <?php $this->selected($listaEstado['codigo'], $filtroPadrao['estado']); ?> value=" <?php echo $listaEstado['codigo'] ?>">
+                                <?php echo $listaEstado['sigla'] ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="cidade">Cidade</label>
+                    <select id="cidade" name="filtroCliente[cidade]" class="form-control selectpicker" data-live-search="true">
+                        <option value="-1">Selecione o Estado</option>
+                    </select>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="control-label" for="status">Status</label>
+                    <?php  $arrStatus = [-1 => 'Selecione', 0 => 'Inativo',1 => 'Ativo',]; ?>
+                    <select id="status" name="filtroCliente[status]" class="form-control selectpicker"
+                        data-live-search="true">
+                        <?php foreach($arrStatus as $key => $value): ?>
+                        <option value="<?php echo $key;?>" <?php isset($filtroPadrao['status']) ? $this->selected($key,
+                            $filtroPadrao['status']) : $this->selected($key, 1); ?>>
+                            <?php echo $value;?>
+                        </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <span class="help-block"> </span>
+                </div>
+
+                <div class="col-md-3" style="padding-top: 1rem; padding-left: 23px;">
+                    <input type="checkbox" name="registroConsultorTecnico" id="sConsultorTecnicoFiltro" value="1" style="width: 18px; height: 18px;" 
+                    <?php echo ($filtro['registroConsultorTecnico'] == 1) ? "checked" : ""; ?>>
+                    <label for="sConsultorTecnicoFiltro" style="position: relative; top: 4px; left: 4px; font-weight: 400;" title="Filtrar clientes que sou consultor técnico responsável">Apenas minha carteira<br> de atendimento</label>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="control-label"></label>
+                    <button class="btn btn-block btn-default btn-primary" type="submit">
+                        <span class="glyphicon glyphicon-search"></span> Buscar
+                    </button>
+                </div>
+            </div>
+        </form>
+        <div class="table-responsive">
+
+            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered centraliza_info"
+                id="datatable" width="100%">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nome</th>
+                        <th width="150px">CNPJ/CPF</th>
+                        <th width="135px">Telefone</th>
+                        <th width="160px">Cidade</th>
+                        <th width="160px">Revenda</th>
+                        <th width="90px" class="text-center">Status</th>
+                        <th width="90px" class="text-center">Usuários</th>
+                        <?php if ( $this->VerificaAction(97) == true || $this->VerificaAction(98) == true ) { ?>
+                        <th width="90px" class="text-center"></th>
+                        <?php } ?>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <?php
+
+                    foreach ($view_listaCliente['dados'] as $lista) 
+                    {
+                        if($lista["codigo"] != 0) 
+                        {
+                            $btn = 'label-danger';
+                            $status = 'Inativo';
+
+                            if ($lista["ativo"] == 1) 
+                            {
+                                $btn = 'label-primary';
+                                $status = 'Ativo';
+                            } 
+                    ?>
+                    <tr>
+                        <td>
+                            <?php echo $lista['codigo']; ?>
+
+                            <?php if ($lista['clienteEasyRen'] == 1) : ?>
+                                <span class="label label-primary" title="Cliente EasyRen">EasyRen</span>
+                            <?php endif; ?>
+                        </td>
+                        <td style="min-width: 200px">
+                            <a href="/perfilEmpresa/cliente/<?php echo date(Y) ?>/58/empresa/<?php echo $this->criptografaParametro($lista['token']) ?>">
+                                <?php echo $lista['nome']; ?>
+                            </a>
+
+                            <?php 
+                                foreach ($view_listaUltimosAtendimentos as $atendimento)
+                                {
+                                    if ($atendimento["cod_pessoa_entidade_sol"] == $lista['codigoPessoa'])
+                                    {
+                                        $strTitle = "Último atendimento realizado para o cliente em: <strong>" . $conversao->convDateTime($atendimento["data_inicio"]) . "</strong>";
+                                        echo "<p class='small' data-toggle='tooltip' data-html='true' title='{$strTitle}'>Último atend: " . $conversao->convDate($atendimento["data_inicio"]) . "</p>";
+                                    }
+                                }
+                            ?>
+                        </td>
+                        <td>
+                            <?php echo $lista['cnpjCpf']; ?>
+                        </td>
+                        <td>
+                            <?php echo $lista['fone']; ?>
+                        </td>
+                        <td>
+                            <?php echo $lista['nomeCidadecliente'] . " - " . $lista['siglaUfcliente']; ?>
+                        </td>
+                        <td>
+                            <?php echo $lista['nomeRevenda']; ?>
+                        </td>
+                        <td class="text-center">
+                            <span class="label <?php echo $btn ?> btn-xs" style="display: block; margin: 0 auto; max-width: 90%;">
+                                <?php echo $status; ?>
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a href="/usuario/index/<?php echo date(Y) ?>/5/empresa/<?php echo $this->criptografaParametro($lista['token']); ?>?tipo=2"
+                                class="btn btn-sm btn-default btn_icons" title="Acessar Usuário(s)">
+                                <div class="fs1" aria-hidden="true" data-icon=""></div>
+                            </a>
+                        </td>
+
+                        <?php if ( $this->VerificaAction(97) == true || $this->VerificaAction(98) == true ) { ?>
+                        <td class="">
+
+                            <?php if($lista["ativo"] == 1): ?>
+                            <div class="btn-group">
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-default btn-sm dropdown-toggle"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Opções <i class="glyphicon glyphicon-chevron-down" style="top: 2px;"></i>
+                                    </button>
+                                    <ul class="dropdown-menu configDropDown" role="menu" aria-labelledby="dLabel">
+                                        <?php if ($this->VerificaAction(97) == true) : ?>
+                                        <?php  if ($lista["clienteEasyRen"] == 1 || strtotime($lista["dataMigracao"]) > 0 || strtotime($lista["dataMigracaoPlataformaHibrida"]) > 0): ?>
+
+                                        <li>
+                                            <?php  if (strtotime($lista["dataMigracao"]) > 0 ): ?>
+                                                <a style="cursor: pointer" title="Migrar Cliente p/ o EasyRen"
+                                                    class="btn btn-sm btn-default disabled">
+                                                    <span class="glyphicon glyphicon-cloud-upload"></span> Cliente migrado para o EasyRen
+                                                </a>
+                                            <?php elseif (strtotime($lista["dataMigracaoPlataformaHibrida"]) > 0 ) : ?>
+                                                <a style="cursor: pointer" title="Cliente EasyRen"
+                                                    class="btn btn-sm btn-default disabled">
+                                                    <i class="mdi mdi-cloud-check"></i> Criado ambiente EasyRen
+                                                </a>
+                                            <?php else: ?>
+                                                <a style="cursor: pointer" title="Cliente EasyRen"
+                                                    class="btn btn-sm btn-default disabled">
+                                                    <span class="glyphicon glyphicon-cloud-upload"></span> Cliente EasyRen
+                                                </a>
+                                            <?php endif; ?>
+                                        </li>
+
+                                        <?php endif; ?>
+
+                                        <?php  if ($lista["clienteEasyRen"] == 0) : ?>
+                                        <li>
+                                            <a style="cursor: pointer"
+                                                onClick="importarClienteEasyRen('/cliente/migrarParaEasyren/<?php echo date(Y) ?>/54/cliente/<?php echo $this->criptografaParametro($lista[codigo]); ?>');"
+                                                title="Migrar Cliente p/ o EasyRen"
+                                                class="dropdown-item <?php echo ($lista['clienteEasyRen'] == 1) ? 'disabled' : '' ?>">
+                                                <span class="glyphicon glyphicon-cloud-upload"></span> Migrar cliente para o EasyRen Produção
+                                            </a>
+                                        </li>
+
+                                        <?php endif; ?>
+                                        <?php endif; ?>
+
+                                        <?php if ($this->VerificaAction(98) == true) : ?>
+
+                                        <li>
+                                            <?php  if ($lista["demostracaoClienteEasyRen"] != 1) : ?>
+                                            <a style="cursor: pointer"
+                                                onClick="acaoConfirma('outros','/cliente/criarAmbienteTesteEasyRen/<?php echo date(Y) ?>/54/cliente/<?php echo $this->criptografaParametro($lista[codigo]); ?>',false,true)"
+                                                title="Gerar ambiente de teste para este cliente" class="dropdown-item">
+                                                <span class="glyphicon glyphicon-cog"></span> Criar ambiente
+                                                demonstração EasyRen
+                                            </a>
+                                            <?php else: ?>
+                                            <a style="cursor: pointer;"
+                                                onclick="mostrarCredenciais('<?php echo $lista[cnpjCpfDemo]; ?>','<?php echo $lista[emailDemo]; ?>','<?php echo $lista[senhaAcessoDemo]; ?>')"
+                                                title="Ambiente de teste gerado com sucesso para o cliente"
+                                                class="dropdown-item">
+                                                <span class="glyphicon glyphicon-cog"></span> Dados do ambiente
+                                                demonstração EasyRen criado
+                                            </a>
+                                            <?php endif; ?>
+                                        </li>
+
+                                        <?php endif; ?>
+
+                                    </ul>
+                                </div>
+                            </div>
+                            <?php else: ?>
+                            <div class="btn-group">
+                                <div class="dropdown">
+                                    <button disabled type="button" class="btn btn-default btn-sm dropdown-toggle"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Opções <i class="glyphicon glyphicon-chevron-down" style="top: 2px;"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <?php endif; ?>
+                        </td>
+                        <?php } ?>
+
+                    </tr>
+
+                    <?php } } ?>
+                    <?php if($view_listaCliente['dados'][0] == '') { ?>
+                    <tr>
+                        <td colspan="9" class="text-center"><span>Selecione um dos filtros de pesquisa!</span></td>
+                    </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+            <!--fim da tabela de dados-->
+        </div>
+        <?php echo $view_listaCliente['paginacao']; ?>
+    </div>
+
+</div>
+
+<div class="modal fade modalMostrarCredenciais" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-md">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Credenciais de acesso ao ambiente de demonstração EasyRen
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <span style="color: #000 !important;" id="cnpjCredencialDemo"></span><br>
+                <span style="color: #000 !important;" id="emailCredencialDemo"></span><br>
+                <span style="color: #000 !important;" id="senhaCredencialDemo"></span><br>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+    $('[data-toggle="tooltip"]').tooltip();
+</script>
+
+<script type="text/javascript">
+    var estadoSelecionadoget = "<?php echo (isset($filtroPadrao['estado'])) ? $filtroPadrao['estado'] : 0; ?>";
+    var cidadeSelecionadaget = "<?php echo (isset($filtroPadrao['cidade'])) ? $filtroPadrao['cidade'] : 0; ?>";
+
+    retornaCidade(estadoSelecionadoget);
+
+    $('#estado').change(function ()
+    {
+        var estadoSelecionado = $(this).val();
+        retornaCidade(estadoSelecionado);
+    });
+
+    function retornaCidade(param)
+    {
+        consultaPopulaSelect('cidade', '/ajax/getCidades/uf/' + param, cidadeSelecionadaget, true, false, null);
+    }
+
+    $('.soNumero').on('keyup', function (e)
+    {
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+
+    function mostrarCredenciais(cnpj, email, senha)
+    {
+        $('.modalMostrarCredenciais').modal('show');
+        $('#cnpjCredencialDemo').text('CNPJ: ' + cnpj);
+        $('#emailCredencialDemo').text('Email: ' + email);
+        $('#senhaCredencialDemo').text('Senha: ' + senha);
+    }
+</script>

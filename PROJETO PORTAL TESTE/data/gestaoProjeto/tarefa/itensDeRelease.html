@@ -1,0 +1,164 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]); ?>
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Tarefas da release: <?php echo $view_listaTarefa['dados'][0]['nomeRelease']?></strong>
+        
+            <strong class="pull-right">
+                <?php if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])): ?>
+                <a href="?" class="btn btn-default" style="margin-right: 10px;"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Limpar filtros</a>
+                <?php endif; ?>
+                <a href="<?php echo $this->getEstadoUrl('/release/index_action'); ?>" class="btn btn-default"><i class="bt-ivert-y glyphicon glyphicon-share-alt text-info"></i> Voltar</a>
+                <a href="/release/incluirItemTarefa/<?php echo date('Y') ?>/96/itemrelease/<?php echo $this->getParam(release);?>" class="btn btn-success"><i class="glyphicon glyphicon-plus"></i> Novo</a>
+            </strong>
+        </div>
+        <br>
+        <form action="" method="get">
+            <div class="row">
+                <div class="">
+                    <div class="col-md-1" style="padding-right: 1px;">
+                        <label class="control-label" for="codigo">Código</label>
+                        <div class="">
+                            <input id="" style="padding: 3px;" value="<?php echo $filtro[codigo]; ?>"  autocomplete="off" name="codigo" type="text" placeholder="" class="form-control input-md soNumero" value="<?php echo $filtro['codigo'] ?>">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="control-label" for="nome">Nome</label>
+                        <div class="">
+                            <input id="" name="nome" type="text" placeholder="" class="form-control input-md" value="<?php echo $filtro['nome'] ?>">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="control-label" for="status">Status</label>
+                        <div class="">
+                            <select id="filtroStatusTarefas" name="status" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="control-label" for="">De</label>
+                        <div class="">
+                            <input id="" name="de" type="text" onkeypress="mascara(this, mask_data)" placeholder="" class="form-control input-md datepicker" autocomplete="off" value="<?php echo $filtro['de'] ?>" maxlength="10">
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-2">
+                        <label class="control-label" for="revenda">Até</label>
+                        <div class="">
+                            <input id="" name="ate" type="text" onkeypress="mascara(this, mask_data)" placeholder="" class="form-control input-md datepicker" autocomplete="off" value="<?php echo $filtro['ate'] ?>" maxlength="10">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="">
+                        <span class="input-group-btn"><br>
+                            <button class="btn btn-default  pull-right" type="submit">
+                                <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <br>
+        </form>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th style="width: 20%;">Participantes</th>
+                                <th>Solicitação</th>
+                                <th>Prioridade</th>
+                                <th>Status</th>
+                                <th style="width: 8%;">Cadastro</th>
+                                <th style="width: 7%;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            if($view_listaTarefa['dados'][0]['codigo']):
+                                foreach($view_listaTarefa['dados'] as $listaTarefa): ?>
+                                    <tr style="cursor:pointer">
+                                        <td onclick="redireciona('/tarefa/editar/<?php echo date(Y) ?>/97/rel/<?php echo $this->getParam(release); ?>/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><?php echo $listaTarefa['codigo']; ?></td>
+                                        <td onclick="redireciona('/tarefa/editar/<?php echo date(Y) ?>/97/rel/<?php echo $this->getParam(release); ?>/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><?php echo $listaTarefa['titulo']; ?></td> 
+                                        <td onclick="redireciona('/tarefa/editar/<?php echo date(Y) ?>/97/rel/<?php echo $this->getParam(release); ?>/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><?php echo $listaTarefa['participantes']; ?></td> 
+                                        <td onclick="redireciona('/tarefa/editar/<?php echo date(Y) ?>/97/rel/<?php echo $this->getParam(release); ?>/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><?php echo $listaTarefa['codigoSolicitacao']; ?></td> 
+                                        <td onclick="redireciona('/tarefa/editar/<?php echo date(Y) ?>/97/rel/<?php echo $this->getParam(release); ?>/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><?php echo $listaTarefa['prioridade']; ?></td> 
+                                        <td onclick="redireciona('/tarefa/editar/<?php echo date(Y) ?>/97/rel/<?php echo $this->getParam(release); ?>/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><?php echo $listaTarefa['status']; ?></td> 
+                                        <td onclick="redireciona('/tarefa/editar/<?php echo date(Y) ?>/97/rel/<?php echo $this->getParam(release); ?>/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><?php echo isset($listaTarefa['data_cadastro']) == '31/12/1969' ? date('d/m/Y',strtotime($listaTarefa['data_cadastro'])) : ''; ?></td>  
+                                        <td>
+                                            <a class="btn btn-danger btn-xs" onclick='acaoConfirma("deletar","/release/excluirItemTarefa/<?php echo date(Y) ?>/96/cod/<?php echo $this->criptografaParametro($listaTarefa[codigo]);?>",null)'><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Excluir</a>
+                                        </td>
+                                    </tr>
+                                <?php 
+                                endforeach;
+                            endif;
+                            ?>
+                        </tbody>
+                    </table>
+                    <?php echo ($view_listaTarefa['paginacao'] != '') ? $view_listaTarefa['paginacao'] : "Total de registro: ".(isset($view_listaTarefa['dados'][0]['codigo']) ? count(array_column($view_listaTarefa['dados'],'codigo')) : '0'); ?>
+                </div>
+            </div>
+        </div> <!--Até aqui-->
+    </div>
+</div>
+<?php include_once "app/views/gestaoProjeto/tarefa/modal/novo.html"; ?>
+<?php include_once "app/views/inc/footer.html"; ?>
+<?php include_once "app/views/gestaoProjeto/rodape.html"; ?>
+<?php
+    if($parametrosRetorno['tipoRetorno'] == 'editarTarefa'){
+        $tipoRetornoTarefa = $this->getEstadoUrl('/projeto/getTarefa');
+    }
+    if($parametrosRetorno['tipoRetorno'] == 'editarRelease'){
+        $tipoRetornoRelease = $this->getEstadoUrl('/projeto/getRelease');
+    }
+?>
+<script>
+    var anoAtual                = <?php echo date('Y'); ?>,
+        status                  = <?php echo ($filtro['status']) ? $filtro['status'] : '0'; ?>,
+        grupoProjeto            = <?php echo ($filtro[grupoProjeto]) ? $filtro[grupoProjeto] : '0'; ?>,
+        tipoProjeto             = <?php echo ($filtro[tipoProjeto]) ? $filtro[tipoProjeto] : '0'; ?>,
+        responsavelProjeto      = <?php echo ($filtro[responsavel]) ? $filtro[responsavel] : '0'; ?>,
+        parametroRetornoTarefa  = "<?php echo $tipoRetornoTarefa; ?>";
+        parametroRetornoRelease = "<?php echo $tipoRetornoRelease; ?>";
+    
+        $('.soNumero').on('keyup',function(e){
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+
+    consultaPopulaSelect('filtroStatusTarefas', '/ajax/getStatusTarefa/' + anoAtual + '/95', status, false);
+</script>
+
+<script src="/public/js/modulo/gestaoProjeto/listaProjeto.js?v.2.49"></script>
+<script src="/public/js/froala_editor.min.js?v.2.49"></script>
+<script src="/public/js/langs/pt_br.js?v.2.49"></script>
+<script src="/public/js/jquery.form.min.js?v.2.49"></script>
+
+<script>
+    $(function() {
+        $('.editor').editable({
+            
+            inlineMode: false,
+            borderColor: "#cccccc",
+            editorClass: "form-control",
+            height: 170,
+            language: "pt_br",
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'outdent', 'indent', 'selectAll', 'createLink', 'insertVideo', 'table', 'undo', 'redo', 'insertHorizontalRule', 'uploadFile', 'removeFormat', 'fullscreen'],
+        })
+    });
+
+    $('.soNumero').on('keyup',function(e){
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+</script>
+
+

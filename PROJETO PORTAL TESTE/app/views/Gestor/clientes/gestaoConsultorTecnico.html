@@ -1,0 +1,434 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $filtroCliente = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+    $fitroContratoEasyren = 0;
+    
+    if ($filtroCliente["contratoEasyren"] > 0)  
+    {
+        $fitroContratoEasyren = $filtroCliente["contratoEasyren"];
+    }
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0">Gestão de Consultor Técnico</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <button disabled
+                    class="btn btn-outline-secondary btnAdicionarConsultorTecnico d-flex align-items-center"
+                    data-toggle="modal" data-target="#modalVincularConsultorVendas">
+                    <i class="mdi mdi-account-multiple-plus" style="font-size: 16px;"></i>
+                    Vincular Consultor
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="" id="formGestaoConsultorTecnico">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-3">
+                            <div class="d-flex justify-content-between">
+                                <label for="sConsultorTecnicoFiltro" class="small">Consultor Técnico</label>
+                                <div class="d-flex float-right">
+                                    <label class="small text-secondary mr-1">Mostrar Inativos?</label>
+                                    <div id="tecnicosInativos">
+                                        <input type="checkbox" class="ios" name="tecnicosInativos">
+                                    </div>
+                                </div>
+                            </div>
+                            <select name="consultorTecnico" id="sConsultorTecnicoFiltro" class="form-control">
+                            </select>
+                        </div>
+
+                        <div class="form-group col-sm-12 col-md-3">
+                            <label for="sUnidadeFiltro" class="small">Unidade / Revenda</label>
+                            <select name="revenda" class="form-control"
+                                id="sUnidadeFiltro" tabindex="-1" aria-hidden="true">
+                            </select>
+                        </div>
+
+                        <div class="form-group col-sm-12 col-md-3">
+                            <label for="sCidadeFiltro" class="small">Cidade</label>
+                            <select name="cidade" class="form-control" id="sCidadeFiltro" tabindex="-1"
+                                aria-hidden="true">
+                                <option value="">Selecione uma Unidade</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-sm-12 col-md-3">
+                            <label for="sBairroFiltro" class="small">Bairro</label>
+                            <select class="form-control" name="bairro" data-live-search="true" tabindex="-1"
+                                id="sBairroFiltro" aria-hidden="true">
+                                <option value="-1">Selecione uma Cidade</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-3">
+                            <label for="sAtivoFiltro" class="small">Situação</label>
+                            <select name="ativo" id="sAtivoFiltro" class="form-control">
+                                <option value="1" <?php echo (!isset($filtroCliente['ativo']) ||
+                                    $filtroCliente['ativo']==1) ? 'selected' : '' ; ?>>Ativo</option>
+                                <option value="0" <?php echo (isset($filtroCliente['ativo']) &&
+                                    $filtroCliente['ativo']==0) ? 'selected' : '' ; ?>>Inativo</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-3">
+                            <label for="sclienteEasyRen" class="small">Tipo de cliente</label>
+                            <select name="clienteEasyRen" id="sclienteEasyRen" class="form-control">
+                                <option value="0" <?php echo ((isset($filtroCliente['clienteEasyRen']) &&
+                                    $filtroCliente['clienteEasyRen']==0) ? 'selected' : '' ); ?>>Todos</option>
+                                <option value="1" <?php echo ($filtroCliente['clienteEasyRen']==1 ? 'selected' : '' );
+                                    ?>>Easyren</option>
+                                <option value="2" <?php echo ($filtroCliente['clienteEasyRen']==2 ? 'selected' : '' );
+                                    ?>>Enterprise</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-md-6 pl-3">
+                            <label for="sCargo" class="small">Pesquisa</label>
+
+                            <div class="input-group footable-filtering-search">
+                                <div class="input-group">
+                                    <input type="text" class="form-control"
+                                        placeholder="Código, Nome, Email, Razão ou CPF/CNPJ..."
+                                        value="<?php echo $filtroCliente['nome'];?>" maxlength="75" placeholder=""
+                                        name="nome" autocomplete="off">
+
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                            Pesquisar</button>
+                                    </div>
+
+                                    <div class="input-group-append">
+                                        <a href="/Gestor/clientes/gestaoConsultorTecnico/<?php echo date('Y'); ?>/124"
+                                            class="btn btn-block btn-outline-secondary"><span
+                                                class="mdi mdi-format-list-bulleted"></span>
+                                            Listar
+                                            todos</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th width="35px" class="text-center">
+                                        <label class="cursorLink">
+                                            <i class="elementoPrincipalSelect far fa-square"
+                                                style="font-size: 12pt;"></i>
+                                            <input hidden type="checkbox" id="clienteCheckTodos">
+                                        </label>
+                                    </th>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th style="width: 167px;">CPF/CNPJ</th>
+                                    <th>Revenda</th>
+                                    <th>Cidade</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <?php foreach($view_listaClientes['dados'] as $cliente): ?>
+                                <tr>
+                                    <td>
+                                        <label class="d-block p-3 cursorLink"
+                                            for="clienteCheckbox<?php echo $cliente['codigo']; ?>">
+                                            <i id="elemento<?php echo $cliente['codigo'];?>"
+                                                class="classeelementosselecionados far fa-square"
+                                                style="font-size: 12pt;"></i>
+                                            <input hidden id="clienteCheckbox<?php echo $cliente['codigo']; ?>"
+                                                onchange="selecionaParaMudarOIcone(this)" type="checkbox"
+                                                value="<?php echo $cliente['codigo']; ?>" class="selecionarNaTabela"
+                                                name="clienteCheckbox<?php echo $cliente['codigo']; ?>"
+                                                form="enviarSolicitacao">
+                                        </label>
+                                    <td class="text-center" width="60px">
+                                        <?php echo $cliente['codigo']; ?>
+                                        <span class="small">
+                                            <?php echo ($cliente['clienteEasyRen'] == 1) ? "Easyren" : "Enterprise"; ?>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <?php echo $cliente['nome']?>
+
+                                        <div class="small text-darken-1" style=" margin-top: 0.3rem;">
+                                            <?php echo 'Razão Social: ' . $cliente['razao']; ?>
+                                        </div>
+
+                                        <div class="small text-darken-1" style=" margin-top: 0.3rem;">
+                                            <?php echo "E-mail: {$cliente['email']}"; ?>
+                                        </div>
+
+                                        <div class="small text-darken-1" style="margin-top: 0.3rem; font-weight: 600;"
+                                            title="Consultor Técnico: <?php echo $cliente['consultorTecnicoCodigo'] . ' - ' . $cliente['consultorTecnicoNome']; ?>">
+                                            <span style="display: inline-block; min-width: 70px;">C. Técnico:</span>
+                                            <span class="text-primary">
+                                                <?php echo $this->NomeConsultor($cliente['consultorTecnicoNome']); ?>
+                                            </span>
+                                        </div>
+
+                                        <div class="small text-darken-1" style="margin-top: 0.3rem; font-weight: 600;">
+                                            <span style="display: inline-block; min-width: 70px;">Bairro......:</span>
+                                            <span class="text-primary">
+                                                <?php echo $cliente['bairro']; ?>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td style="min-width: 175px;">
+                                        <?php echo $cliente['cnpjCpf'];?>
+                                    </td>
+                                    <td>
+                                        <?php echo $cliente['nomeRevenda'];?>
+                                    </td>
+                                    <td>
+                                        <?php echo "{$cliente['cidadeNome']} - {$cliente['ufsigla']}"; ?>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_listaClientes['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalVincularConsultorVendas" tabindex="-1" role="dialog"
+    aria-labelledby="modalVincularConsultorVendas" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Vincular Consultor</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 mt-3">
+                        <label for="sConsultorTecnico" class="small">Consultor Técnico</label>
+                        <select name="sConsultorTecnico" id="sConsultorTecnico" class="form-control">
+                            <option value="" selected>Selecione</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="btnAdicionarTecnicoModal" class="btn btn-info bt-submit-aguarde"
+                    data-dismiss="modal" onclick="atribuirConsultorTecnico()">Confirmar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+
+    let revCodigoFiltro = "<?php echo ($filtroCliente['revenda'] > 0) ? $filtroCliente['revenda'] : null; ?>";
+    let tecnicoCodigoFiltro = "<?php echo ($filtroCliente['consultorTecnico']) ? $filtroCliente['consultorTecnico'] : -1; ?>";
+    let cidadeCodigoFiltro = "<?php echo ($filtroCliente['cidade'] > 0) ? $filtroCliente['cidade'] : -1; ?>";
+    let bairroFiltro = "<?php echo (($filtroCliente['bairro'] != '') && $filtroCliente[cidade] > 0) ? $filtroCliente['bairro'] : null; ?>";
+    let tecnicosInativosFiltro = "<?php echo ($filtroCliente['tecnicosInativos'] != '') ? $filtroCliente['tecnicosInativos'] : null; ?>"
+    if (tecnicosInativosFiltro == "on")
+    {
+        $("#tecnicosInativos input").prop("checked", true);
+        $("#tecnicosInativos .ios-ui-select").addClass("checked");
+    }
+    let tecnicoInativos = $("#tecnicosInativos input").prop("checked");
+
+    function selecionaCidade(unidadeSelect, selecionada = null)
+    {
+        consultaPopulaSelect2('sCidadeFiltro', '/ajax/getCidadesPorRevenda/unidade/' + unidadeSelect, selecionada, true, false, true);
+    }
+
+    function selecionaBairro(cidadeSelect, selecionada = null)
+    {
+        let url = '/Gestor/clientes/getBairrosComRegistro/' + ano + '/124/cidade/' + cidadeSelect;
+        url += "/revenda/" + revCodigoFiltro;
+        url += "/consultorTecnico/" + tecnicoCodigoFiltro;
+
+        consultaPopulaSelect2('sBairroFiltro', url, selecionada, true, false, true);
+    }
+
+    function criaOptionsPadroes(idElemento)
+    {
+        $("#" + idElemento + "").html
+            (
+                '<option value="-1" selected="selected">Todos</option>' +
+                '<option value="-2" selected="selected">Registro Sem Vínculo</option>'
+            );
+    }
+
+    function selecionaConsultorTecnico(tecnicosInativos, tecnicoSelecionado)
+    {
+        criaOptionsPadroes("sConsultorTecnicoFiltro");
+        // Verifica se a opção marcada é todos(-1) ou Registro sem Vínculo(-2)
+        if (tecnicoSelecionado < 0)
+        {
+            setSelected(`sConsultorTecnicoFiltro`, tecnicoSelecionado);
+        }
+        
+        if (tecnicosInativos == true)
+        {
+            consultaPopulaSelect('sConsultorTecnicoFiltro', '/Gestor/clientes/ListaConsultor/' + ano + '/124/NoSuper/true/cargo/1/ativo/0,1', tecnicoSelecionado, false, true);
+        }
+        else
+        {
+            consultaPopulaSelect('sConsultorTecnicoFiltro', '/Gestor/clientes/ListaConsultor/' + ano + '/124/NoSuper/true/cargo/1/ativo/1', tecnicoSelecionado, false, true);
+        }
+    }
+
+    selecionaConsultorTecnico(tecnicoInativos, tecnicoCodigoFiltro);
+    consultaPopulaSelect('sConsultorTecnico', '/Gestor/clientes/ListaConsultor/' + ano + '/124/cargo/1/NoSuper/true', "", false, true);
+    consultaPopulaSelect('sUnidadeFiltro', '/Gestor/clientes/unidadeRevendasAjax/' + ano + '/124', revCodigoFiltro, false);
+    // Pesquisa as cidades da primeira unidade(Matriz) que está preselecionada
+    selecionaCidade(1, cidadeCodigoFiltro);
+
+    if (cidadeCodigoFiltro != '-1')
+    {
+        selecionaBairro(cidadeCodigoFiltro, bairroFiltro);
+    }
+
+    $("#tecnicosInativos input").on("change", function ()
+    {
+        selecionaConsultorTecnico($("#tecnicosInativos input").prop("checked"), tecnicoCodigoFiltro);
+    })
+
+    $('#sCidadeFiltro').on("change", function ()
+    {
+        let codigoCidade = $(this).val();
+
+        if (codigoCidade != '-1')
+        {
+            selecionaBairro(codigoCidade, bairroFiltro);
+        }
+    });
+
+    function atribuirConsultorTecnico()
+    {
+        let consultor = $("#sConsultorTecnico").val();
+        let clientes = [];
+        $("input[id^='clienteCheckbox']:checked").each(function (index, element)
+        {
+            clientes.push(element.value);
+        });
+        let dados =
+        {
+            "tipoConsultor": "tecnico",
+            "consultor": consultor,
+            "clientes": clientes
+        }
+        let dadosString = JSON.stringify(dados);
+        $.ajax
+            ({
+                url: "/Gestor/clientes/updateConsultor/" + ano + "/124/dados/" + dadosString,
+                method: "POST",
+                processData: false,
+                contentType: false,
+                async: true,
+                beforeSend: function ()
+                {
+                    $(".loand").show();
+                    $(".bt-submit-aguarde").attr("disabled", "disabled").text("Confirmar");
+                },
+                success: function (result)
+                {
+                    var msg = JSON.parse(result);
+                    $(".bt-submit-aguarde").prop("disabled", false).text("Confirmar");
+                    notifica(msg.tipo, msg.msg, msg.texto, msg.tempo, msg.redirect);
+                    retornaCamposErros(msg.camposErros);
+                },
+                complete: function (msg)
+                {
+                    $(".loand").hide();
+                    $(".bt-submit-aguarde").prop("disabled", false).text("Confirmar");
+                },
+            })
+    }
+
+    function verificaSelecionadoNaTabela(el)
+    {
+        if ($(el).length > 0)
+        {
+            $('.btnAdicionarConsultorTecnico').prop("disabled", false);
+        } else
+        {
+            $('.btnAdicionarConsultorTecnico').prop("disabled", true);
+        }
+    }
+
+    function selecionaParaMudarOIcone(el)
+    {
+        if ($(el).is(':checked'))
+        {
+            $('#elemento' + $(el).val() + "").removeClass("fa-square").addClass("fa-check-square");
+        }
+        else
+        {
+            $('#elemento' + $(el).val() + "").removeClass("fa-check-square").addClass("fa-square");
+        }
+
+        let checkboxSelecionado = $(".selecionarNaTabela:checked");
+        verificaSelecionadoNaTabela(checkboxSelecionado);
+    }
+
+    $('#sUnidadeFiltro').change(function ()
+    {
+        selecionaCidade($(this).val(), cidadeCodigoFiltro);
+    });
+
+    $('#clienteCheckTodos').click(function ()
+    {
+        if ($(this).is(':checked'))
+        {
+            $(".elementoPrincipalSelect").addClass("fa-check-square").removeClass("fa-square");
+
+            $(".selecionarNaTabela").prop("checked", true);
+            $(".classeelementosselecionados").addClass("fa-check-square").removeClass("fa-square");
+        }
+        else
+        {
+            $(".elementoPrincipalSelect").removeClass("fa-check-square").addClass("fa-square");
+
+            $(".selecionarNaTabela").prop("checked", false);
+            $(".classeelementosselecionados").removeClass("fa-check-square").addClass("fa-square");
+        }
+
+        var checkboxSelecionado = $(".selecionarNaTabela:checked");
+        verificaSelecionadoNaTabela(checkboxSelecionado);
+    });
+</script>

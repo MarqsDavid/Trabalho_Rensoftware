@@ -1,0 +1,1145 @@
+<?php 
+	include_once VIEWS . '/inc/header-vendas.html';
+	$conversao = new conversaoHelper(); 
+    $filtroMobile = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+
+    $redirectJS = "/forcaDeVendas/cliente/" . date('Y') ."/140/ano/" .anoSelecionado;
+    
+    if ($this->getParam('empresa'))
+    {
+        $redirectJS = "/forcaDeVendas/cliente/" . date('Y') . "/140/empresa/" . $this->getParam(empresa) . "/ano/" . anoSelecionado;
+    }
+?>
+
+<style>
+    .text_cinza {
+        color: #555;
+    }
+
+    table th,
+    table td {
+        vertical-align: middle !important;
+    }
+
+    .form_vendas_forca label {
+        margin-bottom: 1px;
+    }
+
+    label[for="erros"] {
+        position: relative;
+        top: -4px;
+        padding-left: 6px;
+    }
+
+    ul.dropdown-menu {
+        text-align: left !important;
+    }
+
+    .coluna_opcoes_apk {
+        width: 18%;
+    }
+
+    @media (max-width: 996px) {
+        .coluna_opcoes_apk {
+            width: 22%;
+        }
+    }
+
+    @media (max-width: 749px) {
+        .coluna_opcoes_apk {
+            width: 28%;
+        }
+    }
+
+    @media (max-width: 593px) {
+        .coluna_opcoes_apk {
+            width: 35%;
+        }
+
+        .coluna_opcoes_apk .btn {
+            display: block;
+            margin-top: 2px;
+            width: 100%;
+        }
+    }
+</style>
+
+<hr />
+
+<div class="tab-pane active" id="A">
+
+    <br class="visible-xs">
+
+    <div class="tab-content" style="min-height: 350px;">
+
+        <div class="tab-pane active" id="mobilearquivo">
+
+            <ul class="nav nav-tabs">
+                <li
+                    class="<?php echo ($this->getParam('tab') == false || $this->getParam('tab') == 'abaSincronizacao') ? 'active' : ''; ?> abasOpcoes">
+                    <a role="tab" data-toggle="tab" class="grupoForcaVendas1 abaSincronizacao"
+                        href="#abaSincronizacao">Relação de Pedido</a>
+                </li>
+
+                <li class="<?php echo ($this->getParam('tab') == 'abaLiberacaoPedidos') ? 'active' : ''; ?> abasOpcoes">
+                    <a role="tab" data-toggle="tab" class="grupoForcaVendas4 abaLiberacaoPedidos"
+                        href="#abaLiberacaoPedidos">Liberação de Pedido</a>
+                </li>
+
+                <li class="<?php echo ($this->getParam('tab') == 'abaDispositivos') ? 'active' : ''; ?> abasOpcoes">
+                    <a role="tab" data-toggle="tab" class="grupoForcaVendas2 abaDispositivos"
+                        href="#abaDispositivos">Dispositivos</a>
+                </li>
+
+                <?php if($this->verificaAction(48) == true) : ?>
+                <li class="<?php echo ($this->getParam('tab') == 'abaConfiguracao') ? 'active' : ''; ?> abasOpcoes">
+                    <a role="tab" data-toggle="tab" class="grupoForcaVendas3 abaConfiguracao"
+                        href="#abaConfiguracao">Configuração</a>
+                </li>
+                <?php endif; ?>
+
+                <li
+                    class="<?php echo ($this->getParam('tab') == 'abaVersoaoAplicativo') ? 'active' : ''; ?> abasOpcoes">
+                    <a role="tab" data-toggle="tab" class="abaVersoaoAplicativo abaVersoaoAplicativoAddUrl"
+                        href="#abaVersoaoAplicativo">Versões Aplicativo</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+
+                <div id="abaSincronizacao"
+                    class="tab-pane <?php echo ($this->getParam('tab') == false || $this->getParam('tab') == 'abaSincronizacao') ? 'active' : ''; ?>">
+                    <br />
+
+                    <form method="GET" class="form-horizontal form_ambiente form_vendas_forca">
+
+                        <div class="row form-group" style="margin-left: 0px; margin-right: 0px;">
+
+                            <div class="col-sm-12 col-md-4">
+
+                                <div class="row" style="margin-left: -5px; margin-right: -5px">
+
+                                    <div class="col-md-12">
+                                        <label for="dtInicial">Período de Emissão</label>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-6">
+                                        <div class="input-group">
+                                            <div class="input-group-addon">De&nbsp;</div>
+                                            <input type="text" name="dataInicial" id="dtInicial"
+                                                class="form-control datepicker"
+                                                value="<?php echo ($filtroMobile['dataInicial'] != '' ? $filtroMobile['dataInicial'] : date('d/m/Y') ); ?>"
+                                                placeholder="<?php echo 'Ex: ' . date('d/m/Y') ?>" maxlength="10"
+                                                autocomplete="off" onkeypress="mascara(this,mask_data)">
+                                        </div>
+                                    </div>
+                                    <br class="visible-xs">
+                                    <div class="col-sm-12 col-md-6">
+                                        <div class="input-group">
+                                            <div class="input-group-addon">Até</div>
+                                            <input type="text" name="dataFinal" id="dtFinal"
+                                                class="form-control datepicker"
+                                                value="<?php echo ($filtroMobile['dataFinal'] != '' ? $filtroMobile['dataFinal'] : date('d/m/Y') ); ?>"
+                                                placeholder="<?php echo 'Ex: ' . date('d/m/Y') ?>" maxlength="10"
+                                                autocomplete="off" onkeypress="mascara(this,mask_data)">
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="visible-xs" style="margin-top: 10px"></div>
+                            <div class="col-sm-12 col-md-3">
+                                <label for="tVendedor">Vendedor</label>
+                                <input type="text" name="nomeVendedor"
+                                    value="<?php echo empty($filtroMobile['nomeVendedor']) ? '' : $filtroMobile['nomeVendedor']; ?>"
+                                    id="tVendedor" class="form-control" />
+                            </div>
+                            <div class="visible-xs" style="margin-top: 10px"></div>
+                            <div class="col-sm-12 col-md-3">
+                                <label for="tCliente">Cliente</label>
+                                <input type="text" name="nomeCliente"
+                                    value="<?php echo empty($filtroMobile['nomeCliente']) ? '' : $filtroMobile['nomeCliente']; ?>"
+                                    id="tCliente" class="form-control" />
+                            </div>
+                            <div class="visible-xs" style="margin-top: 10px"></div>
+                            <div class="col-sm-12 col-md-2">
+                                <label for="sStatus">Status</label>
+
+                                <select name="sincronizado" id="sStatus" class="form-control selectpicker"
+                                    data-live-search="true">
+                                    <option value="-1" <?php echo ($filtroMobile['sincronizado']=='-1' ? 'selected' : ''
+                                        ) ?>> Todos </option>
+                                    <option value="0" <?php echo (!isset($filtroMobile['sincronizado']) ||
+                                        $filtroMobile['sincronizado']=='0' ? 'selected' : '' ) ?>> Não Sincronizado
+                                    </option>
+                                    <option value="1" <?php echo ($filtroMobile['sincronizado']=='1' ? 'selected' : '' )
+                                        ?>> Sincronizado </option>
+                                </select>
+                                <span class="help-block"> </span>
+                            </div>
+
+                            <div class="col-sm-12 col-md-3">
+                                <input class="iosCheckbox" type="checkbox" name="erros" value="erros" <?php echo
+                                    ($filtroMobile[ 'erros' ]=='erros' ? 'checked' : '' ); ?>>
+                                <label for="erros">
+                                    Apenas registro com erros
+                                </label>
+                            </div>
+
+                            <div class="col-sm-12 col-md-1 col-md-offset-7">
+
+                            </div>
+
+                            <div class="col-sm-12 col-md-1">
+                                <button type="submit" name="" class="btn btn-block btn-primary">
+                                    <span class="fa fa-search"></span> Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Vendedor</th>
+                                    <th width="96px">Emissão</th>
+                                    <th>Cliente</th>
+                                    <th width="85px" class="text-right">Valor</th>
+                                    <th width="104px">Upload</th>
+                                    <th width="96px">Download</th>
+                                    <th width="106px">Sincronizado</th>
+                                    <th width="68px" class="text-right">Pedido</th>
+                                    <th width="200px" class="text-center"> &nbsp; </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($view_listaArquivos['dados'] as $arquivos): ?>
+                                <tr>
+                                    <td>
+                                        <?php echo $arquivos['codigoVendedor'].' - '.$arquivos['nomeVendedor'] ?>
+                                    </td>
+                                    <td>
+                                        <?php echo is_null($arquivos['dataEmissao']) ? "" : $conversao->ConvDate($arquivos['dataEmissao']); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $arquivos['nomeCliente'] ?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php echo $conversao->MoedaPadraoBR($arquivos['totalPedido']); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo ( $arquivos['dataCadastro'] == "0000-00-00 00:00:00" ? "" : $conversao->ConvDateTime($arquivos['dataCadastro']) ) ?>
+                                    </td>
+                                    <td>
+                                        <?php echo ($arquivos['dataIntegracao'] == "0000-00-00 00:00:00") ? "" : $conversao->ConvDateTime($arquivos['dataIntegracao']) ?>
+                                    </td>
+                                    <td>
+                                        <?php if($arquivos['statusSincronizacao'] == 1){ ?>
+                                        <div class="label" style="background:#648f01;"><i class="fa fa-thumbs-o-up"
+                                                aria-hidden="true"></i> Sincronizado</div>
+                                        <?php } else{ ?>
+                                        <div class="label" class="text-primary" style="background:#5bc0de"><i
+                                                class="fa fa-thumbs-o-down" aria-hidden="true"></i> Aguardando</div>
+                                        <?php } ?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php echo $arquivos['codigoVenda'] ?>
+                                    </td>
+                                    <td class="text-center">
+                                        <?php if ($arquivos['statusSincronizacao'] == 1) : ?>
+                                        <a onclick='acaoConfirma("mudarStatusSincronizacaoForcaDeVendas", "/forcaDeVendas/mudarStatusSincronizacao/<?php echo date(Y) ?>/140/sincronizado/sim/codigo/<?php echo $this->criptografaParametro($arquivos[codigo]);?>",null,true)'
+                                            class="btn btn-default btn-sm btn_icons"
+                                            title="Alterar para Não Sincronizado">
+                                            <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                        </a>
+                                        <?php else: ?>
+                                        <button disabled class="btn btn-default btn-sm btn_icons disabled"
+                                            title="Alterar para Não Sincronizado">
+                                            <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                        </button>
+                                        <?php endif; ?>
+
+                                        <?php
+                                            $cnpjCliente           = '';
+                                            $urlArquivoJson        = '';
+                                            $habilitaBotaoDetalhes = 'disabled';
+
+                                            if ($arquivos['versao'] == 1) {
+
+                                                $cnpjCliente           = str_replace(['.', '-', '/'], '', $view_perfilEmpresa[0]['cnpjCpf']);
+                                                $urlArquivoJson        = '/forcaDeVendas/detalharPedido/' . date('Y') . '/140/cliente/' . $cnpjCliente . '/token/' . $this->criptografaParametro($view_perfilEmpresa[0][token]) . '/arquivo/' . $arquivos[nomeArquivo];
+                                                $habilitaBotaoDetalhes = '';
+                                            }
+                                        ?>
+                                        <a href="<?php echo $urlArquivoJson ?>"
+                                            class="btn btn-default btn-sm btn_icons btnDetalhesDoPedido <?php echo $habilitaBotaoDetalhes ?>"
+                                            target="_blank" title="Detalhes do Pedido" <?php echo $habilitaBotaoDetalhes
+                                            ?>>
+                                            <i class="fa fa-file-text"></i>
+                                        </a>
+
+                                        <a href="/forcaDeVendas/imprimirDocumento/<?php echo date('Y'); ?>/140/cliente/<?php echo $cnpjCliente; ?>/token/<?php echo $this->criptografaParametro($view_perfilEmpresa[0][token]); ?>/arquivo/<?php echo $arquivos[nomeArquivo]; ?>"
+                                            class="btn btn-default btn-sm btn_icons btnImpressaoDocumentoPedido"
+                                            target="_blank" title="Detalhes do Pedido">
+                                            <i class="fa fa-file-pdf-o"></i>
+                                        </a>
+
+                                        <?php 
+                                            $acaoClickLog = "";
+                                            $ativoLog     = "disabled";
+                                            
+                                            if ($arquivos['qtdLog'] > 0)
+                                            {
+                                                $acaoClickLog = "onClick=\"abrirLogErroForcaDeVendas('{$arquivos[codigo]}')\"";
+                                                $ativoLog = "";
+                                            }
+                                        ?>
+                                        <button type="button" class="btn btn-default btn-sm btn_icons" title="Visualizar erros" <?php echo $ativoLog ?> <?php echo $acaoClickLog ?> >
+                                            <i class="fa fa-exclamation-triangle" aria-hidden="true" <?php echo empty($ativoLog) ? 'style="color: red;"' : '' ; ?> ></i>
+                                        </button>
+
+                                        <a href="/forcaDeVendas/arquivosDeDados/<?php echo date('Y'); ?>/140/cliente/<?php echo $cnpjCliente; ?>/token/<?php echo $this->criptografaParametro($view_perfilEmpresa[0][token]); ?>/arquivo/<?php echo $arquivos[nomeArquivo]; ?>" class="btn btn-default btn-sm btn_icons" target="_blank" title="Visualizar arquivo de dados">
+                                            <i class="fa fa-file-code-o"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+
+                        <!-- Modal para controle de erro de sincronizaÃ§Ã£o de dados -->
+                        <div class="modal fade controlerDeErroForcaDeVendas" tabindex="-1" role="dialog"
+                            aria-labelledby="myLargeModalLabel">
+                            <div class="modal-dialog modal-lg" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal"
+                                            aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                        <h4 class="modal-title" id="myModalLabel">Controle de erros</h4>
+                                    </div>
+                                    <div class="modal-body" style="max-height: 300px; overflow-y: auto;">
+
+                                        <div class="table-responsive">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Observação</th>
+                                                        <th style="width: 150px;">Data</th>
+                                                        <th style="width: 134px;">Origem</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="idForcaVendasMobile">
+                                                    <tr v-for="(log, index) in arrayDadosLog">
+                                                        <td> {{ log.observacao }} </td>
+                                                        <td> {{ log.data_cad }} </td>
+                                                        <td> {{ log.origem }} </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-default"
+                                            data-dismiss="modal">Fechar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ./controlerDeErroForcaDeVendas -->
+
+                    </div>
+                    <?php echo $view_listaArquivos['paginacao'];?>
+                </div>
+
+                <div id="abaLiberacaoPedidos"
+                    class="tab-pane <?php echo ($this->getParam('tab') == 'abaLiberacaoPedidos') ? 'active' : ''; ?>">
+                    <br>
+
+                    <form action="" class="form-horizontal form_ambiente form_vendas_forca">
+                        <div class="row form-group" style="margin-left: 0px; margin-right: 0px;">
+                            <div class="col-sm-12 col-md-4">
+                                <div class="row" style="margin-left: -5px; margin-right: -5px">
+                                    <div class="col-md-12">
+                                        <label for="dtInicial">Período de Emissão</label>
+                                    </div>
+                                    <div class="col-sm-12 col-md-6">
+                                        <div class="input-group">
+                                            <div class="input-group-addon">De&nbsp;</div>
+                                            <input type="text" name="dataInicialC" id="dtInicial"
+                                                class="form-control datepicker"
+                                                value="<?php echo ($filtroMobile['dataInicialC'] != '' ? $filtroMobile['dataInicialC'] : date('d/m/Y') ); ?>"
+                                                placeholder="<?php echo 'Ex: ' . date('d/m/Y') ?>" maxlength="10"
+                                                autocomplete="off" onkeypress="mascara(this,mask_data)">
+                                        </div>
+                                    </div>
+                                    <br class="visible-xs">
+                                    <div class="col-sm-12 col-md-6">
+                                        <div class="input-group">
+                                            <div class="input-group-addon">Até</div>
+                                            <input type="text" name="dataFinalC" id="dtFinal"
+                                                class="form-control datepicker"
+                                                value="<?php echo ($filtroMobile['dataFinalC'] != '' ? $filtroMobile['dataFinalC'] : date('d/m/Y') ); ?>"
+                                                placeholder="<?php echo 'Ex: ' . date('d/m/Y') ?>" maxlength="10"
+                                                autocomplete="off" onkeypress="mascara(this,mask_data)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="visible-xs" style="margin-top: 10px"></div>
+                            <div class="col-sm-12 col-md-3">
+                                <label for="tVendedor">Vendedor</label>
+                                <input type="text" name="nomeVendedorC"
+                                    value="<?php echo $filtroMobile['nomeVendedorC']; ?>" id="tVendedor"
+                                    class="form-control" />
+                            </div>
+                            <div class="visible-xs" style="margin-top: 10px"></div>
+                            <div class="col-sm-12 col-md-3">
+                                <label for="tCliente">Cliente</label>
+                                <input type="text" name="nomeClienteC"
+                                    value="<?php echo $filtroMobile['nomeClienteC']; ?>" id="tCliente"
+                                    class="form-control" />
+                            </div>
+                            <div class="visible-xs" style="margin-top: 10px"></div>
+                            <div class="col-sm-12 col-md-2">
+                                <label for="sStatus">Status</label>
+                                <select name="statusC" id="sStatus" class="form-control selectpicker" data-live-search="true">
+                                    <option value="-1" <?php echo ($filtroMobile['statusC'] == '-1') ? 'selected' : '' ; ?> >Todos</option>
+                                    <option value="P" <?php echo (empty($filtroMobile['statusC']) || $filtroMobile['statusC'] == 'P') ? 'selected' : '' ; ?> >Pendentes</option>
+                                    <option value="C" <?php echo ($filtroMobile['statusC'] == 'C') ? 'selected' : '' ; ?> >Liberados</option>
+                                </select>
+                                <span class="help-block"> </span>
+                            </div>
+                            <div class="col-sm-12 col-md-1 col-md-offset-10">
+
+                            </div>
+                            <div class="col-sm-12 col-md-1">
+                                <button type="submit" name="" class="btn btn-block btn-primary">
+                                    <span class="fa fa-search"></span>
+                                    Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Vendedor</th>
+                                    <th style="width: 151px;">Emissão</th>
+                                    <th>Cliente</th>
+                                    <th width="85px" class="text-right">Valor</th>
+                                    <th width="151px">Liberação</th>
+                                    <th width="80">Origem</th>
+                                    <th width="90">Status</th>
+                                    <th width="49" class="text-center"> &nbsp; </th>
+                                </tr>
+                            </thead>
+
+                            <body>
+                                <?php foreach($view_resultadoMobileContraSenha['dados'] as $ContraSenha ): ?>
+                                <tr>
+                                    <td>
+                                        <?php echo $ContraSenha['codigoVendedor'] . " - " . $ContraSenha['nomeVendedor'] ?>
+                                    </td>
+                                    <td>
+                                        <?php echo (strtotime($ContraSenha['dataCadastro']) > 0 ? $conversao->ConvDateTime($ContraSenha['dataCadastro']) : ''); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $ContraSenha['nomeCliente'] ?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php echo $ContraSenha['totalPedido']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo (strtotime($ContraSenha['dataLiberacao']) > 0 ? $conversao->ConvDateTime($ContraSenha['dataLiberacao']) : ''); ?>
+                                    </td>
+                                    <td>
+                                        <?php if ($ContraSenha['origemConcluidoCancelamento'] == 'mobile') : ?>
+                                            <i class="fa fa-mobile" aria-hidden="true"></i> Mobile
+                                        <?php elseif ($ContraSenha['origemConcluidoCancelamento'] == 'portal') : ?>
+                                            <i class="fa fa-desktop" aria-hidden="true"></i> Portal
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <?php if ($ContraSenha['statusSolicitacao'] == 'C') : ?>
+                                            <?php if ($ContraSenha['itemCancelado'] == 1) : ?>
+                                                <div class="label" style="background:#fc4b6c;"><i class="fa fa-thumbs-o-down" aria-hidden="true"></i> Negado</div>
+                                            <?php else: ?>
+                                                <div class="label" style="background:#648f01;"><i class="fa fa-thumbs-o-up" aria-hidden="true"></i> Liberado</div>
+                                            <?php endif; ?>
+                                        <?php else: ?>
+                                            <div class="label" style="background:#5bc0de"><i class="fa fa-thumbs-o-down" aria-hidden="true"></i> Pendente</div>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <a href="/forcaDeVendas/detalheMobileContraSenhaDesconto/<?php echo date('Y') ?>/140/empresa/<?php echo $view_perfilEmpresa[0]['token']; ?>/codigo/<?php echo $ContraSenha['codigo'] ?>"
+                                            title="Detalhes do Pedido"
+                                            class="btn btn-default btn-sm btn_icons btnDetalhesDoPedido"
+                                            target="_blank">
+                                            <i class="fa fa-file-text"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </body>
+                        </table>
+                        <?php echo $view_resultadoMobileContraSenha['paginacao'];?>
+                    </div>
+
+                </div>
+
+                <div id="abaDispositivos"
+                    class="tab-pane <?php echo ($this->getParam('tab') == 'abaDispositivos') ? 'active' : ''; ?>">
+                    <br>
+                    <div class="row">
+
+                        <div class="col-md-12">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-striped table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Dispositivo</th>
+                                            <th style="width: 75px;">Tipo</th>
+                                            <th>Vendedor</th>
+                                            <th style="width: 100px;">Cadastro</th>
+                                            <th style="width: 100px;">Ativação</th>
+                                            <th style="width: 100px;">Atualização</th>
+                                            <th style="width: 80px;"> Status </th>
+                                            <th style="width: 86px;"> &nbsp; </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <?php foreach ($view_resultadoQtdMaquinas as $dispositivo) :
+                                            $corStatus     = 'label-info';
+                                            $iconeStatus   = 'fa-thumbs-o-down';
+                                            $nomeStatus    = 'Inativo';
+            
+                                            if ($dispositivo['status'] == 1) 
+                                            {
+                                                $corStatus     = 'label-success';
+                                                $iconeStatus   = 'fa-thumbs-o-up';
+                                                $nomeStatus    = 'Ativo';							
+                                            } 
+                                        ?>
+
+                                        <tr>
+                                            <td>
+                                                <?php echo $dispositivo['descricaoAparelho']; ?>
+                                                <?php echo ($dispositivo['versaoAplicativo'] ? ' - '.$dispositivo['versaoAplicativo'] : '') ; ?>
+                                            </td>
+                                            <td>
+                                                <?php echo $dispositivo['aparelhoFiscal'] == 'N' ? "Vendedor" : "Fiscal" ?>
+                                            </td>
+                                            <td>
+                                                <?php echo $dispositivo['nomeVendedor']; ?>
+                                            </td>
+                                            <td style="vertical-align: middle">
+                                                <?php echo $conversao->ConvDateTime($dispositivo['dataCadastro']) ?>
+                                            </td>
+                                            <td style="vertical-align: middle">
+                                                <?php echo ($dispositivo['dataAtivacao'] == "0000-00-00") ? "" : $conversao->ConvDateTime($dispositivo['dataAtivacao']) ?>
+                                            </td>
+                                            <td style="vertical-align: middle" class="text-center">
+                                                <?php echo ($dispositivo['dataAtualizaPauta'] == "0000-00-00") ? "" : $conversao->ConvDateTime($dispositivo['dataAtualizaPauta']) ?>
+                                            </td>
+                                            <td>
+                                                <span class="label <?php echo $corStatus; ?>"
+                                                    style="display: block; margin: 0 auto; width: 90%;">
+                                                    <i class="fa <?php echo $iconeStatus; ?>" aria-hidden="true"></i>
+                                                    <?php echo $nomeStatus; ?>
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <?php if($dispositivo['status'] == 1): ?>
+                                                <a onclick='acaoConfirma("outros", "/forcaDeVendas/inativarAtivarDispositivos/<?php echo date(Y) ?>/140/empresa/<?php echo $this->criptografaParametro($view_perfilEmpresa[0][token]); ?>/codigo/<?php echo $this->criptografaParametro($dispositivo[codigo]);?>",null,true)'
+                                                    class="btn btn-default btn-sm btn_icons" title="Inativar">
+                                                    <i class="fa fa-thumb-tack" aria-hidden="true"></i>
+                                                </a>
+                                                <?php else: ?>
+                                                <a onclick='acaoConfirma("outros", "/forcaDeVendas/ativarInativarDispositivos/<?php echo date(Y) ?>/140/empresa/<?php echo $this->criptografaParametro($view_perfilEmpresa[0][token]); ?>/codigo/<?php echo $this->criptografaParametro($dispositivo[codigo]);?>",null,true)'
+                                                    class="btn btn-default btn-sm btn_icons" title="Ativar">
+                                                    <i class="fa fa-thumb-tack" aria-hidden="true"></i>
+                                                </a>
+                                                <?php endif; ?>
+
+                                                <a onclick='acaoConfirma("outros", "/forcaDeVendas/deletarDispositivo/<?php echo date(Y) ?>/140/codigo_cliente/<?php echo $view_perfilEmpresa[0][token]; ?>/codigo_dispositivo/<?php echo $this->criptografaParametro($dispositivo[codigo]);?>", null, true)'
+                                                    class="btn btn-default btn-sm btn_icons"
+                                                    title="Excluir Dispositivo">
+                                                    <i class="fa fa-trash" aria-hidden="true"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <?php endforeach ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <?php if($this->verificaAction(48) == true) : ?>
+
+                <div id="abaConfiguracao" id="integracaoMobile"
+                    class="tab-pane <?php echo ($this->getParam('tab') == 'abaConfiguracao' || $this->getParam('tab') == 'integracaoMobile') ? 'active' : ''; ?>">
+                    <br>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <form class="crudd form-horizontal form_ambiente"
+                                action="/forcaDeVendas/setStatusMobile/<?php echo date('Y') ?>/140/empresa/<?php echo $this->criptografaParametro($view_perfilEmpresa[0][token]); ?>"
+                                name="formAmbienteStatus" method="post">
+
+                                <div class="row" style="margin-left: -5px; margin-right: -5px;">
+                                    <div class="col-md-4 form-group">
+                                        <label class="control-label" for="">Ambiente</label>
+
+                                        <select name="statusAmbiente" class="form-control">
+                                            <option value="0" <?php echo $this->
+                                                selected($view_perfilEmpresa[0]['ambienteIntegracaoMobile'], 0) ?> >
+                                                Homologação </option>
+                                            <option value="1" <?php echo $this->
+                                                selected($view_perfilEmpresa[0]['ambienteIntegracaoMobile'], 1) ?> >
+                                                Produção </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4 form-group">
+                                        <button type="submit" value="Salvar" id="btnSalvarStatusAmbiente"
+                                            style="margin-top: 26px" hidden="true">
+                                            <i class="fa fa-save"></i> Gravar
+                                        </button>
+
+                                        <span class="loand" style="display: none;">
+                                            <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+
+                    <form
+                        action="/forcaDeVendas/AtualizaModeloDocumentoCliente/<?php echo date('Y') ?>/140/empresa/<?php echo $this->criptografaParametro($view_perfilEmpresa[0][token]); ?>"
+                        method="POST" name="FormGravarModeloDocumento">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <h5 style="margin-top: 20px; margin-bottom: -5px;">
+                                    <strong>Modelo de contrato</strong>
+                                </h5>
+
+                                <p style="border-bottom: 2px solid #cdcdcd;">&nbsp;</p>
+                            </div>
+
+                            <div class="col-sm-12 col-md-6" style="margin-bottom: 15px; margin-top: 5px;">
+                                <div class="bs-btnData" data-btnData-id="single-button-dropdown"
+                                    style="display: inline-block;">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-default dropdown-toggle"
+                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Data
+                                            <span class="caret"></span>
+                                        </button>
+
+                                        <ul class="dropdown-menu">
+                                            <li><a onclick="SetaVariavelEditor('Data_Emissao')">Data Emissão</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bs-btnValor" data-btnValor-id="single-button-dropdown"
+                                    style="display: inline-block;">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-default dropdown-toggle"
+                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Valor
+                                            <span class="caret"></span></button>
+
+                                        <ul class="dropdown-menu">
+                                            <li><a onclick="SetaVariavelEditor('Valor_Monetario')">Valor Monetário</a>
+                                            </li>
+                                            <li><a onclick="SetaVariavelEditor('Valor_Descricao')">Valor Descrição</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bs-btnCliente" data-btnCliente-id="single-button-dropdown"
+                                    style="display: inline-block;">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-default dropdown-toggle"
+                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Cliente
+                                            <span class="caret"></span></button>
+
+                                        <ul class="dropdown-menu">
+                                            <li><a onclick="SetaVariavelEditor('Cliente_Nome')">Nome / Razão Social</a>
+                                            </li>
+                                            <li><a onclick="SetaVariavelEditor('Cliente_CNPJ')">CPF / CNPJ</a></li>
+                                            <li><a onclick="SetaVariavelEditor('Cliente_Telefone')">Telefone</a></li>
+                                            <li><a onclick="SetaVariavelEditor('Cliente_Endereco')">Endereço</a></li>
+                                            <li><a onclick="SetaVariavelEditor('Cliente_Cidade')">Cidade</a></li>
+                                            <li><a onclick="SetaVariavelEditor('Cliente_Bairro')">Bairro</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bs-btnEmpresa" data-btnEmpresa-id="single-button-dropdown"
+                                    style="display: inline-block;">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-default dropdown-toggle"
+                                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Empresa
+                                            <span class="caret"></span></button>
+
+                                        <ul class="dropdown-menu">
+                                            <li><a onclick="SetaVariavelEditor('Empresa_Nome')">Nome / Razão Social</a>
+                                            </li>
+                                            <li><a onclick="SetaVariavelEditor('Empresa_CNPJ')">CPF / CNPJ</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12" style="margin-top: 40px;">
+                                <textarea id="descricaoDocumento" name="modelo_documento" rows="20" class="form-control"
+                                    onclick="RefreshColumn(this)"
+                                    onkeyup="RefreshColumn(this)"><?php echo (is_null($view_perfilEmpresa[0]["modeloDocumentoForcaDeVendas"])) ? "" : $view_perfilEmpresa[0]["modeloDocumentoForcaDeVendas"]; ?></textarea>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <br />
+                                <button class="btn btn-primary" type="submit" value="Salvar">
+                                    <i class="fa fa-save"></i> Gravar
+                                </button>
+
+                                <span class="loand" style="display: none;">
+                                    <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+                                </span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <?php endif; ?>
+
+                <div id="abaVersoaoAplicativo" id="versoaoAplicativo"
+                    class="tab-pane <?php echo ($this->getParam('tab') == 'abaVersoaoAplicativo') ? 'active' : ''; ?>">
+                    <br>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <table class="table table-bordered table-bordered mt-3">
+                                <thead>
+                                    <tr>
+                                        <th>Versão</th>
+                                        <th>Atualização</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="listaVersaoAplicativo"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <textarea style="position: absolute; right: 999rem;" id="inputCopiaParaTrasferencia"></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<?php include_once VIEWS . '/inc/footer.html'; ?>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+<script src="/public/js/vueJs.js"></script>
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script src="/public/gestor/assets/plugins/iosCheckbox/iosCheckbox.js"></script>
+
+<script>
+    $(function ($)
+    {
+        $(".iosCheckbox").iosCheckbox();
+    });
+
+    var logVueJs = new Vue({
+        el: '#idForcaVendasMobile',
+        data: {
+            arrayDadosLog: []
+        },
+    });
+
+    function abrirLogErroForcaDeVendas(codigo)
+    {
+
+        let retornaPessoaSelect = editarAjaxResponsabilidadePortal('/forcaDeVendas/mostrarLogErrosForcaVendas/<?php echo date(Y) ?>/140/codigoVendas/' + codigo);
+        retornaPessoaSelect.done(function (data)
+        {
+            let valorRetorno = JSON.parse(data);
+            logVueJs.arrayDadosLog = valorRetorno;
+            $('.controlerDeErroForcaDeVendas').modal('show');
+        })
+    }
+
+    function abrirModalNomeArquivoForcaDeVendas(nomeArquivo)
+    {
+        $('.nomeArquivoVendasClasse').text(nomeArquivo);
+        $('.nomeArquivoForcaDeVendas').modal('show');
+    }
+
+    $(window).on('load', function ()
+    {
+        $('.selectpicker').selectpicker({
+            'selectedText': 'cat'
+        });
+    });
+
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+    });
+</script>
+
+<script type="text/javascript">
+    $('#detalhe-cliente').popover({
+        html: true,
+        content: function ()
+        {
+            return $('#my-popover-container').html();
+        },
+        template: '<div class="popover my-popover" role="tooltip"><div class="arrow"></div><div class="popover-content"></div></div>'
+    });
+</script>
+
+<script>
+    var selectAno = $('#listaAno').attr('id');
+
+    if (selectAno != undefined || selectAno != null)
+    {
+        $('#listaAno').change(function ()
+        {
+            var anoSelecionado = $(this).val();
+            location.href = "<?php echo $redirectJS; ?>";
+        });
+    }
+
+    $('.mudaStatusArquivoIntegracao').change(function ()
+    {
+        var codigo = $(this).attr('data-id');
+        var valor = $(this).val();
+        location.href = '/forcaDeVendas/mudarStatusSincronizacao/<?php echo date(Y) ?>/140/sincronizado/' + valor + '/codigo/' + codigo;
+        consultaPopulaSelect('filtroResponsavel', '/ajax/getFuncionarioRevenda', responsavelProjeto, false);
+    });
+
+    function Status(y, id, a, st, codGrupo, IdDis, Email, Ativo)
+    {
+
+        $('#IdDis').val(IdDis);
+        $('#IdDevice').val(a);
+        $('#Email').val(Email);
+        $('#Ativo').val(Ativo);
+        $('.dit').attr('id', 'myModalSt' + a);
+        $('#' + id + '').attr('action', '/forcaDeVendas/statusDispositivos/' + y + '/140/cod/' + a + '/status/' + st + '');
+    };
+
+    $('#addParamTabMobile').click(function ()
+    {
+        var tabAcao = 'mobile';
+        var parametros = {
+            tab: tabAcao
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('#addParamTabIntegracao').click(function ()
+    {
+        var tabAcao = 'configuracao';
+        var parametros = {
+            tab: tabAcao
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+        $('.addParamTabIntegracaoContabil:first').click();
+    });
+
+    $('#addParamTabIntegracaoContabil').click(function ()
+    {
+        var subTab = 'integracaoContabil';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('#addParamTabIntegracaoMobile').click(function ()
+    {
+        var subTab = 'integracaoMobile';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('.ativarPrimeiraAbaAoClicarAqui').click(function ()
+    {
+        $('.grupoForcaVendas1').click();
+    });
+
+    $('.grupoForcaVendas1').click(function ()
+    {
+        var subTab = 'abaSincronizacao';
+        var parametros = {
+            tab: subTab
+        };
+
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('.grupoForcaVendas2').click(function ()
+    {
+        var subTab = 'abaDispositivos';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('.grupoForcaVendas3').click(function ()
+    {
+        var subTab = 'abaConfiguracao';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+    });
+
+    $('.grupoForcaVendas4').click(function ()
+    {
+        var subTab = 'abaLiberacaoPedidos';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('.grupoForcaVendas4').click(function ()
+    {
+        var subTab = 'abaLiberacaoPedidos';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('#addParamEasyRen').click(function ()
+    {
+        var subTab = 'tabEasyRen';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+        recarregaUrlPagina();
+    });
+
+    $('.abaVersoaoAplicativoAddUrl').click(function ()
+    {
+        var subTab = 'abaVersoaoAplicativo';
+        var parametros = {
+            tab: subTab
+        };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+    });
+
+    $('#acessoTemporarioCliente').click(function ()
+    {
+        $(this).text('Aguarde, gerando credenciais de acesso').attr('disabled', 'disabled');
+    });
+
+    $('.bootstrap-select-searchbox input').keypress(function ()
+    {
+        //$(this).val(this.value.replace(/\D/g, ''));
+    });
+
+    $("select[name='statusAmbiente']").change(function ()
+    {
+        $('#btnSalvarStatusAmbiente').click();
+    });
+
+    $("form[name='FormGravarModeloDocumento']").on("submit", function (e)
+    {
+        e.preventDefault();
+
+        let action = $(this).attr("action");
+        let method = $(this).attr("method");
+        let dados = $(this).serializeArray();
+
+        $.ajax({
+            url: action,
+            type: method,
+            data: dados,
+            dataType: "JSON",
+            success: function (response)
+            {
+                // notifica("Sucesso", response.descricao);
+                recarregaPagina(1);
+            },
+            fail: function (error)
+            {
+                notifica("Atenção", error.descricao);
+            }
+        });
+    });
+
+    $("body").on("click", ".btn_copy", (e) => 
+    {
+        let url = e.target.dataset.url;
+
+        if (url)
+        {
+            let id = "#inputCopiaParaTrasferencia";
+
+            $(id).val("");
+
+            httpClient(url, "GET").then((response) =>
+            { 
+                if (response.status)
+                {
+                    $(id).val(response.link);
+
+                    let area = document.querySelector(id);
+                    area.select();
+                    document.execCommand("copy");
+
+                    notifica("Atenção", "Link copiado com sucesso", false, "success", true, 4000);
+                }
+                else
+                {
+                    notifica("Atenção", "Falha ao obter o link para download", false, "alert", true, 4000);
+                }
+            });
+        }
+        else 
+        {
+            notifica("Atenção", "Falha ao tentar copiar o link para download", false, "alert", true, 4000);
+        }
+    });
+
+    var posicaoCursosEditor = null;
+
+    function SetaVariavelEditor(variavel)
+    {
+        let txtEditor = $("#descricaoDocumento").val();
+        let textoAntes = txtEditor.substr(0, posicaoCursosEditor);
+        let textoDepois = txtEditor.substr(posicaoCursosEditor, txtEditor.length);
+        let variavelAtribuir = variavel.toUpperCase();
+
+        if (posicaoCursosEditor < 1)
+        {
+            txtEditor += ` (${variavelAtribuir}) `;
+        }
+        else 
+        {
+            txtEditor = `${textoAntes} (${variavelAtribuir}) ${textoDepois}`;
+        }
+
+        $("#descricaoDocumento").val(txtEditor);
+    }
+
+    function RefreshColumn(campo)
+    {
+        posicaoCursosEditor = campo.selectionStart;
+    }
+
+    function carregaListaVersaoAplicativo()
+    {
+        let ano = new Date().getFullYear();
+        let url = `/forcaDeVendas/listaVersao/${ano}/140/codigo/28`;
+        $("#listaVersaoAplicativo").html(`
+            <tr>
+                <td colspan="3" class="text-center">
+                    <img src="/public/img/loading.gif" height="28" /> Consultando histórico de versão
+                </td>
+            </tr>
+        `);
+
+        httpClient(url).then((response) => 
+        {
+            let html = ``;
+
+            if (response.length)
+            {
+                response.forEach(item =>
+                {
+                    let url = `/forcaDeVendas/downloadVersaoAplicativo/${ano}/140/codigo/${item.codigo}`;
+                    html += `
+                        <tr>
+                            <td>${(item.versao) ? item.versao : ''}</td>
+                            <td>${filtroData(item.data_cad)}</td>
+                            <td class="text-center coluna_opcoes_apk">
+                                <button type="button" class="btn btn-sm btn-default btn_copy" data-url="${url}/acao/link" title="Copiar link de download">
+                                    <i class="fa fa-copy"></i>
+                                    Copiar link
+                                </button>
+                                <a class="btn btn-sm btn-default btn_download" href="${url}" target="_blank" title="Download do aplicativo">
+                                    <i class="fa fa-download"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+            else
+            {
+                html = `
+                    <tr>
+                        <td colspan="2" class="text-center">Nenhum registro encontrado</td>
+                    </tr>
+                `;
+            }
+
+            $("#listaVersaoAplicativo").html(html);
+        });
+    }
+
+    function filtroData(date)
+    {
+        if (date)
+        {
+            let time = date.split(" ");
+            time = (time[1]) ? time[1] : "";
+
+            let newDate = new Date(date);
+            return newDate.toLocaleDateString("pt-BR", { timeZone: "UTC" }) + " " + time;
+        }
+    }
+
+    function recarregaUrlPagina(url)
+    {
+        if (url)
+        {
+            window.location.href = url;
+        }
+        
+        window.location.reload();
+    }
+
+    carregaListaVersaoAplicativo();
+</script>

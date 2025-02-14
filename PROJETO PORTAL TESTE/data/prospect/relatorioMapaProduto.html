@@ -1,0 +1,331 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+    <?php include_once "inc/sidebarLeft.html"; ?>
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <h2>Relatório mapa produto</h2>
+        <div class="col-xs-12 col-sm-12 box-heading">
+
+            <div class="pull-right" style="padding-top: 5px; width:25%;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <a href="<?php echo $this->getEstadoUrl('/prospects/relatorioMapaProdutoData'); ?>&print=true" target="_blank" class="btn btn-default pull-right">
+                            <span class="glyphicon glyphicon-print" aria-hidden="true"></span> Imprimir
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <strong><span class="glyphicon glyphicon-list"></span> Relatório  </strong>
+
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <form class="form-inline" action="/prospects/relatorioMapaProdutoData/<?php echo date(Y) ?>/24/" method="get">
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <label>Data inicial:</label>
+                            <?php
+                            if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataInical"]){
+                            $dataInicial = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataInical"];
+                            }
+                            else{
+                            $dataInicial = date('01/m/Y', strtotime('-1 Month'));
+                            }
+
+                            if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataFinal"]){
+                            $dataFinal = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataFinal"];
+                            }
+                            else{
+                            $dataFinal = date('t/m/Y', strtotime('-1 Month'));
+                            }
+
+                            ?>
+                            <input type="text" name="dataInical" class="form-control datepicker"  value="<?php echo  $dataInicial; ?>" maxlength="10" onkeypress="mascara(this,mask_data)">
+                        </div>
+                        <div class="col-md-2">
+                            <label>Data final:</label>
+                            <input type="text" name="dataFinal" class="form-control datepicker" value="<?php echo $dataFinal; ?>" maxlength="10" onkeypress="mascara(this,mask_data)">
+                        </div>
+
+                        <?php if($_SESSION['dataEntidade'][0]['codigoEntidade'] == 1): ?>
+                        <div class="col-md-3">
+                            <label class="control-label" for="unidade">Revenda</label>
+                            <select id="unidade" name="unidade" class="form-control selectpicker" data-live-search="true">
+                                <option value="">Todos</option>
+                                <?php foreach ($view_listaUnidadeFiltro as $unidade) { ?>
+                                <option value="<?php echo $unidade['codigo'] ?>"><?php echo $unidade['nome'] ?></option>
+                                <?php } ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                        <?php endif; ?>
+
+                        <div class="col-md-1">
+                            <label class="control-label" for="estado">UF *</label>
+                            <select id="estado" name="estado" class="form-control selectpicker" data-live-search="true">
+                                <option value=""></option>
+                                <?php foreach ($view_listaEstado as $listaUf) {?>
+                                <option value="<?php echo $listaUf['codigo'] ?>"><?php echo $listaUf['sigla'] ?></option>
+                                <?php }?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="control-label" for="cidade">Cidade *</label>
+                            <select id="cidade" name="cidade" class="form-control selectpicker" data-live-search="true">
+                                <option value="">Todos</option>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary" style="margin-top: 25px;">
+                                <span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-12">
+                <hr>
+
+                <?php
+
+
+                 foreach ($view_listaUnidade as $listaUnidade){?>
+                <div class="panel panel-default">
+                    <div class="panel-heading" style="border-color: #ddd;">
+                        <strong><?php echo $listaUnidade; ?></strong>
+                    </div>
+                    <div class="panel-body" style="padding: 0 15px 0 15px !important;">
+
+                        <table class="table table-striped" style="margin-bottom: 0 !important;">
+                            <thead>
+                            <tr>
+                                <th style="width: 571px;">Produto</th>
+                                <th colspan="2" style="text-align: right">Qtd. Prospect</th>
+                                <th style="text-align: right;">Total Adesão R$</th>
+                                <th style="text-align: right;">Total Mensalidade R$</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <?php
+                                $subTotalPorRevenda[$listaUnidade] = 0;
+                                foreach ($view_listaConcorrente as $porcentagem){
+
+                                if($listaUnidade == $porcentagem["nomeUnidade"]){
+                                  $subTotalPorRevenda[$listaUnidade] += $porcentagem["contPros"];
+                                }
+
+                                }
+
+                                    $qtdProspect      = 0;
+                                    $porcenQtdProspect = 0;
+                                    $totalAdesao      = 0;
+                                    $totalMensalidade = 0;
+
+                                  foreach ($view_listaConcorrente as $listaRv){
+                                    if($listaUnidade == $listaRv["nomeUnidade"]){
+
+                                        $qtdProspect += $listaRv["contPros"];
+                                        $porcenQtdProspect = $listaRv["contPros"] * 100 / $subTotalPorRevenda[$listaUnidade];
+                                        $totalAdesao += $listaRv["adesao"];
+                                        $totalMensalidade += $listaRv["mensalidade"];
+
+                                        $totalGeralAdesao[]      = $listaRv['adesao'];
+                                        $totalGeralMensalidade[] = $listaRv['mensalidade'];
+
+                                        $totaladesaoPer[$listaUnidade] += $listaRv["adesao"];
+                                        $totalamensalidadePer[$listaUnidade] += $listaRv["mensalidade"];
+
+                                  ?>
+
+                            <tr>
+
+                                <td>
+                                        <?php echo $listaRv["nomeAplicativo"]; ?> -
+                                        <?php if($listaRv["situacao"] == 2): ?>
+                                        <strong class="text-success">Concluído</strong>
+                                        <?php else: ?>
+                                        <strong class="text-warning">Não concluído</strong>
+                                        <?php endif; ?>
+
+                                </td>
+                                <td width="60" style="text-align: right"><strong><?php  echo $listaRv["contPros"]; ?>&nbsp-&nbsp</strong></td>
+                                <td width="55" style="text-align: right"><?php echo number_format($porcenQtdProspect , 2, ',', '.'); ?>%</td>
+                                <td style="min-width: 165px; text-align: right;">
+                                    <?php  echo number_format($listaRv["adesao"] , 2, ',', '.'); ?>
+                                </td>
+                                <td style="min-width: 165px; text-align: right;">
+                                    <?php echo number_format($listaRv["mensalidade"] , 2, ',', '.'); ?>
+                                </td>
+                            </tr>
+
+                            <?php }
+                                  }
+
+                                ?>
+
+                            <tr>
+
+                                <td><strong>Total:</strong></td>
+                                <td width="60" style="text-align: right"><strong><?php echo $qtdProspect; ?>&nbsp&nbsp&nbsp</strong></td>
+                                <td width="55" style="text-align: right"></td>
+                                <td style="min-width: 165px; text-align: right;">
+                                    <strong><?php echo number_format($totalAdesao , 2, ',', '.'); ?></strong>
+                                </td>
+                                <td style="min-width: 165px; text-align: right;">
+                                    <strong><?php echo number_format($totalMensalidade , 2, ',', '.'); ?></strong>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+                <?php }?>
+            </div>
+
+
+        </div>
+
+        <div class="panel panel-info">
+            <div class="panel-heading" style="border-color: #ddd;">
+                <h3 class="panel-title"><strong>Resumo por produto</strong></h3>
+            </div>
+            <div class="panel-body" style="padding: 0 15px 0 15px !important;">
+
+                <table class="table table-striped" style="margin-bottom: 0 !important;">
+
+                    <thead>
+                    <tr>
+                        <th style="width: 571px;">Produto</th>
+                        <th colspan="2" style="text-align: right;">Qtd. Prospect</th>
+                        <th style="text-align: right;">Total Adesão R$</th>
+                        <th style="text-align: right;">Total Mensalidade R$</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php
+                       $totalProspConsolidado = array_column($view_listaProdutoConsolidado, contPros);
+                       $totalProspConsolidado = array_sum($totalProspConsolidado);
+
+                        foreach ($view_listaProdutoConsolidado as $produto){
+
+                        $porcentagemParcial = $produto['contPros'] * 100 / $totalProspConsolidado;
+                        $totalProspectParcial += $produto['contPros'];
+                        $totalAdesaoConsolidado += $produto['adesao'];
+                        $totalMensalidadeConsolidado += $produto['mensalidade'];
+                        ?>
+                    <tr>
+                        <td><?php echo $produto['nomeAplicativo']; ?>
+                            <?php if($produto["situacao"] == 2): ?>
+                            <strong class="text-success">Concluído</strong>
+                            <?php else: ?>
+                            <strong class="text-warning">Não concluído</strong>
+                            <?php endif; ?>
+                        </td>
+
+                        <td width="60" style="text-align: right"><strong><?php echo $produto['contPros']; ?>&nbsp-&nbsp</strong></td>
+                        <td width="55" style="text-align: right"><?php echo number_format($porcentagemParcial, 2, ',', '.'); ?>%</td>
+
+                        <td style="min-width: 165px; text-align: right;"><?php echo number_format($produto['adesao'], 2, ',', '.'); ?></td>
+                        <td style="min-width: 165px; text-align: right;"><?php echo number_format($produto['mensalidade'], 2, ',', '.'); ?></td>
+                    </tr>
+                    <?php }
+                    ?>
+
+                    <tr>
+                        <td><strong>Total:</strong></td>
+                        <td width="60" style="text-align: right"><strong><?php echo $totalProspectParcial; ?></strong>&nbsp&nbsp&nbsp</td>
+                        <td width="55" style="text-align: right"></td>
+                        <td style="min-width: 165px; text-align: right;"><strong><?php echo number_format($totalAdesaoConsolidado , 2, ',', '.'); ?></strong></td>
+                        <td style="min-width: 165px; text-align: right;"><strong><?php echo number_format($totalMensalidadeConsolidado , 2, ',', '.'); ?></strong></td>
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+<script type="text/javascript">
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse:true,
+        autoclose: true
+    });
+</script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>
+
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+        $('#estado').change(function(){
+            if( $(this).val() ) {
+                $('#cidade').hide();
+                $('.carregando').show();
+                $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+
+                    var options = '<option value="0">selecione a cidade</option>';
+                    var options2 = '<option value="0">Nenhuma cidade encontrada</option>';
+
+                    if(j == null){
+                        $('.carregando').hide();
+                        $('#cidade').html(options2).show();
+
+                    }else{
+
+                        for (var i = 0; i < j.length; i++) {
+                            options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+                        }
+                        $('#cidade').html(options);
+                        $('.carregando').hide();
+
+                    }
+
+                    $('#cidade.selectpicker').selectpicker('refresh');
+
+                });
+            } else {
+                $('#cidade').html('<option value="0">– Escolha um estado –</option>');
+            }
+        });
+    });
+</script>
+
+
+

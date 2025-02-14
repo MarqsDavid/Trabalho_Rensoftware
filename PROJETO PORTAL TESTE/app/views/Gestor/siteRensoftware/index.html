@@ -1,0 +1,135 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+
+<style>
+    .classeBoxFlex {
+        height: 170px;
+    }
+
+    .ios-ui-select {
+        height: 20px;
+        width: 39px;
+    }
+
+    .ios-ui-select.checked .inner {
+        left: 21px;
+    }
+
+    .ios-ui-select .inner {
+        width: 17px;
+        height: 17px;
+        top: 1px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Site Rensoftware</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Gestão</li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+
+    <?php if ($this->VerificaActionGestor(23) == true) : ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="cardBanners">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="ti-image"></i>
+                        </div>
+                        <br>
+                        <h6 class="card-subtitle texto-relatorio">Banners</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($this->VerificaActionGestor(24) == true) : ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="cardFuncionalidades">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="ti-settings"></i>
+                        </div>
+                        <br>
+                        <h6 class="card-subtitle texto-relatorio">Principais Funcionalidades</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($this->VerificaActionGestor(26) == true) : ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="cardRecursos">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="ti-files"></i>
+                        </div>
+                        <br>
+                        <h6 class="card-subtitle texto-relatorio">Principais <br/> Recursos</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($this->VerificaActionGestor(25) == true) : ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="cardRamosAtividades">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="ti-direction-alt"></i>
+                        </div>
+                        <br>
+                        <h6 class="card-subtitle texto-relatorio">Configurações de Página</h6> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    let ano = new Date().getFullYear();
+    let urlBase = "/Gestor/";
+
+    $("#cardBanners").click(function ()
+    {
+        redireciona(`${urlBase}siteRensoftware/banners/${ano}/161`);
+    });
+
+    $("#cardFuncionalidades").click(function ()
+    {
+        redireciona(`${urlBase}siteRensoftware/funcionalidades/${ano}/161`);
+    });
+
+    $("#cardRamosAtividades").click(function ()
+    {
+        redireciona(`${urlBase}siteRensoftware/configuracaoPagina/${ano}/161`);
+    });
+
+    $("#cardRecursos").click(function ()
+    {
+        redireciona(`${urlBase}siteRensoftware/recursos/${ano}/161`);
+    });
+</script>

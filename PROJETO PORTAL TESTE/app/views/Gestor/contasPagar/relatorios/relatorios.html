@@ -1,0 +1,448 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<style>
+    div.modal span.input-group-text {
+        border-radius: 0.3em 0em 0em 0.3em !important;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Relatórios de Contas a Pagar</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Relatórios</li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Filtrar por Pessoa -->
+    <!-- <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio" id="relatorio-pessoa-pagar">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="fa fa-users"></i></div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Filtrar por Pessoa &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Filtrar por Período -->
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio" id="relatorio-periodo-pagar">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="mdi mdi-clock"></i></div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Filtrar Contas por Período</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtrar por Forma de Pagamento -->
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio" id="relatorio-forma-pagamento-pagar">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="ti ti-money"></i></div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Filtrar por Forma de Pagamento</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtrar por Pagamento Diário -->
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio" id="relatorio-pagamento-diario-pagar">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="mdi mdi-calendar-today"></i></div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Filtrar por Pagamento Diário</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filtrar por Pessoa -->
+<!-- <form target="_blank" action="/Gestor/contasPagar/filtrarPorPessoa/<?php echo date('Y');?>/127" class="">
+    <div class="modal fade" id="relatorioFiltroPorPessoa" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Filtrar por Pessoa</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+
+                <div class="form-group col-md-12">
+                    <label for="">Pessoa</label>
+                    <select required name="pessoa" id="pessoaViewCodigo" class="form-control">
+                        <option value="" disabled selected>Pesquise e pressione enter.</option>
+                    </select>
+                    <input type="hidden" id="tipoPessoaFiltro" name="tipoPessoa">
+                </div>
+
+                <div class="form-group col-md-12">
+
+                    <label for="">Tipo</label><br>
+                    <input id="todos" name="tipo" type="radio" value="todos" ng-checked="true" class="with-gap naoLimparValor" checked="checked">
+                    <label for="todos">Todos</label>
+
+                    <input id="pago" name="tipo" type="radio" value="pago" class="with-gap naoLimparValor">
+                    <label for="pago">Pago</label>
+
+                    <input id="naoPago" name="tipo" type="radio" value="naoPago" class="with-gap naoLimparValor">
+                    <label for="naoPago">Não Pago</label>
+
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="">Selecione os dias</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">De</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataInicial" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="Fim">&nbsp;</label>
+                        <div class="input-group">
+                            <div class="input-group-append">
+                                <span class="input-group-text">Até</span>
+                            </div>
+                            <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataFinal" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-info">Filtrar</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</form> -->
+
+<!-- Filtrar por Periodo -->
+<form target="_blank" action="/Gestor/contasPagar/filtrarPorPeriodo/<?php echo date('Y');?>/127" class="">
+    <div class="modal fade" id="relatorioFiltroPorPeriodo" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Filtrar por Período</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+
+                <div class="form-group col-md-12">
+                    <label for="">Pessoa</label>
+                    <select name="pessoa" id="pessoasViewPeriodo" class="form-control">
+                        <option disabled selected>Pesquise e pressione enter.</option>
+                        <option value="">Todos</option>
+                    </select>
+                    <input type="hidden" id="tipoPessoaFiltroPeriodo" name="tipoPessoa">
+                </div>
+
+                <div class="form-group col-md-12">
+
+                    <label for="">Tipo</label><br>
+                    <input id="todosP" name="tipo" type="radio" value="todos" ng-checked="true" class="with-gap naoLimparValor">
+                    <label for="todosP">Todos</label>
+
+                    <input id="pagoP" name="tipo" type="radio" value="pago" class="with-gap naoLimparValor">
+                    <label for="pagoP">Pago</label>
+
+                    <input id="naoPagoP" name="tipo" type="radio" value="naoPago" class="with-gap naoLimparValor" checked="checked">
+                    <label for="naoPagoP">Não Pago</label>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="">Data</label>
+                    <select name="tipoData" class="form-control">
+                        <option value="emissao">Emissão</option>
+                        <option value="vencimento">Vencimento</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="">Selecione os dias</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">De</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataInicial" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="Fim">&nbsp;</label>
+                        <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">Até</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataFinal" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-info">Filtrar</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</form>
+
+<!-- Filtrar por Forma de Pagamento -->
+<form target="_blank" action="/Gestor/contasPagar/filtrarPorFormaPagamento/<?php echo date('Y');?>/127" class="">
+    <div class="modal fade" id="relatorioFiltroFormaPagamento" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Filtrar por Forma de Pagamento</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+
+                <div class="form-group col-md-12">
+                    <label for="">Forma de Pagamento</label>
+                    <select name="formaPagamento" id="formaPagamentosSelecionar" class="form-control">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-12">
+
+                    <label for="">Tipo</label><br>
+                    <input id="todosF" name="tipo" type="radio" value="todos" ng-checked="true" class="with-gap naoLimparValor">
+                    <label for="todosF">Todos</label>
+
+                    <input id="pagoF" name="tipo" type="radio" value="pago" class="with-gap naoLimparValor">
+                    <label for="pagoF">Pago</label>
+
+                    <input id="naoPagoF" name="tipo" type="radio" value="naoPago" class="with-gap naoLimparValor" checked="checked">
+                    <label for="naoPagoF">Não Pago</label>
+
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="">Data</label>
+                    <select name="tipoData" class="form-control">
+                        <option value="emissao">Emissão</option>
+                        <option value="vencimento">Vencimento</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="">Selecione os dias</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">De</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataInicial" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="Fim">&nbsp;</label>
+                        <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">Até</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataFinal" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-info">Filtrar</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</form>
+
+<!-- Filtrar por Pagamento Diário -->
+<form target="_blank" action="/Gestor/contasPagar/filtrarPorPagamentoDiario/<?php echo date('Y');?>/127" class="">
+    <div class="modal fade" id="relatorioFiltroPagamentoDiario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Filtrar por Pagamento Diário</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+
+                <div class="form-group col-md-12">
+                    <label for="">Pessoa</label>
+                    <select name="pessoa" id="pessoaViewPagamentoDiario" class="form-control">
+                        <option disabled selected>Pesquise e pressione enter.</option>
+                        <option value="">Todos</option>
+                    </select>
+                    <input type="hidden" id="tipoPessoaFiltroFormaPagamentoDiario" name="tipoPessoa">
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="">Selecione os dias</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">De</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10"  type="text" name="dataInicial" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="Fim">&nbsp;</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">Até</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10"  type="text" name="dataFinal" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-info">Filtrar</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</form>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+let ano = new Date().getFullYear();
+
+// /******************************************************/
+// /**/ $('#relatorio-pessoa-pagar').click(function() {
+// /**/     $('#relatorioFiltroPorPessoa').modal('show');
+// /**/ });
+/**/ $('body').on('keyup', '#camposPesquisapessoaViewCodigo', function(e) { 
+/**/     let nome = $(this).val();
+/**/     if (e.which == 13) {
+/**/        $("#pessoaViewCodigo").empty();
+/**/        $("#pessoaViewCodigo").select2();
+/**/        let tipoPessoa = consultaPopulaSelect2('pessoaViewCodigo', '/Gestor/contasPagar/selecionaClienteRelatorio/'+ano+'/127/nome/'+nome, null, false);
+            tipoPessoa.done(function(data){
+                let resultado = data;
+                $('#tipoPessoaFiltro').val(resultado[0].tipo);
+            });
+/**/     }
+/**/ });
+     $('#pessoaViewCodigo').change(function() {
+         let codigo = $(this).val();
+/**/     let tipoPe = $( "select#pessoaViewCodigo option:selected").attr('tipo-pessoa');
+         let tipoPessoaPorCodigo = consultaPopulaSelect('pessoaViewCodigo', '/Gestor/contasPagar/selecionaClienterelatorioPorCodigo/'+ano+'/127/codigo/'+codigo+"/tipo/"+tipoPe, null, false);
+         tipoPessoaPorCodigo.done(function(data){
+            let resultado = data;
+            $('#tipoPessoaFiltro').val(resultado.tipo);
+        });
+     });
+//******************************************************/
+
+// /******************************************************/
+/**/ $('#relatorio-periodo-pagar').click(function(){
+/**/     $('#relatorioFiltroPorPeriodo').modal('show');
+/**/ });
+/**/ $('body').on('keyup', '#camposPesquisapessoasViewPeriodo', function(e) { 
+/**/    let nome = $(this).val();
+/**/    if (e.which == 13) {
+/**/        selecionarClienteLancamento('pessoasViewPeriodo','tipoPessoaFiltroPeriodo', nome);
+/**/    }
+/**/ });
+/**/ $('#pessoasViewPeriodo').change(function() {
+/**/    let codigo = $(this).val();
+/**/    let tipoPe = $( "select#pessoasViewPeriodo option:selected").attr('tipo-pessoa');
+/**/    let tipo = editarAjaxResponsabilidade('/Gestor/contasPagar/selecionaClienterelatorioPorCodigo/'+ano+'/127/codigo/'+codigo+"/tipo/"+tipoPe);
+/**/    tipo.done(function(data) {
+/**/        let valorRetorno = JSON.parse(data);
+/**/        $('#tipoPessoaFiltroPeriodo').val(valorRetorno.tipo);
+/**/    });
+/**/ });
+// /******************************************************/
+
+// /******************************************************/
+/**/ $('#relatorio-forma-pagamento-pagar').click(function(){
+/**/    $('#relatorioFiltroFormaPagamento').modal('show');
+/**/ });
+/**/ recaregarFormaPagamento('formaPagamentosSelecionar');
+
+// /******************************************************/
+
+// /******************************************************/
+/**/ $('#relatorio-pagamento-diario-pagar').click(function(){
+/**/    $('#relatorioFiltroPagamentoDiario').modal('show');
+/**/ });
+/**/ recaregarFormaPagamento('formaPagamentosSelecionarDiario');
+/**/
+/**/ $('body').on('keyup', '#camposPesquisapessoaViewPagamentoDiario', function(e) { 
+/**/    let nome = $(this).val();
+/**/    if (e.which == 13) {
+/**/        selecionarClienteLancamento('pessoaViewPagamentoDiario','tipoPessoaFiltroFormaPagamentoDiario', nome);
+/**/    }
+/**/ });
+/**/ $('#pessoaViewPagamentoDiario').change(function() {
+/**/    let codigo = $(this).val();
+/**/    let tipoPe = $( "select#pessoaViewPagamentoDiario option:selected").attr('tipo-pessoa');
+/**/    let tipo = editarAjaxResponsabilidade('/Gestor/contasPagar/selecionaClienterelatorioPorCodigo/'+ano+'/127/codigo/'+codigo+"/tipo/"+tipoPe);
+/**/    tipo.done(function(data) {
+/**/        let valorRetorno = JSON.parse(data);
+/**/        $('#tipoPessoaFiltroFormaPagamentoDiario').val(valorRetorno.tipo);
+/**/    });
+/**/ });
+// /******************************************************/
+
+// /******************************************************/
+/**/ function recaregarFormaPagamento(componente)
+/**/ {
+/**/    consultaPopulaSelect(componente, '/Gestor/contasPagar/selecionaFormaPagamentoBaixa/'+ano+'/127/', null, false);
+/**/ }
+/**/ selecionarClienteLancamento('pessoasViewPeriodo','tipoPessoaFiltroPeriodo', 'todos');
+/**/ selecionarClienteLancamento('pessoaViewPagamentoDiario','tipoPessoaFiltroPeriodo', 'todos');
+/**/ function selecionarClienteLancamento(componente, campo, filtro)
+/**/ {
+/**/     $("#"+componente+"").empty();
+/**/     $("#"+componente+"").select2();
+/**/     $("#"+componente+"").html('<option value="">Todos</option>');
+/**/     let tipoPessoa = consultaPopulaSelect2(componente, '/Gestor/contasPagar/selecionaClienterelatorio/'+ano+'/127/nome/'+filtro, null, false);
+
+         tipoPessoa.done(function(data){
+            let resultado = data;
+            $('#'+campo+'').val(resultado[0].tipo);
+        });
+/**/ }
+// /******************************************************/
+</script>

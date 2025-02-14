@@ -1,0 +1,183 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<style>
+    div.modal span.input-group-text {
+        border-radius: 0.3em 0em 0em 0.3em !important;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Relatórios de Lançamento de Cheque</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Relatórios</li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+   
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio" id="relatorio-por-status" style="height: 150px;">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="mdi mdi-filter"></i></div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Filtrar por Status</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio" id="relatorio-por-recebimento-diario" style="height: 150px;">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="mdi mdi-filter"></i></div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Filtrar por Recebimento Diário</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Filtrar por Status cheque -->
+<form target="_blank" action="/Gestor/lancamentoChequeCliente/relatorioPorStatus/<?php echo date('Y'); ?>/151" class="">
+    <div class="modal fade" id="relatorioPorStatus" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Filtrar por Status</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+
+                <div class="form-group col-md-12">
+                    <label for="">Status</label>
+                    <select name="status" id="codigo_status_cheque" class="form-control">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="">Tipo</label><br>
+                    <input id="todosFP" name="tipo" type="radio" value="todos" class="with-gap naoLimparValor">
+                    <label for="todosFP">Todos</label>
+
+                    <input id="recebidosFP" name="tipo" type="radio" value="recebido" class="with-gap naoLimparValor">
+                    <label for="recebidosFP">Recebidos</label>
+
+                    <input id="naoRecebidosFP" name="tipo" type="radio" value="naoRecebido" class="with-gap naoLimparValor" checked>
+                    <label for="naoRecebidosFP">Não Recebidos</label>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="">Data</label>
+                    <select name="data" class="form-control">
+                        <option value="emissao">Emissão</option>
+                        <option value="vencimento">Vencimento</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="">Selecione os dias</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">De</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10"  type="text" name="dataInicial" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="Fim">&nbsp;</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">Até</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10"  type="text" name="dataFinal" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-info">Filtrar</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</form>
+
+<!-- Filtrar por Recebimento diário -->
+<form target="_blank" action="/Gestor/lancamentoChequeCliente/relatorioPorRecebimentoDiario/<?php echo date('Y'); ?>/151" class="">
+    <div class="modal fade" id="relatorioPorRecebimentoDiario" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Filtrar por Recebimento Diário</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+
+                <div class="form-group col-md-12">
+                    <label for="">Cliente</label>
+                    <select name="codigo_cliente" id="codigo_cliente" class="form-control">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="">Selecione os dias</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">De</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10"  type="text" name="dataInicial" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="Fim">&nbsp;</label>
+                    <div class="input-group">
+                        <div class="input-group-append">
+                            <span class="input-group-text">Até</span>
+                        </div>
+                        <input onkeypress="mascara(this, mask_data)" maxlength="10"  type="text" name="dataFinal" id="" value="<?php echo date('d/m/Y') ?>" class="form-control datepicker mascara-data" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-info">Filtrar</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</form>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    
+    let ano = new Date().getFullYear();
+    $('#relatorio-por-status').click(function () {
+        $('#relatorioPorStatus').modal('show');
+    });
+    $('#relatorio-por-recebimento-diario').click(function () {
+        $('#relatorioPorRecebimentoDiario').modal('show');
+    });
+    consultaPopulaSelect('codigo_status_cheque', '/Gestor/lancamentoChequeCliente/getStatusCheque/' + ano + '/151', null, false);
+    consultaPopulaSelect('codigo_cliente', '/Gestor/lancamentoChequeCliente/retornarCliente/' + ano + '/151', null, false);
+
+</script>

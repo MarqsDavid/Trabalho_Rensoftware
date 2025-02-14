@@ -1,0 +1,55 @@
+<form action="/Gestor/acompanhamentoImplantacao/habilitarClienteParaImplantacao/<?php echo date(Y); ?>/167" method="POST"
+    class="GestorCrudd" id="modalHabilitaImplantacaoForm">
+
+    <input type="hidden" name="codigo" value=""/>
+    <input type="hidden" name="codigo_cliente" value=""/>
+    <input type="hidden" name="codigo_origem" value=""/>
+    <input type="hidden" name="origem" value=""/>
+
+    <div id="modalHabilitaImplantacao" class="modal fade" tabindex="-1" role="dialog"
+        aria-labelledby="modalHabilitaImplantacao" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span id="modalHabilitaImplantacaoTitle">Habilitar Implantação</span>
+                    </h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                </div>
+
+                <div class="modal-body" style="padding-top: 5px; padding-bottom: 0px;">
+                    <div class="row">
+                        <!-- <div class="form-group col-md-12">
+                            <div class="embed-responsive embed-responsive-1by1">
+                                <iframe src="" id="iframeFichaImplantacao" class="border-0 iframe_ficha_implantacao"></iframe>
+                            </div>
+                        </div> -->
+
+                        <div class="form-group col-md-12">
+                            <div class="text-dark" id="iframeFichaImplantacao"></div>
+
+                            <hr class="m-1">
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Pendência? </label>
+                            <div title="Cliente com pendência" id="blocoTemPendencia">
+                                <input type="checkbox" class="ios" id="tem_pendencia" name="tem_pendencia" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Observação <span></span></label>
+                            <textarea class="form-control" name="observacao" maxlength="400"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info btn-salvar">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+</form>

@@ -1,0 +1,277 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+
+if(!$this->getQueryStrinParametro($_SERVER[REQUEST_URI])){
+    $filtro['participantes'] = $_SESSION['dataEntidade'][0]['codigoFuncionario'];
+}
+?>
+    <style>
+    .marginTop{
+        margin-top: 15px;
+    }
+
+    .linkTabelaFormat, .linkTabelaFormat:hover, .linkTabelaFormat:checked, .linkTabelaFormat:active,.linkTabelaFormat:visited,.linkTabelaFormat:link{
+        text-decoration: none;
+        color: #333333;
+        display: block; height: 100%; width: 100%;
+    }
+    </style>
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <?php include_once "app/views/gestaoProjeto/cabecalho.html"; ?>
+        <br>
+        <div class="row">
+            <div class="col-md-12">
+                <?php if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])): ?>
+                <a href="/tarefa/minhasTarefas/<?php echo date('Y') ?>/97" class="btn btn-primary" style="margin-right: 10px;">
+                    <span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Limpar filtro</a>
+                <?php endif; ?>
+            </div>
+        </div>
+        <br>
+        <form action="" method="get">
+            <div class="row">
+                <div class="">
+                    <div class="col-md-1" style="padding-right: 1px;">
+                        <label class="control-label" for="codigo">Código</label>
+                        <div class="">
+                            <input id="" style="padding: 3px;" value="<?php echo $filtro[codigo]; ?>"  autocomplete="off" name="codigo" type="text" placeholder="" class="form-control input-md soNumero" value="<?php echo $filtro['codigo'] ?>">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="control-label" for="nome">Nome</label>
+                        <div class="">
+                            <input id="" name="nome" type="text" placeholder="" class="form-control input-md" value="<?php echo $filtro['nome'] ?>">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label" for="status">Status da Tarefa</label>
+                        <div class="">
+                            <select id="filtroStatusTarefas" name="statusTarefa" class="form-control">
+                                <option value="-1">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="control-label" for="status">Participantes</label>
+                        <div class="">
+                            <select id="filtroParticipantes" name="participantes" class="form-control">
+                                <option value="">Todos</option>
+                                <?php
+                                    foreach($view_participantes as $participantes):
+                                ?>
+                                    <option <?php $this->selected($participantes['codigoParticipante'], $filtro['participantes']);?>  value="<?php echo $participantes['codigoParticipante'] ?>"><?php echo $participantes['nomeParticipante'] ?></option>
+                                <?php
+                                    endforeach;
+                                ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-md-3">
+                        <label class="control-label marginTop" for="status">Projetos</label>
+                        <div class="">
+                            <select id="selectProjeto" name="projetos" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="control-label marginTop" for="status">Teste Concluído</label>
+                        <div class="">
+                            <select id="" name="testeConcluido" class="form-control">
+                                <option value="0" <?php echo ($filtro['testeConcluido'] == 0) ? "selected" : ""; ?>>Não</option>
+                                <option value="1" <?php echo ($filtro['testeConcluido'] == 1) ? "selected" : ""; ?>>Sim</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                            <div class="col-md-6" style="padding-left: 0px">
+                                  
+                                <label class="control-label marginTop" for="">De</label>
+                                <div class="">
+                                    <input id="" name="de" type="text" onkeypress="mascara(this, mask_data)" placeholder="" class="form-control input-md datepicker" autocomplete="off" value="<?php echo $filtro['de'] ?>" maxlength="10">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6" style="padding-right: 0px">
+                                    <label class="control-label marginTop" for="revenda">Até</label>
+                                    <div class="">
+                                        <input id="" name="ate" type="text" onkeypress="mascara(this, mask_data)" placeholder="" class="form-control input-md datepicker" autocomplete="off" value="<?php echo $filtro['ate'] ?>" maxlength="10">
+                                    </div>
+                             </div>
+                        </div>
+                        
+
+                        <div class="col-md-2">
+                            <label class="control-label marginTop" for="status">Status Release</label>
+                            <div class="">
+                                <select id="statusReleaseResult" name="statusReleaseResult" class="form-control statusReleaseResult">
+                                    <option value="-1">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label marginTop" for="status">Release</label>
+                            <div class="">
+                                <select id="releaseResultado" name="releaseResultado" class="form-control releaseResultado">
+                                    <option value="-1">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    <div class="col-md-12">
+                        <button style="margin-top: 20px;" class="btn btn-default  pull-right" type="submit">
+                            <span class="glyphicon glyphicon-search"></span> Buscar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                
+            </div>
+            <br>
+        </form>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th style="width: 8%;">Cadastro</th>
+                                <th>Solicitação</th>
+                                <th>Release</th>
+                                <th>Prioridade</th>
+                                <th style="width: 19%;">Status da Tarefa</th>
+                                <th style="width: 8%;">Conclusão</th>
+                                <th style="width: 17%;">Testado</th>
+                                <th>Projeto</th>
+                                <th style="width: 20%;">Participante(s)</th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            if($view_listaTarefa['dados'][0]['codigo']):
+                                foreach($view_listaTarefa['dados'] as $listaTarefa): ?>
+                                    <tr style="cursor:pointer">
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"> <?php echo $listaTarefa['codigo']; ?></a></td>
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['titulo']; ?></a></td> 
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo isset($listaTarefa['data_cadastro']) == '31/12/1969' ? date('d/m/Y',strtotime($listaTarefa['data_cadastro'])) : ''; ?></a></td>  
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['codigoSolicitacao']; ?></a></td> 
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['codigoRelease']; ?> - <?php echo $listaTarefa['nomeRelease']; ?></a></td> 
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['prioridade']; ?></a></td> 
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['status']; ?></a></td> 
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['fim_real'] != '0000-00-00' ? date('d/m/Y',strtotime($listaTarefa['fim_real']))  : '' ?></a></td>  
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['testeConcluido'] == 1 ? "Sim": "Não"; ?></a></td>  
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['nomeProjeto'];?></a></td>  
+                                        <td onclick="redireciona('/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>')"><a class="linkTabelaFormat" href="/tarefa/minhasTarefasEditar/<?php echo date(Y) ?>/97/id/<?php echo $this->criptografaParametro($listaTarefa[codigo]); ?>"><?php echo $listaTarefa['participantes']; ?></a></td> 
+                                    </tr> 
+                                <?php 
+                                endforeach;
+                            endif;
+                            ?>
+                        </tbody>
+                    </table>
+                    <?php echo ($view_listaTarefa['paginacao'] != '') ? $view_listaTarefa['paginacao'] : "Total de registro: ".(isset($view_listaTarefa['dados'][0]['codigo']) ? count(array_column($view_listaTarefa['dados'],'codigo')) : '0'); ?>
+                </div>
+            </div>
+        </div> <!--Até aqui-->
+    </div>
+</div>
+<?php include_once "app/views/gestaoProjeto/tarefa/modal/novo.html"; ?>
+<?php include_once "app/views/inc/footer.html"; ?>
+<?php include_once "app/views/gestaoProjeto/rodape.html"; ?>
+<?php
+    if($parametrosRetorno['tipoRetorno'] == 'editarTarefa'){
+        $tipoRetornoTarefa = $this->getEstadoUrl('/projeto/getTarefa');
+    }
+    if($parametrosRetorno['tipoRetorno'] == 'editarRelease'){
+        $tipoRetornoRelease = $this->getEstadoUrl('/projeto/getRelease');
+    }
+?>
+<script>
+    var anoAtual                = <?php echo date('Y'); ?>,
+        status                  = <?php echo ($filtro[statusTarefa]) ? $filtro[statusTarefa] : '1'; ?>,
+        grupoProjeto            = <?php echo ($filtro[grupoProjeto]) ? $filtro[grupoProjeto] : '1'; ?>,
+        tipoProjeto             = <?php echo ($filtro[tipoProjeto]) ? $filtro[tipoProjeto] : '0'; ?>,
+        responsavelProjeto      = <?php echo ($filtro[responsavel]) ? $filtro[responsavel] : '0'; ?>,
+        projetosSelect          = <?php echo ($filtro[projetos]) ? $filtro[projetos] : '0'; ?>,
+
+        parametroRetornoTarefa  = "<?php echo $tipoRetornoTarefa; ?>";
+        parametroRetornoRelease = "<?php echo $tipoRetornoRelease; ?>";
+    
+        $('.soNumero').on('keyup',function(e){
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+</script>
+
+<script src="/public/js/modulo/gestaoProjeto/listaProjeto.js?v.2.49"></script>
+<script src="/public/js/froala_editor.min.js?v.2.49"></script>
+<script src="/public/js/langs/pt_br.js?v.2.49"></script>
+<script src="/public/js/jquery.form.min.js?v.2.49"></script>
+
+<script>
+    $(function() {
+        
+        $('.editor').editable({
+            
+            inlineMode: false,
+            borderColor: "#cccccc",
+            editorClass: "form-control",
+            height: 170,
+            language: "pt_br",
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'outdent', 'indent', 'selectAll', 'createLink', 'insertVideo', 'table', 'undo', 'redo', 'insertHorizontalRule', 'uploadFile', 'removeFormat', 'fullscreen'],
+        })
+    });
+
+    $('.soNumero').on('keyup',function(e){
+        $(this).val(this.value.replace(/\D/g, ''));
+    });
+</script>
+
+<script>
+
+    var releaseResultado = <?php echo ($filtro[releaseResultado]) ? $filtro[releaseResultado] : '0'; ?>,
+    statusReleaseResult  = <?php echo ($filtro[statusReleaseResult]) ? $filtro[statusReleaseResult] : '3'; ?>;
+
+    consultaPopulaSelect('statusReleaseResult', '/ajax/getStatusRelease/selecionaStatus/' + anoAtual + '/96', statusReleaseResult, false);    
+    
+    var falseTrue = true;
+
+    if(statusReleaseResult  != '-1'){
+
+        falseTrue = false;
+    }else{
+        falseTrue = true;
+    }
+
+    retornaRelease(statusReleaseResult,falseTrue);
+    
+    $('.statusReleaseResult').change(function(){
+
+        var codigo = $(this).val();
+
+        trueFalse = true;
+        if(codigo != '-1'){
+            trueFalse = false;
+        }else{
+            trueFalse = true;
+        }
+
+        retornaRelease(codigo,trueFalse);
+    });
+
+    function retornaRelease(param, VerdadeiroFalso = true){
+        consultaPopulaSelect('releaseResultado', '/ajax/getRelease/seleciona/'+ param, releaseResultado, true,false,VerdadeiroFalso);
+    }
+
+</script>
+
+

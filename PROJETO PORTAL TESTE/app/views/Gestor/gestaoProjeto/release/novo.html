@@ -1,0 +1,290 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<link href="/public/css/bootstrap-select.css?v2.0.2.3" rel="stylesheet">
+<link href="/public/css/froala_editor.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+<style>
+    .froala-editor.f-basic {
+        z-index: 10;
+    }
+
+    .containerConteudoParticipante {
+        overflow: scroll;
+        height: 320px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Releases</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <ul class="list-inline lista_submenu_pagina">
+                    <li class="px-0 barra_separacao">
+                        <a href="#" class="text-muted disabled">Releases</a>
+                    </li>
+                    <li class="px-0 barra_separacao">
+                        <a href="/Gestor/solicitacoes/index/<?php echo date('Y'); ?>/168"
+                            class="text-muted">Solicitações</a>
+                    </li>
+                    <li class="px-0">
+                        <a href="/Gestor/notasDeVersao/index/<?php echo date('Y'); ?>/172" class="text-muted">Notas de
+                            Versão</a>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/releases/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="formRequestSolicitacao" class="GestorCrudd"
+                    action="/Gestor/releases/gravar/<?php echo date(Y) ?>/169" method="post">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label>Nome *</label>
+                            <input type="text" name="nome" class="form-control"
+                                value="<?php echo $view_release['nome']; ?>">
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="col-md-12 form-group">
+                            <label>Conteúdo *</label>
+                            <textarea class="form-control" id="edit"
+                                name="conteudo"><?php echo $view_conteudo[0]['texto']; ?></textarea>
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="col-md-12 form-group btn-acoes-form mt-3">
+                            <button type="submit" class="btn btn-info btn-salvar" form="formRequestSolicitacao">
+                                <i class="mdi mdi-account-check"></i>
+                                Salvar
+                            </button>
+
+                            <a href="<?php echo $this->getEstadoUrl('/releases/index_action'); ?>"
+                                class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="" id="formModalConfirmarOperacao" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmarOperacao" tabindex="-1" role="dialog"
+        aria-labelledby="modalConfirmarOperacao" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12" id="msg"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="modal fade" id="filtroSolicitacao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Adicionar Participante</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+
+            <form id="formAddParticipante" name="formAddParticipante" class="GestorCrudd" action="" method="post">
+                <div class="modal-body modalBarraRolagem">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" class="form-control"
+                                placeholder="Digite o nome da pessoa que você deseja buscar"
+                                id="nomeBuscaNovoParticipante">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-info" onclick="buscaNovoParticipante()">
+                                    <i class="fa fa-search"></i> Pesquisar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="containerConteudoParticipante">
+                        <table class="table table-striped table-bordered table-hover">
+                            <tbody id="modelolistaNovoParticipante" style="display: none;">
+                                <tr onclick='marcarCampoCheckado("@@codigo@@")' class="cursorLink">
+                                    <td style="width: 5%;">
+                                        <input type="checkbox" id="ck@@codigo@@" name="participante[]"
+                                            value="@@codigo@@">
+                                        <i id="iconeck@@codigo@@" class="far fa-square" style="font-size: 11pt;"></i>
+                                    </td>
+                                    <td>@@nome@@</td>
+                                </tr>
+                            </tbody>
+                            <tbody id="listaNovoParticipante"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="bt-submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+<script>
+    var tipoNovoParticipante;
+    var anoAtual = "<?php echo date('Y'); ?>";
+    var idRelease = "<?php echo $this->getParam(id); ?>";
+
+    //desabilita o evento submit ao dar enter no campo de busca
+    $('#nomeBuscaNovoParticipante').keypress(function (e)
+    {
+        if (e.which == 13)
+        {
+            e.preventDefault();
+            buscaNovoParticipante();
+        }
+    });
+
+    $(function ()
+    {
+        const options = {
+            inlineMode: false,
+            borderColor: "#ccc",
+            editorClass: "form-control",
+            height: 400,
+            language: "pt_br",
+            plainPaste: true,
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'indent', 'createLink', 'table', 'undo', 'redo', 'insertHorizontalRule', 'removeFormat', 'fullscreen']
+        };
+
+        $('#edit').editable(options);
+        $('.froala-element').on('keyup', function ()
+        {
+            $('#edit').val($(this).html());
+        });
+    });
+
+    consultaPopulaSelect('statusRelease', "/Gestor/releases/getStatusRelease/<?php echo date(Y); ?>/169", "<?php echo $view_release[id_status_release]; ?>");
+
+    function addParticipante(tipo)
+    {
+        $('#filtroSolicitacao').modal();
+        $('#formAddParticipante').attr('action', "/Gestor/releases/adicionarParticipante/" + anoAtual + "/169/id/" + idRelease + "/tipo/" + tipo);
+
+        tipoNovoParticipante = tipo;
+        listaNovoParticipante(tipo);
+    }
+
+    function listaNovoParticipante(tipo, filtro = '')
+    {
+        if (tipo == 6)
+        {
+            url = '/ajax/getFuncionarioRevenda';
+        }
+
+        consultaPopula('listaNovoParticipante', url + filtro);
+    }
+
+    function buscaNovoParticipante()
+    {
+        var nome = $('#nomeBuscaNovoParticipante').val();
+
+        if (nome != '')
+        {
+            filtro = '?nome=' + nome;
+            listaNovoParticipante(tipoNovoParticipante, filtro);
+        }
+    }
+
+    function marcarCampoCheckado(codigo)
+    {
+        let id = `#iconeck${codigo}`;
+
+        if ($(id).hasClass("fa-check-square"))
+        {
+            $(`input#ck${codigo}`).attr("checked", false);
+            $(id).removeClass("fa-check-square").addClass("fa-square");
+        }
+        else 
+        {
+            $(`input#ck${codigo}`).attr("checked", true);
+            $(id).removeClass("fa-square").addClass("fa-check-square");
+        }
+    }
+
+    function removerParticipanteRelease(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+</script>

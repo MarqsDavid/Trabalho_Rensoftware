@@ -1,0 +1,138 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<link href="/public/css/bootstrap-select.css?v2.0.2.3" rel="stylesheet">
+<link href="/public/css/froala_editor.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+<style>
+    .froala-editor.f-basic {
+        z-index: 10;
+    }
+
+    .containerConteudoParticipante {
+        overflow: scroll;
+        height: 320px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Itens de Versão</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Cadastro</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/notasDeVersao/notaItemDeVersaoLista');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="formRequestSolicitacao" class="GestorCrudd"
+                    action="/Gestor/notasDeVersao/notaItemDeVersaoGravar/<?php echo date('Y') ?>/172/nota/<?php echo $this->GetParam('nota');?>"
+                    method="post">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-8 form-group">
+                                <label>Título *</label>
+                                <input type="text" name="titulo" class="form-control">
+                                <span class="help-block"></span>
+                            </div>
+
+                            <div class="col-md-4 form-group">
+                                <label>Vincular Projeto *</label>
+                                <select name="projetos[]" id="" class="form-control" data-live-search="true" multiple>
+                                    <option value="">selecionar</option>
+                                    <?php foreach($view_projetos as $lista):?>
+                                    <option value="<?php echo $lista['codigo']?>">
+                                        <?php echo $lista['nome']?>
+                                    </option>
+                                    <?php endforeach;?>
+                                </select>
+                                <span class="help-block"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group">
+                                <label>Observação *</label>
+                                <textarea class="form-control cadastrarItemNota" id="edit"
+                                    name="Id_texto_vinculado"></textarea>
+                                <span class="help-block"></span>
+                            </div>
+
+                            <div class="col-md-12 form-group btn-acoes-form mt-3">
+                                <button type="submit" class="btn btn-info btn-salvar" form="formRequestSolicitacao">
+                                    <i class="mdi mdi-account-check"></i>
+                                    Salvar
+                                </button>
+    
+                                <a href="<?php echo $this->getEstadoUrl('/notasDeVersao/index_action'); ?>"
+                                    class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script src="/public/js/moduloNota/pluginCuston.js"></script>
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+<script>
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+    });
+
+    $(function ()
+    {
+        const options = {
+            inlineMode: false,
+            borderColor: "#ccc",
+            editorClass: "form-control",
+            height: 400,
+            language: "pt_br",
+            plainPaste: true,
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'indent', 'createLink', 'table', 'undo', 'redo', 'insertHorizontalRule', 'removeFormat', 'fullscreen']
+        };
+
+        $('#edit').editable(options);
+        $('.froala-element').on('keyup', function ()
+        {
+            $('#edit').val($(this).html());
+        });
+    });
+    function sendFile(file, editor)
+    {
+        data = new FormData();
+        data.append("file", file);
+        $.ajax({
+            data: data,
+            type: "POST",
+            url: "/notaItemDeVersao/uploadImgNotaItemVersao/<?php echo date(Y) ?>/106",
+            cache: false,
+            contentType: false,
+            processData: false,
+            success: function (url)
+            {
+                $(editor).summernote("editor.insertImage", url);
+            }
+        });
+    }
+</script>

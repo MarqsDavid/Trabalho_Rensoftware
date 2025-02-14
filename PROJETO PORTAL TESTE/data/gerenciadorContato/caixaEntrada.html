@@ -1,0 +1,221 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);?>
+
+<div class="active" id="A">
+
+    <?php include_once "app/views/inc/sidebarLeft.html"; ?>
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span>Gerenciador de contatos</strong>
+        </div>
+
+        <hr>
+        <div class="row">
+            <div class="col-sm-9 col-md-12">
+                <ul class="nav nav-tabs" role="tablist" id="myTab">
+                    <?php if($this->verificaAction(74) == true): ?>
+                    <li id="01" class="<?php echo ($filtro['tipo'] == 1) ? 'active' : '' ?>"><a href="<?php $itemOrdem = $this->addParametroUrlGet(['tipo' => 1]); echo $itemOrdem['url'].'?'.$itemOrdem['parametros'] ?>"><i class="fa fa-user" aria-hidden="true"></i> Cliente</a></li>
+                    <?php endif; ?>
+                    <?php if($this->verificaAction(75) == true): ?>
+                    <li id="02" class="<?php echo ($filtro['tipo'] == 2) ? 'active' : '' ?>"><a href="<?php $itemOrdem = $this->addParametroUrlGet(['tipo' => 2]); echo $itemOrdem['url'].'?'.$itemOrdem['parametros'] ?>"><span class="glyphicon glyphicon-briefcase"></span>Revendas</a></li>
+                    <?php endif; ?>
+                    <?php if($this->verificaAction(76) == true): ?>
+                    <li id="03" class="<?php echo ($filtro['tipo'] == 3) ? 'active' : '' ?>"><a href="<?php $itemOrdem = $this->addParametroUrlGet(['tipo' => 3]); echo $itemOrdem['url'].'?'.$itemOrdem['parametros'] ?>"><span class="glyphicon glyphicon-tags"></span>Soluções</a></li>
+                    <?php endif; ?>
+                    <?php if($this->verificaAction(79) == true): ?>
+                    <li id="06" class="<?php echo ($filtro['tipo'] == 6) ? 'active' : '' ?>"><a href="<?php $itemOrdem = $this->addParametroUrlGet(['tipo' => 6]); echo $itemOrdem['url'].'?'.$itemOrdem['parametros'] ?>"><i class="fa fa-users" aria-hidden="true"></i> Parceiros</a></li>
+                    <?php endif; ?>
+                    <?php if($this->verificaAction(78) == true): ?>
+                    <li id="05" class="<?php echo ($filtro['tipo'] == 5) ? 'active' : '' ?>"><a href="<?php $itemOrdem = $this->addParametroUrlGet(['tipo' => 5]); echo $itemOrdem['url'].'?'.$itemOrdem['parametros'] ?>"><span class="glyphicon glyphicon-plus"></span>Trabalhe Conosco</a></li>
+                    <?php endif; ?>
+                    <?php if($this->verificaAction(77) == true): ?>
+                    <li id="04" class="<?php echo ($filtro['tipo'] == 4) ? 'active' : '' ?>"><a href="<?php $itemOrdem = $this->addParametroUrlGet(['tipo' => 4]); echo $itemOrdem['url'].'?'.$itemOrdem['parametros'] ?>"><span class="glyphicon glyphicon-wrench"></span>Suporte</a></li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="tab-content">
+
+                <div class="tab-pane fade in active" id="">
+                    <div class="col-md-12" style="margin-top: 15px;">
+
+                        <a href="#" class="btn btn-default" data-toggle="modal" data-target="#filtroContato">
+                            <span class="glyphicon glyphicon-filter"></span> Filtro
+                        </a>
+
+                        <a href="<?php echo $this->getEstadoUrl('/gerenciarContato/index_action'); ?>" class="btn btn-default">
+                            <span class="glyphicon glyphicon-refresh"></span> Atualizar
+                        </a>
+
+                        <?php if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])): ?>
+                        <a href="/gerenciarContato/index/<?php echo date('Y') ?>/33" class="btn btn-primary" style="margin-right: 10px;"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Filtro</a>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="list-group">
+
+                            <?php foreach ($view_contatos['dados'] as $lista): ?>
+
+                            <div class="col-sm-9 col-md-12" style="padding-left: 0px; padding-right: 0px;">
+
+                                <div class="list-group-item linkSemFormatacao <?php echo ($lista['status']==1 ) ? 'textoNegrito' : 'text-muted' ?>">
+
+                                    <a href="/gerenciarContato/detalhe/<?php echo date(Y) ?>/33/id/<?php echo $this->criptografaParametro($lista['codigo']) ?>">
+                                        <span class="label label-default" style='background-Color:<?php echo ($lista['status'] == 1) ? "#0a75bd" : "#999999"; ?>'>&nbsp;</span>
+                                        <span>
+                                                <?php echo $lista['nome']?>
+                                                <small>(<?php echo $lista['email']?>)</small>
+                                                <small><span class="glyphicon glyphicon-earphone"></span> <?php echo $lista['telefone']?></small> | <span class=""><?php echo $lista['cidade']?> - <?php echo $lista['uf']?></span><small class="text-muted textoSemNegrito"> <?php echo ($lista['status'] > 2) ? "Respondido" : "Não respondido"; ?></small>                                                                        
+                                         </span>
+                                    </a>
+
+                                    <span class="visible-lg pull-right">
+                                            <span class="glyphicon glyphicon-time"></span>
+                                    <?php echo $this->converteData->ConvDateTime($lista['data_cad']); ?>
+
+                                    <button type="button" class="btn btn-danger btn-xs" onclick='acaoConfirma("deletar","/gerenciarContato/excluir/<?php echo date(Y); ?>/33/id/<?php echo $this->criptografaParametro($lista[codigo]); ?>")'>Excluir</button>
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <?php endforeach; ?>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <br>
+                <?php echo $view_contatos['paginacao'] ?>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal Filtros -->
+<form class="form-horizontal" action="" method="get">
+    <div class="modal fade" id="filtroContato" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Filtro contato</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="nome">Nome:</label>
+                        <div class="col-md-7">
+                            <input id="nome" name="nome" type="text" placeholder="" class="form-control input-md">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="email">E-mail:</label>
+                        <div class="col-md-7">
+                            <input id="email" name="email" type="text" placeholder="" class="form-control input-md">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="estado">Estado:</label>
+                        <div class="col-md-7">
+                            <select id="estado_uf" name="estado_uf" class="form-control selectpicker" data-live-search="true">
+                                <option value="">selecione</option>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="cidade">Cidade:</label>
+                        <div class="col-md-7">
+                            <select id="cidade_uf" name="cidade_uf" class="form-control selectpicker" data-live-search="true">
+                                <option value="">Selecione o Estado</option>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="status">Status visivel:</label>
+                        <div class="col-md-7">
+                            <select name="statusVisivel" class="form-control selectpicker" data-live-search="true">
+                                <option value="">Todos</option>                        
+                                <option value="1">Não lidas</option>
+                                <option value="2">Lidas</option>
+                                <option value="3">Respondidos</option>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    <input type="hidden" name="tipo" value="<?php echo $filtro[tipo];?>">
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="bt-buscar" class="btn btn-primary">Buscar</button>
+                    <button type="reset" class="btn btn-default">Limpar</button>
+                    <button type="button" data-dismiss="modal" class="btn btn-default">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script src="/public/js/modulo/gerenciadorContato/caixaEntrada.js?v.2.49"></script>
+
+<script>
+    if ($('#myTab > li').hasClass("active") == false) {
+        var el = document.getElementById('myTab');
+        var idTab = el.children[0].id;
+
+        $('#' + idTab + '').addClass('active');
+
+    }
+
+
+    // $(function(){
+    //     $('#estado_uf').change(function(){
+    //         if( $(this).val() ) {
+    //             $('.carregando').show();
+    //             $.getJSON('/system/lib/ajax/cidades.php?search=',{estado: $(this).val(), ajax: 'true'}, function(j){
+
+    //                 var options = '<option value="-1">selecione a cidade</option>';
+    //                 var options2 = '<option value="-1">Nenhuma cidade encontrada</option>';
+
+    //                 if(j == null){
+    //                     $('.carregando').hide();
+    //                     $('#cidade_uf').html(options2).show();
+
+    //                 }else{
+    //                     for (var i = 0; i < j.length; i++) {
+    //                         options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+    //                     }
+    //                     $('#cidade_uf').html(options);
+    //                     $('#cidade_uf.selectpicker').selectpicker('refresh');
+    //                     $('.carregando').hide();
+
+    //                 }
+
+    //             });
+    //         } else {
+    //             $('#cidade_uf').html('<option value="-1">– Escolha um estado –</option>');
+    //         }
+    //     });
+    // });
+</script>

@@ -1,0 +1,54 @@
+<html>
+<head>
+	<title>PNotify Testing</title>
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.js"></script>
+    <script type="text/javascript" src="pnotify.core.js"></script>
+
+    <link href="/public/css/bootstrap.css?v.2.3" rel="stylesheet">
+
+    <link type="text/css" rel="stylesheet" href="//ajax.googleapis.com/ajax/libs/jqueryui/1.8.17/themes/ui-lightness/jquery-ui.css" />
+    <link type="text/css" rel="stylesheet" href="pnotify.core.css" />
+    <script type="text/javascript" src="pnotify.desktop.js"></script>
+</head>
+<body>
+
+    <a href="#" onclick="teste()">Opa</a>
+
+    <h2>teste</h2>
+    <script>
+        $(function(){
+            PNotify.desktop.permission();
+			new PNotify({
+				title: 'Teste notificação',
+                text: 'Existe um novo pedido aguardando aprovaçãoxcvxcvcvcxvxcvxcvcxvcxvdfgfdgsdgvbxcbdsfgcbvbsdfbvcxbfdsgdsfg',
+                type: 'success',
+                hide: false,
+                insert_brs: true,
+                history: {
+                        history: true
+                    },
+                desktop: {
+                        desktop: true
+                        //icon: 'includes/teste2.png'
+                    }
+			}).get().click(function(e) {
+                if ($('.ui-pnotify-closer, .ui-pnotify-sticker, .ui-pnotify-closer *, .ui-pnotify-sticker *').is(e.target)) return;
+                alert('Hey! You clicked the desktop notification!');
+            });
+			// If this blinky works, then it ran the above function.
+			//$("h2").hide(400).show(400);
+		});
+    </script>
+
+    <script>
+    function teste(){
+        new PNotify({
+    title: 'Sticky Success',
+    text: 'Sticky success... I\'m not even gonna make a joke.',
+    type: 'success',
+    hide: false
+});
+    }
+    </script>
+</body>
+</html>

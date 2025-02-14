@@ -1,0 +1,190 @@
+<?php include_once "inc/header.html"; ?>
+
+    <div class="tab-pane active" id="A">
+          
+    <?php include_once "inc/sidebarLeft.html"; ?>
+      <br class="visible-xs">
+      <div class="col-xs-12 col-sm-12 zeroPadding">
+      <h2>Importação de dados</h2>
+
+      <?php print_r($view_teste); ?>
+      
+    <br>
+
+    <div class="alert" style="display: none;"></div>
+    
+      <ul class="nav nav-tabs" role="tablist" id="myTab">
+        <li class="active"><a href="#prospect" role="tab" data-toggle="tab">Importar Prospects</a></li>
+        <li><a href="/importador/validaComissaoRepresentante/<?php echo date('Y') ?>/46">Validador de títulos</a></li>
+        <li><a href="/importador/analisaPermissaoUsuario/<?php echo date('Y') ?>/46">Analisar permissões de usuários</a></li>
+      </ul>
+      <div class="tab-content">
+        <div class="tab-pane active" id="prospect">
+          <br>
+            <form action="/importador/importar/<?php echo date('Y') ?>/46" method="post" enctype="multipart/form-data">
+            <div class="panel panel-default">
+              <div class="panel-body">
+              
+              <div class="row">
+              <div class="col-md-4"> 
+                <label class="col-md-12 control-label" for="radios">Tipo de arquivo</label>
+                  <label class="radio-inline" for="radios-0">
+                    <input type="radio" name="tipoArquivo" id="radios-0" value="0" checked="true" required>
+                    PDF
+                  </label> 
+                </div>
+
+                 <div class="col-md-4">
+              <label class="col-md-12 control-label">Enviar arquivos</label>
+              <input id="filebutton" name="arquivo[]" class="input-file btn btn-default" title="Selecionar arquivo" type="file" multiple>
+              </div>
+
+               <div class="col-md-4">
+              <label class="col-md-12 control-label">Separador</label>
+               <input class="form-control" type="text" name="separador" value="Código">
+              </div>
+
+              </div>
+
+              <hr>
+
+              <div class="row">
+             <div class="col-md-4">
+                <label>Campos e colunas:</label>                         
+
+                    <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Empresa/Nome">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                 <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Logradouro">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Bairro">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Telefone">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                   <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Tipo">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                   <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Número">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                   <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Complemento">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="CEP">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Cidade/UF">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="e-Mail">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Qtde de Usuários">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Valor Referência">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Valor">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+                  <br>
+                  <div class="input-group">
+                    <input class="form-control" type="text" name="campoColuna[campo][]" value="Prod. similar">
+                    <div class="input-group-addon btn-danger">x</div>
+                  </div>
+            </div>
+            
+        </div>
+  </div>
+
+           </div>
+               <div class="panel-footer">
+                  <input class="btn btn-success bt-submit" type="submit" value="Iniciar importação">
+                </div>
+            </div> 
+          
+        </div>
+        </form>
+ 
+      </div>
+ 
+</div>
+</div>
+
+
+
+
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+
+<script src="/public/js/bootstrap.file-input.js?v.2.49"></script>
+    <script type="text/javascript">
+        $(function(){
+            $('input[type=file]').bootstrapFileInput();
+        });
+</script>
+
+<script type="text/javascript">
+    $('.carregando').hide();
+    $(function(){
+      $('#unidade').change(function(){
+        if( $(this).val() ) {
+          $('#vendedor').hide();
+          $('.carregando').show();
+          $.getJSON('/system/lib/ajax/vendedor.php?search=',{codigoUnidade: $(this).val(), ajax: 'true'}, function(j){
+            
+            var options = '<option value="0">selecione um vendedor</option>';
+            var options2 = '<option value="0">Nenhum vendedor encontrado</option>'; 
+            
+            if(j == null){
+              $('.carregando').hide();
+              $('#vendedor').html(options2).show();
+            
+            }else{
+
+            for (var i = 0; i < j.length; i++) {
+              options += '<option value="' + j[i].codigo + '">' + j[i].nome + '</option>';
+            }
+            $('#vendedor').html(options).show();
+            $('.carregando').hide();
+
+            }
+          
+          });
+        } else {
+             $('#vendedor').html('<option value="0">– Selecione um vendedor –</option>');
+        }
+      });
+    });
+</script>

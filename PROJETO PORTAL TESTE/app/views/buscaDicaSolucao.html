@@ -1,0 +1,242 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+    <div class="pull-right">
+      <?php if ($this->verificaAction(26) == true): ?>
+        <a href="/dicasSolucao/listaDicaSolucao/<?php echo date(Y) ?>/60" class="btn btn-default"><span class="glyphicon glyphicon-cog" aria-hidden="true"></span> Moderar postagens</a>
+      <?php endif ?>
+      <?php if ($this->verificaAction(17) == true): ?>
+        <a href="/dicasSolucao/novo/<?php echo date(Y) ?>/60" class="btn btn-success"><span class="glyphicon glyphicon-plus"></span> Novo</a>
+      <?php endif ?>
+    </div>
+    <strong class="text-primary"><span class="fs1" aria-hidden="true" data-icon="t"></span> Encontre dicas e soluções</strong>
+    </div>
+     <br>
+
+        <div class="row">
+
+          <div style="display:none" id="filtro">
+            
+            <div class="col-md-3">
+            <label>Por categorias</label>
+            <select name="categoria" id="categoria" class="selectpicker" data-live-search="true" multiple>
+                <option value="0">Todos</option>
+                <?php foreach ($view_listaCategorias as $categoria): ?>
+                <option value="<?php echo $categoria['codigo'] ?>"><?php echo $categoria['nome'] ?></option>
+                <?php endforeach ?>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+           <label>Por Aplicativos</label>
+            <select name="aplicativo" id="aplicativo" class="selectpicker" data-live-search="true" multiple>
+              <option value="0">Todos</option>
+               <?php foreach ($view_listaAplicativos as $aplicativo): ?>
+                <option value="<?php echo $aplicativo['codigo'] ?>" ><?php echo $aplicativo['nome'] ?></option>
+              <?php endforeach ?>
+            </select>
+          </div>
+
+          </div>
+
+        </div>
+     
+        <div class="row">
+          <div class="col-md-12">
+              
+                <div class="input-group"> 
+                <div class="input-group-btn search-panel">
+                <a href="#" class="btn btn-primary" id="ativaFiltro"><span id="filtrar">Filtrar pesquisa</span></a>
+                </div>
+
+                  <input type="text" class="form-control" name="busca" id="busca" placeholder="Informe o que você está procurando...">
+                  <span class="input-group-btn">
+                    <button class="btn btn-default" type="button" onclick="buscaDS()"><span class="glyphicon glyphicon-search"></span></button>
+                  </span>
+
+            </div>
+          </div>
+        </div>
+        <hr>
+
+        <div id="tesc">
+          
+        </div>
+
+        <div style="height:900px">
+          <div id="default" class="text-muted">
+            <br>
+            <center>
+              <h1 style="font-size:80pt"><span class="fs1" aria-hidden="true" data-icon=""></span></h1>
+              <span> 
+                Encontre dicas, soluções de situações inesperadas, tutoriais e muito mais. Além de poder pesquisar por qualquer palavra relacionada ao assunto que você procura é possível filtrar a buscar por <strong>categorias</strong> ou também por um ou vários <strong>aplicativos</strong>. Para usar esta opção clique em <strong>Filtrar pesquisa.</strong>
+              </span>
+            </center>
+          </div>
+
+          <div id="naoEncontrado" style="display:none">
+            <br>
+            <br>
+            <center>
+              Não encontramos nenhum resultado referente à sua pesquisa. Favor tente novamente informando palavras diferentes.
+            </center>
+          </div>
+
+          <div id="resultado" style="display:none">
+          </div>
+
+        <script>
+        function printResultado(res){
+
+          var conteudo = "";
+
+          $.each(res, function(i, item) {
+              //$('#tesc').append(res[i].problema);
+              conteudo += "<a href='/dicasSolucao/detalhe/<?php echo date(Y) ?>/60/id/"+res[i].codigo+"' title='Clique para visualizar mais informações' style='text-decoration: none; color:#545353;'>" +
+                                "<div class='row'> " +
+                                "<div class='col-md-12'>" +
+                                "<div class='info-block eventosProspect hover-azul' style='border-color:#dddddd'>" +
+                                  "<div class='row' style='color:#5C5B5B;'>" +
+                                    "<div class='col-md-12'>" +   
+                                      "<strong class='text-danger'>Situação</strong>" +
+                                      "<p>" + 
+                                       res[i].problema +
+                                      "</p>" +
+                                      "<small><span class='glyphicon glyphicon-time' aria-hidden='true'></span> "+res[i].data_alt+"</small>"+
+                                      "<hr class='hr-13'>" + 
+                                      "<strong class='text-success'>Solução</strong>" +
+                                      "<p>" + 
+                                        res[i].solucaoProblema+
+                                      "</p>" +
+                                    "</div>" +
+                                  "</div>" +
+                                "</div>" +
+                             " </div>" +
+                                "</div>" +
+                          "</a>";
+          });
+
+        $('#resultado').html(conteudo).hide().fadeIn(500);
+         
+        }
+        </script>
+        
+        </div>
+        
+
+        </div>
+</div>  
+
+<!--<script src="/public/js/jquery.1.7.2.js?v2.0.2.3"></script>-->
+<?php include_once "inc/footer.html"; ?>
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+
+ <script>
+    $(function() {
+        $('#edit').editable({
+        inlineMode: false,
+        borderColor: "#cccccc",
+        editorClass: "form-control",
+        height: 550,
+        language: "pt_br",
+        //caminho do controller que faz upload das imagens
+        imageUploadURL: '/dicasSolucao/uploadImg/'+<?php echo date('Y') ?>+'/60',
+        imageUploadParams: {id: "edit"},
+   
+      })
+
+    });
+
+
+</script>
+
+<script type="text/javascript">
+        $(window).on('load', function () {
+            $('.selectpicker').selectpicker({
+                'selectedText': 'cat'
+            });
+        });
+</script>
+
+<script>
+$('#ativaFiltro').on('click', function(event) {
+
+    if( $('#filtro').is(':visible') ) {
+       $('#filtro').hide();
+       $('#filtrar').html("Filtrar pesquisa");
+       $('select').prop('selectedIndex',0);
+   }
+   else {
+       $('#filtro').show();
+       $('#filtrar').html("Ocultar Filtro");
+   }
+
+});
+</script>
+
+<script>
+
+    function buscaDS(){
+
+        var cat = 0;
+        var app = 0;
+
+        if ($("#categoria").val() != null) {
+            cat = $("#categoria").val();
+        };
+
+        if ($("#aplicativo").val() != null) {
+            app = $("#aplicativo").val();
+        };
+
+        if($("#busca").val()) {
+
+            $('#default').hide();
+            //$('#loading').show();
+            $('#resultado').empty();
+
+            var busca = $("#busca").val();
+
+            $.getJSON('/dicasSolucao/buscar/<?php echo date(Y) ?>/60/busca/'+ busca +'/cat/'+ cat +'/app/'+ app +'',{ajax: 'true'}, function(resultado){
+
+                var options;
+
+                if (resultado != null) {
+                    $('#resultado').show();
+                    //$('#loading').hide();
+                    $('#naoEncontrado').hide();
+                }else{
+                    $('#naoEncontrado').show();
+                    $('#resultado').hide();
+                    //$('#loading').hide();
+                };
+
+                printResultado(resultado);
+            });
+        }
+        else{
+            $('#default').show();
+            //$('#loading').hide();
+            $('#resultado').empty();
+            $('#resultado').hide();
+        }
+
+    }
+
+
+$('#busca').on('keypress', function(e){
+    if ( e.keyCode == 13 && this.value ) {
+       buscaDS();
+    }
+});
+ 
+</script>

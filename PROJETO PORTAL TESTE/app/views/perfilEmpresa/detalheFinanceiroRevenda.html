@@ -1,0 +1,305 @@
+<?php 
+    include_once "app/views/inc/header.html";
+    $conversor = new conversaoHelper();
+
+    function LoopInformacoes($listaLancamentos, $conversor, $tipo = 0)
+    {
+        $title = ["Boletos EasyRen", "Boletos SCE"];
+        $totalBoleto = 0;
+        $totalComissao = 0;
+
+        $str = "
+            <tr>
+                <th colspan='9'>{$title[$tipo]}</th>
+            </tr>
+            <tr>
+                <th style='min-width: 112px;'>Código Título</th>
+                <th>Nome Cliente</th>
+                <th style='min-width: 150px;'>CNPJ Cliente</th>
+                <th class='text-right'>Emissão</th>
+                <th class='text-right'>Vencimento</th>
+                <th class='text-right'>Pagamento</th>
+                <th class='text-right' title='Percentual de comssão'>P.C</th>
+                <th class='text-right'>Boletos</th>
+                <th class='text-right'>Comissão</th>
+            </tr>
+        ";
+
+        foreach ($listaLancamentos AS $lancamento) 
+        {
+            if ($lancamento["tipo"] != $tipo) 
+            {
+                continue;
+            }
+
+            $str .= " 
+                <tr>
+                    <td>{$lancamento['codigoTitulo']}</td>
+                    <td>{$lancamento['nome']}</td>
+                    <td>{$lancamento['cnpjCpf']}</td>
+                    <td class='text-right'>" . $conversor->ConvDate($lancamento['emissao']) . "</td>
+                    <td class='text-right'>" . $conversor->ConvDate($lancamento['vencimento']) . "</td>
+                    <td class='text-right'>" . $conversor->ConvDate($lancamento['pagamento']) . "</td>
+                    <td>{$lancamento['percentualComissao']}%</td>
+                    <td class='text-right'>R$ " . number_format($lancamento['valorBoletos'] , 2, ',', '.') . "</td>
+                    <td class='text-right'>R$ " . number_format($lancamento['valorComissao'] , 2, ',', '.') . "</td>
+                </tr>
+            ";
+
+            $totalBoleto += $lancamento['valorBoletos'];
+            $totalComissao += $lancamento['valorComissao'];
+        }
+
+        $str .= "
+            <tr>
+                <td colspan='7' class='text-right'><strong>Total:</strong></td>
+                <td class='text-right' style='min-width: 120px;'><strong>R$ " . number_format($totalBoleto , 2, ',', '.') . "</strong></td>
+                <td class='text-right' style='min-width: 120px;'><strong>R$ " . number_format($totalComissao , 2, ',', '.') . "</strong></td>
+            </tr>
+        ";
+
+        return [
+            "Content" => $str,
+            "TotalBoleto" => $totalBoleto,
+            "TotalComissao" => $totalComissao,
+        ];
+    }
+
+    $resultadoBoletosSCE = LoopInformacoes($view_titulos, $conversor, 1);
+    $resultadoBoletosEasyRen = LoopInformacoes($view_titulos, $conversor);
+
+    $totalGeralLancamentosBoletos = ($resultadoBoletosSCE["TotalBoleto"] + $resultadoBoletosEasyRen["TotalBoleto"]);
+    $totalGeralLancamentosComissao = ($resultadoBoletosSCE["TotalComissao"] + $resultadoBoletosEasyRen["TotalComissao"]);
+?>
+
+<a href="<?php echo $this->getEstadoUrl('/perfilEmpresa/revenda'); ?>" class="btn btn-default">
+    <span class="bt-ivert-y glyphicon glyphicon-share-alt" aria-hidden="true"></span>
+    Voltar para financeiro
+</a>
+
+<strong class="text-primary pull-right">
+
+    <?php echo $view_perfilEmpresa[0]['codEntidade'].' - '.$view_perfilEmpresa[0]['razao'] ?>
+
+    <button type="button" id="detalhe-cliente" class="btn btn-default btn-xs" data-container="body" data-toggle="popover" data-placement="left">
+        Detalhes
+        <span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>
+    </button>
+    <div id="my-popover-container" style="display: none;">
+        <p>CNPJ/CPF: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['cnpjCpf'] ?></strong></p>
+        <p>Endereço: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['endereco'] ?></strong></p>
+        <p>Bairro: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['bairro'] ?></strong></p>
+        <p>CEP: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['cep'] ?></strong></p>
+        <p>Cidade: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['cidade'].' - '.$view_perfilEmpresa[0]['uf'] ?></strong></p>
+    </div>
+    <p><?php echo $view_perfilEmpresa[0]['nome'] ?></p> 
+</strong>
+
+
+<div class="row">
+
+    <div class="col-md-12">
+        <hr/>
+        <h3 class="text-info">
+            <small>Detalhes financeiros</small><br>
+            <?php $converte = new conversaoHelper; ?>
+            <span class="glyphicon glyphicon-calendar" aria-hidden="true"></span>
+            <?php echo $converte->Mes($this->getParam(mes)) ?> de <?php echo $this->getParam(ano) ?>
+        </h3>
+    </div>
+
+</div>
+
+<hr>
+<div class="tab-pane active" id="A">
+    <br class="visible-xs">
+
+    <ul class="nav nav-tabs" role="tablist" id="myTab">
+        <li class="active"><a href="#titulos" role="tab" data-toggle="tab">Títulos</a></li>
+        <li><a href="#debitos" role="tab" data-toggle="tab">Débitos</a></li>
+        <li><a href="#creditos" role="tab" data-toggle="tab">Créditos</a></li>
+    </ul>
+
+    <div class="tab-content">
+
+        <div class="tab-pane active" id="titulos">
+            <br />
+
+            <div class="row">
+                <div class="col-md-12">
+
+                    <!-- Table -->
+                    <table class="table table-striped table-bordered">
+                        <!-- <thead>
+                            <tr>
+                                <th>Código título</th>
+                                <th>Nome cliente</th>
+                                <th>CNPJ cliente</th>
+                                <th class="text-right">Emissão</th>
+                                <th class="text-right">Vencimento</th>
+                                <th class="text-right">Pagamento</th>
+                                <th class="text-right" title="Percentual de comssão">P.C</th>
+                                <th class="text-right">Valor boleto</th>
+                                <th class="text-right">Valor comissão</th>
+                            </tr>
+                        </thead> -->
+                        <tbody>
+                            <?php echo $resultadoBoletosSCE["Content"]; ?>
+                            <?php echo $resultadoBoletosEasyRen["Content"]; ?>
+
+                            <?php if(count($view_titulos[0]) <= 0) : ?>
+                                <tr>
+                                    <td colspan="9" class="text-center"><span>Não existem lançamentos para período selecionado!</span></td>
+                                </tr>
+                            <?php endif; ?>
+                        </tbody>
+
+                        <tfoot>
+                            <tr>
+                                <td colspan="7" class="text-right"><strong>Total Geral:</strong></td>
+                                <td class="text-right" style="min-width: 120px;"><strong>R$ <?php echo number_format($totalGeralLancamentosBoletos , 2, ',', '.'); ?></strong></td>
+                                <td class="text-right" style="min-width: 120px;"><strong>R$ <?php echo number_format($totalGeralLancamentosComissao , 2, ',', '.'); ?></strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tab-pane" id="debitos">
+            <br />
+            <div class="row">
+                <div class="col-md-12">
+
+                    <!-- Table -->
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nome cliente</th>
+                            <th>CNPJ cliente</th>
+                            <th class="text-right">Emissão</th>
+                            <th class="text-right">Vencimento</th>
+                            <th>Tipo licença</th>
+                            <th>Tipo débito</th>
+                            <th class="text-right">Qtd</th>
+                            <th class="text-right">Valor unitário</th>
+                            <th class="text-right">Valor total</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach($view_debitoRevenda AS $debito){
+
+                        $total[] = $debito['VALORTOTAL'];
+                        ?>
+                        <tr>
+                           <td><?php echo $debito['CODI'] ?></td>
+                            <td><?php echo $debito['NOMECLIENTE'] ?></td>
+                            <td><?php echo $debito['CNPJ'] ?></td>
+                            <td class="text-right"><?php echo $this->converteData->ConvDate($debito['DATAEMISSAO']) ?></td>
+                            <td class="text-right"><?php echo $this->converteData->ConvDate($debito['DATAVENCIMENTO']) ?></td>
+                            <td><?php echo $debito['TIPOLICENCA'] ?></td>
+                            <td><?php echo $debito['TIPODEBITO'] ?></td>
+                            <td class="text-right"><?php echo $debito['QUANTIDADELICENCAS'] ?>
+                            <td class="text-right">R$ <?php echo number_format($debito['VALORUNITARIO'] , 2, ',', '.'); ?></td>
+                            <td class="text-right">R$ <?php echo number_format($debito['VALORTOTAL'] , 2, ',', '.'); ?></td>
+                            <td>
+                                <!-- Single button -->
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default dropdown-toggle btn-xs" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        + info <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu pull-right open">
+                                        <li><a><strong>Descrição: </strong><br><?php echo $debito['INFORMACOES'] ?></a></li>
+                                        <li><a><strong>Usuário: </strong><br><?php echo $debito['USUARIO'] ?></a></li>
+                                        <li><a><strong>Data desconto comissão: </strong><br><?php echo $this->converteData->ConvDate($debito['DATA_DESCONTO_COMISSAO']) ?></a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                           </tr>
+                            <?php }  ?>
+
+                            <?php if(count($view_debitoRevenda[0]) <= 0){ ?>
+                        <tr><td colspan="11" class="text-center"><span>Não existem lançamentos para período selecionado!</span></td></tr>
+                        <?php } ?>
+                        </tbody>
+
+                        <tfoot>
+                        <tr>
+                            <td colspan="9" class="text-right"><strong>Total:</strong></td>
+                            <td class="text-right" colspan="2"><strong>R$ <?php echo number_format(array_sum($total) , 2, ',', '.'); ?></strong></td>
+                        </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tab-pane" id="creditos">
+            <div class="row">
+                <div class="col-md-12"><br>
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome cliente</th>
+                                <th>Emissão</th>
+                                <th>Vencimento</th>
+                                <th class="text-right">Valor total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php 
+                            $total = 0;
+                            foreach($view_creditoRevenda as $credito){
+                                $total += $credito['valorTotal'];
+                                ?>
+                                <tr>
+                                    <td><?php echo $credito['codigo']; ?></td>
+                                    <td><?php echo $credito['nomeCliente']; ?></td>
+                                    <td><?php echo $credito['dataEmissao']; ?></td>
+                                    <td><?php echo $credito['dataVencimento']; ?></td>
+                                    <td class="text-right">R$ <?php echo number_format($credito['valorTotal'],2,',','.'); ?></td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" class="text-right"><strong>Total</strong></td>
+                                <td class="text-right"><strong>R$ <?php echo number_format($total, 2,',','.'); ?></strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </td>
+        </tr>
+
+        </tbody>
+        </table>
+
+    </div>
+
+</div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script type="text/javascript">
+    $('#detalhe-cliente').popover(
+        {
+            html: true,
+            content: function() {
+                return $('#my-popover-container').html();
+            },
+            template: '<div class="popover my-popover" role="tooltip"><div class="arrow"></div><div class="popover-content"></div></div>'
+        }
+    );
+</script>
+

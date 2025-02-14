@@ -1,0 +1,89 @@
+<?php 
+    include_once "app/views/Gestor/inc/headerRelatorios.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+    $conversao = new conversaoHelper();
+?>
+
+<style>
+    .negrito,
+    tfoot {
+        font-weight: bold;
+    }
+
+    .destaque-fundo {
+        background-color: #7f7c7c !important;
+        color: #FFF !important;
+    }
+</style>
+<br>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-localidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 title">
+                        <h3 class="m-b-0 m-t-0">Relatório de Nota Fiscal de Serviço</h3>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <!-- 
+                                    <button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx"
+                                        id="excel">Excel</button>
+                                    -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <td class="negrito">Data</td>
+                                    <td colspan="6"><?php echo date('d/m/Y'); ?></td>
+                                </tr>
+                                <tr>
+                                    <th>Emissão</th>
+                                    <th>Cliente</th>
+                                    <th>Valor</th>
+                                    <th>Alíquota</th>
+                                    <th>Valor ISS</th>
+                                    <th>Emitente</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($view_lista as $l): ?>
+                                <tr>
+                                    <td><?php echo $conversao->ConvDate($l['data_emissao']); ?></td>
+                                    <td><?php echo $l['nome_cliente']; ?></td>
+                                    <td><?php echo $conversao->MoedaPadraoBR($l['valor_total_nf']); ?></td>
+                                    <td><?php echo  $conversao->MoedaPadraoBR($l['aliquota_iss']); ?></td>
+                                    <td><?php echo $conversao->MoedaPadraoBR($l['valor_iss']); ?></td>
+                                    <td><?php echo $l['prestador']; ?></td>
+                                    <td><?php echo $l['situacao_status_atual']; ?></td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

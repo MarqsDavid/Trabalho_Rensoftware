@@ -1,0 +1,305 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    
+    $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+?>
+
+<style>
+    label {
+        font-size: 10pt;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border-radius: 0px 4px 4px 0px;
+    }
+
+    .select2-container {
+        min-width: 140px;
+    }
+
+    .cursorLink {
+        cursor: pointer;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Notas de Versão</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <ul class="list-inline lista_submenu_pagina">
+                    <li class="px-0 barra_separacao">
+                        <a href="#" class="text-muted disabled">Notas de Versão</a>
+                    </li>
+                    <li class="px-0 barra_separacao">
+                        <a href="/Gestor/solicitacoes/index/<?php echo date('Y'); ?>/168" class="text-muted">Solicitações</a>
+                    </li>
+                    <li class="px-0">
+                        <a href="/Gestor/releases/index/<?php echo date('Y'); ?>/169" class="text-muted">Releases</a>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <?php if ($this->VerificaActionGestor(53)) : ?>
+                    <a href="/Gestor/notasDeVersao/novo/<?php echo date('Y') ?>/172" class="btn btn-success">
+                        <i class="fa fa-plus"></i> Novo
+                    </a>
+                <?php else: ?>
+                    <a href="#" class="btn btn-success disabled"><i class="fa fa-plus"></i> Novo</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="" method="get">
+                    <div class="row">
+                        <div class="form-group col-md-2">
+                            <label class="control-label" for="nome">De</label>
+                            <input name="de" type="text" placeholder=""
+                                class="form-control input-md datepicker naoLimpar" value="<?php echo $filtro['de'] ?>"
+                                autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_data)">
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="form-group col-md-2">
+                            <label class="control-label" for="nome">Até</label>
+                            <input name="ate" type="text" placeholder=""
+                                class="form-control input-md datepicker naoLimpar" value="<?php echo $filtro['ate'] ?>"
+                                autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_data)">
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="col-md-8 form-group">
+                            <label for="filtro">Pesquisa</label>
+                            <div class="input-group">
+                                <input id="filtro" name="filtro" type="text" placeholder="Código ou Título"
+                                    class="form-control" value="<?php echo $filtro['filtro'] ?>">
+
+                                <div class="input-group-append">
+                                    <button class="btn btn-info" type="submit">
+                                        <i class="fa fa-search"></i> Pesquisar
+                                    </button>
+
+                                    <a href="/Gestor/notasDeVersao/index/<?php echo date(Y); ?>/172"
+                                        class="btn btn-block btn-outline-secondary">
+                                        <span class="mdi mdi-format-list-bulleted"></span>
+                                        Listar todos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <?php if ($view_filas_disparo_email > 0) : ?>
+                <span>
+                    <span class="" style="font-weight: 400;">
+                        <img src="/public/img/loading.gif" width="20"> Lista de e-mails da nota de versão sendo enviada
+                    </span>&nbsp;&nbsp;
+                    <button type="button" onclick="recarregaPagina(1)" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-sync-alt"></i>
+                        Atualizar
+                    </button>
+                </span>
+                <?php endif; ?>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <th style="width: 5%;">Código</th>
+                                <th>Título</th>
+                                <th style="width: 8%;">Publicado</th>
+                                <th style="width: 12%;">Publicação</th>
+                                <th style="width: 22%;"></th>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_lista['dados'] as $lista):?>
+                                <tr>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(54) ? "<a class='d-block p-2' href='/Gestor/notasDeVersao/editar/" . date('Y') . "/172/cod/" . $this->criptografaParametro($lista['codigo'])."'>" : "" ?>
+                                            <?php echo $lista['codigo'] ?>
+                                        <?php echo $this->VerificaActionGestor(54) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(54) ? "<a class='d-block p-2' href='/Gestor/notasDeVersao/editar/" . date('Y') . "/172/cod/" . $this->criptografaParametro($lista['codigo'])."'>" : "" ?>
+                                            <?php echo $lista['titulo'] ?>
+                                        <?php echo $this->VerificaActionGestor(54) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="text-center cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(54) ? "<a class='d-block p-2' href='/Gestor/notasDeVersao/editar/" . date('Y') . "/172/cod/" . $this->criptografaParametro($lista['codigo'])."'>" : "" ?>
+                                            <?php echo ($lista['status'] == 1 ? '<div class="label" style="background:#648f01;"><i class="fa fa-thumbs-o-up" aria-hidden="true"></i> Sim</div>': '<div class="label" style="background:#cf3c3c;"><i class="fa fa-thumbs-o-down" aria-hidden="true"></i> Não</div>') ?>
+                                        <?php echo $this->VerificaActionGestor(54) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="cursorLink p-0">
+                                        <?php echo $this->VerificaActionGestor(54) ? "<a class='d-block p-2' href='/Gestor/notasDeVersao/editar/" . date('Y') . "/172/cod/" . $this->criptografaParametro($lista['codigo'])."'>" : "" ?>
+                                            <?php echo ($lista['data_publicacao'] != '0000-00-00') ? date('d/m/Y',strtotime($lista['data_publicacao'])) : ""?>
+                                        <?php echo $this->VerificaActionGestor(54) ? "</a>" : "" ?>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="/Gestor/notasDeVersao/notaItemDeVersaoLista/<?php echo date('Y')?>/172/cod/<?php echo $this->criptografaParametro($lista['codigo']);?>" class="btn btn-sm btn-info ">
+                                            <i class="fa fa-list"></i>
+                                            Itens de Versão
+                                        </a>
+
+                                        <?php if ($lista['status'] == 1 ): ?>
+                                            <a href="#" onclick='enviarEmailNotaDeVersao("/Gestor/notasDeVersao/enviaEmailParaUsuario/<?php echo date(Y) ?>/172/codigo/<?php echo $this->criptografaParametro($lista[codigo]);?>")' class="btn btn-sm btn-outline-secondary" title="Enviar e-mail">
+                                                <i class="fa fa-envelope"></i>
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="#" class="btn btn-sm btn-outline-secondary disabled" title="Enviar e-mail"><i class="fa fa-envelope"></i></a>
+                                        <?php endif; ?>
+
+                                        <?php if ($this->VerificaActionGestor(54)) : ?>
+                                            <a href="/Gestor/notasDeVersao/editar/<?php echo date('Y');?>/172/cod/<?php echo $this->criptografaParametro($lista['codigo']);?>" class="btn btn-sm btn-outline-secondary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="#" class="btn btn-sm btn-outline-secondary disabled"><i class="fas fa-edit"></i></a>
+                                        <?php endif; ?>
+
+                                        <?php if ($this->VerificaActionGestor(55)) : ?>
+                                            <a href="#" class="btn btn-sm btn-outline-secondary" onclick='removerNotaDeVersao("/Gestor/notasDeVersao/excluir/<?php echo date(Y)?>/172/cod/<?php echo $this->criptografaParametro($lista[codigo]) ?>")'>
+                                                <i class="fas fa-times"></i>
+                                            </a>
+                                        <?php else: ?>
+                                            <a href="#" class="btn btn-sm btn-outline-secondary disabled"><i class="fas fa-times"></i></a>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                                <?php endforeach;?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_lista['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="" id="formModalConfirmarOperacaoEmail" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmarOperacaoEmail" tabindex="-1" role="dialog"
+        aria-labelledby="modalConfirmarOperacaoEmail" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 form-group" id="msg"></div>
+                        <div class="col-md-12 form-group">
+                            <input type="text" name="texto" autocomplete="off"
+                                placeholder="Escreva sua mensagem aqui..." id="textoParaInformacaoEmail"
+                                class="form-control" aria-label="Escreva sua mensagem aqui..." />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    const optionsData = {
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+    };
+
+    $('.datepicker').datepicker(optionsData);
+
+    function removerNotaDeVersao(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    function enviarEmailNotaDeVersao(url)
+    {
+        $("#formModalConfirmarOperacaoEmail").attr("action", url);
+        $("#formModalConfirmarOperacaoEmail").attr("method", "GET");
+        $("#formModalConfirmarOperacaoEmail #msg").html(`<p>Deseja enviar a nota de versão por e-mail?</p>`);
+
+        $("#modalConfirmarOperacaoEmail").modal("show");
+    }
+
+    function redirecionaUrlPagina(url)
+    {
+        if (url)
+        {
+            window.location.href = url;            
+            return;
+        } 
+
+        window.location.reload;            
+    }
+</script>
+
+<script>SetTopicoMqtt("<?php echo base64_encode($this->auth->userData('codigo') . '/notaDeVersao'); ?>");</script>
+<script src="/public/js/modulo/NotaVersao/mqttNotaVersao.js?v2.0.2.3"></script>
+<script src="/public/js/mqtt/mqttws31.js?v2.0.2.3"></script>

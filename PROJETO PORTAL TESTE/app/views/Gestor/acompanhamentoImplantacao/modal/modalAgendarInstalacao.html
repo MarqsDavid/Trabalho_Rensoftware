@@ -1,0 +1,114 @@
+<form action="/Gestor/acompanhamentoImplantacao/agendarInstalacao/<?php echo date(Y); ?>/167" method="POST"
+    class="GestorCrudd" id="modalAgendarInstalacaoForm">
+
+    <input type="hidden" name="codigo" value=""/>
+    <input type="hidden" name="codigo_cliente" value=""/>
+
+    <div id="modalAgendarInstalacao" class="modal fade" tabindex="-1" role="dialog"
+        aria-labelledby="modalAgendarInstalacao" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span id="modalAgendarInstalacaoTitle">Agendar Instalação</span>
+                    </h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                </div>
+
+                <div class="modal-body" style="padding-top: 5px; padding-bottom: 0px;">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Data <span>*</span> </label>
+                            <input onkeypress="mascara(this, mask_data)" type="text"
+                                class="form-control datepicker mascara-data" name="data_agendamento_instalacao"
+                                autocomplete="off" maxlength="10">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Hora <span>*</span> </label>
+                            <input type="time" class="form-control" name="hora_agendamento_instalacao"
+                                autocomplete="off" maxlength="5">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Consultor Técnico <span>*</span> </label>
+                            <select name="codigo_consultor" class="form-control" id="codigo_consultor" tabindex="-1"
+                                aria-hidden="true">
+                                <option value="" selected="" disabled="">Selecione um Consultor Técnico</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Contato <span></span> </label>
+                            <input type="text" class="form-control" name="contato" autocomplete="off" maxlength="60">
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label for="">Computador? </label>
+                            <div title="Cliente tem computador?" id="blocoComputador">
+                                <input type="checkbox" class="ios" id="computador" name="computador" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label for="">Impressora? </label>
+                            <div title="Cliente tem impressora?" id="blocoImpressora">
+                                <input type="checkbox" class="ios" id="impressora" name="impressora" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label for="">Migrar dados? </label>
+                            <div title="Migrar banco de dados?" id="blocoMigrarBanco">
+                                <input type="checkbox" class="ios" id="migrar_banco" name="migrar_banco" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-12 d-none blocoMigracao">
+                            <label for="">Software<span></span> </label>
+                            <input type="text" class="form-control" name="software" autocomplete="off" maxlength="60">
+                        </div>
+
+                        <div class="form-group col-md-3 d-none blocoMigracao">
+                            <label for="">Clientes</label>
+                            <div title="Migrar dados cadastro de clientes?" id="blocoMigrarBancoCadastroCliente">
+                                <input type="checkbox" class="ios" id="migrar_banco_cadastroCliente" name="migrar_banco_cliente" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3 d-none blocoMigracao">
+                            <label for="">Produtos</label>
+                            <div title="Migrar dados cadastro de produtos?" id="blocoMigrarBancoCadastroProduto">
+                                <input type="checkbox" class="ios" id="migrar_banco_cadastroProduto" name="migrar_banco_produto" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3 d-none blocoMigracao">
+                            <label for="">Fornecedores</label>
+                            <div title="Migrar dados cadastro de fornecedores?" id="blocoMigrarBancoCadastroFornecedor">
+                                <input type="checkbox" class="ios" id="migrar_banco_cadastroFornecedor" name="migrar_banco_fornecedor" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3 d-none blocoMigracao">
+                            <label for="">Financeiro</label>
+                            <div title="Migrar dados contas a pagar e receber?" id="blocoMigrarBancoCadastroContaAPagarEReceber">
+                                <input type="checkbox" class="ios" id="migrar_banco_cadastroContaAPagarEReceber" name="migrar_banco_financeiro" value="1" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Observação <span></span></label>
+                            <textarea class="form-control" name="observacao" maxlength="400"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info btn-salvar">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+</form>

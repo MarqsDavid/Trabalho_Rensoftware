@@ -1,0 +1,515 @@
+<?php include_once "app/views/inc/header.html"; 
+$filtros = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+?>
+
+<div class="tab-pane active" id="A">
+
+  
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+
+      <div class="pull-right">
+          <a href="" class="btn btn-primary"><span class="glyphicon glyphicon-refresh"></span> Atualizar</a>
+          <?php if($this->verificaAction(50) == true || $this->verificaAction(51) == true || $this->verificaAction(52) == true || $this->verificaAction(53) == true || $this->verificaAction(54) == true || $this->verificaAction(55) == true): ?>
+          <a href="/atendimento/relatorio/<?php echo date('Y') ?>/53" class="btn btn-default"><span class="fa fa-bar-chart"></span> Relatórios</a>
+          <?php endif; ?>
+          <?php if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])['filtroAten']): ?>
+          <a href="/atendimento/index/<?php echo date('Y') ?>/53" class="btn btn-default">Limpar filtro</a>
+          <?php endif; ?>
+          <a href="#" class="btn btn-default" data-toggle="modal" data-target="#filtrosAten">
+          <span class="glyphicon glyphicon-filter" aria-hidden="true"></span> Filtros
+        </a>
+          <?php if ($this->VerificaAction(9) == true) {?>
+          <a href="/atendimento/buscaEntidade/<?php echo date('Y') ?>/53" class="btn btn-success"><span class="glyphicon glyphicon-plus"></span> Novo</a>
+          <?php } ?>
+
+      </div>
+
+
+          <strong><span class="glyphicon glyphicon-list"></span> Atendimento</strong>
+      
+    </div>
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-1 margem-bt">
+            <a href="#" class="btn btn-lg"  style="background:#00acfc; cursor: default;">
+                <strong class="text-branco" id="totalAberto">0</strong>
+            </a>
+        </div>
+        <div class="col-md-2" style="padding-top:10px;">
+            <small>
+                <strong>Aberto</strong></small><br>
+                <small>Mês atual</small>
+            </small>
+        </div>
+
+      <div class="col-md-1 margem-bt">
+        <a href="#" class="btn btn-lg"  style="background:#d4ab08; cursor: default;">
+          <strong class="text-branco" id="totalEmAtendimento">0</strong>
+        </a>
+      </div>
+      <div class="col-md-2" style="padding-top:10px;">
+        <small>
+            <strong>Em atendimento</strong></small><br>
+            <small>Mês atual</small>
+        </small>
+      </div>
+
+      <div class="col-md-1 margem-bt">
+        <a href="#" class="btn btn-lg"  style="background:#911b91; cursor: default;">
+          <strong class="text-branco" id="totalEncaminhado">0</strong>
+        </a>
+      </div>
+      <div class="col-md-2" style="padding-top:10px;">
+        <small>
+            <strong>Encaminhado</strong></small><br>
+            <small>Mês atual</small>
+        </small>
+      </div>
+
+      <div class="col-md-1 margem-bt">
+            <a href="#" class="btn btn-lg"  style="background:blue; cursor: default;">
+              <strong class="text-branco" id="totalFinalizado">0</strong>
+            </a>
+          </div>
+          <div class="col-md-2" style="padding-top:10px;">
+            <small>
+                <strong>Finalizados</strong></small><br>
+                <small>Mês atual</small>
+            </small>
+          </div>
+
+    </div>
+
+    <hr>
+
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover" width="100%">
+        <thead>
+            <tr>
+              <th></th>
+              <th>Protocolo</th>
+              <th>Dt. Abertura</th>
+              <th>Solicitante</th>
+              <th>Atendente</th>
+              <th>Tipo de atendimento</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach($view_listaAtendimento['dados'] as $atendimento){ ?>
+                
+            <tr>
+                <?php
+                if($atendimento['prioridade'] == 1){
+                    $prioridade = 'btn-primary';
+                }
+                if($atendimento['prioridade'] == 2){
+                    $prioridade = 'btn-info';
+                }
+                if($atendimento['prioridade'] == 3){
+                    $prioridade = 'btn-warning';
+                }
+                if($atendimento['prioridade'] == 4){
+                    $prioridade = 'btn-danger';
+                }
+
+                $li = '';
+
+                $li .= '<li><a href="/atendimento/detalheAtendimento/'.date('Y').'/53/id/'.$this->criptografaParametro($atendimento["codigo"]."@entra").'/empresa/'.$this->criptografaParametro($atendimento["tokenEntidade"]).'/view/0"><span class="glyphicon glyphicon-eye-open"></span> Visualizar</a></li>';
+
+                if($this->VerificaAction(12) == true || $atendimento['codigoFuncionario'] ==  $_SESSION['dataEntidade'][0]["codigoFuncionario"]){
+                if ($atendimento['codigo_status'] != 26 ) {
+                    $li .= '<li><a href="/atendimento/detalheAtendimento/'.date('Y').'/53/id/'.$this->criptografaParametro($atendimento["codigo"]).'/empresa/'.$this->criptografaParametro($atendimento["tokenEntidade"]).'/view/1"><span class="glyphicon glyphicon-headphones text-success"></span> Atender</a></li>';
+                }
+                }
+                if ($this->VerificaAction(22) == true && $atendimento['codigo_status'] != 26 && $atendimento['codigo_status'] != 27) {
+                $li .= '<li><a href="#myExcluir" onClick="excluir(\''.$this->criptografaParametro($atendimento["codigo"]."@entra").'\', '.date('Y').')" data-toggle="modal"><span class="glyphicon glyphicon-trash text-danger"></span> Excluir</a></li>';
+                }
+                if($atendimento['statusSolucao'] == 2 && $atendimento['codigo_status'] == 26 && $atendimento['codigo_grupo'] == null){
+                $li .= '<li><a onclick="novoAtendimentoPerdido()" href="/atendimento/retornoAtendimentoPerdido/'.date('Y').'/53/codigoPessoaSol/'.$atendimento["cod_pessoa_entidade_sol"].'"><span class="glyphicon glyphicon-headphones text-success"></span> Novo Atendimento</a></li>';
+                }
+                else{
+                $li .= '';
+                }
+
+                ?>
+
+                <td class="text-center"><button type="button" style="width:12px !important; height:12px !important;" class="btn btn-circle btn-timeline <?php echo $prioridade ?>" data-toggle="popover" data-placement="bottom" ></button></td>
+                <td><?php echo $this->converteData->formataNumeroPedido($atendimento['protocolo'], 8); ?></td>
+                <td><?php echo $this->converteData->ConvDateTime($atendimento['data_inicio']); ?></td>
+                <td><?php echo ($atendimento['clienteSolicitante'] != '') ? $atendimento['clienteSolicitante'] : $atendimento['revendaSolicitante']; ?>
+                    <br><small class="text-muted"><?php echo $atendimento['funcionarioSolicitante']; ?></small>
+                </td>
+                <td><?php echo $atendimento['nomeFuncionario']; ?> <br> <small class="text-muted"><?php echo $atendimento['nomeDepartamento']; ?></small></td>
+                <td><?php echo $atendimento['nomeTipoAtendimento']?></td>
+                <td><div class="label" style="background:<?php echo $atendimento['corStatus']; ?>"><?php echo $atendimento['descricaoStatus']; ?></div></td>
+                <td>
+                    <div class="btn-group pull-right" style="width: 103px;">
+                        <button type="button" class="btn btn-default" data-toggle="dropdown">Opções</button>
+                        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" style=" height: 34px;">
+                            <span class="caret"></span>
+                            <span class="sr-only">Toggle Dropdown</span>
+                        </button>
+                        <ul class="dropdown-menu" role="menu">
+                            <?php echo $li; ?>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <?php } ?>
+        </tbody>
+    </table>
+
+      <?php echo $view_listaAtendimento['paginacao']; ?>
+
+</div>
+
+</div>
+
+<!-- Modal Validação Excluir Atendimento -->
+<form id="formExcluirAtendimento" name="formExcluirAtendimento" class="crudd form-horizontal" action="#" method="post">
+<div class="modal fade dif" id="myExcluir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title">Alerta</h4>
+      </div>
+      <div class="modal-body">
+
+       <h4 class="alert-heading">Deseja realmente excluir esse atendimento?</h4>
+
+       <div class="form-group">
+        <div class="col-md-12">
+          <label class="control-label" for="descricao">Motivo?</label>  
+          <textarea class="form-control" rows="4" name="descricao" maxlength="400"></textarea>
+          <span class="help-block"> </span>  
+        </div>
+      </div>
+                            
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Não</button>
+        <input type="submit" class="btn btn-success bt-submit" value="Sim">
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+
+<!-- Modal Filtros -->
+<form id="formFiltroAtendimento" name="formFiltroAtendimento" class="form-horizontal" action="" method="get">
+<div class="modal fade" id="filtrosAten" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="width: 70%; max-width:800px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Filtrar Atendimento</h4>
+            </div>
+            <div class="modal-body">
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="codigo">Protocolo:</label>
+                        <div class="col-md-9">
+                            <input id="codigo" autocomplete="off" name="filtroAten[codigo]" value="<?php echo ($filtros['filtroAten']['codigo'] != '') ? $filtros['filtroAten']['codigo'] : '' ?>" type="text" placeholder="" class="form-control input-md" pattern="[0-9]+$">
+                            <span class="help-block"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="pessoa">Cliente:</label>
+                        <div class="col-md-8" id="clienteVA">
+                            <input type="text" id="clienteDsec" class="form-control input-md" disabled>
+                        </div>
+                        <div class="col-md-1" style="padding-left: 0px;">
+                            <a href="#" class="btn btn-primary" data-toggle="modal" data-target="#modalPesquisaVA">
+                                <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label" for="tipoAtendimento">Tipo atendimento:</label>
+                    <div class="col-md-9">
+                        <select id="tipoAtendimento" name="filtroAten[tipoAtendimento]" class="form-control selectpicker remove-example" data-live-search="true">
+                            <option value="">Selecione</option>
+                            <?php foreach ($view_listaTipoAtendimento as $listaTA ){?>
+                            <option value="<?php echo $listaTA['codigo'] ?>" <?php $this->selected($filtros['filtroAten']['tipoAtendimento'], $listaTA['codigo'] ); ?> ><?php echo $listaTA['nome'] ?></option>
+                            <?php } ?>
+                        </select>
+                        <span class="help-block"> </span>
+                    </div>
+                </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="funcionario">Funcionário:</label>
+                        <div class="col-md-9">
+                            <select id="funcionario" name="filtroAten[funcionario]" class="form-control selectpicker remove-example" data-live-search="true">
+                                <option value="">Selecione</option>
+                                <?php foreach ($view_listaFuncionario as $listaFunc ){?>
+                                <option value="<?php echo $listaFunc['codigo'] ?>" <?php $this->selected($filtros['filtroAten']['funcionario'], $listaFunc['codigo']); ?>><?php echo $listaFunc['nome'] ?></option>
+                                <?php } ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="status">Departamento:</label>
+                        <div class="col-md-9">
+                            <select id="status" name="filtroAten[departamento][]" multiple class="form-control selectpicker" data-live-search="true">
+                                <option value="">selecione</option>
+                                <?php foreach($view_listaDepartamento as $itemDepartamento): ?>
+                                    <option value="<?php echo $itemDepartamento['codigo']; ?>"><?php echo $itemDepartamento['nome']; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="status">Status:</label>
+                        <div class="col-md-9">
+                            <select id="status" name="filtroAten[status]" class="form-control selectpicker" data-live-search="true">
+                                <option value="">selecione</option>
+                                <?php foreach ($view_listaStatus as $listaSta ){?>
+                                    <option value="<?php echo $listaSta['codigo'] ?>" <?php $this->selected($filtros['filtroAten']['status'], $listaSta['codigo']); ?> ><?php echo $listaSta['descricao'] ?></option>
+                                <?php } ?>
+                            </select>
+                            <span class="help-block"> </span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="status">Período:</label>
+                        <div class="col-md-4">
+                            <input id="periodoInicio" name="filtroAten[periodoInicio]" onkeypress="mascara(this,mask_data)" maxlength="10" type="text" placeholder="de" class="form-control input-md datepicker" autocomplete="off" value="<?php echo ($filtros['filtroAten']['periodoInicio'] != '') ? $filtros['filtroAten']['periodoInicio']: date('1/m/Y'); ?>">
+
+                        </div>
+                        <div class="col-md-4">
+                            <input id="periodoFinal" name="filtroAten[periodoFinal]" onkeypress="mascara(this,mask_data)" maxlength="10" "type="text" placeholder="até" class="form-control input-md datepicker" autocomplete="off" value="<?php echo ($filtros['filtroAten']['periodoFinal'] != '') ? $filtros['filtroAten']['periodoFinal']: date('d/m/Y'); ?>">
+                        </div>
+                    </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 control-label" for="ordenamento">Ordenar por:</label>
+                    <div class="col-md-9">
+                        <select class="form-control selectpicker" name="ordenamento">
+                            <option value="1" <?php $this->selected($filtros['ordenamento'], '1'); ?>>Prioridade</option>
+                            <option value="2" <?php $this->selected($filtros['ordenamento'], '2'); ?> >Data abertura decrescente</option>
+                            <option value="3" <?php $this->selected($filtros['ordenamento'], '3'); ?>>Data abertura crescente</option>
+                            <option value="4" <?php $this->selected($filtros['ordenamento'], '4'); ?>>Data fechamento decrescente</option>
+                            <option value="5" <?php $this->selected($filtros['ordenamento'], '5'); ?>>Data fechamento crescente</option>
+                            <option value="6" <?php $this->selected($filtros['ordenamento'], '6'); ?>>Maior prioridade</option>
+                            <option value="7" <?php $this->selected($filtros['ordenamento'], '7'); ?>>Menor prioridade</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="submit" id="bt-buscar" class="btn btn-primary">Buscar</button>
+                <button type="reset" class="btn btn-default bt-reset">Limpar</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+            </div>
+        </div>
+    </div>
+</div>
+</form>
+
+<!-- Modal Consulta Vinculo Atendimento -->
+<div class="modal fade dit" id="modalPesquisaVA" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="width: 100%; max-width:1024px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Pesquisa Cliente</h4>
+            </div>
+            <div class="modal-body" style="overflow:auto;height:500px; width:1000px">
+                <div class="btn-group bootstrap-select show-tick input-group-btn form-control">
+                    <input type="text" id="inputPesquisaSolicitanteVA" class="form-control" placeholder="Pesquise">
+                </div>
+                <div class="input-group-btn btn btn-default">
+
+                    <a href="#" id="botaoPesquisarSolicitanteVA">Pesquisar</a>
+                </div>
+                <br>
+                <table class="table table-striped table-bordered row-details-data-table">
+                    <thead>
+                    <th class="col-md-1"></th>
+                    <th>Nome</th>
+                    <th>Cpf/Cnpj</th>
+                    <th>Cidade</th>
+                    </thead>
+                    <tbody id="listaSolicitanteVA"></tbody>
+                    <tbody id="modelolistaSolicitanteVA" style="display:none">
+                    <tr>
+                        <td>
+                            <button type="buttom" class="btn btn-default" data-dismiss="modal" title="" onclick="addVA('@@codigoPessoa@@', '@@nome@@')">
+                                <span class="glyphicon glyphicon-plus text-success"></span>
+                            </button>
+                        </td>
+                        <td id="@@nome@@">@@nome@@</td>
+                        <td>@@cnpjCpf@@</td>
+                        <td>@@nomeCidadecliente@@ - @@siglaUfcliente@@</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script type="text/javascript">
+
+  var queryTotais = consultaRead("<?php echo str_replace('index','dataQueryTotaisAtendimento', $this->getEstadoUrl('/atendimento/index_action')); ?>").responseJSON;
+  runTotais(queryTotais);
+
+  function runTotais(data){
+
+      $("#totalAberto").show().html(data.totalAberto);
+      $("#totalEmAtendimento").show().html(data.totalEmAtendimento);
+      $("#totalEncaminhado").show().html(data.totalEmcaminhado);
+      $("#totalFinalizado").show().html(data.totalFinalizado);
+  }
+
+</script>
+
+<script type="text/javascript">
+  
+  $('#datatableAtendimento').dataTable( {
+      "columnDefs": [
+        { 
+          className: "aline-text", "targets": [ 0, 1, 2, 3, 4, 5, 6, 7, 8 ],
+          className: "visible-lg", "targets": [ 2, 4, 5, 6 ] 
+        }
+      ],
+      "aaSorting": [],
+      "iDisplayLength": 50,
+      "aLengthMenu": [[10, 25, 50, 100], [10, 25, 50, 100]],
+      "sPaginationType": "full_numbers",
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Nenhum resultado encontrado",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      },
+      "fnInitComplete": function() {
+          $("#loading-data").hide();
+      }
+    });
+
+   $("#datatableAtendimento_filter").hide();
+  $("#datatableAtendimento_length").hide();
+
+
+</script>
+
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+<script type="text/javascript">
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse:true,
+        autoclose: true
+
+    }).on('hide', function(){
+        $('.datepicker2').datepicker({
+            format: "dd/mm/yyyy",
+            language: "pt-BR",
+            forceParse:true,
+            autoclose: true
+        }).datepicker('show');
+    });
+</script>
+
+<script type="text/javascript">
+  
+  function atender(id, y, e, v){
+    
+    $('#formAtender').attr('action', '/atendimento/detalheAtendimento/'+y+'/53/id/'+id+'/empresa/'+e+'/view/'+v+'');
+    
+  }
+
+</script>
+
+<script type="text/javascript">
+  
+  function excluir(id, y){
+    $('#formExcluirAtendimento').attr('action', '/atendimento/excluirAtendimento/'+y+'/53/id/'+id+'');
+  }
+
+</script>
+
+<script type="text/javascript">
+    $('.selectpicker').selectpicker();
+</script>
+
+<script>
+
+
+    $('#inputPesquisaSolicitanteVA').on('keypress', function(e){
+        if ( e.keyCode == 13 && this.value ) {
+            pesquisaSolicitanteVA();
+        }
+    });
+
+    $('#botaoPesquisarSolicitanteVA').on('click', function(){
+        pesquisaSolicitanteVA();
+    });
+
+    function pesquisaSolicitanteVA(){
+
+        var where
+
+        if ($('#inputPesquisaSolicitanteVA').val().length >= 4) {
+            where = $('#inputPesquisaSolicitanteVA').val();
+            consultaPopula('listaSolicitanteVA', '/atendimento/pesquisaCliente/<?php echo date(Y) ?>/53', where);
+        };
+    }
+
+    function addVA(id, des){
+
+        var add;
+
+        if($('#pessoaID').val() != id ){
+            add = '<input type="hidden" id="pessoaID" name="filtroAten[pessoa]" value="'+id+'">';
+            $("#clienteDsec").attr('value', des);
+            $("#clienteVA").append(add);
+        }
+
+    };
+
+</script>
+
+<script>
+
+    $('.bt-reset').click(function() {
+        $("#clienteDsec").attr('value', '');
+        $('#tipoAtendimento.selectpicker').selectpicker('val', '0');
+        $('#funcionario.selectpicker').selectpicker('val', '0');
+        $('#status.selectpicker').selectpicker('val', '0');
+
+    });
+
+</script>

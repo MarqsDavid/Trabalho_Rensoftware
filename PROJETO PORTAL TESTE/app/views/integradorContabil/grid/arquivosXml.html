@@ -1,0 +1,151 @@
+<form
+    action="/iContabil/baixarArquivo/<?php echo date('Y') ?>/11/tipo/xml/empresa/<?php echo $this->getParam('empresa');?>?<?php echo http_build_query($this->getQueryStrinParametro($_SERVER[REQUEST_URI])); ?>"
+    method="post" class="downloadMqtt" data-modal-progresso="true">
+
+    <input type="hidden" class="baixarTodosOuSelecuinados" name="baixarTodosOuSelecuinados" value="todos">
+
+    <?php if(count($view_arquivoXml['dados']) > 0): ?>
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    <input type="checkbox" id="todos" onclick="marcaTodos()" />
+                </th>
+                <th>Chave</th>
+                <th>Tipo</th>
+                <th>Destinatário</th>
+                <th width="10%" title="Data de entrada">Entrada</th>
+                <th width="10%" title="Data de emissão">Emissão</th>
+                <th width="15%" class="text-center">
+                    <button type="submit" class="btn btn-primary btn-xs btn-block baixarTodosSelecionados">
+                        <span class="glyphicon glyphicon-cloud-download" aria-hidden="true"></span>
+                        Baixar todos
+                    </button>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach($view_arquivoXml['dados'] as $arquivoXml): ?>
+            <tr>
+                <td onclick="marcaInputInterno(this)">
+                    <input type="checkbox" name="idArquivo[]"
+                        value="<?php echo $this->criptografaParametro($arquivoXml['id']) ?>"
+                        id="<?php echo $arquivoXml['idarquivo_xml'] ?>" class="itens" />
+                </td>
+                <td style="vertical-align: middle"><a
+                        href="/iContabil/eventosArquivoXml/<?php echo date('Y') ?>/11/chave/<?php echo $this->criptografaParametro($arquivoXml['chave']) ?>">
+                        <?php echo $arquivoXml['chave'] ?>
+                    </a></td>
+                <td style="vertical-align: middle">
+                    <?php echo $arquivoXml['descricaoTipo']; ?>
+                </td>
+                <td>
+                    <?php echo $arquivoXml['nome_dest'] ?><br /><small>
+                        <?php echo ($arquivoXml['cnpj_cpf_dest'] != '') ? $this->converteData->maskCpfCnpj($arquivoXml['cnpj_cpf_dest']) : ''; ?>
+                    </small>
+                </td>
+                <td style="vertical-align: middle">
+                    <?php echo ($arquivoXml['data_entrada'] != '0000-00-00 00:00:00') ? $this->converteData->ConvDate($arquivoXml['data_entrada']) : ' - '; ?>
+                </td>
+                <td style="vertical-align: middle">
+                    <?php echo $this->converteData->ConvDate($arquivoXml['data_hora_emissao']); ?>
+                </td>
+                <td style="vertical-align: middle" class="text-center">
+                    <button type="button" class="btn btn-success btn-xs btn-block"
+                        onclick="baixarArquivoXmlUnico('/iContabil/baixarArquivo/<?php echo date(Y) ?>/11/tipo/xml/idArquivo/<?php echo $this->criptografaParametro($arquivoXml[id]) ?>/tipoDownload/unico')">
+                        <span class="glyphicon glyphicon-cloud-download" aria-hidden="true"></span> Baixar arquivo
+                    </button>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <?php echo ($view_arquivoXml['paginacao'] != '') ? $view_arquivoXml['paginacao'] : "Total de arquivos: ".count($view_arquivoXml['dados']); ?>
+
+    <?php elseif(count($view_arquivoXml['dados']) < 1 && $filtrosPesquisa['tipoArquivoXml'] != ""): ?>
+    <div class="text-muted" style="margin: 0;">
+        <center>
+            <h1 style="font-size: 60pt"><span class="fs1 text-primary" aria-hidden="true" data-icon=""></span></h1>
+            <span>
+                <strong style="font-size: 15px">Nenhum arquivo foi encontrado com os termos pesquisados</strong><br />
+                favor tente novamente...
+            </span>
+        </center>
+    </div>
+    <?php else: ?>
+    <div class="text-muted" style="margin: 0;">
+        <center>
+            <h1 style="font-size: 50pt"><span class="fs1 text-primary" aria-hidden="true" data-icon=""></span></h1>
+            <span>
+                <strong style="font-size: 15px">Selecione o tipo de arquivo</strong>
+                <br />
+                que deseja visualizar...
+            </span>
+        </center>
+    </div>
+    <?php endif; ?>
+</form>
+
+<script src="/public/js/jquery.1.8.3.js?v2.0.2.3" type="text/javascript"></script>
+<script>
+    $(".itens").change(function () { baixarSelecionadosTodos() });
+
+    $(".downloadMqtt").submit(function (e) 
+    {
+        e.preventDefault();
+
+        $('#modalProgressoProcessoDownload').modal('show');
+
+        let url = $(this).attr("action");
+        let dados = new FormData($(this)[0]);
+
+        httpClient(url, "POST", dados).then(response => {});
+    });
+
+    function marcaTodos()
+    {
+        if ($("#todos").is(':checked'))
+        {
+            $(".itens").prop("checked", true);
+        }
+        else
+        {
+            $(".itens").prop("checked", false);
+        }
+
+        baixarSelecionadosTodos();
+    }
+
+    function baixarSelecionadosTodos()
+    {
+        if ($(".itens:checked").length > 0)
+        {
+            $('.baixarTodosOuSelecuinados').val('selecionados');
+            $('.baixarTodosSelecionados').html('<span class="glyphicon glyphicon-cloud-download" aria-hidden="true"></span> Baixar selecionados');
+        }
+        else
+        {
+            $('.baixarTodosOuSelecuinados').val('todos');
+            $('.baixarTodosSelecionados').html('<span class="glyphicon glyphicon-cloud-download" aria-hidden="true"></span> Baixar todos');
+        }
+    }
+
+    function baixarArquivoXmlUnico(url)
+    {
+        $('#modalProgressoProcessoDownload').modal('show');
+        httpClient(url, "GET").then(response => {});
+    }
+
+    function marcaInputInterno(el)
+    {
+        if (el.children.getAttribute("checked"))
+        {
+            el.children.setAttribute("checked", false);
+        }
+        else
+        {
+            el.children.setAttribute("checked", true);
+        }        
+    }
+</script>

@@ -1,0 +1,82 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding" style="min-height:600px;">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Pesquisar nota de versão de aplicativo</strong>
+    </div>
+
+    <br>
+     <form action="" method="get">
+    <div class="row">
+      <div class="col-md-12">
+
+        <div class="input-group">
+
+                <input type="text" class="form-control" name="busca" id="busca" placeholder="Você pode pesquisar pelo conteúdo do item de versão, pelo nome do aplicativo, número ou data da versão..." onkeyup="busca()">
+                <span class="input-group-btn">
+               <button class="btn btn-default" type="submit"><span class="glyphicon glyphicon-search"></span></button>
+              </span>
+
+        </div>
+      </div>
+    </div>
+      </form>
+    <hr>
+
+    <div id="loading" style="display:none">
+        <br>
+        <br>
+          <center>
+            <img src="/public/img/carregando.gif" width="40" height="40"><br><span class="text-muted">Pesquisando...</span>
+          </center>
+        </div>
+ 
+    <div class="row">
+      <div class="col-md-12">
+
+        <table class="table table-striped" id="listaAplicativo">
+
+          <tbody id="resultado">
+
+          <?php foreach($view_itens['dados'] as $item): ?>
+          <tr>
+              <td style="width:20%">
+                  <a title="visualizar item completo" href="/notaVersaoAplicativo/visualizaItem/<?php echo date('Y') ?>/16/item/<?php echo $item['codigoItem'] ?>/nota/<?php echo $item['codNotaVersao'] ?>">
+                      <strong><?php echo $item['nomeAplicativo'] ?></strong><br>
+                      <span class="text-muted">Versão: <?php echo $item['numero_versao'].'.'.$item['numero_modulo'].'.'.$item['numero_versao_cliente'].'.'.$item['numero_de_testes_reprovado'] ?></span>
+                      <br><span class="text-muted">Data: <?php echo $this->converteData->ConvDate($item['data_do_executavel']) ?></span></a>
+              </td>
+              <td>
+                  <a title="visualizar item completo" href="/notaVersaoAplicativo/visualizaItem/<?php echo date('Y') ?>/16/item/<?php echo $item['codigoItem'] ?>/nota/<?php echo $item['codNotaVersao'] ?>"><strong><?php echo $item['descricaoItem'] ?></strong><br>
+                      <?php $conteudo = strip_tags($item['dados'], '<style>'); ?>
+                      <span class="text-muted"><?php echo $conteudo ?></span>
+                  </a>
+              </td>
+          </tr>
+          <?php endforeach; ?>
+
+            <?php if($view_itens['dados'] == null): ?>
+            <tr>
+              <td colspan="2" class="text-center">Não encontramos nenhum item com os termos pesquisados!</td>
+            </tr>
+            <?php endif; ?>
+
+            </tbody>
+
+          </table>
+
+          <?php echo $view_itens['paginacao'] ?>
+          
+        </div>  
+
+      </div>     
+
+</div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>

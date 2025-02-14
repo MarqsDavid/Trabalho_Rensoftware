@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Relatório</title>
+
+    <style>
+        @page {
+            margin: 5px;
+            padding:8px;
+        }
+        @media print {
+            .btn-imprimir {display:none}
+        }
+        body{
+            padding:23px;
+        //font-family: helvetica, georgia, serif;
+            font-family: Arial, Helvetica;
+        }
+        table{
+            font-size: 12px;
+        }
+
+        table thead {
+            display: table-header-group;
+            vertical-align: middle;
+        }
+        tr {
+            display: table-row;
+            vertical-align: inherit;
+        }
+        .linha{
+            background-color: #f9f9f9;
+            border: 1px solid #dddddd;
+        }
+        table thead th {
+            padding: 7px 7px 7px 7px;
+            font-weight: normal;
+            border-top: 1px solid #dddddd;
+            border-right: 1px solid #dddddd;
+            border-bottom: 2px solid #dddddd;
+            border-bottom-width: 2px;
+        }
+        .primeira-coluna {
+            border-left: 1px solid #dddddd;
+        }
+        .cabecalho{
+            background:url(http://portal.producao.s3.amazonaws.com/modelosdocumentos/headerFooterDocs/topoRenProposta.jpg);
+            background-repeat:no-repeat;
+        }
+        .btn-imprimir {
+            text-align: right;
+        }
+        tr.border_bottom td {
+            border-right: 1px solid #dddddd;
+            border-bottom: 1px solid #dddddd;
+            padding: 7px 7px 7px 7px;
+            font-weight: normal;
+        }
+        .text-left{
+            text-align: left;
+        }
+        .text-right{
+            text-align: right;
+        }
+        .text-center{
+            text-align: center;
+        }
+        table.tabelaDados tbody tr:nth-child(even){
+            background-color: #f9f9f9;
+        }
+        .linha-sub-titulo{
+            height: 28px;
+            background: #478bb2;
+            color: #fff;
+        }
+        .linha-sub-titulo-rodape{
+            height: 28px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<table width="100%" border="0" cellpadding="0" cellspacing="0" class="cabecalho">
+    <tbody>
+    <tr>
+        <td height="83" scope="col">
+            <p class="btn-imprimir"><button onclick="window.print()">Imprimir</button></p>
+        </td>
+    </tr>
+    <tr>
+        <td class="text-center">
+            <strong style="font-size: 18px;">Relatório de tipos de atendimento por cliente</strong><br/>
+            <span><?php echo $this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataInicial"]." até ".$this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataFinal"] ?></span><br/>
+            <small>Atendimentos finalizados</small>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<br/>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" class="tabelaDados">
+    <thead>
+    <tr class="linha">
+        <th class="primeira-coluna text-left" width="50"><strong>Cod. Cliente</strong></th>
+        <th class="primeira-coluna text-left"><strong>Cliente</strong></th>
+        <th class="text-right"><strong>Qtd</strong></th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php
+     $tipoAtendimento = array_column($view_atendimentos, 'codigo_tipo');
+     $tipoAtendimento = array_unique($tipoAtendimento);
+     $chaveTipo = array_keys($tipoAtendimento);
+     $chaveTipo2 = $chaveTipo;
+     ?>
+
+    <?php $totalQtdAtendimentos = array_sum(array_column($view_atendimentos,'numero_atendimentos')); ?>
+    <?php foreach($chaveTipo as $keyFunc => $valorKey):
+    $qtdItens = next($chaveTipo2)-$valorKey;
+    $listaDaVez = array_slice($view_atendimentos, $valorKey, ($qtdItens > 0) ? $qtdItens : null, true);
+
+    $subTotalClientesAtendidos = 0;
+    unset($subTotalAtendimentos);
+    ?>
+
+    <tr class="border_bottom">
+        <td colspan="3" class="primeira-coluna linha-sub-titulo">Tipo de solicitação: <strong><?php echo $view_atendimentos[$valorKey]['tipo_atendimento']; ?></strong></td>
+    </tr>
+
+    <?php foreach($listaDaVez as $item): ?>
+
+    <?php
+        $subTotalClientesAtendidos++;
+        $subTotalAtendimentos[] = $item['numero_atendimentos'];
+        $totalGeralAtendimentos[] = $item['numero_atendimentos'];
+     ?>
+
+    <tr class="border_bottom">
+        <td class="primeira-coluna"><?php echo $item['codigo_cliente']; ?></td>
+        <td><?php echo $item['nome']; ?></td>
+        <td class="text-right"><?php echo $item['numero_atendimentos']; ?></td>
+    </tr>
+
+    <?php endforeach; ?>
+
+    <tr class="border_bottom">
+        <td colspan="2" class="primeira-coluna linha-sub-titulo-rodape"><strong>Total de chamados atendidos</strong></td>
+        <td class="linha-sub-titulo-rodape text-right">
+            <strong><?php echo array_sum($subTotalAtendimentos); ?></strong>
+        </td>
+    </tr>
+
+    <?php endforeach;  ?>
+
+    <tr class="border_bottom">
+        <td colspan="1" class="primeira-coluna"><br/></td>
+        <td><br/></td>
+        <td><br/></td>
+    </tr>
+
+    <tr class="border_bottom">
+        <td class="primeira-coluna linha-sub-titulo-rodape" colspan="2"><strong>TOTAL GERAL DE CHAMADOS ATENDIDOS</strong></td>
+        <td class="linha-sub-titulo-rodape text-right">
+            <strong><?php echo array_sum($totalGeralAtendimentos); ?></strong>
+        </td>
+    </tr>
+
+    </tbody>
+</table>
+
+</body>
+</html>

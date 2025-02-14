@@ -1,0 +1,85 @@
+<?php include_once "app/views/Gestor/inc/headerRelatorios.html";?>
+
+<style>
+    .texto-destaque {
+        font-weight: 600;
+    }
+</style>
+
+<!-- pessoas-por-status -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-pessoas-por-status">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 class="m-b-0 m-t-0"> Prospecção: <?php echo $view_listaprospeccao['nome']; ?> </h3>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Exportar
+                                </button>
+
+                                <div class="dropdown-menu" id="exportLink">
+                                    <!-- button class="dropdown-item botaoExportar print" id="print">Imprimir</button -->
+                                    <button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx"
+                                        id="excel">Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Pessoa prospectada</th>
+                                    <th>Contato</th>
+                                    <th>E-mail</th>
+                                    <th>Telefone</th>
+                                    <th>Celular</th>
+                                    <th>Endereço</th>
+                                    <th>UF</th>
+                                    <th>Cidade</th>
+                                    <th>CEP</th>
+                                    <th>Status</th>
+                                    <th>Apresentação</th>
+                                    <th>Consultor</th>
+                                    <th>Entidade</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <?php  foreach($view_listacontatos as $contato) : ?>
+                                <tr>
+                                    <td style="min-width: 185px;"><?php echo $contato['nome']; ?></td>
+                                    <td><?php echo $contato['contato']; ?></td>
+                                    <td><?php echo $contato['email']; ?></td>
+                                    <td style="min-width: 145px;"><?php echo $contato['telefone']; ?></td>
+                                    <td style="min-width: 145px;"><?php echo $contato['celular']; ?></td>
+                                    <td><?php echo $contato['endereco']; ?></td>
+                                    <td><?php echo $contato['estadoSigla']; ?></td>
+                                    <td><?php echo $contato['cidade']; ?></td>
+                                    <td><?php echo $contato['cep']; ?></td>
+                                    <td><?php echo $contato['statusNome']; ?></td>
+                                    <td><?php echo (($contato['dataApresentacao'] == '0000-00-00' || is_null($contato['dataApresentacao'])) ? '' : date('d//m/Y', strtotime($contato['dataApresentacao']))); ?></td>
+                                    <td><?php echo $contato['funcionarioNome']; ?></td>
+                                    <td><?php echo $view_listaprospeccao['tipoEntidadeNome']; ?></td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

@@ -1,0 +1,134 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<link rel="stylesheet" href="/public/css/lightbox.min.css?v2.0.2.3">
+<style>
+    .heigthImg {
+        height: 120px;
+    }
+
+    @media (max-width: 650px) {
+        .heigthImg {
+            height: 95px;
+        }
+    }
+</style>
+
+<div class="col-xs-12 col-sm-12 box-heading">
+    <strong>
+        <i class="fa fa-file-text" aria-hidden="true"></i> Item de versão
+    </strong>
+    <strong class="pull-right">
+        <a href="<?php echo $_SERVER['HTTP_REFERER']; ?>" class="btn btn-default">
+            <i class="bt-ivert-y glyphicon glyphicon-share-alt text-info"></i> Voltar</a>
+    </strong>
+</div>
+
+<br>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="eventosProspect">
+                    <div class="eventoBox" style="border:0 !important">
+                        <div class="row">
+                            <div class="col-md-9" style="border-right: solid 1px #ddd;">
+                                <strong class="text-primary">
+                                    <?php echo $view_buscaFiltro[0]['nvTitulo']; ?>
+                                </strong>
+                                <p>
+                                    <small>
+                                        <span class="glyphicon glyphicon-time text-muted"></span>
+                                        <?php echo date('d/m/Y', strtotime($view_buscaFiltro[0]['nvDataPublicacao'])); ?>
+                                    </small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <?php $sistemas = array_column($view_buscaFiltro, 'nomeProjeto'); ?>
+
+                <strong>Sistemas Relacionados: </strong><?php echo implode(', ', $sistemas) ?>
+                <hr>
+
+                <h4><strong><?php echo $view_buscaFiltro[0]['post_title']; ?></strong></h4>
+                <hr>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <?php echo $view_buscaFiltro[0]['nvItemTitulo']; ?>
+                <?php echo $view_buscaFiltro[0]['textoNome']; ?>
+            </div>
+        </div>
+
+        <?php
+        if (!empty($view_listaImagem)) :
+            $configuracao = model::configuracao();
+            $urlArquivo = $configuracao['bucketAction']['urlS3'] . $configuracao['bucketAction']['bucketPastaGestaoProjeto'];
+        ?>
+            <div class="row">
+                <div class="col-sm-12">
+                    <strong>Imagens:</strong><br />
+                </div>
+
+                <?php
+                foreach ($view_listaImagem as $img) :
+                    $urlLinkArquivo  = $urlArquivo . $img['link_imagem'];
+                ?>
+                    <div class="col-md-2 col-xs-4" style="margin-bottom: 20px">
+                        <div style="border: 0.6px solid #ccc;border-radius: 2px;" onclick="abriModalImg('<?php echo $img[titulo]; ?>', '<?php echo $urlLinkArquivo; ?>')">
+                            <img src="<?php echo $urlLinkArquivo; ?>" alt="<?php echo $img['titulo']; ?>" class="img-responsive heigthImg" style="margin: 0 auto;" />
+                            <p style="margin: 4px; text-align: center"><?php echo $img['titulo']; ?></p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+            </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" role="dialog" id="imgModal" aria-labelledby="imgModal" data-keyboard="true">
+        <div class="modal-dialog" role="document" style="width: 100%; max-width: 800px; padding-top: 0px;">
+            <div class="modal-content" style="background: transparent; border:none; box-shadow: none;">
+                <div class="modal-header" style="background-color: #fff">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Imagem</h4>
+                </div>
+                <div class="modal-body" style="padding: 20px 0;">
+                    <img src="#" alt="#" class="img-responsive" style="margin: 0; width: 100%" />
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <?php include_once "app/views/inc/footer.html"; ?>
+
+    <script src="/public/js/lightbox.min.js?v2.0.2.3"></script>
+    <script>
+        $("p > img").click(function() {
+            $(this).wrap($('<a>', {
+                href: $(this).attr('src'),
+                'data-lightbox': 'roadtrip',
+            }));
+        });
+
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'albumLabel': ''
+        });
+
+        $(document).click(function(e) {
+            if ($(e.target).is('#imgModal')) {
+                $("#imgModal").modal("hide");
+            }
+        });
+
+        function abriModalImg(titulo, url) {
+            $("#imgModal .modal-title").text(titulo);
+            $("#imgModal .modal-body img").attr("src", url);
+            $("#imgModal").modal("show");
+        }
+    </script>

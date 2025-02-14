@@ -1,0 +1,320 @@
+<style>.displayBlock{display: block;}
+@media print {
+    .removerNoImprimir{
+        display: none;   
+    }
+}
+</style>
+<?php 
+    include_once "app/views/Gestor/inc/headerRelatorios.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+    $conversor = new conversaoHelper();
+
+    function cortarCaractere($str)
+    {
+        if(strlen($str) > 26 )
+        {
+            $str = substr($str, 0, 24);
+        }
+
+        return $str;
+    }
+
+    function cabecalhoHeader( $p, $c )
+    {
+        $nome = cortarCaractere($p['cli_nome']);
+        echo "<body>
+
+        <tr class='fundo_escuro'>
+            <td style='min-width: 130px;'>
+                <b class='negrito displayBlock text-center'>Título </b> <span class='displayBlock text-center'>{$p['cf_codigo']}</span>
+            </td>
+            
+            <td style='min-width: 130px;' title='{$p[cli_nome]}'>
+                <b class='negrito displayBlock text-center'>Cliente </b> <span class='displayBlock text-center'>{$p['cli_codigo']} - {$nome}</span>
+            </td>
+
+            <td style='min-width: 181px;'>
+                <b class='negrito displayBlock text-center'>Emissão </b>
+                <span class='displayBlock text-center'>{$c->ConvDate($p['cf_emissao'])}</span>
+                <span class='displayBlock text-center' style='font-size: 0.8em;'>Última cobrança:{$p['ultimaCobranca']}</span>
+            </td>
+
+            <td style='min-width: 130px;'>
+                <b class='negrito displayBlock text-center'>Vencimento </b> 
+                <span class='displayBlock text-center'>{$c->ConvDate($p['cf_vencimento'])}</span>
+            </td>
+            
+            <td style='min-width: 138px;'>
+                <b class='negrito displayBlock text-center'>Nosso Número </b> 
+                <span class='displayBlock text-center'>{$p['cf_nossoNumero']}</span>
+            </td>
+            
+            <td style='min-width: 138px;'>
+                <b class='negrito displayBlock text-center'>Valor (R$) </b> 
+                <span class='displayBlock text-center'>{$c->MoedaPadraoBR($p['cf_valorRestante'])}</span>
+            </td>
+
+            <td class='text-right'>
+                <span class='removerNoImprimir'><button class='btn btn-outline-secondary' onclick='novaPromessaPagamento( $p[cf_codigo] )'>Nova promessa</button></span>
+            </td>
+        </tr>
+
+        <tr>
+            <th>Contato</th>
+            <th>Cobrança</th>
+            <th>Prometido</th>
+            <th colspan='4'>Observação</th>
+        </tr>";
+    }
+
+    function corpoBody( $p, $c )
+    {
+        $dp = ($p['data_previsao'] == '0000-00-00 00:00:00') ? '' : $c->ConvDate($p['data_previsao']);
+        echo "<tr><td>{$p['contato']}</td>
+        <td>{$c->ConvDate($p['data_cobranca'])}</td>
+        <td>{$dp}</td>
+        <td colspan='4' style='font-size: 9pt;'>{$p['observacoes']}</td></tr>";
+    }
+
+    function rodaperFooter( $valorTotal = 0 )
+    {
+        echo "<tr>
+        <td class='negrito'>Total</td>
+        <td colspan='8'>$valorTotal</td></tr>
+        </body>";
+    } 
+?>
+
+<style>
+    .dropdown-toggle-gestor::after {
+        margin-left: 0.1em;
+    }
+
+    .negrito {
+        font-weight: bold;
+    }
+
+    .destaca_linha {
+        background-color: #f4f4f4;
+    }
+
+    .fundo_escuro {
+        color: #fff;
+        background-color: #636363 !important;
+    }
+    p {
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 title">
+                        <h3 class="m-b-0 m-t-0">Relatório de Promessas de Pagamento</h3>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx"
+                                        id="excel">Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-striped table-bordered tabela" cellspacing="0"
+                            tableexport-key="tableexport-1">
+
+                            <thead>
+                                <tr>
+                                    <td class="negrito">Data</td>
+                                    <td colspan="8"><?php echo date('d/m/Y');?></td>
+                                </tr>
+                                <tr>
+                                    <td class="negrito">Periodo</td>
+                                    <td colspan="8">De: <?php echo $filtro['dataInicial'];?> Até: <?php echo $filtro['dataFinal'];?></td>
+                                </tr>
+                                <tr>
+                                    <td class="negrito">Modelo relatório</td>
+                                    <td colspan="8"><span style="text-transform: capitalize"><?php echo $filtro['modeloRelatorio'];?></span></td>
+                                </tr>
+                            </thead>
+                                <?php 
+                                if( count($view_listaPromessas) > 0 )
+                                {
+                                    if($filtro['modeloRelatorio'] == 'detalhado')
+                                    {
+                                        $totalResult = 0;
+                                        $tituloDaVez = $view_listaPromessas[0]['cf_codigo'];
+    
+                                        cabecalhoHeader( $view_listaPromessas[0], $conversor );
+                                        foreach( $view_listaPromessas as $p ) 
+                                        {
+                                            if( $tituloDaVez != $p['cf_codigo'] )
+                                            {
+                                                rodaperFooter( $totalResult );
+                                                cabecalhoHeader( $p, $conversor );
+                                                $totalResult = 0;
+                                                $tituloDaVez = $p['cf_codigo'];
+                                            }
+                                            corpoBody( $p, $conversor );
+                                            $totalResult++;
+                                        }
+                                        rodaperFooter( $totalResult );
+                                    }
+                                    else
+                                    {
+                                        ?>
+                                        <tbody>
+                                            <tr class='fundo_escuro'>
+                                                <td style="width: 150px;"><strong>Código</strong></td>
+                                                <td><strong>Cobrador oficial</strong></td>
+                                                <td class="text-right" style="width: 160px;"><strong>R$ Acumulado</strong></td>
+                                                <td class="text-right" style="width: 109px;"><strong>Nº Clientes</strong></td>
+                                                <td class="text-right" style="width: 103px;"><strong>Nº Títulos</strong></td>
+                                            </tr>
+                                        <?php
+                                        $totalAcumulado = 0;
+                                        $totalCliente   = 0;
+                                        $totalTitulos   = 0;
+                                        foreach( $view_listaPromessas as $p ) 
+                                        {
+                                            $totalAcumulado += $p['acumulado'];
+                                            $totalCliente += $p['numeroCliente'];
+                                            $totalTitulos += $p['nTitulos'];
+                                            ?>
+                                                <tr>
+                                                    <td><?php echo $p['codigo'] ?></td>
+                                                    <td><?php echo $p['nome'] ?></td>
+                                                    <td class="text-right">R$ <?php echo number_format($p['acumulado'],2,',','.') ?></td>
+                                                    <td class="text-right"><?php echo $p['numeroCliente'] ?></td>
+                                                    <td class="text-right"><?php echo $p['nTitulos'] ?></td>
+                                                </tr>
+                                            <?php
+                                        }
+                                        ?>
+                                            <tr class='fundo_escuro'>
+                                                <td colspan="2"><strong>Total</strong></td>
+                                                <td class="text-right"><strong>R$ <?php echo number_format($totalAcumulado,2,',','.'); ?></strong></td>
+                                                <td class="text-right"><strong><?php echo $totalCliente; ?></strong></td>
+                                                <td class="text-right"><strong><?php echo $totalTitulos; ?></strong></td>
+                                            </tr>
+                                        </tbody>
+                                        <?php
+                                    }
+                                }
+                                else
+                                {
+                                ?>
+                                <body>
+                                    <tr>
+                                        <td colspan="5" class="text-center">
+                                            <i class="fa fa-exclamation-triangle"></i>
+                                            Não há registros
+                                        </td>
+                                    </tr>
+                                </body>
+                                <?php
+                                }
+                                ?>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="promecaPagamentoNovo" tabindex="-1" role="dialog" aria-labelledby="cobrancaDebitoCliente"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cobrancaDebitoClienteTitle">Promessa de Pagamento</h5>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form action="/Gestor/contasReceber/lancarPromessaPagamento/<?php echo date(Y);?>/128" method="post"
+                    class="GestorCrudd" id="submitForm">
+
+                    <input type="hidden" name="codigo_titulo" />
+
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <div>
+                                <label for="">Nome contato</label>
+                                <input type="text" name="contato" class="form-control" maxlength="99"
+                                    autocomplete="off" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <div>
+                                <label for="">Data prometido *</label>
+                                <input type="text" onkeypress="mascara(this, mask_data)" maxlength="10"
+                                    name="data_previsao" class="form-control datepickerPromessa" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <div>
+                                <label for="">Data cobrança</label>
+                                <input type="text" value="<?php echo date('d/m/Y'); ?>" class="form-control" disabled />
+                                <input type="hidden" name="data_cobranca" value="<?php echo date('d/m/Y'); ?>" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div>
+                                <label for="observacao">Observação *</label>
+                                <textarea name="observacao" id="observacao" class="form-control" id="" cols="30" maxlength="253" rows="4"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" form="submitForm" class="btn btn-info btn-salvar">Salvar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    
+    $('.datepickerPromessa').datepicker({
+        format: 'dd/mm/yyyy',
+        language: 'pt-BR',
+        autoclose: true,
+        startDate: '0'
+    });
+
+    function novaPromessaPagamento( codigoCanttroleFinanceiro )
+    {
+        $('input[name=contato]').focus();
+        $('input[name=codigo_titulo]').val(codigoCanttroleFinanceiro);
+        $('#promecaPagamentoNovo').modal({ show: true });
+    }
+</script>

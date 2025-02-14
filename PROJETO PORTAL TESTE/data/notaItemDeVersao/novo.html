@@ -1,0 +1,130 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="col-xs-12 col-sm-12 zeroPadding">
+
+    <div class="col-xs-12 col-sm-12 box-heading">
+        <strong>
+            <i class="fa fa-file-text" aria-hidden="true"></i> Item de versão</strong>
+
+        <div class="pull-right" style="width: 50%; padding-top: 5px;">
+            <a href="/notaItemDeVersao/index/<?php echo date('Y')?>/106/cod/<?php echo $this->GetParam('nota') ?>"
+                class="btn btn-default pull-right" style="margin-right: 6px;">
+                <span class="bt-ivert-y glyphicon glyphicon-share-alt text-info" aria-hidden="true"></span> Voltar
+            </a>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-12">
+            <form class="crudd" action="/notaItemDeVersao/gravar/<?php echo date('Y') ?>/106/nota/<?php echo $this->GetParam('nota');?>"
+                method="post">
+                <div class="col-md-12">
+                    <div class="row">
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label>Título*</label>
+                                    <input type="text" name="titulo" class="form-control">
+                                    <span class="help-block"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Vincular projeto*</label>
+                                    <select name="projetos[]" id="" class="form-control selectpicker" data-live-search="true" multiple>
+                                        <option value="">selecionar</option>
+                                        <?php foreach($view_projetos as $lista):?>
+                                        <option value="<?php echo $lista['codigo']?>">
+                                            <?php echo $lista['nome']?>
+                                        </option>
+                                        <?php endforeach;?>
+                                    </select>
+                                    <span class="help-block"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="form-group col-md-12">
+                                <label>Observação*</label>
+                                <textarea name="Id_texto_vinculado" cols="30" rows="5" class="form-control input-md cadastrarItemNota" maxlength=""></textarea>
+                                <span class="help-block"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="modal-footer">
+                                <input class="btn btn-primary bt-submit" type="submit" value="Salvar">
+                                <a class="btn btn-default" href="/notaItemDeVersao/index/<?php echo date('Y')?>/106/cod/<?php echo $this->GetParam('nota') ?>">Cancelar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <?php include_once "app/views/inc/footer.html"; ?>
+
+    <script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+    <script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+    <script src="/public/js/moduloNota/pluginCuston.js"></script>
+    <script>
+        $('.datepicker').datepicker({
+            format: "dd/mm/yyyy",
+            language: "pt-BR",
+            forceParse: true,
+            autoclose: true
+        });
+    </script>
+    <script>
+
+        $(function () {
+            $('.cadastrarItemNota').summernote({
+            height: 700,
+            tabsize:2,
+            toolbar: [
+                ['insert', ['link', 'picture']],
+                ['style', ['style', 'bold', 'italic', 'underline', 'clear','teste']],
+                ['font', ['strikethrough', 'superscript', 'subscript']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['height', ['height']],
+                ['myotherbutton', ['parametros']],
+            ],
+            callbacks:{
+                onImageUpload: function(files, editor) {
+                    sendFile(files[0], this);
+                },
+                //onMediaDelete : function ($target, editor) {
+                    //console.log($target.attr('src'));   // get image url 
+                //}
+            },
+            buttons: {
+                parametros: fontSize,
+            },
+            });
+        });
+        function sendFile(file, editor) {
+            data = new FormData();
+            data.append("file", file);
+            $.ajax({
+                data: data,
+                type: "POST",
+                url: "/notaItemDeVersao/uploadImgNotaItemVersao/<?php echo date(Y) ?>/106",
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function(url) {
+                    $(editor).summernote("editor.insertImage", url);
+                }
+            });
+        }
+        $('.selectpicker').selectpicker();
+
+    </script>

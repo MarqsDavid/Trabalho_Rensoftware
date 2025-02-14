@@ -1,0 +1,66 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Criar Lançamentos Caixa</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Cadastro</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/lancamentoCaixa/index_action');?>" class="btn btn-success"><i class="mdi mdi-reply"></i>  Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="/Gestor/contasPagar/cadastrar/<?php echo date('Y');?>/127" method="post" class="GestorCrudd">
+                    <div class="row">
+                        <div class="form-group col-md-3">
+                            <label id="" for="">Data Emissão *</label>
+                            <div class="input-group">
+                                <input type="text" name="numeroDocumento" class="form-control" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Forma de Pagamento *</label>
+                            <select class="form-control" name="codigo_formaPagamento" id="selecionaFormaDePagamento" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Valor*</label>
+                            <input type="text" name="valor" class="form-control money" placeholder="0,00" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Caixa *</label>
+                            <select class="form-control" name="codigo_formaPagamento" id="selecionaFormaDePagamento" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Conta Despesa/Receita *</label>
+                            <select class="form-control" name="codigo_formaPagamento" id="selecionaFormaDePagamento" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Histórico *</label>
+                            <input type="text" name="percentualJuros" class="form-control porcento" placeholder="0,00" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-12 btn-acoes-form">
+                            <button type="submit" class="btn btn-info btn-salvar"><i class="mdi mdi-account-check"></i>
+                                Salvar</button>
+                            <a href="<?php echo $this->getEstadoUrl('/lancamentoCaixa/index_action');?>" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

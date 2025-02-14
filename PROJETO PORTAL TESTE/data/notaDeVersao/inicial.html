@@ -1,0 +1,107 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<?php
+
+    $parametrosRetorno = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+    $anoSelecionado    = isset($parametrosRetorno['ano']) ? $parametrosRetorno['ano'] : date('Y');
+    $mesSelecionado    = isset($parametrosRetorno['mes']) ? $parametrosRetorno['mes'] : date('m');
+    $notaVersao        = ($parametrosRetorno['notaVersao'] != '') ? $parametrosRetorno['notaVersao'] : 0;
+?>
+
+<div class="col-xs-12 col-sm-12 box-heading">
+    <strong>
+        <i class="fa fa-file-text" aria-hidden="true"></i> Nota de versão
+    </strong>
+    <strong class="pull-right">
+        <?php if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])): ?>
+        <a href="?" class="btn btn-default">
+            <i class="glyphicon glyphicon-remove"></i>Limpar filtros</a>
+        <?php endif; ?>
+
+        <?php
+        if($this->verificaAction(88) == true):?>
+        <a href="/notaDeVersao/listar/<?php echo date('Y');?>/105" class="btn btn-default">
+            <i class="glyphicon glyphicon-list"></i> Gerenciar notas de versão</a>
+        <?php
+        endif;?>
+    </strong>
+</div>
+<br>
+
+<div class="">
+    <form action="" method="get">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="control-label" for="codigo">Ano</label>
+                <select class="form-control input-md" name="ano" id="selecioarAno">
+                    <?php foreach($view_ano as $ano):?>
+                    <option value="<?php echo $ano?>" <?php echo ($anoSelecionado==$ano ? 'selected' : '' )?>>
+                        <?php echo $ano?>
+                    </option>
+                    <?php endforeach;?>
+                </select>
+                <span class="help-block"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label class="control-label" for="nome">Mês</label>
+                <select class="form-control input-md" name="mes" id="selecioarMes">
+                    <?php foreach($view_mes as $mesK => $mesV):?>
+                    <option value="<?php echo $mesK?>" <?php echo ($mesSelecionado==$mesK ? 'selected' : '' )?>>
+                        <?php echo $mesV?>
+                    </option>
+                    <?php endforeach;?>
+                </select>
+                <span class="help-block"></span>
+            </div>
+            <div class="col-md-7">
+                <label class="control-label" for="nome">Nota de versão</label>
+                <select class="form-control input-md" name="notaVersao" id="notaVersao">
+                    <option value="">Selecionar</option>
+                </select>
+                <span class="help-block"></span>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-12">
+                <br>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <th>Título</th>
+                            <th style="width: 20%;">Aplicação</th>
+                            <th></th>
+                        </thead>
+                        <tbody id="modelolistaNotas" style="display: none;">
+                            <td style="width: 30%;">@@titulo@@</td>
+                            <td>@@aplicativo@@</td>
+                            <td style="width: 10%;">
+                                <a href="/notaDeVersao/mostrarItensDeNotaDeVersao/<?php echo date('Y')?>/105/item/@@codigo@@"  class="btn btn-default btn-xs"><i class="glyphicon glyphicon-eye-open"></i> Visualizar</a>
+                            </td>
+                        </tbody>
+
+                        <tbody id="listaNotas"></tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script>
+    $('.selectpicker').selectpicker();
+    // AQUI ENTRA AS VASRIAVEIS PARA ALIMENTAR A BUSCA DOS FILTROS
+    var anoSelecionado = <?php echo $anoSelecionado;?>,
+        mesSelecionado = <?php echo $mesSelecionado;?>,
+            notaVersao = <?php echo $notaVersao;?>;
+</script>
+
+<script src="/public/js/modulo/NotaVersao/notaVersao.js?v.2.49"></script>

@@ -1,0 +1,452 @@
+<div class="form-group">
+       
+       <?php if ($this->getParam(date('Y')) != 24): ?>
+         <div class="col-md-12">
+         <label class="control-label" for="tipoPedido">Tipo do Pedido *</label>   
+         <select id="tipoPedido" name="tipoPedido" class="form-control selectpicker" data-live-search="true">
+           <?php if($lista['codigo_tipo_pedido']){?>
+            <option value="<?php echo $lista['codigo_tipo_pedido'] ?>"><?php echo $lista['nomeTipoPedido'] ?></option>
+            <?php }else{?>
+              <option value="-1">Selecione...</option>
+            <?php }?>
+
+           <?php foreach ($view_listaTipoPedido as $tipoPedido){
+            if($lista['codigo_tipo_pedido'] != $tipoPedido['codigo']){
+           ?>
+             <option value="<?php echo $tipoPedido['codigo'] ?>">
+               <?php echo $tipoPedido['nome'] ?></option>
+             <?php } } ?>
+           </select>
+           <span class="help-block"> </span>  
+         </div>
+       <?php endif ?>
+        
+        <div class="col-md-6">
+          <label class="control-label" for="cliente">Nome / Razão Social *</label>   
+            <input id="cliente" name="cliente" type="text" class="form-control input-md" value="<?php echo $lista['nome_cliente_razao'] ?>" maxlength="80" autocomplete="off" >
+          <span class="help-block"> </span>  
+        </div>
+
+        <div class="col-md-6">
+          <label class="control-label" for="fantasia">Nome fantasia</label>   
+            <input id="fantasia" name="fantasia" type="text" placeholder="Nome de fantasia da empresa do cliente" class="form-control input-md"  value="<?php echo $lista['nome_cliente'] ?>" maxlength="80" >
+          <span class="help-block"> </span>  
+        </div>
+
+        <div class="col-md-3">
+        <label class="control-label" for="pessoa">Pessoa *</label><br>
+          <div class="form-control input-md" style="border: solid 1px #fff;">
+          <?php if($lista['tipo_pessoa'] == 1){$pessoaF = "checked";}else if($lista['tipo_pessoa'] == 2){$pessoaJ = "checked";}else{$pessoaF = "";$pessoaJ = "";} ?>
+          <label class="checkbox-inline">
+            <input type="radio" name="pessoa" id="pessoa-0" value="1" onclick="pessoaFJ(0)" <?php echo $pessoaF ?> > Física
+          </label>
+          <label class="checkbox-inline">
+            <input type="radio" name="pessoa" id="pessoa-1" value="2" onclick="pessoaFJ(1)" <?php echo $pessoaJ ?> > Jurídica
+          </label>
+          </div>
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-3">
+          <label class="control-label difPessoa" for="cpfCnpj">CNPJ *</label>  
+            <input id="cpfCnpj" name="cpfCnpj" type="text" placeholder="CNPJ da empresa do cliente" class="form-control input-md difInputFJ" value="<?php echo $lista['cnpjCpfCliente'] ?>" maxlength="18" onkeypress="mascara(this,mask_cnpj)">
+          <span class="help-block"> </span>  
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="ie">I.E</label>
+            <input id="ie" name="ie" type="text" placeholder="" class="form-control input-md"  value="<?php echo $lista['ieCliente'] ?>" maxlength="40" onkeypress="mascara(this,mask_soNumeros)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="iMunicipal">I.Mul.</label>
+            <input id="iMunicipal" name="iMunicipal" type="text" placeholder="" class="form-control input-md"  value="<?php echo $lista['iMulCliente'] ?>" maxlength="40" onkeypress="mascara(this,mask_soNumeros)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="iRual">I.Rural</label>
+            <input id="iRual" name="iRural" type="text" placeholder="" class="form-control input-md"  value="<?php echo $lista['iRuralCliente'] ?>" maxlength="40" onkeypress="mascara(this,mask_soNumeros)">
+          <span class="help-block"> </span>
+        </div>
+
+        
+       <div class="col-md-4">
+        <label class="control-label" for="endereco">Endereço *</label>
+          <input id="endereco" name="endereco" type="text" placeholder="" class="form-control input-md"  value="<?php echo $lista['enderecoCliente'] ?>" maxlength="80">
+        <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="numero">Número *</label>
+            <input id="numero" name="numero" type="text" class="form-control input-md"  value="<?php echo $lista['numeroCliente'] ?>" maxlength="10" onkeypress="mascara(this,mask_soNumeros)">
+         <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="cep">CEP *</label>
+            <input id="cep" name="cep" type="text" class="form-control input-md"  value="<?php echo $lista['cepCliente'] ?>" maxlength="10" onkeypress="mascara(this,mask_cep)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-4">
+          <label class="control-label" for="bairro">Bairro *</label>
+            <input id="bairro" name="bairro" type="text" class="form-control input-md"  value="<?php echo $lista['bairroCliente'] ?>" maxlength="80">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+        <label class="control-label" for="estado">UF *</label>
+          <select id="estado" name="estado" class="form-control">
+            <option value="<?php echo $lista['codUf'] ?>"><?php echo $lista['uf'] ?></option>
+            <?php foreach ($view_listaEstado as $listaUf) {?>
+              <option value="<?php echo $listaUf['codigo'] ?>"><?php echo $listaUf['sigla'] ?></option>
+            <?php }?>
+          </select>
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-4">
+          <label class="control-label" for="cidade">Cidade *</label>
+            <span class="carregando"><img src="/public/img/loading.gif" width="30" height="30">carregando...</span>
+              <select id="cidade" name="cidade" class="form-control">
+                <option value="<?php echo $lista['codigoCidade'] ?>"><?php echo $lista['cidade'] ?></option>  
+              </select>
+            <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-3">
+          <label class="control-label" for="telefone">Telefone *</label>
+            <input id="telefone" name="telefone" type="text" class="form-control input-md"  value="<?php echo $lista['telefoneCliente'] ?>" maxlength="16" onkeypress="mascara(this,mask_telefone)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-3">
+          <label class="control-label" for="fax">Fax</label>
+            <input id="fax" name="fax" type="text" class="form-control input-md" value="<?php echo $lista['faxCliente'] ?>" maxlength="16" onkeypress="mascara(this,mask_telefone)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-6">
+          <label class="control-label" for="email">E-mail *</label>
+            <input id="email" name="email" type="text" class="form-control input-md"  value="<?php echo $lista['emailCliente'] ?>" maxlength="40">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-6">
+          <label class="control-label" for="site">Site</label>
+            <input id="site" name="site" type="text" class="form-control input-md"  value="<?php echo $lista['siteCliente'] ?>" maxlength="80">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-6">
+        <label class="control-label" for="estado">Contabilidade *</label>
+
+          <select id="contabilidade" name="contabilidade" class="form-control selectpicker" data-live-search="true">
+
+            <option value="0">Não Informado</option>
+            <?php if ($lista['codigoContabilidade'] == 0): ?>
+              <option value="" selected><?php echo '<strong>Nova Contabilidade - </strong>'.$lista['nome_contador_temp'] ?></option>
+             <?php endif ?>
+
+            <?php foreach ($view_listaContabilidade as $listaContabilidade) {?>
+              <option value="<?php echo $listaContabilidade['codigoContabilidade'] ?>" <?php if ($listaContabilidade['codigoContabilidade'] == $lista['codigoContabilidade'] && $lista['nome_contador_temp'] == ''){echo "selected";} ?>>
+                <?php 
+                  echo $listaContabilidade['nomeContabilidade']. " - ".$listaContabilidade['nomeCidadeContabilidade']. "(".$listaContabilidade['siglaUfContabilidade'].")" 
+                ?>
+              </option>
+            <?php }?>
+             
+          </select>
+          <span class="help-block"></span>
+          <a href="#modalNovoContador" data-toggle="modal" data-target="#modalNovoContador" class="btn btn-default"><span class="glyphicon glyphicon-plus text-success"></span> Contabilidade</a>
+        </div>
+
+        <div class="col-md-3">
+       <label class="control-label" for="ramoAtividade">Ramo de atividade *</label>
+         <select id="ramoAtividade" name="ramoAtividade" class="form-control selectpicker" data-live-search="true">
+           <?php foreach ($view_listaRamoAtividade as $atividade): ?>
+             <option value="<?php echo $atividade['codigo'] ?>"
+             <?php if ($lista['codigoRamoAtividade'] ==  $atividade['codigo']):
+               echo "selected";
+             endif ?>
+             ><?php echo $atividade['nome'] ?></option>
+           <?php endforeach ?>
+         </select>
+         <span class="help-block"> </span>
+       </div>
+
+       <div class="col-md-3">
+          <label class="control-label" for="regimeTributario">Regime Tributário *</label>
+
+          <select id="regimeTributario" name="regimeTributario" class="form-control">
+
+              <?php if(!$this->getParam('codUnid')){?>
+                <option value="0">Selecione</option>
+              <?php }?>
+            
+            <option value="1"<?php if($lista['regime_tributario'] == 1){echo "selected";} ?>
+            >Simples nacional</option>
+            <option value="2" <?php if($lista['regime_tributario'] == 2){echo "selected";} ?>>Lucro real</option>
+            <option value="3" <?php if($lista['regime_tributario'] == 3){echo "selected";} ?>>Lucro presumido</option>
+            </select>
+            <span class="help-block"> </span>
+          </div>
+
+         <div class="col-md-6">
+          <label class="control-label" for="concorrente">Percepção</label>
+          <select id="percepcao" name="percepcao" class="form-control">
+            <?php foreach ($view_listaPercepcaoPedido as $percepcao): ?>
+              <option value="<?php echo $percepcao['codigo'] ?>"
+                <?php if ($percepcao['codigo'] == $lista['codigo_percepcao']) {
+                  echo "selected";
+                } ?>
+                ><?php echo $percepcao['nome'] ?></option>
+              <?php endforeach ?>
+            </select>
+            <span class="help-block"> </span>
+          </div>
+
+        <div class="col-md-6">
+          <label class="control-label" for="observacao">Observação</label>
+            <textarea id="observacao" name="observacao" class="form-control" rows="3"><?php echo $lista['observacaoCliente'] ?></textarea>
+          <span class="help-block"> </span>
+        </div>
+
+    </div>
+    
+    <!-- DADOS DO RESPONSÁVEL PELA EMPRESA -->
+    
+    <ul class="nav nav-tabs" id="myTab">
+      <li class="active"><a href="#responsavelEmpresa" data-toggle="tab"><h4><strong>Responsável legal</strong></h4></a></li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane active" id="responsavelEmpresa">
+      <div class="form-group">
+        
+        <input type="hidden" name="codigoResponsavel" value="<?php echo $lista['codigoResponsavelEmpresa'] ?>">
+
+        <div class="col-md-6">
+          <label class="control-label" for="nomeResponsavel">Nome Responsável *</label>   
+            <input id="nomeResponsavel" name="nomeResponsavel" type="text" class="form-control input-md" value="<?php echo $lista['nomeResponsavelEmpresa'] ?>" maxlength="80" autocomplete="off" >
+          <span class="help-block"> </span>  
+        </div>
+
+        <div class="col-md-3">
+          <label class="control-label" for="rgResponsavel">Rg *</label>   
+            <input id="rgResponsavel" name="rgResponsavel" type="text" class="form-control input-md" value="<?php echo $lista['rgResponsavelEmpresa'] ?>" maxlength="40">
+          <span class="help-block"> </span>  
+        </div>
+        
+        <div class="col-md-3">
+          <label class="control-label" for="oExpedidorResponsavel">Órgão Expedidor</label>  
+            <input id="oExpedidorResponsavel" name="oExpedidorResponsavel" type="text" placeholder="Ex; SSP-TO" class="form-control input-md" value="<?php echo $lista['oeResponsavelEmpresa'] ?>" maxlength="14">
+          <span class="help-block"> </span>  
+        </div>
+
+        <div class="col-md-6">
+          <label class="control-label" for="cpf">CPF *</label>  
+            <input id="cpfResponsavel" name="cpfResponsavel" type="text" placeholder="CPF do responsável" class="form-control input-md" value="<?php echo $lista['cpfResponsavelEmpresa'] ?>" maxlength="14" onkeypress="mascara(this,mask_cpf)">
+          <span class="help-block"> </span>  
+        </div>
+
+        <div class="col-md-4">
+        <label class="control-label" for="enderecoResponsavel">Endereço</label>
+          <input id="enderecoResponsavel" name="enderecoResponsavel" type="text" class="form-control input-md"  value="<?php echo $lista['enderecoResponsavelEmpresa'] ?>" maxlength="80">
+        <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="numeroResponsavel">Número</label>
+            <input id="numeroResponsavel" name="numeroResponsavel" type="text" class="form-control input-md"  value="<?php echo $lista['numeroResponsavelEmpresa'] ?>" maxlength="10" onkeypress="mascara(this,mask_soNumeros)">
+         <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+          <label class="control-label" for="cepResponsavel">CEP</label>
+            <input id="cepResponsavel" name="cepResponsavel" type="text" class="form-control input-md"  value="<?php echo $lista['cepResponsavelEmpresa'] ?>" maxlength="10" onkeypress="mascara(this,mask_cep)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-4">
+          <label class="control-label" for="bairroResponsavel">Bairro</label>
+            <input id="bairroResponsavel" name="bairroResponsavel" type="text" class="form-control input-md"  value="<?php echo $lista['bairroResponsavelEmpresa'] ?>" maxlength="80">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-2">
+        
+        <label class="control-label" for="estadoResponsavel">UF *</label>
+
+            <select id="estadoResponsavel" name="estadoResponsavel" class="form-control">
+             
+             <?php  
+             if($this->GetController() == "meusPedidos" && $this->GetAction() == "novo" && (!isset($view_listaResponsavel[0]['ufResponsavel'])) ){?>
+                <option value="-1">Selecione...</option>
+            <?php } ?>
+
+                <?php if( isset($view_listaResponsavel[0]['ufResponsavel'])  && $this->GetAction() == 'novo'){?>
+                <option><?php echo $view_listaResponsavel[0]['ufResponsavel'] ?></option>
+                <?php }?>
+
+             <?php if($view_listaResponsavel[0]['ufResponsavel'] != "" && $this->GetAction() != 'novo'){?>
+             <option><?php echo $view_listaResponsavel[0]['ufResponsavel'] ?></option>
+             <?php }?>
+             
+            <?php foreach ($view_listaEstado as $listaUf) {?>
+             <option value="<?php echo $listaUf['codigo'] ?>"><?php echo $listaUf['sigla'] ?></option>
+            <?php } ?>
+          </select>
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-4">
+          <label class="control-label" for="cidadeResponsavel">Cidade *</label>
+            <span class="carregandoResponsavel"><img src="/public/img/loading.gif" width="30" height="30">carregando...</span>
+              <select id="cidadeResponsavel" name="cidadeResponsavel" class="form-control">
+                <?php foreach ($view_listaResponsavel as $listaResponsavelCi) {?>
+                <option value="<?php echo $listaResponsavelCi['codigoCidadeResponsavel'] ?>"><?php echo $listaResponsavelCi['nomeCidadeResponsavel'] ?></option>
+                <?php }?>  
+              </select>
+            <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-3">
+          <label class="control-label" for="telefoneResponsavel">Telefone</label>
+            <input id="telefoneResponsavel" name="telefoneResponsavel" type="text" class="form-control input-md"  value="<?php echo $lista['foneResponsavelEmpresa'] ?>" maxlength="16" onkeypress="mascara(this,mask_telefone)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-3">
+          <label class="control-label" for="celularResponsavel">Celular *</label>
+            <input id="celularResponsavel" name="celularResponsavel" type="text" class="form-control input-md" value="<?php echo $lista['celularResponsavelEmpresa'] ?>" maxlength="16" onkeypress="mascara(this,mask_telefone)">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-6">
+          <label class="control-label" for="emailResponsavel">E-mail *</label>
+            <input id="emailResponsavel" name="emailResponsavel" type="text" class="form-control input-md"  value="<?php echo $lista['emailResponsavelEmpresa'] ?>" maxlength="40">
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-6">
+          <label class="control-label" for="observacaoResponsavel">Observação</label>
+            <textarea id="observacaoResponsavel" name="observacaoResponsavel" class="form-control" rows="3"><?php echo $lista['observacaoResponsavelEmpresa'] ?></textarea>
+          <span class="help-block"> </span>
+        </div>
+
+        <div class="col-md-6">
+        <label class="control-label" for="procuradorResponsavel">Procurador</label><br>
+          <div class="form-control input-md" style="border: solid 1px #fff;">
+          <?php if($lista['procuradorResponsavelEmpresa'] == 0){$procuradorN = "checked";}else if($lista['procuradorResponsavelEmpresa'] == 1){$procuradorS = "checked";}else{$procuradorS = "";$procuradorN = "";} ?>
+          <label class="checkbox-inline">
+            <input type="radio" name="procuradorResponsavel" id="procuradorResponsavel-0" value="1" <?php echo $procuradorS ?> > Sim?
+          </label>
+          <label class="checkbox-inline">
+            <input type="radio" name="procuradorResponsavel" id="procuradorResponsavel-1" value="0" <?php echo $procuradorN ?> > Não?
+          </label>
+          </div>
+          <span class="help-block"> </span>
+        </div>
+
+    </div> 
+      
+    </div>
+    </div>
+   
+   <?php if ($this->getParam(date('Y')) == 24): ?>
+  <div class="row">
+       
+     <?php if ($this->VerificaAction(6) != true) { ?>       
+  <div class="col-md-6">
+  <label class="control-label" for="vendedor">Vendedor *</label>
+  <select id="vendedor" name="vendedor" class="form-control">
+
+   <?php foreach ($view_listaFuncionario as $vendedor): ?>
+      <option value="<?php echo $vendedor['codigo'] ?>"
+      <?php if ($lista['codFuncionario'] == $vendedor['codigo']) {
+        echo "selected";
+      } ?>
+      ><?php echo $vendedor['nome'] ?></option>
+    <?php endforeach ?>
+
+     <option value="<?php echo $_SESSION['dataEntidade'][0]['codigoFuncionario']; ?>"
+     <?php
+     if ($lista['codFuncionario'] == $_SESSION['dataEntidade'][0]['codigoFuncionario']){
+       echo "selected";
+     }
+      ?>
+     ><?php echo $_SESSION['dataEntidade'][0]['nome']; ?></option>
+    </select>
+  <span class="help-block"> </span>  
+  </div>
+  <?php } ?>
+  
+  <?php if ($this->VerificaAction(6) == true) { ?>   
+  <?php if ( $_SESSION['dataEntidade'][0]['codigoEntidade'] == 1 && $_SESSION['userData']['tipo_entidade'] == 1) { ?>
+   <div class="col-md-6">
+  <label class="control-label" for="unidade">Revenda *</label>
+    <select id="unidade" name="unidade" class="form-control selectpicker" data-live-search="true">
+      <?php foreach ($view_listaUnidade as $unidade) { ?>
+        <option value="<?php echo $unidade['codigo'] ?>"
+        <?php if ($unidade['codigo'] ==  $lista['codigoUnidade']):
+          echo "selected";
+          endif ?>
+        ><?php echo $unidade['nome'] ?></option>
+     <?php } ?>
+    </select>
+    <span class="help-block"> </span>
+  </div>
+  <?php } ?>
+
+  <?php if ( $_SESSION['dataEntidade'][0]['codigoEntidade'] == 1 && $_SESSION['userData']['tipo_entidade'] == 1) { ?>
+  <div class="col-md-6">
+  <span class="carregandoU"><img src="/public/img/loading.gif" width="30" height="30">carregando...</span>
+  <label class="control-label" for="vendedor">Vendedor *</label>
+  <select id="vendedor" name="vendedor" class="form-control">
+   <?php foreach ($view_listaFuncionario as $vendedor): ?>
+      <option value="<?php echo $vendedor['codigo'] ?>"
+      <?php if ($lista['codFuncionario'] == $vendedor['codigo']) {
+        echo "selected";
+      } ?>
+      ><?php echo $vendedor['nome'] ?></option>
+    <?php endforeach ?>
+
+      <option value="<?php echo $lista['codFuncionario']; ?>"><?php echo $lista['nomeFuncionario']; ?></option>
+
+    </select>
+  <span class="help-block"> </span>  
+  </div>
+  <?php } ?>
+  <?php } ?>
+  </div>
+   <?php endif ?>
+
+    <div class="modal fade" id="modalNovoContador" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+              <h4 class="modal-title" id="myModalLabel">Informe o nome da contabilidade caso a mesma não tenha sido encontrada na lista</h4>
+            </div>
+            <div class="modal-body">
+             <fieldset>
+                  
+               <!-- Text input-->
+                <div class="form-group">
+                  <div class="col-md-12">
+                  <label class="control-label" for="titulo">Nome da contabilidade</label>  
+                  <input id="contabilidadeTemp" name="contabilidadeTemp" type="text" value="<?php echo $lista['nome_contador_temp'] ?>" class="form-control input-md" maxlength="80">
+                  <span class="help-block"> </span>  
+                  </div>
+              </div>
+              </fieldset>
+            </div>
+            <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-dismiss="modal">Ok</button>
+        </div>
+        </div>
+      </div>
+    </div><!--fim do modal de novo cadastro--> 

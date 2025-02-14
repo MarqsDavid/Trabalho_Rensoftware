@@ -1,0 +1,97 @@
+<!-- Modal enviar proposta por email -->
+<form name="formEmailProposta" id="formEmailProposta" class="form-horizontal crudd" action="" method="post">
+
+    <div class="modal fade" id="compartilharViaEmail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel">Enviar por email</h4>
+                </div>
+                <div class="modal-body">
+                   <div class="alert" style="display: none;"></div>
+                    <fieldset>
+                        <!-- Text input-->
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <div id="listaEmailEnviaProposta">
+
+                                    <div class="input-group">
+                                        <input class="form-control" type="email" placeholder="Informe um endereço de email" name="email[]">
+                                        <div class="input-group-addon">@</div>
+                                        <input type="hidden" name="titulo" id="titulo"/>
+                                        <input type="hidden" name="conteudo" id="conteudo"/>
+                                    </div>
+                                    <span class="help-block"> </span>
+
+                                </div>
+                                <a href="#" class="btn btn-default" onclick='addCampoEmail();'><span class="glyphicon glyphicon-plus text-success"></span> Add Email</a>
+                            </div>
+                        </div>
+                        <span id="help-block" class="help-block"></span>
+
+                    </fieldset>
+                </div>
+                <div class="modal-footer">
+        <span class="loand">
+            <img src="/public/img/loading.gif" width="30" height="30"> Aguarde enviando email...
+          </span>
+                    <input class="btn btn-success" type="submit" value="Enviar email">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">Sair</button>
+                </div>
+
+            </div>
+        </div>
+    </div><!--fim do modal de enviar proposta por email-->
+</form>
+
+<form action="/compartilhar/pdf" method="post" id="formPdf" target="_blank">
+    <input type="hidden" name="tituloPdf" id="tituloPdf"/>
+    <input type="hidden" name="conteudoPdf" id="conteudoPdf"/>
+</form>
+
+</div>
+
+<script>
+ function enviarPorEmail(urlController){
+
+        $('#formEmailProposta').attr('action', urlController);
+        $('#compartilharViaEmail').modal('show');
+}
+
+ function compartilharPorEmail(titulo){
+     enviar(titulo);
+
+     $('#compartilharViaEmail').modal('show');
+ }
+ function enviar(titulo){
+
+     $('.removePrint').remove();
+     var valorDaDiv = $("#printable").html();
+
+     $('#conteudo').val(valorDaDiv);
+     $('#titulo').val(titulo);
+ }
+
+ function addCampoEmail(){
+
+     classeInput = Math.floor((Math.random() * 500) + 1);
+
+     $('#listaEmailEnviaProposta').append('<div class="input-group '+classeInput+'"><input class="form-control" type="email" placeholder="Informe um endereço de email" name="email[]"><div class="input-group-addon"><a href="#" onclick="removeEmailEnviaProposta('+classeInput+')" class="'+classeInput+'"><span class="glyphicon glyphicon-remove text-danger"></span></a></div></div><span class="help-block"> </span>');
+ };
+
+
+function gerarTelaImpressao(){
+    var valorDaDiv = $("#printable").html();
+    $('#conteudo').val(valorDaDiv);
+}
+
+ function compartilharPorPdf(titulo){
+
+     var valorDaDiv = $("#printable").html();
+     $('#tituloPdf').val(titulo);
+     $('#conteudoPdf').val(valorDaDiv);
+     $('#formPdf').trigger('submit');
+ }
+</script>
+

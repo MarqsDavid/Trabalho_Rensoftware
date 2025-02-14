@@ -1,0 +1,191 @@
+<?php include_once "app/views/Gestor/inc/headerRelatorios.html";?>
+
+<br>
+
+<div class="row">
+    <!-- Localidade -->
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-localidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 title">
+                        <h3 class="m-b-0 m-t-0"> Relatório Leads Demostração Easyren</h3>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx"
+                                        id="excel">Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                           
+                            <thead>
+                                <tr>
+                                    <td style="font-weight:bold;">Data</td>
+                                    <td colspan="8"><?php echo date("d/m/Y"); ?></td>
+                                </tr>
+                            </thead>
+
+                            <thead>
+                                <tr>
+                                    <td style="font-weight:bold;">Período</td>
+                                    <td colspan="8"><?php echo $view_datainicial;?> a <?php echo $view_datafinal;?></td>
+                                </tr>
+                            </thead>
+
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Nome</th>
+                                    <th>Cnpj/Cpf</th>
+                                    <th>UF</th>
+                                    <th>Cidade</th>
+                                    <th class="text-center">Fechamento</th>
+                                    <th>Dias Restantes</th>
+                                </tr>
+                            </thead>
+                            
+                            <tbody>
+                                <?php 
+                                $totalRelatorios = count($view_relatorio['dados']);
+                                $contagemStatus = [
+                                    'Ambiente Criado' => [],
+                                    'Erro ao Criar o Ambiente' => [],
+                                    'Teste Expirado' => [],
+                                    'Fechamento Positivo' => [],
+                                    'Fechamento Negativo' => [],
+                                ];
+                            
+                                foreach ($view_relatorio['dados'] as $relatorios) {
+                                    $status = '';
+                                    $dataAtual = new DateTime();
+                                    $dataInicioTeste = new DateTime($relatorios['datacad']);
+                                    $contratoFechado = $relatorios['contratoFechado'];
+                                    $ambienteCriado = $relatorios['ambienteCriado'];
+                            
+                                    // Calcula a diferença em dias
+                                    $intervalo = $dataInicioTeste->diff($dataAtual);
+                                    $diasRestantes = 15 - $intervalo->days; 
+                                    
+
+                                    // Determina o status
+                                    if ($diasRestantes >= 0 && $ambienteCriado == 1) {
+                                        $status = 'Ambiente Criado';
+                                    } elseif ($ambienteCriado == 0) {
+                                        $status = 'Erro ao Criar o Ambiente';
+                                    } elseif ($ambienteCriado == 1 && $contratoFechado == 3 && $diasRestantes <= 0) {
+                                        $status = 'Teste Expirado';
+                                    } elseif ($ambienteCriado == 1 && $contratoFechado == 2) {
+                                        $status = 'Fechamento Positivo';
+                                    } elseif ($ambienteCriado == 1 && $contratoFechado == 1) {
+                                        $status = 'Fechamento Negativo';
+                                    }
+                            
+                                    // Armazena os dados conforme o status
+                                    if ($status) {
+                                        $contagemStatus[$status][] = $relatorios;
+                                    }
+                                }
+                            
+                                // Exibe os dados agrupados
+                                foreach ($contagemStatus as $tipo => $registros): ?>
+                                    <?php if (!empty($registros)): ?>
+                                        <tr>
+                                            <td colspan="7" style="font-weight: bold;"><?php echo $tipo; ?></td>
+                                        </tr>
+                                        <?php foreach ($registros as $relatorios): ?>
+                                        <tr>
+                                            <td style="width: 230px;"><?php echo date("d/m/Y - H:i:s", strtotime($relatorios['datacad'])); ?></td>
+                                            <td style="width: 220px;"><?php echo $relatorios['nome']; ?></td>
+                                            <td><?php echo $relatorios['cnpjCpf']; ?></td>
+                                            <td style="width: 50px;"><?php
+                                                foreach ($view_estadoNome as $estado) {
+                                                    if ($estado['codigo'] == $relatorios['estado']) {
+                                                        echo $estado['sigla'];
+                                                    }
+                                                }
+                                            ?></td>
+                                            <td>
+                                            <?php
+                                                foreach ($view_cidadeNome as $cidade) { 
+                                                    if ($cidade['codigo'] == $relatorios['cidade']) {
+                                                        echo $cidade['nome'];
+                                                    }
+                                                }
+                                            ?>
+                                           </td>
+
+                                            <td class="text-center">
+                                                
+                                                <?php
+                                                    if ($tipo != 'Fechamento Negativo' && $tipo != 'Fechamento Positivo') {
+                                                        echo 'Aguardando';
+                                                    } else {
+                                                        echo $tipo; 
+                                                    }
+                                                ?>
+                                            </td>
+                                            
+                                            <td class="text-center">
+                                                <?php
+
+                                                $dataAtual = new DateTime();
+                                                $dataInicioTeste = new DateTime($relatorios['datacad']);
+
+                                                $intervalo = $dataInicioTeste->diff($dataAtual);
+                                                $diasRestantes = 15 - $intervalo->days; 
+
+                                                if($tipo == "Erro ao Criar o Ambiente"){
+                                                    echo 'Aguardando';
+                                                }elseif($tipo != 'Erro ao Criar o Ambiente' && $tipo != 'Ambiente Criado'){
+                                                echo 'Teste Expirado';
+                                                }else{
+                                                    echo $diasRestantes.' dias'; 
+                                                }
+
+                                                ?>
+                                           
+                                            </td>
+
+                                        </tr>
+                                        <?php endforeach; ?>
+                                        <tr>
+                                            <th colspan="5">Quantidade</th>
+                                            <th class="text-right" style="border-right: none"> &nbsp;</th>
+                                            <th class="text-right" style="border-right: none;padding-right: 50px;"><?php echo count($registros); ?> Registros</th>
+                                        </tr>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            
+                                <!-- Total geral registros -->
+                                <tr>
+                                    <th colspan="5">Total Geral</th>
+                                    <th class="text-right" style="border-right: none"> &nbsp;</th>
+                                    <th class="text-right" style="border-right: none;padding-right: 50px;"><?php echo $totalRelatorios; ?> Registros</th>
+                                </tr>
+                            </tbody>
+                            
+                           
+                            
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

@@ -1,0 +1,76 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Alterar Categoria</strong>
+
+    </div>
+    <br>
+
+    <div class="alert" style="display: none;"></div>
+
+<?php foreach ($view_listaTipoAtividade as $lista ){?>        
+
+<form name="formStatusProspect" id="formStatusProspect" class="form-horizontal crudd" action="/tipoAtividade/alterar/<?php echo date('Y') ?>/63/cod/<?php echo $lista['codigo'] ?>" method="post">
+
+<fieldset>
+
+<!-- Text input-->
+<div class="form-group">
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Descrição *</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md" value="<?php echo $lista['descricao'] ?>">
+  <span class="help-block"> </span>  
+  </div>
+  
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Tipo do status *</label>  
+    <select id="tipoStatus" name="tipoStatus" class="form-control">
+      <option value="<?php echo $lista['codigoTipoStatus'] ?>"><?php echo $lista['nome'] ?></option>
+      <?php 
+
+        foreach ($view_listaTipoStatus as $valorTS) {
+          if($valorTS['codigo'] != $lista['codigoTipoStatus']){
+        ?>
+         <option value="<?php echo $valorTS['codigo'] ?>"><?php echo $valorTS['nome'] ?></option>    
+      
+      <?php } }?>
+    
+    </select>
+    <span class="help-block"> </span>  
+  </div>
+
+  
+
+</div>
+
+</fieldset> 
+
+<div id="help-block" class="text-danger"></div>
+
+<div class="modal-footer">
+    <span class="loand">
+      <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+      </span>
+      
+      <input class="btn btn-success" type="submit" value="Salvar">
+      <a href="/tipoAtividade/index/<?php echo date('Y');?>/63" class="btn btn-primary">Sair</a>
+</div>        
+    
+
+</form>
+<?php } ?>          
+
+    
+</div>
+
+</div>
+
+
+
+<?php include_once "inc/footer.html"; ?>

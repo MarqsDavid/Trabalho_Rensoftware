@@ -1,0 +1,52 @@
+<?php 
+
+	if( $this->GetParam('app') == 'vcontrol' ){
+
+	  /*$ch = curl_init();
+      $dados = array('usuario.email'=>'rodrigo.pereira@rensoftware.com.br','usuario.senha'=>'1');
+      
+      curl_setopt($ch, CURLOPT_URL, 'http://222.222.3.49:8080/vcontrol/login');
+      curl_setopt($ch, CURLOPT_FOLLOWLOCATION, TRUE);
+      curl_setopt($ch, CURLOPT_HEADER, 0);
+      curl_setopt($ch, CURLOPT_POST, 1);
+      curl_setopt($ch, CURLOPT_POSTFIELDS, $dados);
+      curl_exec($ch);
+      curl_close($ch);*/
+
+
+       
+  }
+	else if ( $this->GetParam('app') == 'icontabil' ) {
+
+	  /*$ch = curl_init();
+      $dados = array('n'=>'admin','s'=>'123456');
+      
+      curl_setopt($ch, CURLOPT_URL, 'http://sifiscal.rensoftware.com.br/integracao/');
+      curl_setopt($ch, CURLOPT_FOLLOWLOCATION, TRUE);
+      curl_setopt($ch, CURLOPT_HEADER, 0);
+      curl_setopt($ch, CURLOPT_POST, 1);
+      curl_setopt($ch, CURLOPT_POSTFIELDS, $dados);
+      curl_exec($ch);
+      curl_close($ch);
+
+      header("Location: http://www.google.com.br");*/
+      echo "teste";
+      $url = 'http://sifiscal.rensoftware.com.br/integracao/';
+      $dados = array('n'=>'admin','s'=>'123456');
+ 
+		$response = http_post_data($url, $dados);   
+	}
+
+	else{
+		
+		header("Location: /login/logout");
+	}
+
+
+?>
+
+
+
+
+
+

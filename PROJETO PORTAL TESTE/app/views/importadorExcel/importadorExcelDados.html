@@ -1,0 +1,205 @@
+<?php include_once "/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+     
+      <div class="pull-right"><a href="/indicacaoCliente/novo/<?php echo date('Y'); ?>/23/status/1" class="btn btn-success"><span class="glyphicon glyphicon-plus"></span> Novo</a></div>
+      
+
+      <strong><span class="glyphicon glyphicon-list"></span> Lista de indicações</strong>
+
+    </div>
+    <br>          
+
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Revenda</th>
+          <th class="hidden-xs">Vendedor</th>
+          <th class="hidden-xs">Cidade</th>
+          <th class="hidden-xs">UF</th>
+          <th class="hidden-xs">Data Cad.</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <?php foreach ($view_listaIndicados as $lista) { ?>
+
+        <tr>
+         <td style="width: auto;"><?php echo $lista['prospect']; ?></td>
+         <td><?php echo $lista['unidade']; ?></td>
+         <td class="hidden-xs"><?php echo $lista['nomeVendedor']; ?></td>
+         <td class="hidden-xs"><?php echo $lista['cidade']; ?></td>
+         <td class="hidden-xs"><?php echo $lista['uf']; ?></td>
+         <td class="hidden-xs"><?php echo $this->converteData->ConvDate($lista['dataCadastro']) ?></td>
+         <td class="text-center" style="vertical-align: middle"><div class="label" style="background:<?php echo $lista['cor']; ?>;"><?php echo $lista['status']; ?></div></td>
+         <td>
+
+          <div class="btn-group" style="width: 103px;">
+            <button type="button" class="btn btn-default" data-toggle="dropdown">Opções</button>
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" style=" height: 34px;">
+
+              <span class="caret"></span>
+              <span class="sr-only">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu" role="menu">
+
+              <?php if($lista['codStatus'] == 1 || $lista['codStatus'] == 2 || $lista['codStatus'] == 3 || $lista['codStatus'] == 15) { ?>
+
+              <li>
+                <a href="/indicacaoCliente/editar/<?php echo date('Y') ?>/23/cod/<?php echo $lista['codProspect']; ?>/status/<?php echo $lista['codStatus']; ?>"><span class="glyphicon glyphicon-edit text-primary"></span>
+                  Ver/Editar
+                </a>
+              </li>
+
+              <li>
+              <a href="#" data-toggle="modal" data-target="#myModalEx<?php echo $lista['codProspect'] ?>" onclick="Excluir('formIndicacaoClienteEx',<?php echo $lista['codProspect']; ?>, <?php echo $lista['codResponsavel']; ?>);"><span class="glyphicon glyphicon-remove text-danger"></span> Excluir</a>
+              </li>
+
+              <?php if($lista['codStatus'] == 15) { ?>
+
+              <li>
+                <a href="#Editar<?php echo $lista['codProspect'] ?>" data-toggle="modal" data-target="#Editar<?php echo $lista['codProspect'] ?>"><span class="glyphicon glyphicon-asterisk"></span> Motivo</a>
+              </li>
+
+              <?php } ?>
+
+              <?php } ?>
+
+              <?php if($lista['codStatus'] >= 4 && $lista['codStatus'] < 15){ ?>
+
+              <li>
+                <a href=""><span class="glyphicon glyphicon-warning-sign text-warning"></span></span>
+                  <strong>Está indicação já foi prospectada</strong><br>
+                  portando não pode ser<br>
+                  modificado por você.
+                </a>
+              </li>
+
+              <?php } ?> 
+            </ul>
+          </div>
+
+        </td> 
+      </tr>
+
+      <?php if($lista['codStatus'] == 15) { ?>
+
+      <!-- Modal Motivo recusao indicação -->
+      <div class="modal fade" id="Editar<?php echo $lista['codProspect'] ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+              <h4 class="modal-title" id="myModalLabel">Motivo de recusão da indicação</h4>
+            </div>
+            <div class="modal-body">
+             <div class="form-group">
+              <div class="col-md-12">
+                <label class="control-label" for="observacao"></label>                    
+                <textarea disabled="true" class="form-control" rows="4" id="observacao" name="observacao" maxlength="255"><?php echo $lista['motivoRecusao'] ?></textarea>
+                <span class="help-block"> </span> 
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Fim Modal Motivo recusao indicação -->
+
+    <?php } ?>
+
+    <?php } ?>
+  </tbody>
+</table><!--fim da tabela de dados-->
+
+<!-- Modal Validação Excluir -->
+<form name="formIndicacaoClienteEx" id="formIndicacaoClienteEx"  class="form-horizontal crud" action="#" method="post">
+<div class="modal fade dif" id="myModalEx" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">Alerta</h4>
+      </div>
+      <div class="modal-body">
+
+        <div class="alert" style="display: none;"></div>
+
+        <h4 class="alert-heading">Deseja realmente excluir?</h4>
+                            <p>esse registro não será mais visualizado no sistema!</p>
+      </div>
+      <div class="modal-footer">
+        
+        <span class="loand">
+        <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+        </span>
+
+        <button type="button" class="btn btn-default" data-dismiss="modal">Não</button>
+        <input type="submit" id="btExcluir" class="btn btn-primary bt-submit" value="Sim">
+        
+      </div>
+    </div>
+  </div>
+</div>
+</form> 
+
+</div>
+
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+  $('#datatable').dataTable({
+    "aaSorting": [],
+    "iDisplayLength": 25,
+    "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+    "sPaginationType": "full_numbers",
+    "oLanguage": {
+      "sPaginationType": "full_numbers",          
+      "sProcessing":   "Processando...",
+      "sLengthMenu":   "Mostrar _MENU_ registros",
+      "sZeroRecords":  "Não foram encontrados resultados",
+      "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+      "sInfoEmpty":    "0 a 0 de 0 registros",
+      "sInfoFiltered": "(total _MAX_)",
+      "sInfoPostFix":  "",
+      "sSearch":       "Buscar:",
+      "sUrl":          "",
+      "oPaginate": {
+        "sFirst":    "<<",
+        "sPrevious": "Anterior",
+        "sNext":     "Seguinte",
+        "sLast":     ">>"
+      }
+    }
+  });
+</script>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+<script type="text/javascript">
+    var datatime  =  new Date();
+    var curr_year =  datatime.getFullYear();
+    
+    function Excluir(id, cod, codr){
+      
+      $('form').removeClass('form1 form2 form3 form4');
+      $('#'+id+'').addClass('form3');
+      $('.dif').attr('id','myModalEx'+cod);
+      $('#'+id+'').attr('param','POST, /indicacaoCliente/excluir/'+curr_year+'/23/cod/'+cod+'/codResp/'+codr+', /indicacaoCliente/index/'+curr_year+'/23"');
+        
+    };
+
+</script>

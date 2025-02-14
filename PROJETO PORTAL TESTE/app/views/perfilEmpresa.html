@@ -1,0 +1,139 @@
+<?php include_once "inc/header.html"; ?>
+
+<?php include_once "perfilCliente.html"; ?>
+
+<!--<?php// if ($view_perfilEmpresa[0]['tipo_entidade'] == 2) {
+ // include_once "perfilClienteBKP2.html";
+} ?>
+
+<?php // if ($view_perfilEmpresa[0]['tipo_entidade'] != 2): ?>
+
+
+  
+<div class="tab-pane active" id="A">
+  
+<br class="visible-xs">      
+
+<div class="col-xs-12 col-sm-12 zeroPadding">
+  <div class="col-xs-12 col-sm-12 box-heading">
+    <h4 class="text-primary"><div class="fs1" aria-hidden="true" data-icon=""> <?php echo ucfirst($this->verificaTipoEntidade($view_perfilEmpresa[0]['tipo_entidade'])).' - <strong>'.$view_perfilEmpresa[0]['nome'].'</strong>'; ?></div></h4>
+  </div>
+  <br> 
+ 
+&lt;!&ndash; Text input&ndash;&gt;
+<div class="form-group">
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Nome Razão</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['razao'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Nome Fantasia</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['nome'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">Pessoa</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php if ($view_perfilEmpresa[0]['tipo_pessoa'] == 1) echo "Jurídico"; else echo "Fisica" ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">CNPJ</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['cnpjCpf'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Endereço</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['endereco'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+   <div class="col-md-6">
+  <label class="control-label" for="nome">Bairro</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['bairro'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">CEP</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['cep'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-3">
+  <label class="control-label" for="nome">Cidade</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['cidade'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-1">
+  <label class="control-label" for="nome">UF</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['uf'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-5">
+  <label class="control-label" for="nome">Telefone</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['fone'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-5">
+  <label class="control-label" for="nome">Celular</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['celular'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <div class="col-md-6">
+  <label class="control-label" for="nome">Email</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['email'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div>
+
+  <?php if ($view_perfilEmpresa[0]['unidade']): ?>
+   <div class="col-md-6">
+  <label class="control-label" for="nome">Revenda</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['unidade'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div> 
+  <?php endif ?>
+
+  <?php if ($view_perfilEmpresa[0]['contabilidade']): ?>
+   <div class="col-md-6">
+  <label class="control-label" for="nome">Contabilidade</label>  
+  <input id="nome" name="nome" type="text" class="form-control input-md"  value="<?php echo $view_perfilEmpresa[0]['contabilidade'] ?>" disabled>
+  <span class="help-block"> </span>  
+  </div> 
+  <?php endif ?>
+
+</div>
+
+</div>
+
+</div>
+
+<?php //endif ?>-->
+
+<?php include_once "inc/footer.html"; ?>
+<?php
+  $baseCaminhoUrl = "/perfilEmpresa/revenda/" . date("Y") . "/58";
+  $caminhoUrl = ($this->getParam('empresa') ? ("{$baseCaminhoUrl}/empresa/" . $this->getParam("empresa") . "/ano/") : ("{$baseCaminhoUrl}/ano/")); 
+?>
+
+<script>
+  var selectAno = $('#listaAno').attr('id');
+
+  if (selectAno != undefined || selectAno != null)
+  {
+    $('#listaAno').change(function ()
+    {
+      var anoSelecionado = $(this).val();
+
+      location.href = "<?php echo $caminhoUrl; ?>" + anoSelecionado;
+    });
+  }
+</script>

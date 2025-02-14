@@ -1,0 +1,279 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<style>
+    label {
+        font-size: 10pt;
+    }
+
+    .cursorLink {
+        cursor: pointer;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Projetos</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <?php if ($this->VerificaActionGestor(59)) : ?>
+                    <a href="/Gestor/projetos/novo/<?php echo date('Y') ?>/171" class="btn btn-success pull-right">
+                        <i class="fa fa-plus"></i> Novo
+                    </a>
+                <?php else: ?>
+                    <a href="#" class="btn btn-success disabled"><i class="fa fa-plus"></i> Novo</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="" method="get">
+                    <div class="row">
+                        <div class="col-md-4 form-group">
+                            <label class="control-label" for="status">Grupo de Projeto</label>
+                            <select id="filtroGrupoProjeto" name="filtro[grupoProjeto]" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 form-group">
+                            <label class="control-label" for="">Tipo de Projeto</label>
+                            <select id="filtroTipoProjeto" name="filtro[tipoProjeto]" class="form-control"
+                                data-live-search="true">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 form-group">
+                            <label class="control-label" for="revenda">Responsável</label>
+                            <select id="filtroResponsavel" name="filtro[responsavel]" class="form-control"
+                                data-live-search="true">
+                                <option value="" disabled>Digite pelo menos 4 caracteres e pressione enter</option>
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4 form-group">
+                            <label class="control-label" for="status">Status de Projeto</label>
+                            <select name="filtro[ativo]" class="form-control">
+                                <option value="" <?php echo ($filtro['ativo'] == '') ? 'selected' : ''; ?>>Todos</option>
+                                <option value="1" <?php echo ($filtro['ativo'] == '1') ? 'selected' : ''; ?>>Ativo</option>
+                                <option value="0" <?php echo ($filtro['ativo'] == '0') ? 'selected' : ''; ?>>Inativo</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-8 form-group">
+                            <label for="nome">Pesquisa</label>
+                            <div class="input-group">
+                                <input id="nome" name="filtro[filtro]" type="text" placeholder="Código ou Descrição"
+                                    class="form-control" value="<?php echo $filtro['filtro'] ?>">
+
+                                <div class="input-group-append">
+                                    <button class="btn btn-info" type="submit">
+                                        <i class="fa fa-search"></i> Pesquisar
+                                    </button>
+                                    <a href="/Gestor/projetos/index/<?php echo date(Y); ?>/171"
+                                        class="btn btn-block btn-outline-secondary">
+                                        <span class="mdi mdi-format-list-bulleted"></span>
+                                        Listar todos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Grupo</th>
+                                    <th>Tipo</th>
+                                    <th>Responsável</th>
+                                    <th>Cadastro</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_projetos['dados'] as $projeto): ?>
+                                    <tr>
+                                        <td class="cursorLink p-0">
+                                            <?php echo $this->VerificaActionGestor(60) ? "<a class='d-block p-2' href='/Gestor/projetos/editar/" . date('Y') . "/171/id/" . $this->criptografaParametro($projeto['codigo'])."'>" : "" ?>
+                                                <?php echo $projeto['codigo']; ?>
+                                            <?php echo $this->VerificaActionGestor(60) ? "</a>" : "" ?>
+                                        </td>
+                                        <td class="cursorLink p-0">
+                                            <?php echo $this->VerificaActionGestor(60) ? "<a class='d-block p-2' href='/Gestor/projetos/editar/" . date('Y') . "/171/id/" . $this->criptografaParametro($projeto['codigo'])."'>" : "" ?>
+                                                <?php echo $projeto['nome']; ?>
+                                            <?php echo $this->VerificaActionGestor(60) ? "</a>" : "" ?>
+                                        </td>
+                                        <td class="cursorLink p-0">
+                                            <?php echo $this->VerificaActionGestor(60) ? "<a class='d-block p-2' href='/Gestor/projetos/editar/" . date('Y') . "/171/id/" . $this->criptografaParametro($projeto['codigo'])."'>" : "" ?>
+                                                <?php echo $projeto['grupo']; ?>
+                                            <?php echo $this->VerificaActionGestor(60) ? "</a>" : "" ?>
+                                        </td>
+                                        <td class="cursorLink p-0">
+                                            <?php echo $this->VerificaActionGestor(60) ? "<a class='d-block p-2' href='/Gestor/projetos/editar/" . date('Y') . "/171/id/" . $this->criptografaParametro($projeto['codigo'])."'>" : "" ?>
+                                                <?php echo $projeto['tipo']; ?>
+                                            <?php echo $this->VerificaActionGestor(60) ? "</a>" : "" ?>
+                                        </td>
+                                        <td class="cursorLink p-0">
+                                            <?php echo $this->VerificaActionGestor(60) ? "<a class='d-block p-2' href='/Gestor/projetos/editar/" . date('Y') . "/171/id/" . $this->criptografaParametro($projeto['codigo'])."'>" : "" ?>
+                                                <?php echo $projeto['responsavel']; ?>
+                                            <?php echo $this->VerificaActionGestor(60) ? "</a>" : "" ?>
+                                        </td>
+                                        <td class="cursorLink p-0">
+                                            <?php echo $this->VerificaActionGestor(60) ? "<a class='d-block p-2' href='/Gestor/projetos/editar/" . date('Y') . "/171/id/" . $this->criptografaParametro($projeto['codigo'])."'>" : "" ?>
+                                                <?php echo $this->converteData->ConvDate($projeto['data_cadastro']); ?>
+                                            <?php echo $this->VerificaActionGestor(60) ? "</a>" : "" ?>
+                                        </td>
+                                        <td class="text-center" width="90px">
+                                            <?php if ($this->VerificaActionGestor(60)) : ?>
+                                                <a href="/Gestor/projetos/editar/<?php echo date(Y) ?>/171/id/<?php echo $this->criptografaParametro($projeto['codigo']) ?>" class="btn btn-outline-secondary btn-sm">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            <?php else: ?>
+                                                <a href="#" class="btn btn-outline-secondary btn-sm disabled"><i class="fas fa-edit"></i></a>
+                                            <?php endif; ?>
+                                            
+                                            <?php if ($this->VerificaActionGestor(61)) : ?>
+                                                <a href="#" onclick="excluirProjeto('/Gestor/projetos/excluir/<?php echo date(Y) ?>/171/id/<?php echo $this->criptografaParametro($projeto[codigo]) ?>')" class="btn btn-outline-secondary btn-sm">
+                                                    <i class="fas fa-times"></i>
+                                                </a>
+                                            <?php else: ?>
+                                                <a href="#" class="btn btn-outline-secondary btn-sm disabled"><i class="fas fa-times"></i></a>
+                                            <?php endif; ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_projetos['paginacao']; ?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form class="GestorCrudd" action="/Gestor/projetos/alterarStatusMultiplosTarefas/<?php echo date(Y)?>/171" method="post"
+    id="selecionarMultiplasTarefas">
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Status da Solicitação</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label for="">Status *</label>
+                            <select name="statusTarefas" id="mudarMultStatusReleaseChange" class="form-control"
+                                data-live-search="true">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/gestaoProjeto/Gestor/projetos/modal/filtro.html"; ?>
+<?php include_once "app/views/gestaoProjeto/Gestor/projetos/modal/novo.html"; ?>
+<?php include_once "app/views/gestaoProjeto/tarefas/modal/novo.html"; ?>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    var codigoProjeto = "<?php echo $this->criptografaParametro($view_projetos['dados'][0]['codigo']); ?>";
+    var nomeProjeto = "<?php echo $view_projetos['dados'][0]['nome']; ?>";
+    var anoAtual = "<?php echo date('Y'); ?>";
+    var grupoProjeto = "<?php echo ($filtro[grupoProjeto]) ? $filtro[grupoProjeto] : '0'; ?>";
+    var tipoProjeto = "<?php echo ($filtro[tipoProjeto]) ? $filtro[tipoProjeto] : '0'; ?>";
+    var responsavelProjeto = "<?php echo ($filtro[responsavel]) ? $filtro[responsavel] : '0'; ?>";
+    var parametroRetornoTarefa = "<?php echo ($parametrosRetorno['tipoRetorno'] == 'editarTarefa') ? $this->getEstadoUrl('/Gestor/projetos/getTarefa') : ''; ?>";
+    var parametroRetornoRelease = "<?php echo ($parametrosRetorno['tipoRetorno'] == 'editarRelease') ? $this->getEstadoUrl('/Gestor/projetos/getRelease') : ''; ?>";
+
+    consultaPopulaSelect('filtroGrupoProjeto', '/Gestor/projetos/getGrupoProjeto/' + anoAtual + '/171', grupoProjeto, false);
+    consultaPopulaSelect('filtroTipoProjeto', '/Gestor/projetos/getTipoProjeto/' + anoAtual + '/171', tipoProjeto, false);
+    consultaPopulaSelect('filtroResponsavel', '/ajax/getFuncionarioRevenda', responsavelProjeto, false);
+
+    function excluirProjeto(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    function redirecionaUrlPagina(url)
+    {
+        if (url)
+        {
+            window.location.href = url;            
+            return;
+        } 
+
+        window.location.reload;            
+    }
+</script>

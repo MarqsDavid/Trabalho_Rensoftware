@@ -1,0 +1,61 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Cidades</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">cadastro</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/cidades/index_action');?>" class="btn btn-success"><i class="mdi mdi-reply"></i>  Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="/Gestor/cidades/cadastrar/<?php echo date('Y');?>/110" method="post" class="GestorCrudd">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Cidades</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Cidade</label>
+                            <input type="text" name="cidadeGestor" class="form-control" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label id="" for="">Estado</label>
+                            <select id="estadoGestor" class="form-control" name="estadoGestor" data-live-search="true" tabindex="-1" name="" aria-hidden="true">
+                                <option value="">Selecione</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12 btn-acoes-form">
+                            <button type="submit" class="btn btn-info btn-salvar"><i class="mdi mdi-account-check"></i>  Salvar</button>
+                            <a href="<?php echo $this->getEstadoUrl('/cidades/index_action');?>"
+                                class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+<script>
+    consultaPopulaSelect('estadoGestor', '/ajax/getEstadosGestor', false, false);
+</script>

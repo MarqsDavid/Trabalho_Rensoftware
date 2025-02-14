@@ -1,0 +1,254 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<div class="tab-pane active" id="A">
+
+  <?php include_once "app/views/inc/sidebarLeft.html"; ?>
+
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <div class="pull-right">
+        <div class="form-group">
+          <button class="btn btn-default" data-toggle="modal" data-target="#importacao_documento">
+            <span class="glyphicon glyphicon-paperclip"></span> Importar dados
+          </button>
+        </div>
+
+
+        <!-- modal para importação de dados atravez de arquivos Excel -->
+        <div class="modal fade" id="importacao_documento" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="myModalLabel">Importar dados do arquivo</h4>
+              </div>
+              <div class="modal-body">
+                <form class="form-inline crudd" method="post" enctype="multipart/form-data" action="/indicacaoCliente/importarExcel/<?php echo date('Y') ?>/23">
+
+                  <div class="form-group col-md-8">
+                    <input type="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" name="excel_import" id="" class="form-control">
+                  </div>
+
+                  <div class="form-group">
+                    <button type="submit" name="excel_send" class="btn btn-default">
+                      <span class="success">
+                        <i class="glyphicon glyphicon-paperclip"></i>
+                      </span> Importar 
+                      <div class="pull-right loand"> &nbsp;&nbsp;<img src="/public/img/loading.gif" width="25"></div>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <strong>
+        <span class="glyphicon glyphicon-list"></span> Modelo de importação
+        <a href="" data-toggle="modal" data-target="#modelo_documento" data-toggle="tooltip" data-placement="left" title="Click aqui e veja o modelo de importação">
+          <span class="glyphicon glyphicon-info-sign"></span>
+        </a>
+      </strong>
+
+      <div class="modal fade" id="modelo_documento" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+              <h5 class="modal-title" id="myModalLabel">Modelo de importação</h5>
+            </div>
+            <div class="modal-body">
+              <img class="img-responsive" src="/public/img/modeloExcelImportar.png" alt="">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-default" data-dismiss="modal">Ok, entendi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <br>
+
+    <div class="col-md-6" style="padding-left: 0px;">
+      <form id="formSendUnidade" class="crudd" method="post" action="/indicacaoCliente/indicarClientesSelecionados/<?php echo date('Y') ?>/23">
+        <div class="form-group col-md-6" style="padding-left: 0px;">
+          <select name="unidadeSelecionada" id="" class='form-control selectpicker' data-live-search="true">
+            <?php foreach ($view_listaUnidade as $lista) { ?>
+            <option value="<?php echo $lista['codigo']?>">
+              <?php echo $lista['nome']?>
+            </option>
+            <?php } ?>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <button type="submit" name="enviarIndicacao" class="btn btn-primary">
+            <strong>
+              <span class="glyphicon glyphicon-hand-left"></span>
+            </strong>
+            </span>Encaminhar para revenda</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <button type="button" class="btn btn-default pull-right" data-toggle="modal" data-target="#modeal_pesquisa">
+      <span class="glyphicon glyphicon-filter" aria-hidden="true"></span> Filtros
+    </button>
+    <a href="/indicacaoCliente/listaImportacaoExcel/<?php echo date('Y') ?>/23" class="btn btn-default pull-right" style="margin-right: 6px">
+      <span class="glyphicon glyphicon-refresh" aria-hidden="true"></span> Limpar filtros
+    </a>
+
+    <div class="modal fade" id="modeal_pesquisa" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title" id="myModalLabel">Filtros</h4>
+          </div>
+          <div class="modal-body">
+
+            <form id="filtros_dados" method="get" action="">
+              <div class="form-group">
+                <select name="estado_consulta" id="estadoFiltrarCidade" class='form-control selectpicker' data-live-search="true">
+                  <option value="">Estado</option>
+                  <?php foreach ($view_listaEstados as $uf_list) { ?>
+                  <option value="<?php echo $uf_list['codigo']?>">
+                    <?php echo $uf_list['sigla']; ?>
+                  </option>
+                  <?php } ?>
+                </select>
+              </div>
+              <div class="form-group">
+                <select name="cidade_consulta" id="cidadesFiltradas" class='form-control selectpicker' data-live-search="true">
+                  <option value="">Cidade</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <input type="text" name="bairro_consulta" placeholder="Bairro" id="" class="form-control">
+              </div>
+
+              <div class="row">
+                <div class="form-group col-md-6">
+                  <input id="periodoInicio" name="datacad_consulta_de" type="text" autocomplete="off" placeholder="Data de cadastro de:" class="form-control input-md datepicker">
+                </div>
+
+                <div class="form-group col-md-6">
+                  <input id="periodoInicio" name="datacad_consulta_ate" type="text" autocomplete="off" placeholder="Data de cadastro até:" class="form-control input-md datepicker">
+                </div>
+              </div>
+
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            <button type="submit" name="enviarIndicacao" form="filtros_dados" class="btn btn-default">
+              <strong>
+                <span class="glyphicon glyphicon-search"></span>
+              </strong>
+              </span>Filtrar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+      <thead>
+        <tr>
+          <th class="text-center">
+            <input type="checkbox" name="" id="realizarIndicacao"> </th>
+          <th>Cliente</th>
+          <th class="hidden-xs">Bairro</th>
+          <th class="hidden-xs">Cidade</th>
+          <th class="hidden-xs">UF</th>
+          <th class="hidden-xs">Data Cad.</th>
+          <th class="hidden-xs">Telefone</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <?php foreach ($view_listaIndicados['dados'] as $lista) {?>
+
+        <tr>
+          <td style="width: auto;" class="text-center">
+            <label>
+              <input type="checkbox" value="<?php echo $lista['codigo']; ?>" name="clienteselecionado[]" class="indicacaorealizada" form="formSendUnidade"> </label>
+          </td>
+          <td style="width: auto;">
+            <?php echo $lista['nome_cliente']; ?>
+          </td>
+          <td style="width: auto;">
+            <?php echo $lista['bairro']; ?>
+          </td>
+          <td class="hidden-xs">
+            <?php echo $lista['cidade']; ?>
+          </td>
+          <td class="hidden-xs">
+            <?php echo $lista['uf']; ?>
+          </td>
+          <td class="hidden-xs">
+            <?php echo $this->converteData->ConvDate($lista['data_cad']) ?>
+          </td>
+          <td class="hidden-xs">
+            <?php echo $lista['fone'] ?>
+          </td>
+        </tr>
+
+        <?php } ?>
+      </tbody>
+    </table>
+
+    <?php
+      echo $view_listaIndicados['paginacao'];
+    ?>
+
+  </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script src="/public/js/modulo/indicacaoCliente/indicacaoCliente.js"></script>
+<script src="/public/js/bootstrap.datepicker.js?v.2.49"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v.2.49"></script>
+<script type="text/javascript">
+  $('.datepicker').datepicker({
+    format: "dd/mm/yyyy",
+    language: "pt-BR",
+    forceParse: true,
+    autoclose: true
+
+  }).on('hide', function () {
+    $('.datepicker2').datepicker({
+      format: "dd/mm/yyyy",
+      language: "pt-BR",
+      forceParse: true,
+      autoclose: true
+    }).datepicker('show');
+  });
+</script>
+
+
+
+<script type="text/javascript">
+  $('.selectpicker').selectpicker();
+</script>
+
+<script>
+  var realizarIndicacao = $('#realizarIndicacao');
+
+  $('#realizarIndicacao').click(function () {
+    if ($(this).is(':checked')) {
+      $('.indicacaorealizada').prop("checked", true);
+    } else
+      $('.indicacaorealizada').prop("checked", false);
+
+  });
+</script>

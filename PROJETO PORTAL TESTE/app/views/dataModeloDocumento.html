@@ -1,0 +1,83 @@
+<?php include_once "inc/header.html"; ?>
+<link href="/public/css/layout-colorpicker.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <div class="pull-right"><a href="/modeloDocumento/novo/<?php echo date('Y') ?>/29" class="btn btn-success"><span class="glyphicon glyphicon-plus"></span> Atualizar modelo</a></div>
+      
+      <strong><span class="glyphicon glyphicon-list"></span> Modelos de documentos</strong>
+
+    </div>
+    <br>          
+
+    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th class="text-center">Ver/Baixar</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <?php foreach ($view_listaDocumento as $lista ){
+          
+          if (!in_array($lista['nome'], $inicio)) {
+            $inicio[] = $lista['nome'];
+          ?>
+
+        <tr>
+         <td style="width:100%;"><strong><?php echo $lista['nome'] ?></strong></td>
+         <td class="text-center">
+         <a target="_blank" href="/modeloDocumento/gerar/<?php echo date('Y') ?>/29/nome/<?php echo $lista['nome'] ?>/cod/<?php echo $lista['codigo'] ?>/tipo/doc" title="Exportar para DOC"><img src="/public/img/word.png" width="35" class="img-thumbnail img-responsive"></a>
+         <a target="_blank" href="/modeloDocumento/gerar/<?php echo date('Y') ?>/29/nome/<?php echo $lista['nome'] ?>/cod/<?php echo $lista['codigo'] ?>/tipo/pdf" title="Exportar para DOC"><img src="/public/img/pdf.png" width="35" class="img-thumbnail img-responsive"></a>
+          </td>
+        </tr>
+
+      <?php
+          }
+          }
+       ?>
+    </tbody>
+  </table><!--fim da tabela de dados-->
+
+</div>
+
+</div>
+
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+    $('#datatable').dataTable({
+            "iDisplayLength": 25,
+            "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+            "sPaginationType": "full_numbers",
+            "oLanguage": {
+            "sPaginationType": "full_numbers",          
+            "sProcessing":   "Processando...",
+            "sLengthMenu":   "Mostrar _MENU_ registros",
+            "sZeroRecords":  "Não foram encontrados resultados",
+            "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+            "sInfoEmpty":    "0 a 0 de 0 registros",
+            "sInfoFiltered": "(total _MAX_)",
+            "sInfoPostFix":  "",
+            "sSearch":       "Buscar:",
+            "sUrl":          "",
+            "oPaginate": {
+                "sFirst":    "<<",
+                "sPrevious": "Anterior",
+                "sNext":     "Seguinte",
+                "sLast":     ">>"
+            }
+        }
+    });
+</script>
+
+
+
+

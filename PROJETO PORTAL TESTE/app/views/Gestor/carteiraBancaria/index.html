@@ -1,0 +1,235 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtroCarteiraBancaria = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Carteira Bancária</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="" class="btn btn-success" data-toggle="modal"
+                    data-target="#GestaoModalCadastroCarteiraBancaria"><i class="mdi mdi-table-edit"></i> Criar Novo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="input-group footable-filtering-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Carteira..."
+                                value="<?php echo $filtroCarteiraBancaria['nome'];?>" maxlength="75" placeholder=""
+                                name="nome" autocomplete="off">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                    Pesquisar</button>
+                            </div>
+                            <div class="input-group-append">
+                                <a href="/Gestor/carteiraBancaria/index/<?php echo date('Y'); ?>/121"
+                                    class="btn btn-block btn-outline-secondary"><span
+                                        class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Carteira</th>
+                                    <th>Cedente</th>
+                                    <th>Tipo Documento Banco</th>
+                                    <th>Titular</th>
+                                    <th>Agência</th>
+                                    <th>Conta</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <?php 
+                                        foreach($view_carteiraBancarialistar['dados'] as $carteiraB):
+                                    ?>
+                                    <tr>
+                                        <td><?php echo $carteiraB['carteira'];?></td>
+                                        <td><?php echo $carteiraB['cedente'];?></td>
+                                        <td><?php echo $carteiraB['tipoDoc'];?></td>
+                                        <td><?php echo $carteiraB['contaBancariaTitular'];?></td>
+                                        <td><?php echo $carteiraB['contaBancariaAgencia'];?></td>
+                                        <td><?php echo $carteiraB['contaBancariaConta'];?></td>
+                                        <td class="text-right" style="width: 90px;">
+                                            <a onclick="editarCarteiraBancaria('/Gestor/carteiraBancaria/ajaxEditar/<?php echo date(Y);?>/121',<?php echo $carteiraB['codigo'];?>);" href="Javascript:void(0)" class="btn btn-outline-secondary btn-sm"><i class="fas fa-edit"></i></a>
+                                            <button onclick="GestaoAcaoConfirma('deletar','/Gestor/carteiraBancaria/deletar/<?php echo date(Y);?>/121/codigo/<?php echo $carteiraB[codigo]; ?>',false)" class="btn btn-outline-secondary btn-sm" type="button" title="Excluir este registro"><i class="fas fa-times"></i></button>
+                                        </td>
+                                    </tr>
+                                    <?php
+                                        endforeach;
+                                    ?>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                    <?php echo $view_carteiraBancarialistar['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Responsável para cadastro -->
+<!-- Modal -->
+<form action="/Gestor/carteiraBancaria/cadastrar/<?php echo date('Y');?>/121" method="post" class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalCadastroCarteiraBancaria" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Criar Carteira Bancária</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="">Carteira *</label>
+                        <input type="text" name="carteiraBancaria" class="form-control" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Cedente *</label>
+                        <input type="text" name="carteiraCedente" class="form-control" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Tipo Documento Banco *</label>
+                        <select id="tipoDocumentocarteiraBancaria" class="form-control" name="carteiraTipoDoc" data-live-search="true"
+                            tabindex="-1" aria-hidden="true">
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Conta *</label>
+                        <select id="carteiraBancariaCantaBancaria" class="form-control" name="carteiraConta" data-live-search="true"
+                            tabindex="-1" aria-hidden="true">
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</form>
+<!-- FIM - Modal Responsável para cadastro -->
+
+<!-- Modal Responsável para Edição -->
+<!-- Modal -->
+<form action="/Gestor/carteiraBancaria/update/<?php echo date('Y');?>/121" method="post" class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalEditarContaBancaria" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Editar Carteira Bancária</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="">Carteira *</label>
+                        <input type="text" id="carteiraBancaria" name="carteiraBancaria" class="form-control" autocomplete="off">
+                        <input type="hidden" id="idCarteiraBancaria" name="idCarteiraBancaria" class="form-control" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Cedente *</label>
+                        <input type="text" id="carteiraCedente" name="carteiraCedente" class="form-control" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Tipo Documento Banco *</label>
+                        <select id="tipoDocumentoCarteiraBancariaEditar" class="form-control" name="tipoDocumentoCarteiraBancaria" data-live-search="true"
+                            tabindex="-1" aria-hidden="true">
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Conta *</label>
+                        <select id="contaCarteiraBancariaEditar" class="form-control" name="contaCarteiraBancaria" data-live-search="true"
+                            tabindex="-1" aria-hidden="true">
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- FIM - Modal Responsável para Edição -->
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+<script>
+    // Seleciona o Despesa e Receita para cadastro de registro
+    BancoContaBancariaSelecionado('tipoDocumentocarteiraBancaria', null, false,"tipoDoc");
+    BancoContaBancariaSelecionado('carteiraBancariaCantaBancaria', null, false,"conta");
+    // FIM - Seleciona o Plano de Contas para cadastro de registro
+
+    function editarCarteiraBancaria(urlParametro = null, codigoOarametro = null) {
+        let retornoContaBancaria = editarAjaxResponsabilidade(urlParametro, codigoOarametro);
+        retornoContaBancaria.done(function (data) {
+            var valorRetorno = JSON.parse(data);
+            $('#idCarteiraBancaria').val(valorRetorno.codigo);
+            $('#carteiraBancaria').val(valorRetorno.carteira);
+            $('#carteiraCedente').val(valorRetorno.cedente);
+
+            BancoContaBancariaSelecionado('tipoDocumentoCarteiraBancariaEditar', valorRetorno.codigo_TipoDocumentoBanco, true,"tipoDoc");
+            BancoContaBancariaSelecionado('contaCarteiraBancariaEditar', valorRetorno.codigo_contaBancaria, true,"conta");
+
+            $('#GestaoModalEditarContaBancaria').modal('show');
+        });
+    }
+
+    function BancoContaBancariaSelecionado(elemento, despesaSelecionado = null, select = true, url) {
+        let ano = new Date().getFullYear();
+        let urlInterno = null;
+
+        if ( url == "conta" ) {
+
+            urlInterno = '/Gestor/carteiraBancaria/banco/' + ano + '/121';
+
+        } else if ( url == "tipoDoc" ) {
+
+            urlInterno = '/Gestor/carteiraBancaria/tipoDocumentoBanco/' + ano + '/121';
+        }
+        
+        consultaPopulaSelect(elemento, urlInterno, despesaSelecionado, select);
+    }
+</script>

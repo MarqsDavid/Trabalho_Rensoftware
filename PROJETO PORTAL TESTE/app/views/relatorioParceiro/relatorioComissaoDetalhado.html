@@ -1,0 +1,56 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['filtroSolicitacao'];?>
+<?php //print_r($_SESSION['dataEntidade']);?>
+<?php $converteMes = new conversaoHelper(); ?>
+
+<div class="tab-pane active" id="A">
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+
+        <!--inclui as tabes de tipos de arquivos-->
+        <?php include_once "app/views/relatorioParceiro/cabecalhoConfig.html"; ?>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="tab-content">
+                       
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p><strong><i class="glyphicon glyphicon-calendar"></i> Referência:</strong> <?php echo $converteMes->Mes($this->getParam('mes'))?> de <?php echo $this->getParam('ano')?></p>
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>CLIENTE</th>
+                                                <th class="text-right">VALOR</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($view_percentualMensalCliente as $percentualMensalCliente):?>
+                                                <tr>
+                                                    <td><?php echo $percentualMensalCliente['nomeCliente'];?></td>
+                                                    <td class="text-right">R$ <?php echo number_format($percentualMensalCliente['comissaoPar'],2,',','.');?></td>
+                                                </tr>
+                                            <?php endforeach;?>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr style="background: #dddddd; font-weight: bold">
+                                                <td>TOTAL DE CLIENTE: <?php echo    count(array_column($view_percentualMensalCliente,'nomeCliente'));?></td>
+                                                <td class="text-right">R$ <?php echo number_format(array_sum(array_column($view_percentualMensalCliente,'comissaoPar')),2,',','.');?></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <?php include_once "app/views/inc/footer.html"; ?>
+    <?php include_once "app/views/gerenciadorDash/rodape.html"; ?>
+
+    <script src="/public/js/modulo/gestaoProjeto/listaSolicitacao.min.js?v2.0.2.3"></script>

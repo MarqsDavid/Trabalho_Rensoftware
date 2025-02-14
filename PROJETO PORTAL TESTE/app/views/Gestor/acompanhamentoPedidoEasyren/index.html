@@ -1,0 +1,750 @@
+<?php     
+require_once("app/views/Gestor/inc/header.html");
+
+$codigoStatus = [
+7 => "badge-success",
+10 => "badge-warning",
+3 => "badge-success",
+4 => "badge-primary",
+5 => "badge-secondary",
+];
+
+$modulosTreinamento = [
+1 => "Módulo 1",
+2 => "Módulo 2",
+3 => "Módulo 3",
+4 => "Módulo 4",
+5 => "Módulo 5",
+6 => "Módulo 6",
+7 => "Módulo 7",
+];
+
+$Status = [
+3 => "Disponível",
+4 => "Em Treinamento",
+5 => "Finalizado",
+];
+
+$filtro = $this->getQueryStrinParametro($_SERVER["REQUEST_URI"]); 
+$filtro["situacao"] = $this->GetParam("situacao");
+
+if (!isset($filtro["moduloTreinamento"]) || $filtro["moduloTreinamento"] == "")
+{
+$filtro["moduloTreinamento"] = 0;
+}
+
+if (!isset($filtro["situacao"]) || $filtro["situacao"] == "") 
+{
+$filtro["situacao"] = 1;
+}
+
+if ($this->VerificaActionGestor(29) == false && $filtro["situacao"] == 1)
+{
+$filtro["situacao"] = 3;
+}
+
+function MarcaCardAtivo($situacao, $valor)
+{
+if ($situacao == $valor)
+{
+return "card-filtro-ativa";
+}
+
+return "card-filtro-opaco";
+}
+
+function UrlLink($prospect, $pedido, $status)
+{
+$ano = date("Y");
+return "/eventosProspect/index/{$ano}/21/cod/{$prospect}/status/{$status}/pedido/{$pedido}";
+}
+
+function UrlLinkGestor($cliente)
+{
+$ano = date("Y");
+return "/Gestor/clientes/editar/{$ano}/124/codigo/{$cliente}";
+}
+?>
+
+<style>
+    .dropdown-menu .dropdown-item {
+        cursor: pointer !important;
+        color: #444 !important;
+        font-size: 12.5px !important;
+        font-weight: 100 !important;
+    }
+    .table td, .table th {
+        vertical-align: top !important;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0">
+            <?php echo ($filtro["situacao"] < 3) ? "Acompanhamento de Pedidos EasyRen" : "Gestão Treinamentos EasyRen"; ?>
+        </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+
+    <!-- <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="#" class="btn btn-success">
+                    <i class="mdi mdi-table-edit"></i>
+                    Criar Novo
+                </a>
+            </div>
+        </div>
+    </div> -->
+</div>
+
+<div class="card-group">
+
+    <?php if ($this->VerificaActionGestor(29) == true) : ?>
+
+    <div class="card card-filtro <?php echo MarcaCardAtivo($filtro['situacao'], 1); ?>" id="situacao1">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Aguardando <br /> Faturamento</h5>
+            <h3 class="font-bold m-b-0">
+                <span class="font-light"></span>
+                <span class="text-success">
+                    <span id="totalSituacao1">0</span>
+                </span>
+            </h3>
+        </div>
+    </div>
+    <div class="card card-filtro <?php echo MarcaCardAtivo($filtro['situacao'], 2); ?>" id="situacao2">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Aguardando Assinatura <br /> de Contrato</h5>
+            <h3 class="font-bold m-b-0">
+                <span class="font-light"></span>
+                <span class="text-warning">
+                    <span id="totalSituacao2">0</span>
+                </span>
+            </h3>
+        </div>
+    </div>
+
+    <?php endif; ?>
+
+    <div class="card card-filtro <?php echo MarcaCardAtivo($filtro['situacao'], 3); ?>" id="situacao3">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Disponível <br /> para Treinamento</h5>
+            <h3 class="font-bold m-b-0">
+                <span class="font-light"></span>
+                <span class="text-danger">
+                    <span id="totalSituacao3">0</span>
+                </span>
+            </h3>
+        </div>
+    </div>
+    <div class="card card-filtro <?php echo MarcaCardAtivo($filtro['situacao'], 4); ?>" id="situacao4">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Em Treinamento<br /><br /></h5>
+            <h3 class="font-bold m-b-0"><span class="font-light"></span>
+                <span class="text-info">
+                    <span id="totalSituacao4">0</span></span>
+            </h3>
+        </div>
+    </div>
+    <div class="card card-filtro <?php echo MarcaCardAtivo($filtro['situacao'], 5); ?>" id="situacao5">
+        <div class="card-body text-center">
+            <h5 class="text-center font-14 font-weight-500">Treinamento <br />Finalizado</h5>
+            <h3 class="font-bold m-b-0">
+                <span class="font-light"></span>
+                <span class="text-muted">
+                    <span id="totalSituacao5">0</span>
+                </span>
+            </h3>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="form_Search">
+                    <div class="row">
+                        <?php 
+                            $dataInicialForm = ($filtro['dataInicial']) ? $filtro['dataInicial'] : date('d/m/Y', strtotime(' -5 month'));
+                            $dataFinalForm   = ($filtro['dataFinal'])   ? $filtro['dataFinal']   : date('d/m/Y');
+                            include_once "app/views/Gestor/acompanhamentoPedidoEasyren/modalBuscaData.html";
+                        ?>
+
+                        <div class="col-md-3 pl-1 pr-1">
+                            <small class="">Data de Cadastro</small>
+
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <button type="button" class="btn btn-info filtroPorData" data-toggle="modal"
+                                            data-target="#modalPeriodo" title="Filtrar por período"><i
+                                            class="fas fa-chevron-left"></i></button>
+                                </div>
+
+                                <input type="text" id="Data" data-toggle="modal" data-target="#modalPeriodo"
+                                       value="<?php echo $dataInicialForm; ?> - <?php echo $dataFinalForm; ?>"
+                                       autocomplete="off" class="form-control text-center filtroPorData" maxlength="10">
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-info filtroPorData" data-toggle="modal"
+                                            data-target="#modalPeriodo" title="Filtrar por período"><i
+                                            class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <?php if ($filtro["situacao"] == 4) : ?>
+                        <div class="col-md-2 pl-1 pr-1">
+                            <small class="">Módulo do Treinamento</small>
+
+                            <select name="modulo_treinamento" class="form-control" id="statusModuloTreinamento" tabindex="-1" aria-hidden="true">
+                                <option value="-1">Todos</option>
+
+                                <?php foreach ($modulosTreinamento as $k => $v) : ?>
+
+                                <option value="<?php echo $k; ?>" <?php echo ($filtro["moduloTreinamento"]==$k) ? "selected" : "" ; ?> >
+                                    <?php echo $v; ?>
+                                </option>
+
+                                <?php endforeach; ?>
+
+                            </select>
+                        </div>
+
+                        <?php endif; ?>
+
+                        <div class="<?php echo ($filtro['situacao'] == 4) ? 'col-md-7' : 'col-md-9'; ?>">
+                            <div class="row">
+                                <div class="col-sm-4 pl-1 pr-1">
+                                    <small class="">Cliente</small>
+
+                                    <input type="hidden" name="moduloTreinamento" value="" />
+
+                                    <div class="input-group footable-filtering-search">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control"
+                                                   placeholder="Código, Nome, CPF/CNPJ..."
+                                                   value="<?php echo $filtro['nome'];?>" maxlength="75" name="nome"
+                                                   autocomplete="off" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 pl-1 pr-1">
+                                    <small class="">Unidade</small>
+
+                                    <select name="unidade" value="" class="form-control" id="unidadeField" tabindex="-1"
+                                            aria-hidden="true">
+                                        <option value="-1">Todas</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-4 pl-1 pr-1">
+                                    <br />
+
+                                    <button type="submit" class="btn btn-info" style="width: 48%;">
+                                        <span class="fas fa-search"></span>
+                                        Pesquisar
+                                    </button>
+
+                                    <a href="/Gestor/acompanharPedidoEasyren/index/<?php echo date('Y'); ?>/162/situacao/<?php echo $filtro['situacao']; ?>"
+                                       class="btn btn-outline-secondary" style="width: 48%;">
+                                        <span class="mdi mdi-format-list-bulleted"></span>
+                                        Listar todos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                               cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Nome</th>
+                                    <th>Cadastro</th>
+                                    <th>Assinatura</th>
+                                    <th>Vendedor</th>
+                                    <th>Unidade</th>
+
+                                    <?php if ($filtro["situacao"] > 2) : ?>
+                                        <th>Início</th>
+                                        <th>Fim</th>
+                                    <?php endif; ?>
+
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <?php foreach($view_lista["dados"] as $resultado): ?>
+
+                                <tr>
+                                    <td>
+                                        <?php if( $filtro["situacao"] < 2 ){
+                                        echo $resultado['codigoPedido'];
+                                        } else {
+                                        if($resultado['codigo_pedigo'] > 0){
+                                        echo $resultado['codigo_pedigo'];
+                                        }else{
+                                        echo "<small><b>Migrado</b></small>";
+                                        }
+                                        } ?>
+                                    </td>
+                                    <td>
+                                        <?php echo ($filtro["situacao"] > 1 ? "{$resultado['codigoCliente']} - {$resultado['cliente']}" : "{$resultado['cliente']}" ); ?>
+                                        <?php if( $this->GetParam('situacao') == 3 ){ ?>
+                                            <br>
+                                            <span ><a class="text-danger" href="javascript:;" onclick="buscarTitulosQuitado('<?php echo $resultado[codigoCliente]; ?>')">Títulos quitados: <?php echo ($resultado['valorQuitado'] ? $resultado['valorQuitado'] : '0'); ?></a> </span>
+                                            <br>
+                                            <span ><a class="text-primary" href="javascript:;" onclick="buscarTitulosAbertosQuitado('<?php echo $resultado[codigoCliente]; ?>')">Títulos abertos: <?php echo ($resultado['valorAberto'] ? $resultado['valorAberto']: '0'); ?></a></span>
+                                        <?php } ?>
+                                    </td>
+                                    <td>
+                                        <?php echo "{$resultado['dataCadastro']}"; ?>
+                                    </td>
+                                    <td title="Data assinatura contrato">
+                                        <?php echo (strtotime($resultado['data_assinatura']) > 0 ? $this->converteData->ConvDate($resultado['data_assinatura']) : ""); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $resultado["nomeConsultor"]; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $resultado["nomeUnidade"]; ?>
+                                    </td>
+
+                                    <?php if ($filtro["situacao"] > 2) : ?>
+
+                                    <td title="Início do treinamento">
+                                        <?php echo (strtotime($resultado['dataInicioTreinamento']) > 0 ? $this->converteData->ConvDate($resultado['dataInicioTreinamento']) : ""); ?>
+                                    </td>
+
+                                    <td title="Fim do treinamento">
+                                        <?php echo (strtotime($resultado['dataFimTreinamento']) > 0 ? $this->converteData->ConvDate($resultado['dataFimTreinamento']) : ""); ?>
+                                    </td>
+
+                                    <?php endif; ?>
+
+                                    <td>
+                                        <?php if ($filtro["situacao"] < 3) : ?>
+
+                                        <span class="badge <?php echo $codigoStatus[$resultado['statusCodigo']]; ?>">
+                                            <?php echo $resultado["statusnome"]; ?>
+                                        </span>
+
+                                        <?php else : ?>
+
+                                        <span class="badge <?php echo $codigoStatus[$filtro['situacao']]; ?>">
+                                            <?php echo $Status[$filtro['situacao']]; ?>
+                                        </span>
+
+                                        <br />
+
+                                        <?php if ($filtro["situacao"] == 4) : ?>
+                                        <small>
+                                            <?php echo $modulosTreinamento[$resultado['statusTreinamento']]; ?>
+                                        </small>
+                                        <?php endif; ?>
+
+                                        <?php endif; ?>
+                                    </td>
+                                    <td class="text-center" style="width: 140px;">
+
+                                        <button class="btn btn-secondary dropdown-toggle dropdown-toggle-gestor"
+                                                type="button" id="dropdownMenuButton" data-toggle="dropdown"
+                                                aria-haspopup="true" aria-expanded="false"
+                                                style="padding-top: 1px; padding-bottom: 4px; padding-right: 5px; padding-left: 5px; ">
+                                            <spam>Opções</spam>
+                                        </button>
+
+                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                            <a href="/Gestor/acompanharPedidoEasyren/observacoes/<?php echo date('Y'); ?>/162/situacao/<?php echo $filtro['situacao']; ?>/codigo/<?php echo $resultado['codigoCliente']; ?>"
+                                               class="dropdown-item" style="cursor: pointer; color: #444;">
+                                                <i class="fas fa-file-alt"></i>
+                                                Observações
+                                            </a>
+
+                                            <?php if ($filtro["situacao"] == 4) : ?>
+
+                                            <button type="button" class="dropdown-item btnAvancarTreinamento"
+                                                    title="Avançar treinamento do cliente"
+                                                    data-codigo="<?php echo $resultado['codigoCliente']; ?>"
+                                                    style="cursor: pointer; color: #444;">
+                                                <i class="fa fa-play"></i>
+                                                Alterar módulo
+                                            </button>
+
+                                            <?php endif; ?>
+
+                                            <?php if ($filtro["situacao"] == 3 && $this->VerificaActionGestor(28) == true) : ?>
+
+                                            <button type="button" class="dropdown-item btnIniciarTreinamento"
+                                                    title="Iniciar treinamento do cliente"
+                                                    data-codigo="<?php echo $resultado['codigoCliente']; ?>"
+                                                    style="cursor: pointer; color: #444;">
+                                                <i class="fa fa-play"></i>
+                                                Iniciar
+                                            </button>
+
+                                            <?php endif; ?>
+
+                                            <?php if ($filtro["situacao"] == 4 && $this->VerificaActionGestor(27) == true) : ?>
+
+                                            <button type="button" class="dropdown-item btnFinalizarTreinamento"
+                                                    title="Finalizar treinamento do cliente"
+                                                    data-codigo="<?php echo $resultado['codigoCliente']; ?>"
+                                                    style="cursor: pointer; color: #444;">
+                                                <i class="fa fa-stop"></i>
+                                                Finalizar
+                                            </button>
+
+                                            <?php endif; ?>
+                                        </div>
+
+                                        <?php if ($filtro["situacao"] < 2) : ?>
+
+                                        <?php
+                                        $url = "#";
+                                        $classUrl = "disabled";
+
+                                        if ($resultado['codigoPedido'] > 0) 
+                                        {
+                                        $classUrl = "";
+                                        $url = UrlLink($resultado['codigo_cliente_web'], $resultado['codigoPedido'], $resultado['statusPedido']);
+                                        }
+                                        ?>
+
+                                        <a href="<?php echo $url; ?>"
+                                           class="btn btn-outline-secondary btn-sm <?php echo $classUrl; ?>"
+                                           title="Atividades do pedido" target="_blank">
+                                            <i class="fas fa-thumbtack"></i>
+                                        </a>
+
+                                        <?php elseif ($filtro["situacao"] >= 2) : ?>
+
+                                        <a href="<?php echo UrlLinkGestor($resultado['codigoCliente']); ?>"
+                                           class="btn btn-outline-secondary btn-sm" title="Cadastro do cliente"
+                                           target="_blank">
+                                            <i class="fa fa-user"></i>
+                                        </a>
+
+                                        <?php endif; ?>
+
+                                    </td>
+                                </tr>
+
+                                <?php endforeach;?>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_lista['paginacao']; ?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="/Gestor/acompanharPedidoEasyren/IniciarTreinamentoCliente/<?php echo date('Y'); ?>/162/situacao/3"
+      method="POST" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaInicoTreinamento" data-backdrop="static" tabindex="-1" role="dialog"
+         aria-labelledby="modalConfirmaInicoTreinamento" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Iniciar Treinamento</h5>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" name="codigo_cliente" value="" />
+                    <p>Confirme o inicio do treinamento para o cliente</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info btn-salvar">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="/Gestor/acompanharPedidoEasyren/FinalizarTreinamentoCliente/<?php echo date('Y'); ?>/162/situacao/4"
+      method="POST" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaFimTreinamento" data-backdrop="static" tabindex="-1" role="dialog"
+         aria-labelledby="modalConfirmaFimTreinamento" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Concluir Treinamento</h5>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" name="codigo_cliente" value="" />
+                    <p>Confirme a conclusão do treinamento para o cliente</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info btn-salvar">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="/Gestor/acompanharPedidoEasyren/alterarStatusTreinamento/<?php echo date('Y'); ?>/162/situacao/4"
+      method="POST" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaAvancarTreinamento" data-backdrop="static" tabindex="-1" role="dialog"
+         aria-labelledby="modalConfirmaAvancarTreinamento" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Alterar Módulo de Treinamento</h5>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" name="codigo_cliente" value="" />
+
+                    <div class="form-group">
+                        <label for="">Módulo</label>
+                        <select name="modulo" value="" class="form-control" id="moduloTreinamento" tabindex="-1"
+                                aria-hidden="true">
+                            <?php foreach ($modulosTreinamento as $k => $v) : ?>
+                            <option value="<?php echo $k; ?>">
+                                <?php echo $v; ?>
+                            </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info btn-salvar">Confirmar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Titulos quitados -->
+<div class="modal fade" id="titulosQuitados" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Títulos quitados</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <table class="display nowrap table table-hover table-striped table-bordered tabela">
+              <thead>
+                <tr>
+                    <th>Emissão</th>
+                    <th class="text-right">Valor</th>
+                    <th>Vecimento</th>
+                    <th>Pagamento</th>
+                </tr>
+              </thead>
+              <tbody class="dadosTabelaQuitado"></tbody>
+          </table>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-info" data-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- Titulos em abertos -->
+<div class="modal fade" id="titulosAbertos" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Títulos em aberto</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <table class="display nowrap table table-hover table-striped table-bordered tabela">
+                <thead>
+                    <tr>
+                      <th>Emissão</th>
+                      <th class="text-right">Valor</th>
+                      <th>Vecimento</th>
+                      <th>Pagamento</th>
+                    </tr>
+                </thead>
+                <tbody class="dadosTabelaAberto"></tbody>
+            </table>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-info" data-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+
+    $("#situacao1").click(() => MudaStatusRegistros(1));
+    $("#situacao2").click(() => MudaStatusRegistros(2));
+    $("#situacao3").click(() => MudaStatusRegistros(3));
+    $("#situacao4").click(() => MudaStatusRegistros(4));
+    $("#situacao5").click(() => MudaStatusRegistros(5));
+
+    let unidadeSelecionada = "<?php echo (!empty($filtro['unidade'])) ? $filtro['unidade'] : 1; ?>";
+    consultaPopulaSelect("unidadeField", `/Gestor/clientes/unidadeRevendasAjax/${ano}/124`, unidadeSelecionada, false);
+
+    $(".btnIniciarTreinamento").click(function ()
+    {
+        let codigo = $(this).data("codigo");
+
+        $("#modalConfirmaInicoTreinamento input[name='codigo_cliente']").val(codigo);
+
+        $("#modalConfirmaInicoTreinamento").modal("show");
+    });
+
+    $(".btnFinalizarTreinamento").click(function ()
+    {
+        let codigo = $(this).data("codigo");
+
+        $("#modalConfirmaFimTreinamento input[name='codigo_cliente']").val(codigo);
+
+        $("#modalConfirmaFimTreinamento").modal("show");
+    });
+
+    $(".btnAvancarTreinamento").click(function ()
+    {
+        let codigo = $(this).data("codigo");
+
+        $("#modalConfirmaAvancarTreinamento input[name='codigo_cliente']").val(codigo);
+
+        $("#modalConfirmaAvancarTreinamento").modal("show");
+    });
+
+    $("#statusModuloTreinamento").change(function ()
+    {
+        let val = $(this).val();
+        $("form input[name='moduloTreinamento']").val(val);
+
+        $("form.form_Search").submit();
+    });
+
+
+    function MudaStatusRegistros(st)
+    {
+        let url = `/Gestor/acompanharPedidoEasyren/index/${ano}/162`;
+        let listaParametros = {
+            situacao: st
+        };
+
+        var queryString = location.search;
+        adicionaParametroUrlAmigavelAndQuery(listaParametros, url, null, queryString);
+        recarregaPagina();
+    }
+
+    CarregaTotalCard();
+
+    function CarregaTotalCard()
+    {
+        var queryStringP = location.search;
+        let url = `/Gestor/acompanharPedidoEasyren/TotalizadoresCards/${ano}/162/${queryStringP}`;
+
+        editarAjaxResponsabilidadePortal(url)
+                .done(function (resultado)
+                {
+                    $("#situacao1 #totalSituacao1").text(resultado.totalizadores.aguardandoFaturamento);
+                    $("#situacao2 #totalSituacao2").text(resultado.totalizadores.aguardandoAssinatura);
+                    $("#situacao3 #totalSituacao3").text(resultado.totalizadores.disponivelTreinamento);
+                    $("#situacao4 #totalSituacao4").text(resultado.totalizadores.emTreinamento);
+                    $("#situacao5 #totalSituacao5").text(resultado.totalizadores.encerrouTreinamento);
+                });
+    }
+
+    function buscarTitulosQuitado( cliente )
+    {
+        let retornoAjusteMensalidade = editarAjaxResponsabilidade("/Gestor/acompanharPedidoEasyren/buscarTitulosAbertosQuitados/<?php echo date('Y'); ?>/162/tipo/quitado", { cliente });
+        retornoAjusteMensalidade.done(function (data)
+        {
+            var valorRetorno = JSON.parse(data);
+
+            $('.dadosTabelaQuitado').html('');
+            let tr = "";
+            
+            if( valorRetorno.length > 0 ){
+                for( let i = 0; i < valorRetorno.length; i++ ) {
+                    tr += "<tr> <td>"+valorRetorno[i].emissao+
+                    "</td> <td class='text-right'>"+valorRetorno[i].valor+
+                    "</td> <td>"+valorRetorno[i].vencimento+
+                    "</td><td>"+valorRetorno[i].dataPagamento+
+                    "</td> </tr>";
+                }
+            } else {
+                tr += "<tr><td colspan='4' class='text-center'> Sem resultados</td></tr>";
+            }
+            
+            $('.dadosTabelaQuitado').html(tr);
+            $('#titulosQuitados').modal('show');
+        });
+    }
+
+    function buscarTitulosAbertosQuitado( cliente )
+    {
+        let retornoAjusteMensalidade = editarAjaxResponsabilidade("/Gestor/acompanharPedidoEasyren/buscarTitulosAbertosQuitados/<?php echo date('Y'); ?>/162/tipo/aberto", { cliente });
+        retornoAjusteMensalidade.done( data =>
+        {
+            var valorRetorno = JSON.parse(data);
+
+            $('.dadosTabelaAberto').html('');
+            var tr = "";
+            
+            if( valorRetorno.length > 0 ) {
+                for( let i = 0; i < valorRetorno.length; i++ ){
+                    tr += "<tr> <td>"+valorRetorno[i].emissao +
+                    "</td> <td class='text-right'>"+valorRetorno[i].valor +
+                    "</td> <td>"+valorRetorno[i].vencimento +
+                    "</td><td>"+valorRetorno[i].dataPagamento+"</td> </tr>";
+                }
+            } else {
+                tr += "<tr><td colspan='4' class='text-center'> Sem resultados</td></tr>";
+            }
+            
+            $('.dadosTabelaAberto').html(tr);
+            $('#titulosAbertos').modal('show');
+        });
+    }
+</script>

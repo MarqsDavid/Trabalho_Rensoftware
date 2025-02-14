@@ -1,0 +1,139 @@
+<?php $filtrosPesquisa = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);?>
+
+<div class="col-xs-12 col-sm-12 box-heading">
+
+    <strong>
+        <span class="glyphicon glyphicon-dashboard"></span> Gerenciador dashboard
+    </strong>
+    <strong class="pull-right">
+        <?php if($this->addParametroUrlGet()['parametros']):?>
+        <a href="?" class="btn btn-default">
+            <i class="glyphicon glyphicon-remove"></i>Limpar filtros</a>
+        <?php endif;?>
+    </strong>
+</div>
+<br>
+
+
+
+<?php
+$Clientes     = count(array_column($view_cabecalho['populaCabecalho'],cliCod));
+$mensalidades = array_sum(array_column($view_cabecalho['populaCabecalho'],mensalidade));
+$franquiaRev  = count(array_unique(array_column($view_cabecalho['populaCabecalho'],codigo)));
+$franquiaSem  = count($view_cabecalho['resumoHojeListSemClientes']);
+?>
+
+<div class="row">
+    <div class="col-md-12">
+        <br>
+        <div hidden class="row text-center container">
+            <div class="" style="width: 18%;float: left; margin: 0px 1%">
+                <div class="counter" style="border: 1px solid #dddddd; border-radius: 10px; color:#fff; background: #9ACD32 !important;">
+                    <br>
+                    <i class="fa fa-calendar-check-o fa-2x"></i>
+                    <h4 class="timer count-title count-number" data-to="100" data-speed="1500">R$ <?php echo number_format($mensalidades, 2, ',', '.');?></h4>
+                    <p class="count-text ">Mensalidades</p>
+                </div>
+            </div>
+            <div class="" style="width: 18%;float: left; margin: 0px 1%">
+                <div class="counter" style="border: 1px solid #dddddd; border-radius: 10px; color:#fff; background: #A9A9A9 !important;">
+                    <br>
+                    <i class="fa fa-users fa-2x"></i>
+                    <h4 class="timer count-title count-number" data-to="1700" data-speed="1500"> <?php echo number_format($Clientes, 0, ',', '.');?> </h4>
+                    <p class="count-text ">Clientes</p>
+                </div>
+            </div>
+            <div class="" style="width: 18%;float: left; margin: 0px 1%">
+                <div class="counter" style="border: 1px solid #dddddd; border-radius: 10px; color:#fff;background: #DC143C">
+                    <br>
+                    <i class="fa fa-ticket fa-2x"></i>
+                    <h4 class="timer count-title count-number" data-to="11900" data-speed="1500">R$ <?php echo  number_format(($mensalidades / $Clientes), 2, ',', '.'); ?></h4>
+                    <p class="count-text ">Ticket médio</p>
+                </div>
+            </div>
+            <div class="" style="width: 18%;float: left; margin: 0px 1%">
+                <div class="counter" style="border: 1px solid #dddddd; border-radius: 10px; color:#fff;background: #FF8C00">
+                    <br>
+                    <i class="fa fa-building-o fa-2x"></i>
+                    <h4 class="timer count-title count-number" data-to="157" data-speed="1500"><?php echo number_format($franquiaRev, 0, ',', '.');?></h4>
+                    <p class="count-text ">franquias/Revendas</p>
+                </div>
+            </div>
+            <div class="" style="width: 18%;float: left; margin: 0px 1%">
+                <div class="counter" style="border: 1px solid #dddddd; border-radius: 10px; color:#fff;background: burlywood">
+                    <br>
+                    <i class="fa fa-building-o fa-2x"></i>
+                    <h4 class="timer count-title count-number" data-to="157" data-speed="1500"><?php echo number_format($franquiaSem, 0, ',', '.');?></h4>
+                    <p class="count-text ">franq./Reven. sem resultado</p>
+                </div>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" role="tablist" id="myTab">
+
+            <!-- quando for mexer nessas duas abas, por favor, retire a div 'DivApage-me' que as engroba para que as tabs não estejam quebradas -->
+            
+                <li class="<?php echo $view_ativo == 'index' ? 'active': ''; ?>">
+                    <a href="/gerenciaDashboard/index/<?php echo date('Y')?>/103?<?php echo $this->addParametroUrlGet()['parametros']; ?>">
+                        <i class="fa fa-calendar" aria-hidden="true"></i> Resumo de vendas por periodos</a>
+                </li>
+
+                <li class="<?php echo $view_ativo == 'analiseAnualfaturamento' ? 'active': ''; ?>">
+                    <a href="/gerenciaDashboard/analiseAnualFaturamento/<?php echo date('Y')?>/103?<?php echo $this->addParametroUrlGet()['parametros']; ?>">
+                        <i class="fa fa-calendar-check-o" aria-hidden="true"></i> Análise anual de faturamento</a>
+                </li>
+            
+            <li class="<?php echo $view_ativo == 'renParticipacao' ? 'active': ''; ?>">
+                <a href="/gerenciaDashboard/rensoftwareParticipacao/<?php echo date('Y')?>/103?<?php echo $this->addParametroUrlGet()['parametros']; ?>">
+                    <i class="fa fa-location-arrow" aria-hidden="true"></i> Participação por região</a>
+            </li>
+
+            <li class="<?php echo $view_ativo == 'anaseleRegiao' ? 'active': ''; ?>">
+                <a href="/gerenciaDashboard/analiseRegiao/<?php echo date('Y')?>/103?<?php echo $this->addParametroUrlGet()['parametros']; ?>">
+                    <i class="fa fa-map" aria-hidden="true"></i> Análise por região</a>
+            </li>
+
+            <li class="pull-right">
+            </li>
+
+        </ul>
+    </div>
+</div>
+<br>
+<div hidden class="row" style="    margin-right: 0px">
+    <div class="pull-right">
+
+        <form id="" class="form-inline" method="" action="">
+
+            <div class="form-group">
+                <select name="regiao" id="regiao_dash" autocomplete="off" class="form-control input-md">
+                    <option value="">Região</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select name="estado" id="estado_dash" autocomplete="off" class="form-control input-md">
+                    <option value="">Estado</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select name="cidade" id="cidade_dash" autocomplete="off" class="form-control input-md">
+                    <option value="">Cidade</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select name="franquia" id="franquia_dash" autocomplete="off" class="form-control input-md">
+                    <option value="">Franquia/Revenda</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <button name="filtrar" class="btn btn-primary">
+                    <strong>
+                        <span class="glyphicon glyphicon-search"></span>
+                    </strong>
+                    Filtrar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

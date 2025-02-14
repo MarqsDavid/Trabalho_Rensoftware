@@ -1,0 +1,90 @@
+<br/>
+<div class="row">
+    <div class="col-md-3"></div>
+    <div class="col-md-6 text-center">
+         <span>
+            <strong>ACOMPANHAMENTO DE ENTRADAS</strong><br/>
+             <?php echo $this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataInicial"]." até ".$this->getQueryStrinParametro($_SERVER[REQUEST_URI])["dataFinal"] ?>
+        </span>
+    </div>
+    <div class="col-md-3">
+        <button type="button"  class="btn btn-default pull-right" onclick='geraRelatorio("<?php echo $this->getEstadoUrl('/iContabil/relatorios'); ?>&visualizacao=print")'><span class="glyphicon glyphicon-print" aria-hidden="true"></span> Exportar</button>
+    </div>
+</div>
+<hr/>
+<table class="table table-striped table-bordered">
+    <thead>
+    <tr class="linha">
+        <th class="primeira-coluna text-left"><strong>Fornecedor</strong></th>
+        <th class="text-right"><strong>Data</strong></th>
+        <th class="text-right"><strong>Doc.</strong></th>
+        <th class="text-right"><strong>Série</strong></th>
+        <th class="text-right"><strong>CFOP</strong></th>
+        <th class="text-right"><strong>Val. Contábil</strong></th>
+        <th class="text-right"><strong>Aliq. ICMS</strong></th>
+        <th class="text-right"><strong>Bas. Cal. ICMS</strong></th>
+        <th class="text-right"><strong>Valor ICMS</strong></th>
+        <th class="text-right"><strong>Bas. Cal. ICMS ST</strong></th>
+        <th class="text-right"><strong>Valor ICMS ST</strong></th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php $conversao = new conversaoHelper(); ?>
+    <?php foreach($view_relatorioAnalitico['dados'] as $item): ?>
+    <?php
+  $totalValorContab[] = $item['VL_DOC'];
+  $totalValorBaseCalIcms[] = $item['VL_BC_ICMS'];
+  $totalValorIcms[] = $item['VL_ICMS'];
+  $totalValorBaseCalIcmsSt[] = $item['VL_BC_ICMS_ST'];
+  $totalValorIcmsSt[] = $item['VL_ICMS_ST'];
+  ?>
+    <tr class="border_bottom">
+        <td class="primeira-coluna"><?php echo $item['NOME']; ?></td>
+        <td class="text-right"><?php echo $conversao->ConvDate($item['DT_DOC']) ?></td>
+        <td class="text-right"><?php echo $item['NUM_DOC']; ?></td>
+        <td class="text-right"><?php echo $item['SER']; ?></td>
+        <td class="text-right"><?php echo $conversao->formataCfop($item['CFOP']); ?></td>
+        <td class="text-right"><?php echo number_format($item['VL_DOC'], 2, ',', '.'); ?></td>
+        <td class="text-right"><?php echo $item['ALIQ_ICMS']; ?></td>
+        <td class="text-right"><?php echo number_format($item['VL_BC_ICMS'], 2, ',', '.'); ?></td>
+        <td class="text-right"><?php echo number_format($item['VL_ICMS'], 2, ',', '.'); ?></td>
+        <td class="text-right"><?php echo number_format($item['VL_BC_ICMS_ST'], 2, ',', '.'); ?></td>
+        <td class="text-right"><?php echo number_format($item['VL_ICMS_ST'], 2, ',', '.'); ?></td>
+    </tr>
+    <?php endforeach; ?>
+    <tr class="border_bottom">
+        <td class="primeira-coluna" colspan="5"><strong>TOTAL GERAL</strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum($totalValorContab), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong></strong>-</td>
+        <td class="text-right"><strong><?php echo number_format(array_sum($totalValorBaseCalIcms), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum($totalValorIcms), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum($totalValorBaseCalIcmsSt), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum($totalValorIcmsSt), 2, ',', '.'); ?></strong></td>
+    </tr>
+    <tr class="border_bottom">
+        <td class="primeira-coluna text-center" colspan="11" height="25"><strong>SUB POR CFOP</strong></td>
+    </tr>
+
+    <?php foreach($view_relatorioConsolidado as $totais): ?>
+    <tr class="border_bottom">
+        <td class="primeira-coluna text-right" colspan="5"><strong><?php echo $conversao->formataCfop($totais['CFOP']); ?></strong></td>
+        <td class="text-right"><?php echo number_format($totais['TOTAL_VL_DOC'], 2, ',', '.'); ?></td>
+        <td class="text-right">-</td>
+        <td class="text-right"><?php echo number_format($totais['TOTAL_VL_BC_ICMS'], 2, ',', '.'); ?></td>
+        <td class="text-right"><?php echo number_format($totais['TOTAL_VL_ICMS'], 2, ',', '.'); ?></td>
+        <td class="text-right"><?php echo number_format($totais['TOTAL_VL_BC_ICMS_ST'], 2, ',', '.'); ?></td>
+        <td class="text-right"><?php echo number_format($totais['TOTAL_VL_ICMS_ST'], 2, ',', '.'); ?></td>
+    </tr>
+    <?php endforeach; ?>
+    <tr class="border_bottom">
+        <td class="primeira-coluna" colspan="5"><strong>TOTAL GERAL</strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum(array_column($view_relatorioConsolidado, 'TOTAL_VL_DOC')), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong></strong>-</td>
+        <td class="text-right"><strong><?php echo number_format(array_sum(array_column($view_relatorioConsolidado, 'TOTAL_VL_BC_ICMS')), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum(array_column($view_relatorioConsolidado, 'TOTAL_VL_ICMS')), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum(array_column($view_relatorioConsolidado, 'TOTAL_VL_BC_ICMS_ST')), 2, ',', '.'); ?></strong></td>
+        <td class="text-right"><strong><?php echo number_format(array_sum(array_column($view_relatorioConsolidado, 'TOTAL_VL_ICMS_ST')), 2, ',', '.'); ?></strong></td>
+    </tr>
+    </tbody>
+</table>
+<?php echo $view_relatorioAnalitico['paginacao'] ?>

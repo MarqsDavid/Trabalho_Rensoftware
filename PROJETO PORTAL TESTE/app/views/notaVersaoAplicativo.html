@@ -1,0 +1,108 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Nota de versão de aplicativos</strong>
+    </div>
+    <!--aqui começa a div com os grupos de usuários-->     
+
+    <div class="row">
+      <div class="col-md-12">
+
+       <div class="tab-content faq-cat-content">
+        <div class="tab-pane active in fade" id="faq-cat-1">
+        <a href="/notaVersaoAplicativo/buscaNotaVersao/2014/16">buscar</a>
+          <form action="/permissaoDownload/atualizaPermissao/<?php echo date('Y') ?>/12/codUsuario/<?php echo $this->getParam('codUsuario') ?>" name="f<?php echo $users['codigo'] ?>" id="f<?php echo $users['codigo'] ?>" method="post">
+            <!--Grid com a lista de paginas-->
+            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+              <thead>
+                  <th></th>
+                  <th>Aplicativos</th>
+                  <th class="text-center">Notas de versões</th>
+                </tr>
+              </thead>
+              <tbody>
+
+               <?php foreach ($view_listaAplicativo as $aplicativo) { ?>
+
+            <tr>
+               <td style="width:9%;">
+                 <?php
+                 if ($aplicativo['img'] != 'null') {
+                   $img = "http://portalrensoftware.s3.amazonaws.com/imgaplicativo/".$aplicativo['imagem'];
+                 } else {
+                  $img = "http://portalrensoftware.s3.amazonaws.com/imgaplicativo/padrao.jpg";
+                }
+                ?>
+
+                <a href="/notaVersaoAplicativo/visualizarNotaVersao/<?php echo date('Y') ?>/16/t/<?php echo $aplicativo['token']?>"><img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;" title="clique para visualizar a nota de versão"></a>
+
+              </td>
+              <td style="vertical-align: middle;"><a title="clique para visualizar a nota de versão" href="/notaVersaoAplicativo/visualizarNotaVersao/<?php echo date('Y') ?>/16/t/<?php echo $aplicativo['token']?>"><strong><?php echo $aplicativo['nome'];?></strong></a></br>
+                <?php echo $aplicativo['observacao'];?>
+              </td>
+              <td class="text-center" style="width:20%; vertical-align: middle;"><a class="btn btn-primary" href="/notaVersaoAplicativo/visualizarNotaVersao/<?php echo date('Y') ?>/16/t/<?php echo $aplicativo['token']?>" title="clique para visualizar a nota de versão"><span class="glyphicon glyphicon-file"></span> Visualizar</a></td>
+
+            </tr>
+
+            <?php } ?>
+          </tbody>
+        </table><!--fim da Grid com a lista de páginas-->
+      </div>
+    </form>
+  </div>
+</div>
+</div>  
+
+
+</div>     
+
+</div>
+<?php include_once "inc/footer.html"; ?>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#datatable').dataTable({
+      "bPaginate": false,
+      "bLengthChange": false,
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+
+    });
+  });
+</script>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('.collapse').on('show.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+    });
+    $('.collapse').on('hide.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+    });
+  }); </script>

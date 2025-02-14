@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Lista de U´suarios por revenda <?php echo $view_listaAdendo[0]['codigo'] ?></title>
+<style type="text/css">
+.noborder {        border-top: 0px;
+        border-bottom: 0px;
+        border-left: 0px;
+        border-right: 0px;
+}
+body,td,th {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	height: 20px;	
+}
+.borda-top{
+border-top:solid 1px #ccc;
+}
+</style>
+    <!--<style>
+        .footer { position: fixed; bottom: 0px; }
+        /*.pagenum:before { content: counter(page); }*/
+        .page:after { content: counter(page); }
+    </style>-->
+
+
+    <style>
+        .flyleaf {
+            page-break-after: always;
+        }
+
+        .header, .footer {
+            position: fixed;
+        }
+
+        .header {
+            top: 0;
+        }
+
+        .footer {
+            bottom: 0;
+        }
+        .pagenum:after { content:' ' counter(page); }
+    </style>
+</head>
+
+<body>
+
+
+
+<table width="100%" border="0" cellpadding="4">
+    <tr>
+        <td height="95" colspan="2" align="center"><h2><span class="noborder"><img src="http://portal.producao.s3.amazonaws.com/modelosdocumentos/headerFooterDocs/topoRenProposta.jpg" alt="" /></td>
+    </tr>
+</table>
+<?php foreach($view_itens as $key => $itemAntigo): ?>
+
+<table width="100%" border="0" cellpadding="4">
+
+    <tr>
+    <td height="15" colspan="2" align="left" valign="top" bgcolor="#F3F3F3"><strong><?php echo $key.' '.$itemAntigo['cidade'].' - '.$itemAntigo['uf']; ?></strong></td>
+    </tr>
+
+    <tr>
+        <td height="15" colspan="2" align="left" valign="top" bgcolor="#F3F3F3"><strong>Usuário(s)</strong></td>
+    </tr>
+
+</table>
+
+<table width="100%" border="0" cellpadding="4">
+      <tr>
+        <td width="40%"><strong>Nome</strong></td>
+        <td width="40%"><strong>E-mail</strong></td>
+        <td width="20%"><strong>Tipo Usuário</strong></td>
+      </tr>
+    <?php  foreach($view_itens[$key]['usuarios'] as $valor): ?>
+    <tr>
+        <td class="borda-top"><?php echo $valor['nome']; ?></td>
+        <td class="borda-top"><?php echo $valor['email']; ?></td>
+        <td class="borda-top"><?php echo $valor['nomeTipoUsuario']; ?></td>
+      </tr>
+    <?php endforeach; ?>
+</table>
+<br/><br/><br/><br/>
+<?php endforeach; ?>
+
+</body>
+</html>

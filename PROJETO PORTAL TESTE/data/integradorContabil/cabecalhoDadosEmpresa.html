@@ -1,0 +1,27 @@
+<div class="col-md-6">
+    <h4>
+        <strong class="text-primary">
+
+            <?php echo $view_perfilEmpresa[0]['codEntidade'].' - '.$view_perfilEmpresa[0]['nome'] ?>
+
+            <button type="button" id="detalhe-cliente" class="btn btn-default btn-xs" data-container="body" data-toggle="popover" data-placement="right">
+                Detalhes
+                <span class="glyphicon glyphicon-new-window" aria-hidden="true"></span>
+            </button>
+            <div id="my-popover-container" style="display: none;">
+                <p>CNPJ/CPF: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['cnpjCpf'] ?></strong></p>
+                <p>Endereço: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['endereco'] ?></strong></p>
+                <p>Bairro: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['bairro'] ?></strong></p>
+                <p>CEP: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['cep'] ?></strong></p>
+                <p>Cidade: <strong class="text-primary"><?php echo $view_perfilEmpresa[0]['cidade'].' - '.$view_perfilEmpresa[0]['uf'] ?></strong></p>
+            </div>
+            <p><small><?php echo $view_perfilEmpresa[0]['razao'] ?></small></p>
+        </strong>
+    </h4>
+</div>
+
+<!-- <div class="col-md-6">
+    <a href="/perfilContabilidade/configuracaoClienteContabilidade/<?php echo date('Y') ?>/84/empresa/<?php echo $this->getParam('empresa') ?>" class="btn btn-default pull-right">
+        <span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Configurações da integração
+    </a>
+</div> -->

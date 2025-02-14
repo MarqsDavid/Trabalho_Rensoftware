@@ -1,0 +1,143 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<link href="/public/css/bootstrap-select.css?v2.0.2.3" rel="stylesheet">
+<link href="/public/css/froala_editor.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+<style>
+    .froala-editor.f-basic {
+        z-index: 10;
+    }
+
+    [type=radio].with-gap:checked+label:after,
+    [type=radio].with-gap:checked+label:before,
+    [type=radio]:checked+label:after {
+        background-color: #346ef5;
+        border: 2px solid #346ef5;
+    }
+
+    .containerConteudoParticipante {
+        overflow: scroll;
+        height: 320px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Projetos</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Cadastro</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/projetos/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form id="formRequestSolicitacao" class="GestorCrudd"
+                    action="/Gestor/projetos/gravar/<?php echo date(Y) ?>/171"
+                    method="post">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label>Nome *</label>
+                            <input type="text" name="nome" class="form-control">
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="col-md-3 form-group">
+                            <label>Grupo de Projeto *</label>
+                            <select id="grupoProjeto" name="grupoProjeto" class="form-control" data-live-search="true">
+                                <option value="">Selecione</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 form-group">
+                            <label>Tipo de Projeto *</label>
+                            <select id="tipoProjeto" name="tipoProjeto" class="form-control" data-live-search="true">
+                                <option value="">selecione</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 form-group">
+                            <label>Responsável *</label>
+                            <select id="responsavel" name="responsavel" class="form-control" data-live-search="true">
+                                <option value="">selecione</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 form-group">
+                            <label class="control-label" for="radios">Público *</label><br>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="publico" id="radios-0" value="1"
+                                    checked>
+                                <label class="form-check-label mt-2" for="radios-0">Sim</label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="publico" id="radios-1" value="0">
+                                <label class="form-check-label mt-2" for="radios-1">Não</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label>Conteúdo *</label>
+                            <textarea class="form-control editor" name="conteudo" id="edit"></textarea>
+                            <span class="help-block"></span>
+                        </div>
+
+                        <div class="form-group col-sm-12 btn-acoes-form mt-3">
+                            <button type="submit" class="btn btn-info btn-salvar" form="formRequestSolicitacao">
+                                <i class="mdi mdi-account-check"></i>
+                                Salvar
+                            </button>
+
+                            <a href="<?php echo $this->getEstadoUrl('/Gestor/projetos/index_action'); ?>"
+                                class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+<script>
+    var anoAtual = "<?php echo date('Y'); ?>";
+
+
+    $(function ()
+    {
+        const options = {
+            inlineMode: false,
+            borderColor: "#ccc",
+            editorClass: "form-control",
+            height: 400,
+            language: "pt_br",
+            plainPaste: true,
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'indent', 'createLink', 'table', 'undo', 'redo', 'insertHorizontalRule', 'removeFormat', 'fullscreen']
+        };
+        $('#edit').editable(options);
+        $('.froala-element').on('keyup', function ()
+        {
+            $('#edit').val($(this).html());
+        });
+    });
+
+    consultaPopulaSelect('grupoProjeto', '/Gestor/projetos/getGrupoProjeto/<?php echo date(Y); ?>/171', "<?php echo $view_projeto['id_grupo_projeto']; ?>");
+    consultaPopulaSelect('tipoProjeto', '/Gestor/projetos/getTipoProjeto/<?php echo date(Y); ?>/171', "<?php echo $view_projeto['id_tipo_projeto']; ?>");
+    consultaPopulaSelect('responsavel', '/ajax/getFuncionarioRevenda', "<?php echo $view_projeto['id_responsavel']; ?>");
+</script>

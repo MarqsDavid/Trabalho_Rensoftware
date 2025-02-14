@@ -1,0 +1,157 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<?php include_once "app/views/inc/sidebarLeft.html"; ?>
+<br class="visible-xs">
+<div class="col-xs-12 col-sm-12 box-heading">
+
+    <strong><span class="glyphicon glyphicon-list"></span> Cadastrar novo material</strong>
+</div>
+
+<div class="row">
+    <form action="/itemDrive/gravar/<?php echo date('Y') ?>/76" name="material" method="post" enctype="multipart/form-data" class="crudd">
+
+        <div class="panel-body">
+            <div class="form-group">
+                <div class="col-md-6">
+                    <label class="control-label" for="nome">Descrição</label>
+                    <input name="descricao" type="text" placeholder="Descrição do conteúdo" class="form-control input-md" required maxlength="70">
+                    <span class="help-block"></span>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="control-label" for="status">Status</label>
+                    <select name="status" class="form-control">
+                        <option value="1">Ativo</option>
+                        <option value="0">Inativo</option>
+                    </select>
+                    <span class="help-block"></span>
+                    <div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="control-label" for="icone">Arquivo zipado com o fonte da arte</label>
+                    <div>
+                        <input id="arquivo" name="arquivoFonte" accept=".zip,.rar" class="input-file btn btn-default" title="Selecionar arquivo" type="file">
+                        <span class="help-block"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="status">Categoria</label>
+                    <select name="categoria" class="form-control" id="categoria">
+                        <option value="">Selecione</option>
+                        <?php foreach ($view_categoria as $itemCategoria): ?>
+                        <option value="<?php echo $this->criptografaParametro($itemCategoria['codigo']) ?>"><?php echo $itemCategoria['descricao'] ?></option>
+                        <?php endforeach ?>
+                    </select>
+                    <span class="help-block">
+                        <a href="/categoriaDriver/index/<?php echo date('Y') ?>/77" target="_blank" class="btn btn-default"><span class="glyphicon glyphicon-plus text-success"></span> Nova</a>
+                    </span>
+                    <div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="control-label" for="status">Subcategoria</label>
+                    <select class="form-control" id="modelosubCategoria" style="display: none">
+                        <option value="@@codigo@@">@@descricao@@</option>
+                      </select>
+                    <select name="subcategoria" class="form-control" id="subCategoria">
+                    </select>
+                    <span class="help-block">
+                        <a href="/subCategoriaDriver/index/<?php echo date('Y') ?>/78" target="_blank" class="btn btn-default"><span class="glyphicon glyphicon-plus text-success"></span> Nova</a>
+                    </span>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="control-label" for="tipoMidia">Qual tipo de mídia</label>
+                    <select name="tipoMidia" class="form-control">
+                        <option value="1" selected>Imagem</option>
+                        <option value="2">Vídeo</option>
+                        <option value="3">Áudio</option>
+                        <option value="4">Outros</option>
+                    </select>
+                    <span class="help-block"></span>
+                    <div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="control-label" for="tipoPrevisualizacao">Tipo de previsualização</label>
+                    <select name="tipoPrevisualizacao" class="form-control" id="tipoPrevisualizacao">
+                        <option value="">selecione</option>
+                        <option value="1">Usar imagem como preview</option>
+                        <option value="2">Encorporar código HTML</option>
+                    </select>
+                    <span class="help-block"></span>
+                    <div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-8" style="display: none" id="imagemPreview">
+                    <label class="control-label" for="icone">Selecione uma imagem</label>
+                    <div>
+                        <input id="arquivo" name="preview" class="input-file btn btn-default" title="Selecionar imagem" type="file">
+                        <span class="help-block">Largura minima da imagem 740px</span>
+                    </div>
+                </div>
+
+                <div class="col-md-8" style="display: none" id="htmlPreview">
+                    <label class="control-label" for="icone">Código Html</label>
+                    <textarea class="form-control" id="textarea" name="preview" maxlength="500" rows="5"></textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <input type="submit" value="Confirmar" class="btn btn-success bt-submit">
+            <a href="/itemDrive/index/<?php echo date('Y') ?>/76" class="btn btn-default">Cancelar</a>
+
+            <span class="carregando" style="display: none">
+            <img src="/public/img/loading.gif" width="30" height="30"> Aguarde...
+            </span>
+        </div>
+
+    </form>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script>
+    $('#categoria').on('change', function(){
+        filtro = $("#categoria").val();
+
+        consultaPopula('subCategoria','/ajax/consultaSubCategoriaItemDrive',filtro)
+    })
+
+    $('#tipoPrevisualizacao').on('change', function(){
+        tipo = $(this).val();
+        if(tipo == 1){
+            $('#imagemPreview').show()
+            $('#htmlPreview').hide()
+        }
+        else{
+            $('#imagemPreview').hide()
+            $('#htmlPreview').show()
+        }
+    })
+</script>
+
+<script type="text/javascript">
+        $('.selectpicker').selectpicker({
+            'selectedText': 'cat'
+        });
+</script>
+
+<script type="text/javascript">
+    jQuery("form").bind("submit", function() {
+        $('.carregando').show();
+        $('.inputfile').hide();
+    });
+</script>

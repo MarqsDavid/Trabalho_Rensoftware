@@ -1,0 +1,163 @@
+<?php include_once "app/views/Gestor/inc/headerRelatorios.html";
+$filtroResumoLancamento = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+$dataInicial  = ($filtroResumoLancamento['dataInicial']) ? $filtroResumoLancamento['dataInicial'] : date('d/m/Y');
+$dataFinal    = ($filtroResumoLancamento['dataFinal'])  ? $filtroResumoLancamento['dataFinal'] : date('d/m/Y');
+?>
+<style>
+thead, tfoot {
+    font-weight: bold;
+}
+
+.removeFontBold {
+    font-weight: initial;
+}
+</style>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3 class="m-b-0 m-t-0"> Histórico de Lançamentos Caixa</h3>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <label for="Caixa">Caixa</label>
+                                <div class="input-group">
+                                    <select name="caixa" id="codigo_resumo_caixa" class="form-control">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-block d-sm-none">
+                                <br>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <label for="Caixa">Despesa Receita</label>
+                                <div class="input-group">
+                                    <select name="despesaReceita" id="codigo_resumo_despesaReceita" class="form-control">
+                                        <option value="">Todas</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-block d-sm-none">
+                                <br>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="Caixa">Selecione os dias</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">De</span>
+                                </div>
+                                <input type="text" id="dataInicial" name="dataInicial" value="<?php echo $dataInicial; ?>" class="form-control datepicker mascara-data" maxlength="10" autocomplete="off">
+                            </div>
+                            <div class="d-block d-sm-none">
+                                <br>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="Caixa">&nbsp;</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Até</span>
+                                </div>
+                                <input type="text" id="dataFinal" name="dataFinal" value="<?php echo $dataFinal; ?>" class="form-control datepicker mascara-data" maxlength="10" autocomplete="off">
+                            </div>
+                            <div class="d-block d-sm-none">
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-right" style="margin-top: 16px;">
+                        <button type="submit" class="btn btn-info">Filtrar</button>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela" cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <td>Período</td>
+                                    <td colspan="5" class="removeFontBold">
+                                    <?php
+                                    $totalDebito  = 0;
+                                    $totalCredito = 0;
+                                    $totalDebitoCredito = 0;
+
+                                    echo "{$dataInicial} a {$dataFinal}";
+                                    ?>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Caixa</td>
+                                    <td colspan="5" class="removeFontBold"><?php echo $view_resultadoFiltrarHistoricoLancamentoCaixa[0]['caixa']?></td>
+                                </tr>
+                                <tr>
+                                    <td>Caixa</td>
+                                    <td>Conta Despesa Receita</td>
+                                    <td>Forma de Pagamento</td>
+                                    <td style="width: 106px;">Data</td>
+                                    <td style="width: 65px;">Hora</td>
+                                    <td class="text-right">Valor R$</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach($view_resultadoFiltrarHistoricoLancamentoCaixa as $resultado): 
+                                if($resultado['creditoDebito'] == 'D'){
+                                    $totalDebito += $resultado['valor'];
+                                }else if($resultado['creditoDebito'] == 'C'){
+                                    $totalCredito += $resultado['valor'];
+                                }
+                                
+                                ?>             
+                                <tr>
+                                    <td><?php echo $resultado['caixa']?></td>
+                                    <td><?php echo $resultado['despesaReceita']?></td>
+                                    <td><?php echo $resultado['formaPagamento']?></td>
+                                    <td><?php echo date('d/m/Y', strtotime($resultado['data']));?></td>
+                                    <td><?php echo date('H:i', strtotime($resultado['hora']));?></td>
+                                    <td class="text-right"><?php echo number_format($resultado['valor'],2,',','.')?></td>
+                                </tr>
+                                <?php endforeach;?>             
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td>Total Débito</td>
+                                    <td colspan="5" class="destaque-label text-danger">R$ <?php echo number_format($totalDebito,2,',','.')?></td>
+                                </tr>
+                                <tr>
+                                    <td>Total Crédito</td>
+                                    <td colspan="5" class="destaque-label text-success">R$ <?php echo number_format($totalCredito,2,',','.')?></td>
+                                </tr>
+                                <tr>
+                                    <td>Saldo</td>
+                                    <td colspan="5">R$ <?php echo number_format(($totalCredito-$totalDebito),2,',','.')?></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    var idCaixaFiltro         = '<?php  echo ($filtroResumoLancamento["caixa"] != "") ? $filtroResumoLancamento["caixa"] : $view_codigoCaixaSelecionado;?>';
+    var idDespesReceitaFiltro = '<?php  echo ($filtroResumoLancamento["despesaReceita"] != "") ? $filtroResumoLancamento["despesaReceita"] : "null";?>';
+
+    consultaPopulaSelect('codigo_resumo_caixa', '/Gestor/lancamentoCaixa/listarCaixar/<?php echo date(Y);?>/129', idCaixaFiltro, false);
+    consultaPopulaSelect('codigo_resumo_despesaReceita', '/Gestor/lancamentoCaixa/contaDespesaReceita/<?php echo date(Y);?>/129', idDespesReceitaFiltro, false);
+</script>

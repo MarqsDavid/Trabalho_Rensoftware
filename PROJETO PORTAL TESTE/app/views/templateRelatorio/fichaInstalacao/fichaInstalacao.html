@@ -1,0 +1,349 @@
+<?php
+    $con = new conversaoHelper();
+    $dia = date('d'); 
+    $mes = $con->retornarMesExtenso((int) date('m'));
+    $ano = date('Y');
+
+    if (empty($view_listaAcompanhamento))
+    {
+        $view_listaAcompanhamento = [
+            [
+                "computador" => 2,
+                "impressora" => 2,
+                "software" => "",
+                "migrar_banco" => 2,
+                "migrar_banco_cliente" => 2,
+                "migrar_banco_produto" => 2,
+                "migrar_banco_fornecedor" => 2,
+                "migrar_banco_financeiro" => 2
+            ]
+        ];
+    }
+?>
+
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Ficha de Implantação</title>
+
+    <style>
+        @page {
+            margin: 5px;
+            padding: 8px;
+        }
+
+        @media print {
+            .btn-imprimir>button {
+                display: none;
+            }
+        }
+
+        body {
+            padding: 23px;
+            font-family: Arial, Helvetica;
+            font-size: 10pt;
+        }
+
+        table {
+            font-size: 10pt;
+        }
+
+        table thead {
+            display: table-header-group;
+            vertical-align: middle;
+        }
+
+        tr {
+            display: table-row;
+            vertical-align: inherit;
+        }
+
+        .linha {
+            background-color: #f9f9f9;
+            border: 1px solid #dddddd;
+        }
+
+        table thead th {
+            padding: 7px 7px 7px 7px;
+            font-weight: normal;
+            border-top: 1px solid #dddddd;
+            border-right: 1px solid #dddddd;
+            border-bottom: 2px solid #dddddd;
+            border-bottom-width: 2px;
+        }
+
+        .primeira-coluna {
+            border-left: 1px solid #dddddd;
+        }
+
+        .btn-imprimir {
+            text-align: right;
+            margin-right: 50px;
+            display: none;
+        }
+
+        tr.border_bottom td {
+            border-right: 1px solid #dddddd;
+            border-bottom: 1px solid #dddddd;
+            padding: 7px 7px 7px 7px;
+            font-weight: normal;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        table.tabelaDados tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .linha-sub-titulo {
+            height: 28px;
+            background: #478bb2;
+            color: #fff;
+        }
+
+        .linha-sub-titulo-rodape {
+            height: 28px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="display: block; width: 100%; margin: 0 auto; max-width: 720px;">
+
+        <table width="100%"
+            style="background: url(http://portal.producao.s3.amazonaws.com/modelosdocumentos/headerFooterDocs/topoRenProposta.jpg); background-repeat: no-repeat;">
+            <tbody>
+                <tr>
+                    <td height="85" scope="col">
+                        <p class="btn-imprimir">
+                            <button type="button" onClick="document.print">Imprimir</button>
+                        </p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="text-center">
+                        <strong style="font-size: 18px;">Ficha de Implantação</strong><br />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br />
+
+        <table>
+            <tbody>
+                <?php 
+                    $breakLoop = false;
+
+                    foreach ($view_listaProposta as $prop) : 
+                        if ($breakLoop) :
+                            break;
+                        endif;
+
+                        $breakLoop = true;
+                        $tipoPessoa = "( ) Jurídica (x) Física";
+                        $labeltipoPessoa = 'CPF';
+
+                        if ($prop['tipo_pessoa'] == 2) 
+                        {
+                            $tipoPessoa = "(x) Jurídica ( ) Física";
+                            $labeltipoPessoa = 'CNPJ';
+                        } 
+                ?>
+                <tr>
+                    <td>
+                        <strong>Pessoa: </strong> <?php echo $tipoPessoa; ?>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Razão Social: </strong> <?php echo $prop['nome_cliente_razao']; ?>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Fantasia: </strong> <?php echo $prop['nome_cliente']; ?>
+                    </td>
+                    <td>
+                        <strong><?php echo $labeltipoPessoa; ?>: </strong> <?php echo $prop['cnpjCpfCliente']; ?>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Endereço: </strong> <?php echo $prop['enderecoCliente']; ?>
+                    </td>
+                    <td>
+                        <strong>Número: </strong> <?php echo $prop['numeroCliente']; ?>
+                    </td>
+                    <td>
+                        <strong>Bairro: </strong> <?php echo $prop['bairroCliente']; ?>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Cidade: </strong> <?php echo $prop['nomeCidade']; ?>
+                    </td>
+                    <td>
+                        <strong>UF: </strong> <?php echo $prop['uf']; ?>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan='2'>
+                        <strong>Contato </strong>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Nome Responsável: </strong> <?php echo $prop['nomeResponsavelEmpresa']; ?>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Telefone: </strong> <?php echo $prop['foneResponsavelEmpresa']; ?>
+                    </td>
+
+                    <td>
+                        <strong>Celular: </strong> <?php echo $prop['celularResponsavelEmpresa']; ?>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>E-mail: </strong> <?php echo $prop['emailResponsavelEmpresa']; ?>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+
+        <br />
+
+        <table>
+            <tbody>
+                <tr>
+                    <td colspan='2'>
+                        <strong>Aplicativo</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Licenças</strong></td>
+                    <td><strong>Quantidade</strong></td>
+                </tr>
+
+                <?php foreach ($view_listaProposta as $app) : ?>
+                <tr>
+                    <td> <?php echo $app['nomeAplicativo']; ?> </td>
+                    <td> <?php echo $app['qtdLicenca']; ?> </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+
+        <br /><br />
+
+        <table width="100%">
+            <tr>
+                <td colspan='3'>
+                    <strong>Migração</strong>
+                </td>
+            </tr>
+
+            <tr>
+                <td width="60px">(<?php echo $view_listaAcompanhamento[0]["migrar_banco"] == 1 ? "x" : " " ?>) Sim</td>
+                <td width="60px">(<?php echo $view_listaAcompanhamento[0]["migrar_banco"] == 0 ? "x" : " " ?>) Não</td>
+                <td>Qual software: <?php echo !empty($view_listaAcompanhamento[0]["software"]) ? $view_listaAcompanhamento[0]["software"] : "____________________________________________________________ "; ?> </td>
+            </tr>
+        </table>
+
+        <br /><br />
+
+        <table>
+            <tr>
+                <td colspan='3'>
+                    <strong>Equipamentos</strong>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Computador:</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["computador"] == 1 ? "x" : " " ?>) Sim</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["computador"] == 0 ? "x" : " " ?>) Não</td>
+            </tr>
+
+            <tr>
+                <td>Impressora:</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["impressora"] == 1 ? "x" : " " ?>) Sim</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["impressora"] == 0 ? "x" : " " ?>) Não</td>
+            </tr>
+        </table>
+
+        <br /><br />
+
+        <table>
+            <tr>
+                <td colspan='3'>
+                    <strong>Importações do banco de dados</strong>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Cadastro de Clientes:</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_cliente"] == 1 ? "x" : " " ?>) Sim</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_cliente"] == 0 ? "x" : " " ?>) Não</td>
+            </tr>
+
+            <tr>
+                <td>Cadastro de Produtos:</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_produto"] == 1 ? "x" : " " ?>) Sim</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_produto"] == 0 ? "x" : " " ?>) Não</td>
+            </tr>
+
+            <tr>
+                <td>Cadastro de Fornecedores:</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_fornecedor"] == 1 ? "x" : " " ?>) Sim</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_fornecedor"] == 0 ? "x" : " " ?>) Não</td>
+            </tr>
+
+            <tr>
+                <td>Contas a Pagar e Receber:</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_financeiro"] == 1 ? "x" : " " ?>) Sim</td>
+                <td>(<?php echo $view_listaAcompanhamento[0]["migrar_banco_financeiro"] == 0 ? "x" : " " ?>) Não</td>
+            </tr>
+        </table>
+
+        <br /><br />
+
+        Observações: ______________________________________________________________________________<br /><br />
+
+        Consultor Comercial: ________________________________________________________________________<br /><br />
+        Araguaína-TO, <?php echo "{$dia} de {$mes} de {$ano}"; ?>
+        <br />
+
+    </div>
+
+</body>
+
+</html>

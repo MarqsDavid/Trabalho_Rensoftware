@@ -1,0 +1,418 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Funcionários</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Cadastro</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/funcionario/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="/Gestor/funcionario/cadastrar/<?php echo date('Y');?>/107" method="post"
+                    class="GestorCrudd">
+                    <div class="row">
+                        <div class="form-group col-md-3">
+                            <label id="" for="">Nome*</label>
+                            <input type="text" maxlength="60" class="form-control" name="nome" autocomplete="off">
+                            <small></small>
+                        </div>
+
+                        <div class="form-group col-md-3" style="position: relative;">
+                            <div style="right: 14px; top: -9px; position: absolute;">
+                                <label>Pessoa Jurídica?</label>
+                                <input type="checkbox" class="ios" id="pessoaJuridica" name="pessoaJuridica">
+                            </div>
+                            <div class="juridicaSelecionadaSimNao">
+                                <label for="">CPF*</label>
+                                <input type="text" maxlength="60" class="form-control cpfChange validaCpfValido"
+                                    name="cnpj_cpf" autocomplete="off">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label id="" for="">RG</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control soNumero" name="rg" id="abilitaDesabilitaRg"
+                                    autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Nascimento</label>
+                            <input onkeypress="mascara(this, mask_data)" type="text"
+                                class="form-control datepicker mascara-data" name="nascimento" autocomplete="off"
+                                maxlength="10">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Email*</label>
+                            <input type="email" class="form-control mostrarEmailUsuarioFuncionarioInicial" name="email"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Telefone</label>
+                            <input type="text" class="form-control phone_br" name="fone" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label id="" for="">Celular</label>
+                            <input type="text" class="form-control cell_br" name="celular" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Endereço</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Endereço</label>
+                            <input type="text" class="form-control" autocomplete="off" name="endereco">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Bairro</label>
+                            <input type="text" maxlength="60" class="form-control" name="bairro" autocomplete="off">
+                            <small></small>
+                        </div>
+
+
+                        <div class="form-group col-md-3 col-lg-3">
+                            <label for="">Estado</label>
+                            
+                            <select class="form-control" data-live-search="true" id="estadoGestorCadFuncionario"
+                                tabindex="-1" aria-hidden="true">
+                                <!-- ngRepeat: profissao in listaProfissao -->
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-3 col-lg-3">
+                            <label for="">Cidade</label>
+                            <select name="codigo_cidade" class="form-control" id="cidadeGestorCadFuncionario"
+                                tabindex="-1" aria-hidden="true">
+                                <option value="" selected="" disabled="">Selecione uma cidade.</option>
+                                <!-- ngRepeat: profissao in listaProfissao -->
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Cep</label>
+                            <input type="text" maxlength="60" class="form-control cep" name="cep" autocomplete="off">
+                            <small></small>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Admissão</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Admissão</label>
+                            <input type="text" onkeypress="mascara(this, mask_data)"
+                                class="form-control datepicker  mascara-data" autocomplete="off" maxlength="10"
+                                name="admissao">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Departamento</label>
+                            <select name="departamento[]" class="form-control selectpicker"
+                                id="departamentoGestorCadFuncionario" data-live-search="true" multiple>
+                                <option value="" disabled>Selecione o Departamento</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Cargo</label>
+                            <select name="codigo_cargo" class="form-control" id="cargosGestorCadFuncionario"
+                                tabindex="-1" aria-hidden="true">
+                                <option value="" selected="" disabled=""></option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Salário</label>
+                            <input type="text" class="form-control money" autocomplete="off" name="salario"
+                                maxlength="14">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Promoções</label>
+                            <input type="text" class="form-control">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Alteração Salário</label>
+                            <input type="text" class="form-control" autocomplete="off" name="alt_salario">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Último Cargo</label>
+                            <input type="text" class="form-control" autocomplete="off" name="ultimo_cargo">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Salário Final</label>
+                            <input type="text" class="form-control money" autocomplete="off" name="ultimo_salar"
+                                maxlength="14">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Percentual de comissão</label>
+                            <input name="percentualComissao" type="text" class="form-control percentualComissao"
+                                placeholder="00,00">
+                        </div>
+
+                        <div class="form-group col-sm-12 col-md-3" style="display: inline-block">
+                            <label for="" class="mb-2">Vendedor</label><br>
+                            <input class="with-gap" name="vendedor" type="radio" value="1" id="selecionaAtivoSim">
+                            <label for="selecionaAtivoSim" style="margin-left: -5px;">Sim</label>
+
+                            <input class="with-gap" name="vendedor" checked type="radio" value="0"
+                                id="selecionaAtivoNao">
+                            <label for="selecionaAtivoNao">Não</label>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div class="separadorFormulario">
+                                <div class="row">
+                                    <div class="col-md-6 text-info tituloSeparadorFormulario d-none d-sm-block">
+                                        <strong>Usuário</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">E-mail</label>
+                            <input type="text" disabled class="form-control mostrarEmailUsuarioFuncionario"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Senha*</label>
+                            <input type="password" maxlength="64" class="form-control" autocomplete="off"
+                                name="senhaUsuario">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Confirmar Senha*</label>
+                            <input type="password" maxlength="64" class="form-control" autocomplete="off"
+                                name="senhaUsuario2">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Grupo Usuário *</label>
+                            <select name="codigo_grupo" class="form-control" id="grupoGestorCadFuncionario"
+                                tabindex="-1" aria-hidden="true">
+                                <option value="" selected="" disabled="">Selecione o Grupo</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Observação</label>
+                            <textarea class="form-control" name="observacao"></textarea>
+                        </div>
+
+                        <div id="contatosExcluidos"></div>
+                        <!-- ngRepeat: (key, contato) in contatos -->
+                        <div class="form-group col-md-12 btn-acoes-form">
+                            <button type="button" class="btn btn-info btn-salvar"
+                                onclick="modalValidaInformacaoFuncionario()">
+                                <i class="mdi mdi-account-check"></i>
+                                Salvar
+                            </button>
+                            <a href="<?php echo $this->getEstadoUrl('/funcionario/index_action');?>"
+                                class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalConfirmacaoDadosFuncionario" tabindex="-1" role="dialog"
+    aria-labelledby="modalConfirmacaoDadosFuncionario" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Confirmar Informações</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 form-group">
+                        <label>Nome do funcionário</label>
+                        <input type="text" id="nomeFuncionarioConfirmacao" class="form-control" value="" disabled />
+                    </div>
+
+                    <div class="col-md-12 form-group">
+                        <label>Grupo usuário selecionado</label>
+                        <select class="form-control" id="idGrupoFuncionarioConfirmacao">
+                            <option>Selecione o Grupo</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12 form-group">
+                        <label>
+                            Confirme sua Senha
+                            <button class="btn btn-sm btn-outline-secondary disabled" style="border-radius: 50%;width: 25px;height: 25px;margin-bottom: 3px;" data-toggle="tooltip" 
+                                title="A senha a ser preenchida é do usuário logado na aplicação.">
+                                ? 
+                            </button>
+                        </label>
+                        <input type="password" id="senhaFuncionarioConfirmacao" class="form-control" value="" />
+                        <input type="hidden" id="codigoFuncionarioConfirmacao"
+                            value="<?php echo $this->criptografaParametro($_SESSION['dataEntidade'][0]['codigoFuncionario']); ?>" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info"
+                    id="buttonModalConfirmacaoDadosFuncionario">Confirmar</button>
+                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+<script>
+    consultaPopulaSelect('estadoGestorCadFuncionario', '/ajax/getEstadosGestor', null, null);
+
+    $('#estadoGestorCadFuncionario').change(function ()
+    {
+        var codigoEstadoGestor = $(this).val();
+        consultaPopulaSelect('cidadeGestorCadFuncionario', '/ajax/getCidadesGestor/uf/' + codigoEstadoGestor, null, true);
+    });
+
+    // Seleção de cargos
+    consultaPopulaSelect('cargosGestorCadFuncionario', '/ajax/getCargosGestor', null, null);
+    consultaPopulaSelect('grupoGestorCadFuncionario', '/ajax/getGruposUsuario?tipoEntidade=5', null, false);
+    consultaPopulaSelect('departamentoGestorCadFuncionario', '/ajax/getDepartamento', null, false);
+
+    $('.mostrarEmailUsuarioFuncionarioInicial').on("keypress keyup change", function ()
+    {
+        $('.mostrarEmailUsuarioFuncionario').val($(this).val());
+    });
+
+
+    /**/ $('.cpfChange').mask('000.000.000-00', { reverse: true });
+    //Pessoa física ou jurídica
+
+    //Manipulação de tipos de pessoas
+    /**/$('#pessoaJuridica').change(function ()
+    {
+    /**/    if ($(this).prop('checked') == true)
+        {
+    /**/        $('.juridicaSelecionadaSimNao label').html('CNPJ*');
+    /**/        $('.juridicaSelecionadaSimNao input').removeClass('cpfChange');
+    /**/        $('.juridicaSelecionadaSimNao input').removeClass('validaCpfValido');
+    /**/        $('.juridicaSelecionadaSimNao input').addClass('cnpjChange');
+    /**/        $('#abilitaDesabilitaRg').prop('disabled', true);
+    /**/        $('.cnpjChange').mask('00.000.000/0000-00', { reverse: true });
+            /**/
+        } else
+        {
+    /**/        $('.juridicaSelecionadaSimNao label').html('CPF*');
+    /**/        $('.juridicaSelecionadaSimNao input').addClass('cpfChange');
+    /**/        $('.juridicaSelecionadaSimNao input').addClass('validaCpfValido');
+    /**/        $('.juridicaSelecionadaSimNao input').removeClass('cnpjChange');
+    /**/        $('#abilitaDesabilitaRg').prop('disabled', false);
+    /**/        $('.cpfChange').mask('000.000.000-00', { reverse: true });
+            /**/
+        }
+        /**/
+    });
+    //FIM - Manipulação de tipos de pessoas
+
+    $('.money').mask('000.000.000.000,00', { reverse: true });
+    $('.porcentoComicao').mask('##0,00%', { reverse: true });
+    $('.percentualComissao').mask('00,00', { reverse: true });
+    $('.phone_br').mask('(00) 0000-0000');
+    $('.cell_br').mask('(00) 00000-0000');
+    $('.cep').mask('00.000-000');
+
+     $("#idGrupoFuncionarioConfirmacao").on("select2:select", function(e){
+        $("#grupoGestorCadFuncionario").val($("#idGrupoFuncionarioConfirmacao").val());
+        $("#grupoGestorCadFuncionario").select2({ refresh: true });
+    });
+
+    $("#buttonModalConfirmacaoDadosFuncionario").click((e) => 
+    {
+        let ano = new Date().getFullYear();
+        let url = `/Gestor/funcionario/validaSenhaFuncionarioPortal/${ano}/107`;
+        let dados = new FormData();
+        dados.append("c", $("#codigoFuncionarioConfirmacao").val());
+        dados.append("s", btoa($("#senhaFuncionarioConfirmacao").val()));
+
+        httpClient(url, "POST", dados)
+            .then((response) => 
+            {
+                let result = JSON.parse(response);
+
+                if (result.status)
+                {
+                    $("#senhaFuncionarioConfirmacao").val("");
+                    $("#nomeFuncionarioConfirmacao").val("");
+                    $("#modalConfirmacaoDadosFuncionario").modal("hide");
+
+                    $("form.GestorCrudd").submit();
+                }
+                else
+                {
+                    notifica("error", "Atenção", "Falha ao validar usuário, verifique sua senha e tente novamente.", 4000, null);
+                }
+            });
+    });
+
+    function modalValidaInformacaoFuncionario()
+    {
+        let grupoSelecionado = $("#grupoGestorCadFuncionario").val();
+        let nomeFuncionario = $("input[name='nome']").val();
+
+        if (grupoSelecionado && nomeFuncionario)
+        {
+            consultaPopulaSelect('idGrupoFuncionarioConfirmacao', '/ajax/getGruposUsuario?tipoEntidade=5', grupoSelecionado, null);
+            $("#nomeFuncionarioConfirmacao").val(nomeFuncionario);
+            $("#modalConfirmacaoDadosFuncionario").modal("show");
+        }
+        else 
+        {
+            notifica("error", "Atenção", "Preecha o campo \"Nome\" e selecione o \"Grupo Usuário\" do funcionário", 4000, null);
+        }
+    }
+</script>

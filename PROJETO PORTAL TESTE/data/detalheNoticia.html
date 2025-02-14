@@ -1,0 +1,49 @@
+<?php include_once "inc/header.html"; ?>
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Notícia completa</strong>
+
+    </div>
+    <br>
+
+        <div class="row">
+      <div class="col-md-12">
+
+          <?php foreach ($view_listaNoticia as $lista) {} ?>
+                  
+         <div class="row"> 
+          <div class="col-md-12">
+          <h2><?php echo $lista['titulo']; ?></h2>
+          <hr>
+          <p><?php echo $lista['conteudo']; ?></p>
+          <p class="text-muted"><small><span class="glyphicon glyphicon-time"></span> <?php echo $this->converteData->ConvDate($lista['data_cad']) ?></small></p>
+          </div>
+
+          </div>
+
+       <div class="col-md-12">
+         <div class="row">
+         <hr>
+           <?php echo $detalhes['dados']; ?>
+         </div>
+       </div>
+
+  </div>  
+
+</div> 
+
+   
+
+  </div>
+
+</div>
+
+
+
+<?php include_once "inc/footer.html"; ?>
+

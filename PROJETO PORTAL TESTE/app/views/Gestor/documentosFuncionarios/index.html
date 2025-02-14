@@ -1,0 +1,579 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+    $conversor = new conversaoHelper();
+
+    $fTipoDocumento = null;
+
+    if (isset($filtro['tipo_documento'])) 
+    {
+        $fTipoDocumento = $filtro['tipo_documento'];
+    }
+
+    if (empty($filtro['dataInicio'])) 
+    {
+        $filtro['dataInicio'] = date("01/m/Y");
+    }
+
+    if (empty($filtro['dataFim'])) 
+    {
+        $filtro['dataFim'] = date("d/m/Y");
+    }
+
+    $tipoArquivo = [
+        0 => 'Não',
+        1 => 'Sim',
+    ];
+    $listaMeses = $conversor->getMes(true);
+    $listaAnos = $this->listaAnoFiltro(2);
+    $mesAtual = date("m");
+    $anoAtual = date("Y");
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Documentos Funcionários </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="" class="btn btn-success" data-toggle="modal" data-target="#modalRealizarUpload">
+                    <i class="mdi mdi-table-edit"></i>
+                    Adicionar Novo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 form-group">
+                            <select name="tipo" id="idTipoDocumentoSearch" class="form-control">
+                                <option value="null" selected>Tipo documento</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-4 form-group">
+                            <select name="tipo_documento" class="form-control" id="tipoDocumentoSearch">
+                                <option value="null" <?php echo $fTipoDocumento=="null" ? 'selected' : '' ; ?>>
+                                    Todos os documentos
+                                </option>
+                                <option value="1" <?php echo $fTipoDocumento=="1" ? 'selected' : '' ; ?>>
+                                    Apenas privados
+                                </option>
+                                <option value="2" <?php echo $fTipoDocumento=="2" ? 'selected' : '' ; ?>>
+                                    Apenas públicos
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-4 form-group">
+                            <select name="codigo_funcionario" id="slcFuncionarioSearch" class="form-control">
+                                <option value="null" selected>Consulta colaborador</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-2 form-group" title="Competência">
+                            <select name="mes" id="slcMesCompetenciaSearch" class="form-control">
+                                <?php foreach ($listaMeses as $key => $value) : ?>
+                                    <option value="<?php echo ($key + 1); ?>" <?php echo (($key + 1) == ($filtro['mes'] ? $filtro['mes'] : $mesAtual) ? 'selected' : ''); ?>><?php echo strtoupper($value); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-2 form-group" title="Competência">
+                            <select name="ano" id="slcAnoCompetenciaSearch" class="form-control">
+                                <?php foreach ($listaAnos as $key => $value) : ?>
+                                    <option value="<?php echo $value; ?>" <?php echo ($value == ($filtro['ano'] ? $filtro['ano'] : $anoAtual) ? 'selected' : ''); ?>><?php echo $value; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12 col-md-8 form-group">
+                            <div class="input-group footable-filtering-search">
+                                <input type="text" class="form-control" placeholder="Código ou Nome do arquivo..."
+                                    value="<?php echo isset($filtro['nome']) ? $filtro['nome'] : ''; ?>" maxlength="75"
+                                    placeholder="" name="nome" autocomplete="off">
+                                <div class="input-group-append">
+                                    <button type="submit" class="btn btn-info">
+                                        <span class="fas fa-search"></span>
+                                        Pesquisar
+                                    </button>
+                                    <a href="/Gestor/documentosFuncionario/index/<?php echo date('Y'); ?>/156"
+                                        class="btn btn-outline-secondary">
+                                        <span class="mdi mdi-format-list-bulleted"></span>
+                                        Listar todos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th width="80px">Código</th>
+                                    <th>Descrição</th>
+                                    <th>Tipo</th>
+                                    <th>Público</th>
+                                    <th>Funcionário</th>
+                                    <th width="125px">Competência</th>
+                                    <th width="120px"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <?php foreach ($view_arquivos["dados"] as $arq) : ?>
+
+                                <?php
+                                    $anoDaVez = $anoAtual;
+
+                                    foreach ($listaAnos as $ano) 
+                                    {
+                                        if ($ano == $arq["ano"])
+                                        {
+                                            $anoDaVez = $ano;
+                                        }
+                                    }
+                                ?>
+
+                                <tr>
+                                    <td>
+                                        <?php echo $arq['codigo']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $arq['nome_arquivo']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $arq['tipo_nome']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $tipoArquivo[$arq['publico']]; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $arq['funcionario_nome']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo strtoupper($listaMeses[$arq['mes'] - 1]) . "/" . $anoDaVez; ?>
+
+                                        <p class="small mb-0 border-top" data-toggle="tooltip" data-placement="top" title="Data de Registro">
+                                            Reg. <?php echo $conversor->ConvDate($arq['data_cadastro']); ?>
+                                        </p>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="/Gestor/documentosFuncionario/consultaExibeArquivo/<?php echo date('Y'); ?>/156/arquivo/<?php echo $arq['codigo']; ?>"
+                                            class="btn btn-outline-secondary btn-sm" target="_blank">
+                                            <i class="fa fa-file"></i>
+                                        </a>
+
+                                        <button class="btn btn-outline-secondary btn-sm btn_alterar_upload_aquivo"
+                                            type="button" data-codigo="<?php echo $arq[codigo]; ?>"
+                                            data-nome_arquivo="<?php echo $arq[nome_arquivo]; ?>"
+                                            data-url_arquivo="<?php echo $arq[url_arquivo]; ?>"
+                                            data-funcionario="<?php echo $arq[funcionario_codigo]; ?>"
+                                            data-descricao="<?php echo $arq[descricao]; ?>"
+                                            data-mes="<?php echo $arq['mes']; ?>"
+                                            data-ano="<?php echo $arq['ano']; ?>"
+                                            data-tipo="<?php echo $arq['tipo']; ?>" title="Alterar">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+
+                                        <button class="btn btn-outline-secondary btn-sm btn_excluir_arquivo"
+                                            type="button" data-codigo="<?php echo $arq[codigo]; ?>" title="Excluir">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <?php endforeach; ?>
+
+                                <?php if (count($view_arquivos) < 1) : ?>
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        Sem registro de documento(s)
+                                    </td>
+                                </tr>
+                                <?php endif; ?>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_arquivos['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal - Cadastro -->
+<form action="/Gestor/documentosFuncionario/gravar/<?php echo date('Y');?>/156" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalRealizarUpload" tabindex="-1" role="dialog" aria-labelledby="modalRealizarUpload"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalRealizarUploadTitle">Novo Upload de Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label for="tNome">Descrição do documento *</label>
+                            <input type="text" id="tNome" name="nome_arquivo" class="form-control" autocomplete="off"
+                                placeholder="">
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 mt-3">
+                            <label for="modeloDocumento">Tipo de documento *</label>
+
+                            <select name="tipo" class="form-control" id="modeloDocumento">
+                                <option value="">Selecione o tipo do documento</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6 mt-2">
+                            <div class="d-flex float-right"
+                                title="Ao utilizar o vínculo múltiplo é necessário ter em cada arquivo em sua descrição o numero do CPF do colaborador" data-toggle="tooltip" data-placement="right">
+                                <label class="small text-secondary mr-1">Todos individualmente</label>
+                                <div id="vincularTodosIndividualmente">
+                                    <input type="checkbox" class="ios" id="vincularTodosIndividualmente"
+                                        name="vincularTodosIndividualmente" value="1">
+                                </div>
+                            </div>
+
+                            <label for="">Vincular colaborador</label>
+                            <select name="codigo_funcionario" id="slcFuncionario" class="form-control">
+                                <option value="null" selected>Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12 mt-2">
+                            <label for="fileUpload">Selecionar documento *</label>
+                        </div>
+
+                        <div class="input-group col-md-12">
+                            <div class="custom-file">
+                                <input type="file" name="arquivo[]" class="custom-file-input" id="fileUpload" multiple>
+                                <label class="custom-file-label" for="fileUpload">Selecionar documento</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mt-2">
+                            <label for="">Mês</label>
+                            <select name="mes" id="slcMesCompetencia" class="form-control">
+                                <?php foreach ($listaMeses as $key => $value) : ?>
+                                    <option value="<?php echo ($key + 1); ?>" <?php echo (($key + 1) == $mesAtual ? 'selected' : ''); ?>><?php echo strtoupper($value); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mt-2">
+                            <label for="">Ano</label>
+                            <select name="ano" id="slcAnoCompetencia" class="form-control">
+                                <?php foreach ($listaAnos as $key => $value) : ?>
+                                    <option value="<?php echo $value; ?>" <?php echo ($value == $anoAtual ? 'selected' : ''); ?>><?php echo $value; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12 mt-2">
+                            <label for="">Descrição </label>
+                            <textarea name="descricao" class="form-control" rows="3" maxlength="599"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="pull-right loand" style="display: block;"> &nbsp;&nbsp;
+                        <img src="/public/img/loading.gif" width="25">
+                    </div>
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Cadastro -->
+
+<!-- Modal - Edição -->
+<form action="/Gestor/documentosFuncionario/alterar/<?php echo date('Y');?>/156" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalRealizarUploadEdit" tabindex="-1" role="dialog"
+        aria-labelledby="modalRealizarUploadEdit" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalRealizarUploadEditTtitle">Alterar Upload de Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label for="tNomeEdit">Descrição do documento *</label>
+                            <input type="hidden" name="codigo" />
+                            <input type="hidden" name="url_arquivo" />
+                            <input type="text" id="tNomeEdit" name="nome_arquivo" class="form-control"
+                                autocomplete="off" placeholder="">
+                        </div>
+
+                        <div class="col-sm-12 col-md-6 mt-2">
+                            <label for="modeloDocumentoEdit">Tipo de documento *</label>
+                            <select name="tipo" class="form-control" id="modeloDocumentoEdit">
+                                <option value="">Selecione o tipo do documento</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6 mt-2">
+                            <label for="">Vincular colaborador</label>
+                            <select name="codigo_funcionario" id="slcFuncionarioEdit" class="form-control">
+                                <option value="null" selected>Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12">
+                            <button type="button" id="btnAlterarDocumento" class="btn btn-outline-secondary mb-2 mt-3">
+                                <i class="fa fa-file-alt"></i>
+                                Alterar documento
+                            </button>
+                        </div>
+
+                        <div class="input-group col-md-12 bloco_alterar_documento">
+                            <div class="custom-file mt-3 mb-2">
+                                <input type="file" name="arquivo" class="custom-file-input" id="fileUploadEdit">
+                                <label class="custom-file-label" for="fileUploadEdit">Selecionar documento</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mt-2">
+                            <label for="">Mês</label>
+                            <select name="mes" id="slcMesCompetenciaEdit" class="form-control">
+                                <?php foreach ($listaMeses as $key => $value) : ?>
+                                    <option value="<?php echo ($key + 1); ?>" <?php echo (($key + 1) == $mesAtual ? 'selected' : ''); ?>><?php echo strtoupper($value); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mt-2">
+                            <label for="">Ano</label>
+                            <select name="ano" id="slcAnoCompetenciaEdit" class="form-control">
+                                <?php foreach ($listaAnos as $key => $value) : ?>
+                                    <option value="<?php echo $value; ?>" <?php echo ($value == $anoAtual ? 'selected' : ''); ?>><?php echo $value; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12 mt-2">
+                            <label for="">Descrição </label>
+                            <textarea name="descricao" class="form-control" rows="3" maxlength="599"></textarea>
+                        </div>
+
+                        
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Edição -->
+
+<!-- Modal - Edição -->
+<form action="/Gestor/documentosFuncionario/deletar/<?php echo date('Y');?>/156" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalDeletarDocumento" tabindex="-1" role="dialog"
+        aria-labelledby="modalDeletarDocumento" aria-hidden="true">
+
+        <input type="hidden" name="codigo" value="" />
+
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalDeletarDocumentoTitle">Excluir Documento</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <h5>Deseja mesmo excluir o documento?</h5>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Sim</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- Modal - Edição -->
+
+<?php 
+    include_once "app/views/Gestor/inc/footer.html"; 
+?>
+
+<script>
+
+
+    const ano = new Date().getFullYear();
+
+    let funcSelecionado = "<?php echo isset($filtro['codigo_funcionario']) ? $filtro['codigo_funcionario'] : null; ?>";
+    let tipoDocumentoSelecionado = "<?php echo isset($filtro['tipo_documento']) ? $filtro['tipo_documento'] : null; ?>";
+    let idTipoDocumentoSelecionado = "<?php echo isset($filtro['tipo']) ? $filtro['tipo'] : null; ?>";
+
+    if (tipoDocumentoSelecionado == 2)
+    {
+        $("#slcFuncionarioSearch").attr("disabled", true);
+    }
+
+    consultaPopulaSelect('slcFuncionarioSearch', '/Gestor/documentosFuncionario/listaFuncionarioMatriz/' + ano + '/156', funcSelecionado, false);
+    consultaPopulaSelect('idTipoDocumentoSearch', '/Gestor/documentosFuncionario/listaTipoDocumento/' + ano + '/156', idTipoDocumentoSelecionado, false);
+    consultaPopulaSelect('modeloDocumento', '/Gestor/documentosFuncionario/listaTipoDocumento/' + ano + '/156', false, false);
+
+    $('.bloco_alterar_documento').hide();
+
+    $('#modalRealizarUpload').on('show.bs.modal', function ()
+    {
+        if ($("#slcFuncionario option").length <= 1)
+        {
+            recriarSelectFuncionario("slcFuncionario");
+            consultaPopulaSelect('slcFuncionario', '/Gestor/documentosFuncionario/listaFuncionarioMatriz/' + ano + '/156', null, false);
+        }
+    });
+
+    $('.btn_alterar_upload_aquivo').click(function ()
+    {
+        let codigo = $(this).data('codigo');
+        let nome_arquivo = $(this).data('nome_arquivo');
+        let url_arquivo = $(this).data('url_arquivo');
+        let funcionario = $(this).data('funcionario');
+        let descricao = $(this).data('descricao');
+        let tipo = $(this).data('tipo');
+        let mes = $(this).data('mes');
+        let anoRegistro = $(this).data('ano');
+
+
+
+        if (funcionario == 0)
+        {
+            funcionario = null;
+        }
+
+        recriarSelectFuncionario("slcFuncionarioEdit");
+        consultaPopulaSelect('slcFuncionarioEdit', '/Gestor/documentosFuncionario/listaFuncionarioMatriz/' + ano + '/156', funcionario, false, false);
+        consultaPopulaSelect('modeloDocumentoEdit', '/Gestor/documentosFuncionario/listaTipoDocumento/' + ano + '/156', tipo, true, false);
+
+        $('#modalRealizarUploadEdit input[name="codigo"]').val(codigo);
+        $('#modalRealizarUploadEdit input[name="nome_arquivo"]').val(nome_arquivo);
+        $('#modalRealizarUploadEdit input[name="url_arquivo"]').val(url_arquivo);
+        $('#modalRealizarUploadEdit textarea[name="descricao"]').val(descricao);
+        $('#modalRealizarUploadEdit #slcMesCompetenciaEdit').val(mes).trigger("change.select2");
+        $('#modalRealizarUploadEdit #slcAnoCompetenciaEdit').val(anoRegistro).trigger("change.select2");
+        $('#modalRealizarUploadEdit').modal({ show: true });
+    });
+
+    $('.btn_excluir_arquivo').click(function ()
+    {
+        $('#modalDeletarDocumento input[name="codigo"]').val($(this).data('codigo'));
+
+        $('#modalDeletarDocumento').modal({ show: true });
+    });
+
+    $('#btnAlterarDocumento').click(function ()
+    {
+        $('#btnAlterarDocumento').hide();
+        $('.bloco_alterar_documento').show();
+    });
+
+    $("#vincularTodosIndividualmente").click(function () 
+    {
+        let isChecked = $(`#${this.id} .ios-ui-select`).hasClass("checked");
+
+        if (isChecked)
+        {
+            $("#slcFuncionario").attr("disabled", true);
+        }
+        else 
+        {
+            $("#slcFuncionario").attr("disabled", false);
+        }
+    });
+
+    $("#tipoDocumentoSearch").change(function () 
+    {
+        $("#slcFuncionarioSearch").attr("disabled", false);
+
+        if ($(this).val() == 2)
+        {
+            $("#slcFuncionarioSearch").attr("disabled", true);
+        }
+    });
+
+    $(".custom-file-input").change((event) => 
+    {
+        let listaArquivo = event.target.files;
+        let label = "";
+
+        if (listaArquivo.length > 1)
+        {
+            if (listaArquivo.length >= 100)
+            {
+                notifica("warning", "Falha", "Limite máximo de arquivos excedido, apenas 100 arquivos são permitidos", 8000);
+            }
+
+            label += `${listaArquivo.length} arquivos selecionados`;
+        }
+        else if (listaArquivo.length == 1)
+        {
+            label += listaArquivo[0].name;
+        }
+
+        $(`#${event.currentTarget.id}`).next(".custom-file-label").addClass("selected");
+
+        setTimeout(() => 
+        {
+            $(".custom-file-label.selected").text(label);
+        });
+    });
+
+    function recriarSelectFuncionario(idElemento)
+    {
+        $("#" + idElemento).empty();
+        $("#" + idElemento).html("<option value='null' selected>Todos</option>");
+    }
+
+   
+    $(function () {
+    $('[data-toggle="tooltip"]').tooltip()
+    })
+
+
+</script>

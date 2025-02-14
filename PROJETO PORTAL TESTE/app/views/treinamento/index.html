@@ -1,0 +1,245 @@
+<?php 
+	include_once VIEWS . '/inc/header-vendas.html';
+	$conversao = new conversaoHelper(); 
+    $filtroMobile = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]);
+?>
+
+<style>
+    .text_cinza {
+        color: #555;
+    }
+
+    table th,
+    table td {
+        vertical-align: middle !important;
+    }
+
+    .form_vendas_forca label {
+        margin-bottom: 1px;
+    }
+
+    .bloco_conteudo_video {
+        height: 238px;
+    }
+
+    .btn_conteudo_video {
+        color: #555;
+    }
+
+    .btn_conteudo_video:hover {
+        text-decoration: none;
+        color: #333;
+    }
+
+    .panel.panel-default:hover {
+        box-shadow: 1px 1px 4px #ccc;
+        background-color: #eff1;
+    }
+
+    .texto_justificado {
+        text-align: justify;
+    }
+
+    .texto_descricao {
+        font-size: 10.5pt;
+    }
+
+    .texto_light {
+        color: #777;
+        top: -10px;
+        position: relative;
+    }
+
+    .modal_video_footer p {
+        margin-top: 0px;
+        padding: 5px 10px 5px;
+        text-align: left;
+        border-top: 0px solid #e5e5e5;
+    }
+
+    .form_apresentacao_video input {
+        height: 48px;
+        font-size: 13pt;
+        margin-left: 16px;
+    }
+
+    .form_apresentacao_video button {
+        height: 48px;
+        font-size: 13pt;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .modal-content {
+        border-radius: 4px;
+    }
+
+    .modal-footer {
+        margin-top: 15px;
+    }
+
+    hr {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    @media(max-width: 1199px) {
+        .bloco_conteudo_video {
+            height: 310px !important;
+        }
+    }
+
+    @media(max-width: 991px) {
+        .bloco_conteudo_video {
+            height: auto !important;
+        }
+    }
+</style>
+
+<hr />
+
+<div class="tab-pane active" id="A">
+
+    <br class="visible-xs">
+
+    <div class="container" style="max-width: 1148px;">
+        <div class="row">
+            <div class="col-sm-12 col-md-6">
+                <h2 class="texto_light"><i class="fa fa-graduation-cap"></i> Centro de Treinamento</h2>
+            </div>
+
+            <form action="/treinamento/index/<?php echo date('Y') ?>/144" method="GET"
+                class="form-horizontal form_ambiente form_apresentacao_video">
+
+                <input type="hidden" name="formPesquisa" value="S" />
+
+                <div class="col-sm-12 col-md-2 pull-right">
+                    <button type="submit" name="" class="btn btn-block btn-default">
+                        <span class="fa fa-search"></span>
+                        Buscar
+                    </button>
+                </div>
+
+                <div class="form-group col-sm-12 col-md-4 pull-right">
+                    <input type="text" name="descricao"
+                        value="<?php echo empty($filtroMobile['descricao']) ? '' : $filtroMobile['descricao']; ?>"
+                        id="tVideo" class="form-control" placeholder="Descrição" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <br />
+
+    <div class="container" style="max-width: 1158px;">
+        <div class="row">
+
+            <?php foreach($view_videos as $video) : ?>
+
+            <div class="col-sm-12 col-md-6 col-lg-3">
+                <a href="#" class="btn_conteudo_video" data-titulo="<?php echo $video['descricao']; ?>"
+                    data-url_video="<?php echo $video['url_video']; ?>">
+                    <div class="panel panel-default bloco_conteudo_video">
+                        <div class="panel-body">
+                            <img src="<?php echo $view_url_base_imagem .  $video['url_imagem']; ?>" alt=""
+                                class="img-responsive" />
+
+                            <hr />
+
+                            <p class="texto_descricao texto_justificado">
+                                <?php 
+                                    $descricao = substr($video['descricao'], 0, 76);
+                                    
+                                    if (strlen($descricao) > 76)
+                                    {
+                                        $descricao .= '...';
+                                    }
+                                    
+                                    echo $descricao; 
+                                ?>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <?php endforeach; ?>
+
+            <?php if (count($view_videos) < 1) : ?>
+
+            <div class="col-sm-12 text-center" style="height: 180px;">
+                <h5><i class="fa fa-exclamation-triangle"></i> Nenhum vídeo encontrado.</h5>
+            </div>
+
+            <?php endif; ?>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalApresentaVideo" tabindex="-1" role="dialog" aria-labelledby="modalApresentaVideo"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:650px">
+        <div class="modal-content">
+            <div class="modal-body" style="margin-bottom:-15px">
+                <video class="video" width="100%" controls="false" paused autoplay></video>
+                <!-- <iframe width="100%" src="#" style="min-height: 315px;" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
+            </div>
+
+            <div class="modal-footer modal_video_footer">
+                <p id="modalApresentaVideoTitulo"></p>
+
+                <button type="button" class="btn btn-default pull-right" data-dismiss="modal"
+                    onclick="limpaModalApresentacao()">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div><!-- #/modalApresentaVideo -->
+
+<?php include_once VIEWS . '/inc/footer.html'; ?>
+
+<script src="/public/js/ajaxCrud.js?v2.0.2.3"></script>
+<script src="/public/js/vueJs.js"></script>
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+
+<script>
+    $(window).on('load', function ()
+    {
+        $('.selectpicker').selectpicker({
+            'selectedText': 'cat'
+        });
+    });
+
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+    });
+
+    $('.btn_conteudo_video').click(function ()
+    {
+        let titulo = $(this).data('titulo');
+        let urlVideo = $(this).data('url_video') + '?autoplay=1&rel=0&modestbranding=1&showinfo=0&fs=1';
+
+        $('#modalApresentaVideo video').attr('src', $(this).data('url_video'));
+
+        // $('#modalApresentaVideoTitulo').html(titulo);
+        // $('#modalApresentaVideo iframe').attr('src', urlVideo);
+
+        setTimeout(() =>
+        {
+            $('#modalApresentaVideo').modal({
+                show: true,
+                keyboard: true
+            });
+        }, 1000);
+    });
+
+    function limpaModalApresentacao()
+    {
+        $('#modalApresentaVideo #modalApresentaVideoTitulo').html('');
+        $('#modalApresentaVideo iframe').attr('src', '#');
+    }
+</script>

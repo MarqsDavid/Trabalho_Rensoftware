@@ -1,0 +1,414 @@
+<?php include_once "inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+  <?php include_once "inc/sidebarLeft.html"; ?>
+  <br class="visible-xs">
+  <div class="col-xs-12 col-sm-12 zeroPadding">
+    <div class="col-xs-12 col-sm-12 box-heading">
+
+      <strong><span class="glyphicon glyphicon-list"></span> Meus aplicativos e serviços</strong>
+    </div>
+    <!--aqui começa a div com os grupos de usuários-->     
+
+    <div class="row">
+      <div class="col-md-12">
+
+       <div class="tab-content faq-cat-content">
+        <div class="tab-pane active in fade" id="faq-cat-1">
+          <!--Grid com a lista de paginas-->
+          <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" width="100%">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Aplicativos</th>
+                <th class="hidden-xs">Atualização</th>
+                <th class="hidden-xs">Tamanho</th>
+                <th class="hidden-xs">Nota de versão</th>
+                <th class="hidden-xs"></th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <?php foreach ($view_listaAplicativo as $aplicativo) {
+               //verifica se o aplicativo ja foi impresso para nao imprimir mais de uma versao do mesmo
+                $itens = $aplicativo['token'];
+                if (in_array($itens, $permis)) {
+                }
+                else{$permis[] = $itens;
+
+                //verifica o tipo do usuario para mostrar ou nao os botões de atualizar e editar applicativo
+                if ($this->verificaAction(68) == true) {
+                  //verica o tipo de aplicativo pois se for aplicativo vindo do sceIn o botao atualizar fica desativado
+                  if ($aplicativo['tipo_app'] == 1) {
+                  //verifica se o anexo é arquivo ou url para mostrar o botao atualizar de acordo com o tipo
+                  if ($aplicativo['tipo_anexo'] == 0) {
+                    $botaoVersao = '<a data-toggle="modal" data-target="#mEditanexo" onclick="Add(\'/uploadAplicativo/atualizaVersao/'.date('Y').'/15/token/'.$itens.'\');" class="btn btn-primary"><span class="glyphicon glyphicon-cloud-upload"></span> atualizar</a>';
+                  }
+                  if ($aplicativo['tipo_anexo'] == 1) {
+                   $botaoVersao = '<button class="btn btn-primary" data-toggle="modal" data-target="#mEditUrl'.$aplicativo['token'].'"><span class="glyphicon glyphicon-globe"></span> atualizar</button>';
+                 }
+
+               }
+               else{
+              $botaoVersao = "<button class='btn btn-primary' onclick='atualizaVersaoApp(".$aplicativo['codigo'].")'><span class='glyphicon glyphicon-cloud-upload'></span> atualizar</button>";
+              
+             }
+                  //verifica quais parametros estao preenchidos para passar na url para pagina de editar
+                  if ($aplicativo['nome'] != '') {
+                     $setNome = '/n/'.base64_encode($aplicativo['nome']);
+                   }
+                   if ($aplicativo['observacao'] != '') {
+                       $setObservacao = '/ob/'.base64_encode($aplicativo['observacao']);
+                   }
+                   else{$setObservacao = "";} 
+
+                   if ($aplicativo['imagem'] != '') {
+                       $setImagem = '/img/'.base64_encode($aplicativo['imagem']);
+                   }
+                   else{$setImagem = "";}
+
+                   if ($aplicativo['tipo_app']) {
+                       $setTipo = '/tipo/'.$aplicativo['tipo_app'];
+                   }
+                   else{
+                       $setTipo = '/tipo/0';
+                   }
+
+                  $paramEditar = '/t/'.$aplicativo['token'].$setNome.$setObservacao.$setImagem.$setTipo;
+
+                  $botaoEditar = '<a href="/uploadAplicativo/editarApp/'.date('Y').'/15'.$paramEditar.'" class="btn btn-default"><span class="glyphicon glyphicon-edit"></span> Editar</a>';
+
+                  $larguraColAplicativos = '';
+                  $larguraColBotoes = 'width: 38%;';
+                }
+                else{
+                  $larguraColAplicativos = 'width: 50%;';
+                  $larguraColBotoes = ''; 
+                }
+
+                if ($aplicativo['tipo_app'] == 1) {
+                 $linkNotaVersao = "";
+             }
+             else{
+              $linkNotaVersao = '<span><a href="/downloadAplicativo/baixarNotaVersao/'.date('Y').'/14/token/'.$aplicativo['token'].'/app/'.$aplicativo['nome'].'/versao/'.$aplicativo['versao'].'" target="_blank">Baixar nota</a></span>';
+             }
+                
+                ?>
+               <tr>
+                 <td style="width:9%;">
+                   <?php
+                   
+                   $bucketLocal = model::configuracao()['bucketLocal'];
+                   $bucket      = model::configuracao()['bucketAction'];
+
+                   if ($aplicativo['imagem'] == "") {
+                      $bucketLocal['imgPadrao'];
+                   }if($aplicativo['imagem'] != "") {
+                     $img = $bucket['urlS3'].$bucket['bucketIcone']."/".$bucket['pastaIcone']."/".$aplicativo['imagem'];
+                  }
+                  ?>
+
+                  <img src="<?php echo $img ?>" class="img-thumbnail img-responsive" style="width:100%;">
+
+                </td>
+                <td style="vertical-align: middle; <?php echo $larguraColAplicativos;?>"><a href=""><strong class="text-primary"><?php echo $aplicativo['nome'];?></strong></a></br>
+                  <span style="display: none"><?php echo $aplicativo['nome_arquivo'].' - '.$aplicativo['codVersao'];?></span>
+                    <p class="text-muted">
+                    <?php //echo $aplicativo['observacao']; ?>
+                  </p>
+                </td>
+                <td style="width:12%;vertical-align: middle" class="text-center hidden-xs">
+                  <?php echo $this->converteData->ConvDate($aplicativo['dataPublicacao']);  //echo $aplicativo['tipo_app']; ?></td>
+                <?php
+
+                if ($aplicativo['tipo_app'] == 1) {
+                  $parametros = '/tipoApp/'.$aplicativo['tipo_app'].'/tipoAnexo/'.$aplicativo['tipo_anexo'].'versao'.$aplicativo['versao'].'/url/'.base64_encode($aplicativo['url']);
+                }
+
+                if ($aplicativo['tipo_anexo'] == 0) {
+
+                  if($aplicativo['tipo_app'] == 1){
+                  $parametros = '/versao/'.$aplicativo['versao'].'/codigoVersao/'.$aplicativo['nome_arquivo'];
+                  }
+                  else{
+                  $parametros = '/versao/'.$aplicativo['versao'].'/codigoVersao/'.$aplicativo['codigoVersao'];
+                  }
+
+                }
+                ?>
+                <td style="vertical-align: middle;" class="text-center hidden-xs">
+                    <?php echo $this->tamanhoArquivo($aplicativo['tamanho']); ?>
+                </td>
+                <td style="width: 15%;vertical-align: middle;" class="text-center hidden-xs">
+                <?php //echo $linkNotaVersao; ?><br>
+                <?php echo $aplicativo['versao'] ?>
+                </td>
+                <td style="vertical-align: middle; <?php echo $larguraColBotoes;?>" class="text-center hidden-xs">
+            
+                <?php echo $botaoVersao; ?>
+                <?php echo $botaoEditar; ?>
+                 
+                 <?php if (!is_null($aplicativo['codVersao'])): ?>
+                    <?php if(isset($aplicativo['tipo_app'])):  ?>
+                    <a class="btn btn-success" target="_blank" href="/downloadAplicativo/download/<?php echo date('Y'); ?>/14/token/<?php echo $this->criptografaParametro($aplicativo['token']).$parametros; ?>/codApp/<?php echo $aplicativo['codigo'] ?>/tipoApp/1"><span class="glyphicon glyphicon-cloud-download"></span> Baixar</a>
+
+                    <?php else:  ?>
+                    <a class="btn btn-success" target="_blank" href="/downloadAplicativo/download/<?php echo date('Y'); ?>/14/token/<?php echo $this->criptografaParametro($aplicativo['token']).$parametros; ?>"><span class="glyphicon glyphicon-cloud-download"></span> Baixar</a>
+                    <?php endif ?>
+                 <?php else: ?>
+                  <a class="btn btn-default" disabled="true">&nbsp;&nbsp;&nbsp;&nbsp;<span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;&nbsp;</a>
+                 <?php endif ?>
+                  
+                </td>
+
+              </tr>
+
+          <!-- Modal editar URL download -->
+          <div class="modal fade" id="mEditUrl<?php echo $aplicativo['token'] ?>" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                  <h4 class="modal-title" id="myModalLabel"><span class="glyphicon glyphicon-globe"></span> Atualizar link para download do aplicativo</h4>
+                </div>
+                <div class="modal-body">
+
+
+                 <form name="formEditUrl<?php echo $aplicativo['token'] ?>" id="formEditUrl<?php echo $aplicativo['token'] ?>" class="form-horizontal" action="/uploadAplicativo/atualizaUrl/<?php echo date('Y') ?>/15/token/<?php echo $aplicativo['token'] ?>" method="post">
+                  <fieldset>
+                   <div class="form-group">
+                    <label class="col-md-3 control-label" for="text">Versão</label>  
+                    <div class="col-md-8">
+                      <input id="versao" name="versao" type="text" class="form-control input-md" value="<?php echo $aplicativo['versao'] ?>" required>
+                      <span class="help-block"></span>  
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="col-md-3 control-label" for="text">Url download</label>  
+                    <div class="col-md-8">
+                      <input id="url" name="url" type="url" class="form-control input-md" value="<?php echo $aplicativo['url'] ?>" required>
+                      <span class="help-block"></span>  
+                    </div>
+                  </div>
+
+                </fieldset>
+              </div>
+              <div class="modal-footer">
+                <input class="btn btn-success" type="submit" value="Salvar">
+                <a href="/downloadAplicativo/index/<?php echo date('Y') ?>/14" class="btn btn-primary">sair</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div><!--fim do modal de editar URL download-->
+
+      <?php }} ?>
+    </tbody>
+  </table><!--fim da Grid com a lista de páginas-->
+
+  <!-- Modal editar versao do anexo -->
+ <div class="modal fade" id="mEditanexo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                      <h4 class="modal-title" id="myModalLabel"><span class="glyphicon glyphicon-cloud-upload"></span> Atualizar versão do aplicativo</h4>
+                    </div>
+                    <div class="modal-body">
+
+                     <form name="form1" id="form1" class="form-horizontal" action="" method="post" enctype="multipart/form-data">
+                      <fieldset>
+                       <div class="form-group">
+                        <label class="col-md-3 control-label" for="email">Nova versão</label>  
+                        <div class="col-md-8">
+                          <input id="versao" name="versao" type="text" placeholder="ex: 1.0.0.2" class="form-control input-md" required>
+                          <span class="help-block"></span>  
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label class="col-md-3 control-label" for="email">Arquivo</label>  
+                        <div class="col-md-8">
+                          <input id="arquivo" name="arquivo" type="file" class="form-control input-md btn btn-default" title="Selecionar arquivo" required>
+                          <span class="help-block"></span>  
+                        </div>
+                      </div>
+
+                      <div class="form-group carregando" style="display:none;">
+                        <label class="col-md-3 control-label" for="email"></label>  
+                        <div class="col-md-8">
+                         <img src="/public/img/loading.gif" width="50" height="50"> Aguarde carregando... 
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="modal-footer">
+                    <input class="btn btn-success" id="salvar" type="submit" value="Salvar">
+                    <a href="/downloadAplicativo/index/<?php echo date('Y') ?>/14" class="btn btn-primary">sair</a>
+                  </div>
+                </form>
+                
+              </div>
+            </div>
+          </div><!--fim do modal de editar Anexo-->
+
+
+            <!-- Modal nova versao -->
+            <div class="modal fade" id="modalNovaVersao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">Atualizar versão do aplicativo</h4>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="row">
+                                <div class="col-md-12">
+
+                                    <div id="drag-and-drop-zone" class="dm-uploader p-5">
+                                        <div class="btn btn-primary btn-block mb-5">
+                                            <input type="file" title='Clique para selecionar os arquivos' class="text-branco" />
+                                        </div>
+                                    </div><!-- /uploader -->
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="card h-100">
+                                        <ul class="list-unstyled p-2 d-flex flex-column col" id="files">
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" onclick="cancelaUpload()" data-dismiss="modal">Cancelar</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+</div>
+</div>
+</div>
+</div>  
+
+
+</div>     
+
+</div>
+<?php include_once "inc/footer.html"; ?>
+<script type="text/javascript">
+jQuery("form").bind("submit", function() {
+  $('.carregando').show();
+});
+</script>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#datatable').dataTable({
+      "aaSorting": [],
+      "bPaginate": false,
+      "bLengthChange": false,
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+
+    });
+  });
+
+</script>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('.collapse').on('show.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+    });
+    $('.collapse').on('hide.bs.collapse', function() {
+      var id = $(this).attr('id');
+      $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+      $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+    });
+  }); </script>
+
+  <script>
+    function marcardesmarcar(){
+     if ($("#todos").attr("checked")){
+      $('.marcar').each(
+       function(){
+        $(this).attr("checked", true);
+      }
+      );
+    }else{
+      $('.marcar').each(
+       function(){
+        $(this).attr("checked", false);
+      }
+      );
+    }
+  }
+</script>
+
+<script type="text/javascript">
+        function Add(a){
+            document.form1.action = a;
+        }
+</script>
+
+<script src="/public/js/bootstrap.file-input.js?v.2.49"></script>
+<script type="text/javascript">
+    $(function(){
+        $('input[type=file]').bootstrapFileInput();
+    });
+</script>
+
+<script>
+    var urlBase = '/downloadAplicativo/atualizaVersao/<?php echo date(Y) ?>/14/id/';
+    var urlRedirect = '/downloadAplicativo/index/<?php echo date(Y) ?>/14';
+</script>
+<script src="/public/js/uploadAjax/jquery.dm-uploader.min.js?v.2.49"></script>
+<script src="/public/js/centroDownload/atualizaVersaoConfig.js?v.2.49"></script>
+<script src="/public/js/uploadAjax/demo-ui.js?v.2.49"></script>
+
+<script type="text/html" id="files-template">
+    <li>
+        <div class="media-body mb-1">
+            <p class="mb-2">
+                <strong>%%filename%%</strong> - <span class="text-muted">Aguarde...</span>
+            </p>
+            <div class="progress mb-2">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
+                     role="progressbar"
+                     style="width: 0%"
+                     aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+    </li>
+</script>
+<script>
+    function cancelaUpload() {
+        $("#drag-and-drop-zone").dmUploader("destroy");
+    }
+</script>
+

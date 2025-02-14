@@ -1,0 +1,76 @@
+<?php 
+    include_once "app/views/Gestor/inc/headerRelatorios.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+?>
+
+<br>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-localidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 title">
+                        <h3 class="m-b-0 m-t-0">Relatório Resumo de Cliente mais Revenda por Estado</h3>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx"
+                                        id="excel">Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela" cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Estado</th>
+                                    <th>Clientes</th>
+                                    <th>Revendas</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <?php 
+                                    $totalRevendas = 0;
+                                    $totalClientes = 0;
+
+                                    foreach ($view_clientes as $item) :
+
+                                    $totalRevendas += $item['unidades'];
+                                    $totalClientes += $item['clientes'];
+                                ?>
+                                    <tr>
+                                        <td><?php echo $item['sigla']; ?></td>
+                                        <td><?php echo empty($item['clientes']) ? 0 : $item['clientes']; ?></td>
+                                        <td><?php echo empty($item['unidades']) ? 0 : $item['unidades']; ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+
+                                <tr>
+                                    <th></th>
+                                    <th><?php echo $totalClientes; ?> Clientes</td>
+                                    <th><?php echo $totalRevendas; ?> Revendas</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

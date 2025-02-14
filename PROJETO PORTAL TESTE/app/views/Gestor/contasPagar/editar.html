@@ -1,0 +1,895 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+    $codigoCF = $this->GetParam('codigo');
+?>
+<style>
+    .removeCorElementoDesabilitado {
+        background-color: #fff !important;
+    }
+</style>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Contas a Pagar
+            <?php echo $this->retornaNomePessoa( $filtro['query'] ); ?>
+        </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Edição</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/contasPagar/index_action');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form action="/Gestor/contasPagar/update/<?php echo date('Y');?>/127/codigo/<?php echo $view_resultadoEditar['codigo']; ?>" method="post" class="GestorCrudd">
+                    <div class="row">
+
+                        <div class="form-group col-md-6">
+                            <label for=""><?php echo $this->retornaPessoa( $filtro['query'] ); ?>*</label>
+                            <div class="input-group">
+                                <input type="hidden" name="tipoPessoa" value="<?php echo $filtro['query']; ?>" id="tipoPessoaSelect">
+                                <?php
+                                    $nomePessoa   = '';
+                                    $codigoPessoa = '';
+                                    if($view_resultadoEditar['tipoPessoa'] == 2){
+                                        $nomePessoa   = $view_resultadoEditar['nomeFuncionario'];
+                                        $codigoPessoa = $view_resultadoEditar['codigoFuncionario'];
+                                    }
+
+                                    else if($view_resultadoEditar['tipoPessoa'] == 4){
+                                        $nomePessoa = $view_resultadoEditar['nomeUnidade'];
+                                        $codigoPessoa = $view_resultadoEditar['codigoUnidade'];
+                                    }
+
+                                    else if($view_resultadoEditar['tipoPessoa'] == 5){
+                                        $nomePessoa = $view_resultadoEditar['nomeFornecedor'];
+                                        $codigoPessoa = $view_resultadoEditar['codigoFornecedor'];
+                                    }
+                                ?>
+                                    <input type="text" value="<?php echo $nomePessoa; ?>" name="validaPessoa" id="pessoaSelecionaTipo" class="form-control removeCorElementoDesabilitado" readonly autocomplete="off">
+                                    <input type="hidden" value="<?php echo $codigoPessoa; ?>" name="codigotipoPessoa" id="codigoPessoaSelecionaTipoPessoa" class="form-control" readonly autocomplete="off">
+                                    <input type="hidden" value="<?php echo $view_resultadoEditar['tipoPessoa']; ?>" name="tipoPessoa" id="pessoaSelecionaTipoPessoa" class="form-control" readonly autocomplete="off">
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-info" data-toggle="modal" data-target=".bd-example-modal-lg-pessoa"><i class="fas fa-search"></i></button>
+                                    </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <div>
+                                <label for="">Emissão*</label>
+                                <input type="text" readonly onkeypress="mascara(this, mask_data)" maxlength="10" value="<?php echo $this->converteData->ConvDate($view_resultadoEditar['emissao']); ?>" name="emissao" maxlength="60" class="form-control datepickerRetroativo removeCorElementoDesabilitado"
+                                    autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Vencimento*</label>
+                            <input type="text" onkeypress="mascara(this, mask_data)" maxlength="10" value="<?php echo $this->converteData->ConvDate($view_resultadoEditar['vencimento']); ?>" class="form-control datepickerRetroativo removeCorElementoDesabilitado" name="vencimento"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Valor*</label>
+                            <input type="text" value="<?php echo $view_resultadoEditar['valorRestante']; ?>" class="form-control money" name="valor" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Forma de Pagamento*</label>
+                            <select class="form-control" id="selecionaFormaDePagamento" name="codigo_formaPagamento" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Conta Bancária*</label>
+                            <select class="form-control" name="codigo_contaBancaria" id="selecionaContaBacaria" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Conta Despesa*</label>
+                            <select class="form-control" name="codigo_despesaReceita" id="idDontaDespesa" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Percentual de Juros</label>
+                            <input type="text" value="<?php echo ($view_resultadoEditar['percentualJuros'] * 100); ?>" class="form-control porcento" name="percentualJuros" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Percentual de Multas</label>
+                            <input type="text" value="<?php echo ($view_resultadoEditar['percentualMulta'] * 100); ?>" class="form-control porcento" name="percentualMulta" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label id="" for="">Número Documento</label>
+                            <div class="input-group">
+                                <input type="text" value="<?php echo $view_resultadoEditar['numeroDocumento']; ?>" name="numeroDocumento" class="form-control" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-9">
+                            <label for="">Histórico</label>
+                            <input type="text" value="<?php echo $view_resultadoEditar['historico']; ?>" class="form-control" name="historico" autocomplete="off">
+                        </div>
+
+
+                        <!-- <div class="form-group col-md-3">
+                            <label id="" for="">Número Documento</label>
+                            <div class="input-group">
+                                <input type="text" value="<?php echo $view_resultadoEditar['numeroDocumento']; ?>" name="numeroDocumento" class="form-control" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <div>
+                                <label for="">Emissão*</label>
+                                <input type="text" readonly onkeypress="mascara(this, mask_data)" maxlength="10" value="<?php echo $this->converteData->ConvDate($view_resultadoEditar['emissao']); ?>" name="emissao" maxlength="60" class="form-control datepickerRetroativo removeCorElementoDesabilitado"
+                                    autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Vencimento*</label>
+                            <input type="text" onkeypress="mascara(this, mask_data)" maxlength="10" value="<?php echo $this->converteData->ConvDate($view_resultadoEditar['vencimento']); ?>" class="form-control datepickerRetroativo removeCorElementoDesabilitado" name="vencimento"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Forma de Pagamento*</label>
+                            <select class="form-control" id="selecionaFormaDePagamento" name="codigo_formaPagamento" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Valor*</label>
+                            <input type="text" value="<?php echo $view_resultadoEditar['valorRestante']; ?>" class="form-control money" name="valor" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Conta Bancária*</label>
+                            <select class="form-control" name="codigo_contaBancaria" id="selecionaContaBacaria" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for=""><?php echo $this->retornaPessoa( $filtro['query'] ); ?>*</label>
+                            <div class="input-group">
+                                <input type="hidden" name="tipoPessoa" value="<?php echo $filtro['query']; ?>" id="tipoPessoaSelect">
+                                <?php
+                                    $nomePessoa   = '';
+                                    $codigoPessoa = '';
+                                    if($view_resultadoEditar['tipoPessoa'] == 2){
+                                        $nomePessoa   = $view_resultadoEditar['nomeFuncionario'];
+                                        $codigoPessoa = $view_resultadoEditar['codigoFuncionario'];
+                                    }
+
+                                    else if($view_resultadoEditar['tipoPessoa'] == 4){
+                                        $nomePessoa = $view_resultadoEditar['nomeUnidade'];
+                                        $codigoPessoa = $view_resultadoEditar['codigoUnidade'];
+                                    }
+
+                                    else if($view_resultadoEditar['tipoPessoa'] == 5){
+                                        $nomePessoa = $view_resultadoEditar['nomeFornecedor'];
+                                        $codigoPessoa = $view_resultadoEditar['codigoFornecedor'];
+                                    }
+                                ?>
+                                    <input type="text" value="<?php echo $nomePessoa; ?>" name="validaPessoa" id="pessoaSelecionaTipo" class="form-control removeCorElementoDesabilitado" readonly autocomplete="off">
+                                    <input type="hidden" value="<?php echo $codigoPessoa; ?>" name="codigotipoPessoa" id="codigoPessoaSelecionaTipoPessoa" class="form-control" readonly autocomplete="off">
+                                    <input type="hidden" value="<?php echo $view_resultadoEditar['tipoPessoa']; ?>" name="tipoPessoa" id="pessoaSelecionaTipoPessoa" class="form-control" readonly autocomplete="off">
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-info" data-toggle="modal" data-target=".bd-example-modal-lg-pessoa"><i class="fas fa-search"></i></button>
+                                    </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Percentual de Juros</label>
+                            <input type="text" value="<?php echo ($view_resultadoEditar['percentualJuros'] * 100); ?>" class="form-control porcento" name="percentualJuros" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Percentual de Multas</label>
+                            <input type="text" value="<?php echo ($view_resultadoEditar['percentualMulta'] * 100); ?>" class="form-control porcento" name="percentualMulta" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Conta Despesa*</label>
+                            <select class="form-control" name="codigo_despesaReceita" id="idDontaDespesa" data-live-search="true" tabindex="-1" aria-hidden="true"></select>
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="">Histórico</label>
+                            <input type="text" value="<?php echo $view_resultadoEditar['historico']; ?>" class="form-control" name="historico" autocomplete="off">
+                        </div> -->
+
+                        <div>
+                            <!-- <label for="">Utilizante*</label> -->
+                            <div class="input-group">
+                                <?php
+                                    $nomePessoaUtilizante   = '';
+                                    $codigoPessoaUtilizante = '';
+
+                                    if($view_resultadoEditar['TipoUtilizante'] == 2){
+                                        $nomePessoaUtilizante   = $view_resultadoEditar['nomeFuncionarioUtilizante'];
+                                        $codigoPessoaUtilizante = $view_resultadoEditar['codigo_utilizanteFuncionario'];
+                                    }
+                                    
+                                    if($view_resultadoEditar['TipoUtilizante'] == 3){
+                                        $nomePessoaUtilizante   = $view_resultadoEditar['nomeMatrizUtilizante'];
+                                        $codigoPessoaUtilizante = $view_resultadoEditar['codigo_utilizanteLoja'];
+                                    }
+
+                                    else if($view_resultadoEditar['TipoUtilizante'] == 4){
+                                        $nomePessoaUtilizante = $view_resultadoEditar['nomeUnidadeUtilizante'];
+                                        $codigoPessoaUtilizante = $view_resultadoEditar['codigo_utilizanteRevenda'];
+                                    }
+
+                                    else if($view_resultadoEditar['TipoUtilizante'] == 5){
+                                        $nomePessoaUtilizante   = $view_resultadoEditar['nomeFornecedorUtilizante'];
+                                        $codigoPessoaUtilizante = $view_resultadoEditar['codigo_utilizanteFornecedor'];
+                                    }
+                                ?>
+                                    <input type="hidden" value="<?php echo $nomePessoaUtilizante; ?>" name="validaUtilizante" id="utilizanteSelecionarPessoa" class="form-control removeCorElementoDesabilitado" readonly autocomplete="off">
+                                    <input type="hidden" value="<?php echo $view_resultadoEditar['TipoUtilizante']; ?>" name="utilizanteSelecionarPessoaTipo" id="utilizanteSelecionarPessoaTipo" class="form-control" autocomplete="off">
+                                    <input type="hidden" value="<?php echo $codigoPessoaUtilizante; ?>" name="codigoUtilizanteSelecionarPessoaTipo" id="codigoUtilizanteSelecionarPessoaTipo" class="form-control" autocomplete="off">
+                                    <!-- <div class="input-group-append">
+                                    <button type="button" class="btn btn-info" data-toggle="modal" data-target=".bd-example-modal-lg-utilizante"><i class="fas fa-search"></i></button>
+                                </div> -->
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h4 class="pt-2">Utilizantes</h4>
+                        </div>
+
+                        <div class="col-md-6 d-flex justify-content-end">
+                            <button type="button" class="btn btn-sm btn-success mb-3" title="Adicionar novo utilizante" onclick="AdicionarUtilizante(<?php echo $fitro['query']; ?>)">
+                                <i class="fas fa-user-plus"></i>
+                                Adicionar Utilizante
+                            </button>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <table class="display nowrap table table-hover table-striped table-bordered tabela tabela_utilizantes" cellspacing="0" tableexport-key="tableexport-1">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th width="15%" class="text-right">Valor</th>
+                                        <th width="15%">Data</th>
+                                        <th width="10%"> &nbsp; </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <div class="form-group col-md-12 btn-acoes-form">
+                            <button type="submit" class="btn btn-info btn-salvar"><i class="mdi mdi-account-check"></i>
+                                Salvar</button>
+                            <a href="<?php echo $this->getEstadoUrl('/contasPagar/index_action');?>" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal para operações -->
+<!-- Este modal serve para adicionar uma Pessoa -->
+<div class="modal fade bd-example-modal-lg-pessoa" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Buscar
+                    <?php echo $this->retornaPessoa( $filtro['query'] ); ?>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="height: 400px; overflow: scroll;">
+                <div class="input-group">
+                    <input type="text" class="form-control col-md-12" placeholder="Digite o nome ou CPF/CNPJ para buscar a Pessoa." id="idPesquisarPessoa" name="PesquisaCliente" autofocus="" autocomplete="off" value="">
+                    <div class="input-group-append">
+                        <button type="button" title="Pesquisar" class="btn btn-secondary"><i
+                                class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <table class="display nowrap table table-hover table-striped" id="tabelaVisibleMostrar" hidden="hidden" cellspacing="0" tableexport-key="tableexport-1">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF/CNPJ</th>
+                            <th>Tipo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaKitPopula"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- FIM - Modal para operações -->
+
+<!-- Modal para operações -->
+<!-- Este modal serve para adicionar uma Utilizante -->
+<div class="modal fade bd-example-modal-lg-utilizante" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Buscar Utilizante</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="height: 400px; overflow: hidden;">
+                <div class="input-group">
+                    <input type="text" class="form-control col-md-12" placeholder="Digite o nome ou CPF/CNPJ para buscar o Utilizante." id="idPesquisarUtilizante" name="PesquisaCliente" autofocus="" autocomplete="off" value="">
+                    <div class="input-group-append">
+                        <button type="button" title="Pesquisar" class="btn btn-secondary"><i
+                                class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <br>
+                <table hidden="hidden" class="display nowrap table table-hover table-striped" id="tabelaSelecionaUtilizante" cellspacing="0" tableexport-key="tableexport-1">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF/CNPJ</th>
+                            <th>Tipo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaPopulaUtilizante"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- FIM - Modal para operações -->
+
+<?php include_once "app/views/Gestor/contasPagar/modalAdicionarUtilizante.html"; ?>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    $('.datepickerRetroativo').datepicker({
+        format: 'dd/mm/yyyy',
+        language: 'pt-BR',
+        autoclose: true,
+        startDate: '0'
+    });
+
+    const codigoCF = "<?php echo $codigoCF; ?>";
+
+    let ano = new Date().getFullYear();
+    let selecionaFormaDePagamento = "<?php echo isset($view_resultadoEditar['codigo_formaPagamento']) ? $view_resultadoEditar['codigo_formaPagamento'] : 'null'; ?>";
+    let selecionaContaBacaria = "<?php echo isset($view_resultadoEditar['codigo_contaBancaria']) ? $view_resultadoEditar['codigo_contaBancaria'] : 'null'; ?>";
+    let idDontaDespesa = "<?php echo isset($view_resultadoEditar['codigo_despesaReceita']) ? $view_resultadoEditar['codigo_despesaReceita'] : 'null'; ?>";
+
+
+    consultaPopulaSelect('selecionaFormaDePagamento', '/Gestor/contasPagar/selecionaFormaPagamento/' + ano + '/127', selecionaFormaDePagamento, null);
+    consultaPopulaSelect('selecionaContaBacaria', '/Gestor/contasPagar/selecionaContaBancaria/' + ano + '/127', selecionaContaBacaria, null);
+    consultaPopulaSelect('idDontaDespesa', '/Gestor/contasPagar/contaDespesa/' + ano + '/127', idDontaDespesa, null);
+
+    $('.money').mask('000.000.000,00', {
+        reverse: true
+    });
+    $('.porcento').mask('00,00', {
+        reverse: true
+    });
+
+
+    // Aqui vamos realizar as buscas para alimetar os campos relicionados a pessoas, nesse primeiro caso vamos realizar a busca de pessoas
+    /**/
+    $('#idPesquisarPessoa').on('keyup', function(e) {
+        /**/
+        if (e.which == 13) {
+            /**/
+            let valorCampo = $(this).val();
+            let tipoPessoaSelect = $('#tipoPessoaSelect').val();
+            /**/
+            if (valorCampo.length > 2) {
+                /**/
+                buscarPessoa(valorCampo, tipoPessoaSelect);
+                /**/
+            }
+            /**/
+        }
+        /**/
+    });
+    /**/
+    function buscarPessoa(valorCampo, tipoPessoa)
+    /**/
+    {
+        /**/
+        $('#tabelaKitPopula').empty();
+        /**/
+        let retornaPessoa = editarAjaxResponsabilidade('/Gestor/contasPagar/buscarPessoaFunction/<?php echo date(Y);?>/127', {
+            valorCampo,
+            tipoPessoa
+        });
+        /**/
+        retornaPessoa.done(function(data) {
+            /**/
+            let valorRetorno = JSON.parse(data);
+            /**/
+            if (valorRetorno.length > 0) {
+                /**/
+                $('#tabelaVisibleMostrar').removeAttr('hidden');
+                /**/
+                for (let i = 0; valorRetorno.length > i; i++) {
+                    /**/
+                    $('#tabelaKitPopula').append("<tr attr-codigo='" + valorRetorno[i].codigo + "' attr-tipo='" + valorRetorno[i].tipo + "' onclick=selecionaLinha(this); style='cursor:pointer;'><td>" + valorRetorno[i].nome + "</td><td  style='width: 173px;'>" + valorRetorno[i].numeroDocumento + "</td><td style='width: 137px;'>" + valorRetorno[i].descricaoTipo + "</td></tr>");
+                    /**/
+                }
+                /**/
+            }
+            /**/
+        });
+        /**/
+    }
+    /**/
+    function selecionaLinha(elem)
+    /**/
+    {
+        /**/
+        var codigo = $(elem).attr('attr-codigo');
+        /**/
+        var tipo = $(elem).attr('attr-tipo');
+        /**/
+        let retornaPessoaSelect = editarAjaxResponsabilidade('/Gestor/contasPagar/selecionarPessoa/<?php echo date(Y);?>/127/codigo/' + codigo + '/tipo/' + tipo);
+        /**/
+        /**/
+        retornaPessoaSelect.done(function(data) {
+            /**/
+            let valorRetorno = JSON.parse(data);
+            /**/
+            $('#pessoaSelecionaTipo').val(valorRetorno.nome);
+            /**/
+            $('#pessoaSelecionaTipoPessoa').val(valorRetorno.tipo);
+            /**/
+            $('#codigoUtilizanteSelecionarPessoaTipo').val(valorRetorno.codigo);
+            /**/
+            /**/
+            $('#utilizanteSelecionarPessoa').val(valorRetorno.nome);
+            /**/
+            $('#utilizanteSelecionarPessoaTipo').val(valorRetorno.tipo);
+            /**/
+            $('#codigoPessoaSelecionaTipoPessoa').val(valorRetorno.codigo);
+
+            /**/
+            $('#tabelaKitPopula').empty();
+            /**/
+            $('#tabelaVisibleMostrar').prop('hidden', 'hidden');
+            /**/
+            $('#idPesquisarPessoa').val('');
+            /**/
+            $('.bd-example-modal-lg-pessoa').modal('hide');
+            /**/
+        });
+        /**/
+    }
+    // FIM - Aqui vamos realizar as buscas para alimetar os campos relicionados a pessoas, nesse primeiro caso vamos realizar a busca de pessoas
+
+    // Esta parte será responsável pos selecionar o Utilizante, nesse caso vamos realizar a busca do utilizante
+    /**/
+    $('#idPesquisarUtilizante').on('keyup', function(e) {
+        /**/
+        if (e.which == 13) {
+            /**/
+            let valorCampo = $(this).val();
+            /**/
+            if (valorCampo.length > 2) {
+                /**/
+                buscarUtilizante(valorCampo);
+                /**/
+            }
+            /**/
+        }
+        /**/
+    });
+    /**/
+    function buscarUtilizante(valorCampo)
+    /**/
+    {
+        /**/
+        $('#tabelaPopulaUtilizante').empty();
+        /**/
+        let retornaPessoa = editarAjaxResponsabilidade('/Gestor/contasPagar/buscarUtilizanteFunction/<?php echo date(Y);?>/127', valorCampo);
+        /**/
+        retornaPessoa.done(function(data) {
+            /**/
+            let valorRetorno = JSON.parse(data);
+            /**/
+            if (valorRetorno.length > 0) {
+                /**/
+                $('#tabelaSelecionaUtilizante').removeAttr('hidden');
+                /**/
+                for (let i = 0; valorRetorno.length > i; i++) {
+                    /**/
+                    /**/
+                    $('#tabelaPopulaUtilizante').append("<tr attr-codigo-utilizante='" + valorRetorno[i].codigo + "' attr-tipo-utilizante='" + valorRetorno[i].tipo + "' onclick=selecionaLinhaUtilizante(this); style='cursor:pointer;'><td>" + valorRetorno[i].nome + "</td><td  style='width: 173px;'>" + valorRetorno[i].numeroDocumento + "</td><td style='width: 137px;'>" + valorRetorno[i].descricaoTipo + "</td></tr>");
+                    /**/
+                }
+                /**/
+            }
+            /**/
+        });
+        /**/
+    }
+    /**/
+    function selecionaLinhaUtilizante(elem)
+    /**/
+    {
+        /**/
+        var codigo = $(elem).attr('attr-codigo-utilizante');
+        /**/
+        var tipo = $(elem).attr('attr-tipo-utilizante');
+        /**/
+        let retornaPessoaSelect = editarAjaxResponsabilidade('/Gestor/contasPagar/selecionarUtilizante/<?php echo date(Y);?>/127/codigo/' + codigo + '/tipo/' + tipo);
+        /**/
+        /**/
+        retornaPessoaSelect.done(function(data) {
+            /**/
+            let valorRetorno = JSON.parse(data);
+            /**/
+            $('#utilizanteSelecionarPessoa').val(valorRetorno.nome);
+            /**/
+            $('#utilizanteSelecionarPessoaTipo').val(valorRetorno.tipo);
+            /**/
+            $('#codigoUtilizanteSelecionarPessoaTipo').val(valorRetorno.codigo);
+            /**/
+            $('#tabelaPopulaUtilizante').empty();
+            /**/
+            $('#tabelaSelecionaUtilizante').prop('hidden', 'hidden');
+            /**/
+            $('#idPesquisarPessoa').val('');
+            /**/
+            $('.bd-example-modal-lg-utilizante').modal('hide');
+            /**/
+        });
+        /**/
+    }
+    // FIM - Esta parte será responsável pos selecionar o Utilizante, nesse caso vamos realizar a busca do utilizante
+
+    /**
+     * 
+     */
+
+    $('#btnConfirmarRemocaoUtilizante').click(function(e) {
+        e.preventDefault();
+
+        let codigo = $('#modalAdicionarUtilizanteRemover input[name="codigo"]').val();
+
+        RemoverUtilizante(codigo);
+
+        $('#modalAdicionarUtilizanteRemover').modal('hide');
+    });
+
+    function GravarUtilizante() {
+        let codigo = $('#modalAdicionarUtilizante input[name="codigo"]').val();
+        let tipo = $('#modalAdicionarUtilizante input[name="tipoU"]').val();
+        let pessoa = $('#modalAdicionarUtilizante select[name="pessoaU"]').val();
+        let valor = $('#modalAdicionarUtilizante input[name="valorU"]').val();
+        let vencimento = $('#modalAdicionarUtilizante input[name="vencimentoU"]').val();
+        let nomePessoa = '';
+
+        $.each($('select[name="pessoaU"] option'), function(i, v) {
+            if (v.value == pessoa) {
+                nomePessoa += v.text;
+            }
+        });
+
+        let obj = FabricaObj();
+
+        obj.codigo = codigo;
+        obj.tipo = tipo;
+        obj.pessoa = pessoa;
+        obj.nomePessoa = nomePessoa;
+        obj.valor = valor;
+        obj.vencimento = vencimento;
+
+        editarAjaxResponsabilidade(`/Gestor/contasPagar/adicionarUltilizanteSessaoEditar/${GetAnoAtual()}/127/codigo/${codigoCF}`, obj)
+            .done((response) => {
+                let obj = JSON.parse(response);
+
+                if (obj.status == 200) {
+                    $("#modalAdicionarUtilizante").modal("hide");
+
+                    LimparModalUtilizante();
+                    ListaUtilizantesGrid();
+
+                    return;
+                }
+
+                notifica("error", "Atenção", obj.mensagem, 4000);
+            })
+            .fail((error) => {});
+    }
+
+    function FabricaObj() {
+        return {};
+    }
+
+    function EditarUtilizante(obj) {
+        let data = obj.vencimento;
+
+        if (data.indexOf('-') > 0) {
+            data = FormataDataBR(data);
+        }
+
+        $('#modalAdicionarUtilizante select[name="pessoaU"]').val(obj.nome);
+        $('#modalAdicionarUtilizante input[name="valorU"]').val(obj.valor);
+        $('#modalAdicionarUtilizante input[name="vencimentoU"]').val(data);
+        $('#modalAdicionarUtilizante input[name="tipoU"]').val(obj.tipo);
+        $('#modalAdicionarUtilizante input[name="codigoFinanceiro"]').val(obj.financeiro);
+        $('#modalAdicionarUtilizante input[name="codigo"]').val(obj.codigo);
+
+        $('#modalAdicionarUtilizante input[id="mUValorDeduzir"]').val(ResetaMoeda(obj.valor));
+
+        $('#modalAdicionarUtilizante input[name="codigo"]').attr('disabled', false);
+
+        let anoAtual = GetAnoAtual();
+
+        consultaPopulaSelect('mUtilizante', `/Gestor/contasPagar/ConsultarUtilizantesLancamento/${anoAtual}/127/tipo/${obj.tipo}`, obj.pessoa, null);
+
+        $('#modalAdicionarUtilizante').modal('show');
+    }
+
+    function GetAnoAtual() {
+        return new Date().getFullYear();
+    }
+
+    let contaListagems = 0;
+
+    function ListaUtilizantesGrid() {
+        let obj = FabricaObj();
+
+        obj.tipo = "<?php echo $filtro['query']; ?>";
+
+        if (contaListagems == 0) {
+            obj.codigo_financeiro = "<?php echo $codigoCF; ?>";
+            obj.consulta_banco = true;
+            contaListagems++;
+        }
+
+        editarAjaxResponsabilidade(`/Gestor/contasPagar/listarUltilizanteSessao/${GetAnoAtual()}/127/codigo/${codigoCF}`, obj)
+            .done((response) => {
+                let obj = JSON.parse(response);
+
+                if (obj.status == 200) {
+                    ListaUtilizantes(obj.dados);
+                }
+            })
+            .fail((error) => {});
+    }
+
+    function ListaUtilizantes(lista) {
+        let htm = "";
+
+        if (lista.codigo) {
+            lista = [lista];
+        }
+
+        $.each(lista, (i, v) => {
+            let data = v.vencimento;
+
+            if (data.indexOf('-') > 0) {
+                data = FormataDataBR(data);
+            }
+
+            htm += `
+            <tr class="linha_registro_utilizante" data-valor="${ResetaMoeda(v.valor)}">
+                <td>${v.nomePessoa}</td>
+                <td class="text-right">${v.valor}</td>
+                <td>${data}</td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" title="Editar" onclick='EditarUtilizante(${JSON.stringify(v)})'>
+                        <i class="fas fa-edit"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-outline-secondary btn-sm btnRemoveUtil" title="Remover" onclick='AbrirModalRemocao("${v.codigo}")'>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+        });
+
+        ImprimeNaTabela(htm);
+    }
+
+    function AbrirModalRemocao(codigo) {
+        $('#modalAdicionarUtilizanteRemover input[name="codigo"]').val(codigo);
+        $('#modalAdicionarUtilizanteRemover').modal('show');
+    }
+
+    function RemoverUtilizante(codigo) {
+        let anoAtual = GetAnoAtual();
+        let tipo = "<?php echo $filtro['query']; ?>";
+        let url = `/Gestor/contasPagar/removerUltilizanteSessao/${anoAtual}/127/codigo/${codigoCF}`;
+
+        editarAjaxResponsabilidade(url, {
+                'codigo': codigo,
+                'tipo': tipo
+            })
+            .done((response) => {
+                ListaUtilizantesGrid();
+            })
+            .fail((error) => {});
+    }
+
+    function FormataManualMoedaBR(v, style = true) {
+        if (v == undefined) {
+            return 0;
+        }
+
+        let valor = v.toString();
+
+        if (valor.length < 3) {
+            if (style) {
+                return `R$ ${valor},00`;
+            }
+
+            return `${valor},00`;
+        }
+
+        v = v.replace('.', '');
+
+        let p = v.length - 6;
+        let val = '';
+
+        if (v.length > 6) {
+            for (let i = 0; i <= (v.length - 1); i++) {
+                if (i == p) {
+                    val += '.';
+                }
+
+                val += v[i];
+            }
+
+            v = val;
+        } else {
+            if (valor.indexOf('.') > 0) {
+                v = valor.replace('.', ',');
+            } else {
+                v = valor;
+            }
+
+            val = v;
+        }
+
+        v = val;
+
+        if (style) {
+            return `R$ ${v}`;
+        }
+
+        return `${v}`;
+    }
+
+    function FormataDataBR(v, completo = false) {
+        if (v == '' || v == null || v == '0000-00-00 00:00:00') {
+            return ' ';
+        }
+
+        let data = new Date(v).toLocaleDateString();
+        let hora = new Date(v).toLocaleTimeString();
+
+        if (completo) {
+            return `${data} ${hora}`;
+        }
+
+        return `${data}`;
+    }
+
+    function ImprimeNaTabela(html) {
+        $("table.tabela_utilizantes tbody").html(html);
+    }
+
+    function ResetaMoeda(v) {
+        if (v.indexOf('.')) {
+            let arr = v.split('.');
+            for (let index = 0; index < arr.length; index++) {
+                v = v.replace('.', '');
+            }
+        }
+        v = v.replace(',', '.');
+        return v;
+    }
+
+    function ValidaValorModal() {
+        let data = $('#modalAdicionarUtilizante input[name="vencimentoU"]').val();
+        if (data == '') {
+            notifica("error", "Atenção", `O campo data não foi informado`, 4000);
+            return;
+        }
+        let val = $('#modalAdicionarUtilizante input[name="valorU"]').val();
+
+        let valorParametro = ResetaMoeda(val);
+
+        if (valorParametro > 0) {
+            let valorTitulo1 = $('.GestorCrudd input[name="valor"]').val();
+            let valorTitulo = ResetaMoeda($('.GestorCrudd input[name="valor"]').val());
+            let soma = 0;
+            let lista = $("table.tabela_utilizantes tbody tr.linha_registro_utilizante");
+
+            $.each(lista, (i, v) => {
+                let vs = v.getAttribute("data-valor");
+                soma += parseFloat(vs);
+            });
+
+            if ($('#modalAdicionarUtilizante input[name="codigo"]').val() != "") {
+                let valorDeduzir = $('#modalAdicionarUtilizante input#mUValorDeduzir').val();
+                soma -= parseFloat(valorDeduzir);
+            }
+
+            soma += parseFloat(valorParametro);
+
+            if (parseFloat(soma) > parseFloat(valorTitulo)) {
+                notifica("error", "Atenção", `A soma dos valores informados nos utilizantes ultrapassa o valor do título`, 4000);
+                return;
+            }
+
+            // $('#modalAdicionarUtilizante form[name="formLancamentoUtilizantes"]').submit();
+            GravarUtilizante();
+        }
+    }
+
+    function LimparModalUtilizante() {
+        $('#modalAdicionarUtilizante input').val('');
+
+        let tipo = "<?php echo $filtro['query']; ?>";
+
+        $('#modalAdicionarUtilizante input[name="tipoU"]').val(tipo);
+    }
+
+    function AdicionarUtilizante(codigo) {
+        let tipo = "<?php echo $filtro['query']; ?>";
+        let anoAtual = GetAnoAtual();
+        let codigotipoPessoa = $('#codigoPessoaSelecionaTipoPessoa').val();
+        if (codigotipoPessoa) {
+            codigotipoPessoa = codigotipoPessoa;
+        } else {
+            null;
+        }
+        consultaPopulaSelect(
+            "mUtilizante",
+            `/Gestor/contasPagar/ConsultarUtilizantesLancamento/${anoAtual}/127/tipo/${tipo}`,
+            codigotipoPessoa,
+            null
+        );
+
+        $("#modalAdicionarUtilizante").modal("show");
+    }
+
+    function validaAtivacaoBotaoUtilizante(campoValor) {
+        let valor = parseFloat(campoValor.value);
+
+        if (valor > 0.00) {
+            $('#btnChamaModalAdicionarUtilizante').attr('disabled', false);
+            return;
+        }
+
+        $('#btnChamaModalAdicionarUtilizante').attr('disabled', true);
+    }
+
+    ListaUtilizantesGrid();
+
+    ImprimeNaTabela('<tr><td colspan="5">Nenhum registro encontrado</td></tr>');
+</script>

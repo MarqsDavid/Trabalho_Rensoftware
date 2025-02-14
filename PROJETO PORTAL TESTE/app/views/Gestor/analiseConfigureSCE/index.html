@@ -1,0 +1,343 @@
+<?php 
+include_once "app/views/Gestor/inc/header.html";
+$filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+$help = new conversaoHelper();
+
+function statusCli( $s )
+{
+    $arr = [
+        0 => 'Inativo',
+        1 => 'Ativo',
+    ];
+
+    return $arr[$s];
+}
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Clientes</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista Tabelas de Empresa</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <a href="/Gestor/analiseConfigSCE/parametros/<?php echo date('Y'); ?>/165" class="btn btn-success"><span
+                    class="mdi mdi-settings"></span> Parâmetros</a>
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="/Gestor/analiseConfigSCE/configuracoes/<?php echo date('Y'); ?>/165"
+                    class="btn btn-success"><span class="mdi mdi-settings"></span> Configurações</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label style="width: 100%;" for="" class="small">Período Inicial de Atualização</label>
+                            <input type="text" class="form-control datepicker mascara-data"
+                                value="<?php echo ($filtro['de'] ? $filtro['de'] : date('01/01/2021'));?>" name="de"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label style="width: 100%;" for="" class="small">Período Final de Atualização</label>
+                            <input type="text" class="form-control datepicker mascara-data"
+                                value="<?php echo ($filtro['ate'] ? $filtro['ate'] : date('t/m/Y', strtotime('+3 year', strtotime(date('Y-m-d'))))); ?>"
+                                name="ate" autocomplete="off">
+                        </div>
+
+                        <div class="input-group col-md-2">
+                            <label style="width: 100%;" for="" class="small">Situação de Cadastro</label>
+                            <select class="form-control" name="existente">
+                                <option value="">Todos</option>
+                                <option value="1" <?php echo isset($filtro['existente']) && $filtro['existente']=='1' ? 'selected' :''; ?>>Existente</option>
+                                <option value="0" <?php echo isset($filtro['existente']) && $filtro['existente']=='0' ? 'selected' :''; ?>>Inexistente</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group col-md-2">
+                            <label style="width: 100%;" for="" class="small">Status</label>
+                            <select class="form-control" name="situacao">
+                                <option value="">Todos</option>
+                                <option value="1" <?php echo isset($filtro['situacao']) && $filtro['situacao']=='1' ? 'selected' :''; ?>>Ativo</option>
+                                <option value="0" <?php echo isset($filtro['situacao']) && $filtro['situacao']=='0' ? 'selected' :''; ?>>Inativo</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group col-md-2">
+                            <label style="width: 100%;" for="" class="small">Situação de contato</label>
+                            <select class="form-control" name="statusContato">
+                                <option value="">Todos</option>
+                                <option value="0" <?php echo isset($filtro['statusContato']) && $filtro['statusContato']=='0' ? 'selected' :''; ?>>Contato não realizado</option>
+                                <option value="1" <?php echo isset($filtro['statusContato']) && $filtro['statusContato']=='1' ? 'selected' :''; ?>>Cliente vinculado a outro cadastro</option>
+                                <option value="2" <?php echo isset($filtro['statusContato']) && $filtro['statusContato']=='2' ? 'selected' :''; ?>>Cliente não cadastrado</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label style="width: 100%;" for="" class="small">CNPJ Licença</label>
+                            <input type="text" class="form-control" placeholder="00.000.000/0000-00"
+                                value="<?php echo $filtro['cnpjLicenca'];?>" maxlength="75" name="cnpjLicenca"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="input-group col-md-2">
+                            <label style="width: 100%;" for="" class="small">UF</label>
+                            <select class="form-control" name="uf">
+                                <option value="">Todos</option>
+                                <?php foreach ($view_resUF as $uf) : ?>
+                                <option value="<?php echo $uf['ESTADO'] ?>" <?php echo ($filtro['uf']==$uf['ESTADO'] ? 'selected' :'') ?> >
+                                    <?php echo $uf['ESTADO'] ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="input-group col-md-2">
+                            <label style="width: 100%;" for="" class="small">Cidade</label>
+                            <select class="form-control" name="cidade">
+                                <option value="">Todos</option>
+                                <?php foreach ($view_resCidade as $cid) : ?>
+                                <option value="<?php echo $cid['CIDADE'] ?>" <?php echo ($filtro['cidade']==$cid['CIDADE'] ? 'selected' :'') ?>>
+                                    <?php echo $cid['CIDADE'] ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="input-group col-md-8 footable-filtering-search">
+                            <label for="" class="small">Pesquisa</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Nome, Email, Razão ou CNPJ" value="<?php echo $filtro['nome'];?>" maxlength="75" placeholder="" name="nome" autocomplete="off">
+                                <div class="input-group-append">
+                                    <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                        Pesquisar
+                                    </button>
+                                </div>
+                                <div class="input-group-append">
+                                    <a href="/Gestor/analiseConfigSCE/index/<?php echo date('Y'); ?>/165" class="btn btn-block btn-outline-secondary">
+                                        <span class="mdi mdi-format-list-bulleted"></span> Listar todos
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <p>
+                            <label>Total de registro: <?php echo $view_resCounter; ?></label>
+                        </p>
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela" cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>CRT</th>
+                                    <th>Atualização</th>
+                                    <th>Cadastro</th>
+                                    <th>Situação</th>
+                                    <th width="165">CNPJ</th>
+                                    <th>Cidade - UF</th>
+                                    <th width="208"></th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <?php if( count($view_empresa['dados']) > 0 ): ?>
+                                <?php foreach( $view_empresa['dados'] as $empresa ) : ?>
+                                <tr>
+                                    <td>
+                                        <?php echo $empresa['NOME']; ?>
+                                        <br>
+                                        <small class="small text-darken-1">
+                                            <strong>Razão: </strong>
+                                            <?php echo $empresa['RAZAO']; ?>
+                                        </small>
+                                        <br>
+                                        <small class="small text-darken-1">
+                                            <strong>Email: </strong>
+                                            <?php echo $empresa['EMAIL']; ?>
+                                        </small>
+                                        <br>
+                                        <small class="small text-darken-1">
+                                            <strong>IP Origem:</strong>
+                                            <?php echo $empresa['IP_ORIGEM']; ?>
+                                        </small>
+                                        <br>
+                                        <small class="small text-darken-1">
+                                            <strong>Cadastro:</strong>
+                                            <?php echo $this->converteData->ConvDate($empresa['DATA_CAD']); ?>
+                                        </small>
+                                        <?php if ($empresa['codigoObs']) : ?>
+                                        <div style="font-weight: 600">
+                                            <small class="small text-darken-1">
+                                                <strong> Observação:
+                                                    <span style="color: #007bff!important">
+                                                        <?php echo substr( $empresa['observacao'], 0, 20).'...'; ?>
+                                                    </span>
+                                                </strong>
+                                            </small>
+                                            <br>
+                                            <small class="small text-darken-1">
+                                                <strong> Usuário:
+                                                    <span style="color: #007bff!important">
+                                                        <?php echo $empresa['nomeUsuario']; ?>
+                                                    </span>
+                                                </strong>
+                                            </small>
+                                            <br>
+                                            <small class="small text-darken-1">
+                                                <strong> Data de contato:
+                                                    <span style="color: #007bff!important">
+                                                        <?php echo $this->converteData->ConvDate($empresa['data_cad']); ?>
+                                                    </span>
+                                                </strong>
+                                            </small>
+                                        </div>
+                                        <?php endif; ?>
+
+                                        <?php if ($empresa['QUANTIDADE_VENDAS'] > 0) : ?>
+                                        <br>
+                                        <small class="small text-darken-1">
+                                            <strong>Quantidade Vendas: </strong>
+                                            <?php echo $empresa['QUANTIDADE_VENDAS']; ?>
+                                        </small>
+                                        <br>
+                                        <small class="small text-darken-1">
+                                            <strong>Primeira Venda: </strong>
+                                            <?php echo $this->converteData->ConvDate($empresa['PRIMEIRA_VENDA']); ?>
+                                        </small>
+                                        <br>
+                                        <small class="small text-darken-1">
+                                            <strong>Última Venda: </strong>
+                                            <?php echo $this->converteData->ConvDate($empresa['ULTIMA_VENDA']); ?>
+                                        </small>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $empresa['CRT']; ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $this->converteData->ConvDate($empresa['DATA_ATUALIZACAO']); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo ($empresa['EXISTENTE'] == '1' ? 'Existente' : 'Inexistente'); ?>
+                                    </td>
+                                    <td class="text-center">
+                                        <?php echo statusCli($empresa['SITUACAO']); ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $help->maskCpfCnpj($empresa['CNPJ']); ?>
+                                        <?php 
+                                            if (!empty($empresa['CNPJ_SERVIDOR_LICENCA']))
+                                            {
+                                                echo "<p class='small'>Servidor de licença: <br/>" . $help->maskCpfCnpj($empresa['CNPJ_SERVIDOR_LICENCA']) . "</p>";
+                                            }
+                                        ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $empresa['CIDADE'] . " - ". $empresa['ESTADO']; ?>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline-secondary btn-sm"
+                                            onclick="situacaoContato('<?php echo $empresa[CODIGO]; ?>', '<?php echo $empresa[statusContato]; ?>', '<?php echo $empresa[observacao]; ?>')">Observação</button>
+                                        <a class="btn btn-outline-secondary btn-sm"
+                                            href="/Gestor/analiseConfigSCE/visualizar/<?php echo date('Y') ?>/165/codigo/<?php echo $empresa['CODIGO']; ?>">
+                                            <i class="mdi mdi-table-edit"></i> Visualizar </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                                <?php else: ?>
+                                <tr>
+                                    <td colspan="9" class="text-center">Sem registros</td>
+                                </tr>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_empresa['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade informacaoClienteModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Informação do cliente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form action="/Gestor/analiseConfigSCE/atualizarDescricao/<?php echo date('Y'); ?>/165" method="post"
+                class="GestorCrudd">
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <input type="hidden" name="codigoEmpresa">
+                            <label for="">Situação de contato</label>
+                            <select name="situacaoContato" id="situacaoContato" class="custom-select">
+                                <option value="0">Contato não realizado</option>
+                                <option value="1">Cliente vinculado a outro cadastro</option>
+                                <option value="2">Cliente não cadastrado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Observação</label>
+                            <textarea name="descricao" id="descricao" class="form-control" cols="30"
+                                rows="3"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- FIM - Modal Responsável para Edição -->
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    function situacaoContato(codigo, situacao, msg)
+    {
+        $('input[name=codigoEmpresa]').val(codigo);
+        $("#situacaoContato option").filter(function ()
+        {
+            return $(this).val() == situacao;
+        }).prop("selected", true);
+
+        $('#descricao').val(msg);
+        $('.informacaoClienteModal').modal('show');
+    }
+</script>

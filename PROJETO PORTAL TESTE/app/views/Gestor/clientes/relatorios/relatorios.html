@@ -1,0 +1,1251 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html"; 
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+?>
+
+<style>
+    .classeBoxFlex {
+        height: 170px;
+    }
+
+    .ios-ui-select {
+        height: 20px;
+        width: 39px;
+    }
+
+    .ios-ui-select.checked .inner {
+        left: 21px;
+    }
+
+    .ios-ui-select .inner {
+        width: 17px;
+        height: 17px;
+        top: 1px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Relatórios de Clientes</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Relatórios</li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+
+    <!-- <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio" id="relatorio-aniversariante">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="fa fa-birthday-cake"></i></div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Relatório de Aniversariantes</h6>
+                    </div>
+    
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Localidade -->
+    <?php if ( $this->VerificaActionGestor( 7 ) == true ) { ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-grafico-desempenho">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="ti-bar-chart"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Gráfico de desempenho de clientes</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php } ?>
+
+    <?php if ( $this->VerificaActionGestor( 8 ) == true ) { ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-localidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="ti ti-map-alt"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Relatório de Localidade</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php } ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-cliente-migracao">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="ti ti-map-alt"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Relatório de Migrações</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php if ( $this->VerificaActionGestor( 9 ) == true ) { ?>
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-cliente-produto">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio"><i class="ti ti-package"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Relatório de Clientes por Produto e Revenda</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php } ?>
+
+    <?php if ( $this->VerificaActionGestor( 10 ) == true ) { ?>
+    <!-- Filtrar por divergência -->
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-por-divergencia">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="mdi mdi-calendar-multiple-check"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio"> Divergência de Mensalidades </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php } ?>
+
+    <!-- Filtrar por divergência -->
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-por-motivo-cancelamento">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="mdi mdi-calendar-multiple-check"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio"> Relatório de Motivo de Cancelamento </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <?php if ($this->VerificaActionGestor(21) == true) : ?>
+
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-fprint">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="mdi mdi-check"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio"> Relatório de Cliente Função FPrint </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <?php endif; ?>
+
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-cliente-cidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="ti ti-map-alt"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio"> Relatório Resumo de Cliente por Cidade </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-cliente-unidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="ti ti-map-alt"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio"> Relatório Resumo de Cliente mais Revenda por Estado
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-2 col-md-6">
+        <div class="card card-relatorio classeBoxFlex" id="relatorio-filtro-por-consultor">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <div class="round align-self-center round-info icone-relatorio">
+                            <i class="mdi mdi-account-check"></i>
+                        </div> <br>
+                        <h6 class="card-subtitle texto-relatorio">Relatório Consultor por Cliente</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Relatórios de aniversariantes -->
+<form target="_blank" action="/Gestor/clientes/relatorioAniversariantes/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="relatorioAniversariantes" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Relatório de Aniversariantes</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Selecione os dias</label>
+                            <div class="input-group">
+                                <select name="diaInicial" class="form-control">
+                                    <?php for($i = 1; $i <= 31; $i++): ?>
+                                    <option value="<?php echo $i;?>">
+                                        <?php echo $i;?>
+                                    </option>
+                                    <?php endfor; ?>
+                                </select>
+                                <div class="input-group-append">
+                                    <span class="input-group-text">De</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="Fim">&nbsp;</label>
+                            <div class="input-group">
+                                <select name="diaFinal" class="form-control">
+                                    <?php for($i = 1; $i <= 31; $i++): ?>
+                                    <option value="<?php echo $i;?>" <?php echo ($i==31) ? 'selected' : '' ; ?>>
+                                        <?php echo $i;?>
+                                    </option>
+                                    <?php endfor; ?>
+                                </select>
+                                <div class="input-group-append">
+                                    <span class="input-group-text">Até</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="Fim">Mês</label>
+                            <select name="mes" class="form-control">
+                                <?php foreach($this->retornaMesFiltro() as $chave => $value): ?>
+                                <option value="<?php echo $chave;?>">
+                                    <?php echo $value;?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form target="_blank" action="/Gestor/clientes/graficoDesempenho/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="graficoDesenpenho" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Análise Gerencial</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="form-group col-md-12">
+                            <label for="">Tipo</label>
+                            <select name="tipoPeriodo" id="selecionarPorTipo" class="form-control">
+                                <option value="anual">Anual</option>
+                                <option value="mensal">Mensal</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Ano</label>
+                            <select name="anoCliente" id="anoCliente" class="form-control">
+                                <?php foreach($view_listAno as $ano): ?>
+                                <option value="<?php echo $ano['codigo']; ?>">
+                                    <?php echo $ano['nome']; ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Modelo</label>
+                            <select name="tipoAgrupamento" class="form-control">
+                                <option value="qtdCli">Quantidade de cliente</option>
+                                <option value="valMens">Valor de mensalidade</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="codigoEstadoGraficos" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Cidade</label>
+                            <select name="cidade" id="codigoCidadeGrafico" class="form-control">
+                                <option value="-1">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <strong>Revenda</strong><br>
+                            <select name="revenda" id="revendaGrafico" class="form-control">
+                                <option value="-1"> Todas </option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Relatórios de clientes -->
+<form target="_blank" action="/Gestor/clientes/relatorioLocalidade/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="relatorioClientes" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Relatório de Localidade</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="codigoEstado" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Cidade</label>
+                            <select name="cidade" id="codigoCidade" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <strong>Conta bancária</strong><br>
+                            <select name="conta_bancaria" id="slcContaBancaria" class="form-control">
+                                <option value="-1"> Todas </option>
+                                <option value="0"> Clientes sem conta bancária vínculada </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <div title="Agrupar por Revenda" style="right: 15px; top: 0px; position: absolute;"
+                                id="blocoCheckedRevendaAgrupamento">
+                                <input type="checkbox" class="ios" id="ckAgrupaRevenda" name="agrupamento_revenda" />
+                            </div>
+
+                            <strong>Agrupar por Revenda</strong><br>
+                            <select name="revenda" id="slcRevendaClienteLocalidade" class="form-control">
+                                <option value="-1"> Todas </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <strong>Consultor de Vendas</strong><br>
+                            <select name="consultor" id="slcConsultorVendaClienteLocalidade" class="form-control">
+                                <option value="-1"> Todas </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12" style="display: inline-block;">
+                            <input name="clientes_sem_consultor" type="hidden"  value="2" id="ckClientesSemConsultor">
+                            <!-- <label for="ckClientesSemConsultor">Imprimir cliente sem consultor de venda
+                                vinculado</label> -->
+                        </div>
+
+                
+                        <div class="form-group col-md-12" style="display: inline-block;">
+                            <strong>Tipo de cliente</strong><br>
+                            <input class="with-gap" name="clienteEasyRen" type="radio" value=""
+                                id="selecionaAtivoSimTipoCliente" checked="">
+                            <label for="selecionaAtivoSimTipoCliente">Todos</label>
+
+                            <input class="with-gap" name="clienteEasyRen" type="radio" value="1"
+                                id="selecionaAtivoNaoTipoCliente">
+                            <label for="selecionaAtivoNaoTipoCliente">EasyRen</label>
+
+                            <input class="with-gap" name="clienteEasyRen" type="radio" value="2"
+                                id="selecionaAtivoNaoTipoClienteInter">
+                            <label for="selecionaAtivoNaoTipoClienteInter">Enterprise</label>
+                        </div>
+                        
+                        <div class="form-group col-md-12" style="display: inline-block;">
+                            <strong>Situação</strong><br>
+                            <input class="with-gap" name="clienteAtivo" type="radio" value="1" id="selecionaAtivoSim"
+                                checked="">
+                            <label for="selecionaAtivoSim">Ativo</label>
+
+                            <input class="with-gap" name="clienteAtivo" type="radio" value="0" id="selecionaAtivoNao">
+                            <label for="selecionaAtivoNao">Inativo</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- relatório de clientes migrados  -->
+<form target="_blank" action="/Gestor/clientes/relatorioClienteMigracaoEasyRen/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="relatorioClientesMigrado" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Relatório de migração de clientes</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="codigoEstadoMigracao" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Cidade</label>
+                            <select name="cidade" id="codigoCidadeMigracao" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Data inicial</label>
+                            <input type="text" onkeypress="mascara(this, mask_data)" maxlength="10" name="dataInicial"
+                                class="form-control datepicker" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Data final</label>
+                            <input type="text" onkeypress="mascara(this, mask_data)" maxlength="10" name="dataFinal"
+                                class="form-control datepicker" autocomplete="off">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- Relatório de cliente por produtos -->
+<form target="_blank" action="/Gestor/clientes/relatorioClienteProdutos/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="relatorioClientesProdutos" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Relatório de clientes por produto e revenda</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="">Possui o aplicativo</label>
+                            <select name="aplicativo[]" id="aplicativoSelecao" class="form-control" multiple>
+                                <?php foreach ($view_listaAplicativo as $listaAplicativo) : ?>
+                                <option value="<?php echo $listaAplicativo['codigo']; ?>">
+                                    <?php echo $listaAplicativo['nome']; ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">E não possui o aplicativo</label>
+                            <div title="Liberar seleção do aplicativo?"
+                                style="right: 15px; top: 0px; position: absolute;" id="blocoCheckedApp">
+                                <input type="checkbox" class="ios" id="excluirAplicativoCheckbox"
+                                    name="marcar_excluir_aplicativo" />
+                            </div>
+                            <select name="aplicativo_excluir" id="aplicativoSelecaoExcluir" class="form-control"
+                                disabled></select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="codigoEstadoClienteProduto" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Cidade</label>
+                            <select name="cidade" id="codigoCidadeClienteProduto" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Revenda</label>
+                            <select name="revenda" id="revendasUnidade" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Data cadastro de</label>
+                            <input type="text" onkeypress="mascara(this, mask_data)" maxlength="10" name="dataInicial"
+                                class="form-control datepicker" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Data cadastro até</label>
+                            <input type="text" onkeypress="mascara(this, mask_data)" maxlength="10" name="dataFinal"
+                                class="form-control datepicker" autocomplete="off">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Dia vencimento boleto</label>
+
+                            <div class="row">
+                                <div class="form-group col-md-6">
+                                    <input type="text" maxlength="2" name="diaInicial" class="form-control"
+                                        placeholder="01" autocomplete="off">
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <input type="text" maxlength="2" name="diaFinal" class="form-control"
+                                        placeholder="30" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Mensalidade</label>
+                            <select name="mensalidade" id="" class="form-control">
+                                <option value="-1">Todas</option>
+                                <option value="1">Mensalidade igual a zero</option>
+                                <option value="2">Mensalidade maior que zero</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12" style="display: inline-block;">
+                            <strong>Situação</strong><br>
+                            <input class="with-gap" name="clienteAtivo" type="radio" value="1"
+                                id="selecionaAtivoSimCliente" checked="">
+                            <label for="selecionaAtivoSimCliente">Ativo</label>
+
+                            <input class="with-gap" name="clienteAtivo" type="radio" value="0"
+                                id="selecionaAtivoNaoCliente">
+                            <label for="selecionaAtivoNaoCliente">Inativo</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form target="_blank" action="/Gestor/clientes/listarDivergenciaMensalidades/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="modalDivergenciaMensalidade" tabindex="-1" role="dialog"
+        aria-labelledby="modalDivergenciaMensalidade" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Divergência de menslidades</h5>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="form-group col-md-12">
+                            <label for="">Cliente</label>
+                            <select name="cliente" id="campoDivergenciaSelect" class="form-control">
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+
+                            <label for="">Tipo</label><br>
+                            <input id="todosDiverg" name="tipo" type="radio" value="todos" ng-checked="true"
+                                class="with-gap naoLimparValor">
+                            <label for="todosDiverg">Todos</label>
+
+                            <input id="comDiverg" name="tipo" type="radio" value="simDiverg"
+                                class="with-gap naoLimparValor">
+                            <label for="comDiverg">Com divergência</label>
+
+                            <input id="semDiverg" name="tipo" type="radio" value="naoDiverg"
+                                class="with-gap naoLimparValor" checked="">
+                            <label for="semDiverg">Sem divergência</label>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form target="_blank" action="/Gestor/clientes/relatorioMotivoCancelamento/<?php echo date('Y');?>/124">
+    <div class="modal fade" id="relatorioPorMotivoCancelamento" tabindex="-1" role="dialog"
+        aria-labelledby="modalDivergenciaMensalidade" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Motivo de Cancelamento</h5>
+
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="form-group col-md-6">
+                            <label for="">Ano</label>
+                            <?php $dataMesAno = $this->listaAnoFiltro(2, 'desc'); ?>
+                            <select name="motivoCancelamentoAno" class="form-control">
+                                <?php foreach($dataMesAno as $ano): ?>
+                                <option value="<?php echo $ano ?>">
+                                    <?php echo $ano ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Motivo</label>
+                            <select name="motivoCancelamento" id="motivoCancelamento" class="form-control">
+                                <option value="todos">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form target="_blank" action="/Gestor/clientes/relatorioClienteFPrint/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="relatorioFPrint" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="relatorioFPrintTitle">Relatório de Cliente Função FPrint</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="">Revenda</label>
+                            <select name="revenda" id="relatorioFPrintUnidade" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="relatorioFPrintcodigoEstadoClienteProduto" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="">Cidade</label>
+                            <select name="cidade" id="relatorioFPrintcodigoCidadeClienteProduto" class="form-control">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <strong>Situação</strong><br>
+
+                            <input class="with-gap" name="clienteAtivo" type="radio" value="1"
+                                id="relatorioFPrintselecionaAtivoSimCliente" checked="">
+                            <label for="relatorioFPrintselecionaAtivoSimCliente">Ativo</label>
+
+                            <input class="with-gap" name="clienteAtivo" type="radio" value="0"
+                                id="relatorioFPrintselecionaAtivoNaoCliente">
+                            <label for="relatorioFPrintselecionaAtivoNaoCliente">Inativo</label>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <strong>FPrint</strong><br>
+
+                            <input class="with-gap" name="fprint" type="radio" value="0" id="rFPrintNao">
+                            <label for="rFPrintNao">Não</label>
+
+                            <input class="with-gap" name="fprint" type="radio" value="1" id="rFPrintSim"
+                                checked="checked">
+                            <label for="rFPrintSim">Sim</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form> <!-- #/relatorioFPrint -->
+
+<form target="_blank" action="/Gestor/clientes/relatorioClientePorCidade/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="relatorioClienteCidade" tabindex="-1" role="dialog"
+        aria-labelledby="relatorioClienteCidade" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="relatorioClienteCidadeTitle">Relatório Resumo de Cliente por Cidade</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="codigoEstadoClienteConsolidado" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Cidade</label>
+                            <select name="cidade" id="codigoCidadeClienteConsolidado" class="form-control">
+                                <option value="-1">Todas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Produto</label>
+                            <select name="tipoCliente" class="form-control">
+                                <option value="0">Todos</option>
+                                <option value="1">EasyRen</option>
+                                <option value="2">Enterprise</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form> <!-- #/relatorioClienteCidade -->
+
+<form target="_blank" action="/Gestor/clientes/relatorioClienteRevendaPorEstado/<?php echo date('Y');?>/124" class="">
+    <div class="modal fade" id="relatorioClienteUnidadePorEstado" tabindex="-1" role="dialog"
+        aria-labelledby="relatorioClienteUnidadePorEstado" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="relatorioClienteUnidadePorEstadoTitle">Relatório Resumo de Cliente mais
+                        Revenda por Estado</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="">Estado</label>
+                            <select name="estado" id="codigoEstadoClienteUnidadeConsolidado" class="form-control">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Produto</label>
+                            <select name="tipoCliente" class="form-control">
+                                <option value="0">Todos</option>
+                                <option value="1">EasyRen</option>
+                                <option value="2">Enterprise</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form> <!-- #/relatorioClienteUnidadePorEstado -->
+
+<form target="_blank" action="/Gestor/clientes/clientePorConsultor/<?php echo date('Y'); ?>/124" class="">
+    <div class="modal fade" id="relatorioFiltroPorPeriodoModal" tabindex="-1" role="dialog"
+        aria-labelledby="relatorioFiltroPorPeriodoModal" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="relatorioFiltroPorPeriodoModalTitle">Relatório Consultor por Cliente</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="">Filtrar por</label>
+                            <select name="agrupamentoConsultor" class="form-control" id="agrupamentoConsultor">
+                                <option value="GC">Gerente Comercial</option>
+                                <option value="CV">Consultor de Vendas</option>
+                                <option value="CT">Consultor Técnico</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12 bloco_pesssoa_gerente_comercial">
+                            <label for="">Gerente Comercial</label>
+                            <select name="gerenteComercialCliente" class="form-control" id="gerenteComercialCliente">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12 bloco_pesssoa_consultor_vendas">
+                            <label for="">Consultor de Vendas</label>
+                            <select name="consultorDeVendas" class="form-control" id="consultorDeVendas">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12 bloco_pesssoa_consultor_tecnico">
+                            <label for="">Consultor Técnico</label>
+                            <select name="consultorTecnico" class="form-control" id="consultorTecnico">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="">Data (Mensalidade)</label>
+                            <select name="tipoData" class="form-control">
+                                <option value="emissao">Emissão</option>
+                                <option value="vencimento">Vencimento</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="">Selecione o período</label>
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">De</span>
+                                </div>
+                                <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text"
+                                    name="dataInicial" id="" value="<?php echo date('d/m/Y') ?>"
+                                    class="form-control datepicker mascara-data" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="Fim">&nbsp;</label>
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">Até</span>
+                                </div>
+                                <input onkeypress="mascara(this, mask_data)" maxlength="10" type="text" name="dataFinal"
+                                    id="" value="<?php echo date('d/m/Y') ?>"
+                                    class="form-control datepicker mascara-data" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Filtrar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+    let idRelatorioEncaminhado = "<?php echo !empty($filtro['Relatorio']) ? $filtro['Relatorio'] : 'null'; ?>";
+
+    consultaPopulaSelect('slcContaBancaria', '/Gestor/contaBancaria/listaContasBancarias/' + ano + '/122', null, false);
+    consultaPopulaSelect('relatorioFPrintUnidade', '/Gestor/clientes/unidadeRevendasAjax/' + ano + '/124', null, false);
+    consultaPopulaSelect('relatorioFPrintcodigoEstadoClienteProduto', '/Gestor/clientes/getEstados/' + ano + '/124', null, false);
+    consultaPopulaSelect('slcRevendaClienteLocalidade', '/Gestor/clientes/unidadeRevendasAjax/' + ano + '/124', null, false);
+    consultaPopulaSelect('slcConsultorVendaClienteLocalidade', '/Gestor/clientes/ListaConsultorVendaRelatorio/' + ano + '/124', null, false);
+    consultaPopulaSelect('codigoEstadoClienteConsolidado', '/Gestor/clientes/getEstados/' + ano + '/124', null, false);
+    consultaPopulaSelect('codigoEstadoClienteUnidadeConsolidado', '/Gestor/clientes/getEstados/' + ano + '/124', null, false);
+
+    $('#relatorio-aniversariante').click(function ()
+    {
+        $('#relatorioAniversariantes').modal('show');
+    });
+
+    $('#selecionarPorTipo').change(function ()
+    {
+        if ($(this).val() == 'anual')
+        {
+            consultaPopulaSelect('anoCliente', '/Gestor/clientes/selecionarAnual/' + ano + '/124', null, true);
+        }
+        if ($(this).val() == 'mensal')
+        {
+            consultaPopulaSelect('anoCliente', '/Gestor/clientes/selecionarMensal/' + ano + '/124', null, true);
+        }
+    });
+
+    consultaPopulaSelect('codigoEstadoGraficos', '/Gestor/clientes/getEstados/' + ano + '/124', null, false);
+
+    $('#codigoEstadoGraficos').change(function ()
+    {
+        let estado = $(this).val();
+        if (!estado)
+        {
+            $("#codigoCidadeGrafico").empty();
+            $("#codigoCidadeGrafico").html('<option value="-1">Todas</option>');
+        }
+        consultaPopulaSelect('codigoCidadeGrafico', '/Gestor/clientes/getCidades/' + ano + '/124/sigla/' + estado, null, true);
+    });
+
+    consultaPopulaSelect('revendaGrafico', '/Gestor/clientes/unidadeRevendasAjax/' + ano + '/124', null, false);
+
+    $('#relatorio-grafico-desempenho').click(function ()
+    {
+        $('#graficoDesenpenho').modal('show');
+    });
+
+    $('#relatorio-localidade').click(function ()
+    {
+        $('#relatorioClientes').modal('show');
+
+
+    });
+
+    $('#relatorio-cliente-migracao').click(function ()
+    {
+        $('#relatorioClientesMigrado').modal('show');
+
+
+    });
+    $('#relatorio-cliente-produto').click(function ()
+    {
+        $('#relatorioClientesProdutos').modal('show');
+
+    });
+
+    $('#relatorio-por-motivo-cancelamento').click(function ()
+    {
+        $('#relatorioPorMotivoCancelamento').modal('show');
+
+    });
+
+    $("#relatorio-fprint").click(function ()
+    {
+        $("#relatorioFPrint").modal("show");
+    });
+
+    $("#relatorio-cliente-cidade").click(function ()
+    {
+        $("#relatorioClienteCidade").modal("show");
+    });
+
+    $("#relatorio-cliente-unidade").click(function ()
+    {
+        $("#relatorioClienteUnidadePorEstado").modal("show");
+    });
+
+    consultaPopulaSelect('codigoEstado', '/Gestor/clientes/getEstados/' + ano + '/124', null, false);
+
+    $('#codigoEstado').change(function ()
+    {
+        let estado = $(this).val();
+        $("#codigoCidade").empty();
+        $("#codigoCidade").html('<option value="">Todas</option>');
+        consultaPopulaSelect('codigoCidade', '/Gestor/clientes/getCidades/' + ano + '/124/sigla/' + estado, null, false);
+    });
+
+    $('#codigoEstadoClienteConsolidado').change(function ()
+    {
+        let estado = $(this).val();
+        $("#codigoCidadeClienteConsolidado").empty();
+        $("#codigoCidadeClienteConsolidado").html('<option value="">Todas</option>');
+        consultaPopulaSelect('codigoCidadeClienteConsolidado', '/Gestor/clientes/getCidades/' + ano + '/124/sigla/' + estado, null, false);
+    });
+
+    consultaPopulaSelect('codigoEstadoMigracao', '/Gestor/clientes/getEstados/' + ano + '/124', null, false);
+    $('#codigoEstadoMigracao').change(function ()
+    {
+        let estado = $(this).val();
+        $("#codigoCidadeMigracao").empty();
+        $("#codigoCidadeMigracao").html('<option value="">Todas</option>');
+        consultaPopulaSelect('codigoCidadeMigracao', '/Gestor/clientes/getCidades/' + ano + '/124/sigla/' + estado, null, false);
+    });
+
+    consultaPopulaSelect('codigoEstadoClienteProduto', '/Gestor/clientes/getEstados/' + ano + '/124', null, false);
+    $('#codigoEstadoClienteProduto').change(function ()
+    {
+        let estado = $(this).val();
+        $("#codigoCidadeClienteProduto").empty();
+        consultaPopulaSelect('codigoCidadeClienteProduto', '/Gestor/clientes/getCidades/' + ano + '/124/sigla/' + estado, null, false);
+    });
+
+    consultaPopulaSelect('revendasUnidade', '/Gestor/clientes/unidadeRevendasAjax/' + ano + '/124', null, false);
+
+    // Relatório de clientes com divergência
+    $('#relatorio-por-divergencia').click(function ()
+    {
+        $('#modalDivergenciaMensalidade').modal('show');
+    });
+    $('body').on('show.bs.modal', '#modalDivergenciaMensalidade', function (e)
+    {
+        selecionarClienteDivergencia('campoDivergenciaSelect', 'todos')
+    })
+
+    function selecionarClienteDivergencia(componente, filtro)
+    {
+        $("#" + componente + "").empty();
+        $("#" + componente + "").select2();
+        $("#" + componente + "").html('<option value="todos">Todos</option>');
+        consultaPopulaSelect(componente, '/Gestor/contasReceber/listarClientes/' + ano + '/128/nome/' + filtro, null, false);
+    }
+
+    consultaPopulaSelect("motivoCancelamento", "/Gestor/clientes/listaMotivoDeCancelamento/<?php echo date(Y);?>/124", false, false);
+    consultaPopulaSelect("aplicativoSelecaoExcluir", "/Gestor/clientes/listaAplicativosFiltro/<?php echo date(Y);?>/124", false, false);
+
+    $('#aplicativoSelecao').change(function ()
+    {
+        $('#blocoCheckedApp #excluirAplicativoCheckbox').attr('checked', false);
+        $('#blocoCheckedApp #excluirAplicativoCheckbox').removeAttr('checked');
+        $('#blocoCheckedApp .ios-ui-select').removeClass('checked');
+
+        $('#aplicativoSelecaoExcluir').attr('disabled', true);
+    });
+
+    $('#excluirAplicativoCheckbox').change(function ()
+    {
+        let isCheck = $(this).is(':checked');
+        let temClass = $('#blocoCheckedApp .ios-ui-select').hasClass('checked');
+        let appSelecionado = $('#aplicativoSelecao').val();
+
+        if (isCheck && (appSelecionado.length || temClass)) 
+        {
+            consultaPopulaSelect("aplicativoSelecaoExcluir", "/Gestor/clientes/listaAplicativosFiltro/<?php echo date(Y);?>/124/appExcluir/" + appSelecionado.join(","), false, true);
+            $('#aplicativoSelecaoExcluir').removeAttr('disabled');
+            return;
+        } else if (isCheck)
+        {
+            consultaPopulaSelect("aplicativoSelecaoExcluir", "/Gestor/clientes/listaAplicativosFiltro/<?php echo date(Y);?>/124", false, true);
+            $('#aplicativoSelecaoExcluir').removeAttr('disabled');
+            return;
+        }
+
+        $('#aplicativoSelecaoExcluir').attr('disabled', true);
+    });
+
+    $("#relatorioFPrintcodigoEstadoClienteProduto").change(function ()
+    {
+        let ano = new Date().getFullYear();
+        let estado = $(this).val();
+
+        consultaPopulaSelect('relatorioFPrintcodigoCidadeClienteProduto', '/Gestor/clientes/getCidades/' + ano + '/124/sigla/' + estado, false, true);
+    });
+
+    $("input[name='diaInicial']").on("keyup", function ()
+    {
+        CorrigeValor(this);
+    });
+
+    $("input[name='diaFinal']").on("keyup", function ()
+    {
+        CorrigeValor(this);
+    });
+
+    function CorrigeValor(campo)
+    {
+        let v = parseInt($(campo).val());
+
+        if (isNaN(v))
+        {
+            $(campo).val("");
+        }
+        else if (v > 31)
+        {
+            $(campo).val(31);
+        }
+        else if (v < 1)
+        {
+            $(campo).val(1);
+        }
+    }
+
+    $("#ckAgrupaRevenda").attr("checked", false);
+    $('#blocoCheckedRevendaAgrupamento .ios-ui-select').removeClass("checked");
+    $("#slcRevendaClienteLocalidade").attr("disabled", true);
+    $("#slcConsultorVendaClienteLocalidade").attr("disabled", false);
+    $("#ckClientesSemConsultor").attr("disabled", false);
+    $("#ckClientesSemConsultor").attr("checked", true);
+
+    $('#ckAgrupaRevenda').change(function ()
+    {
+        let isCheck = $(this).is(':checked');
+        let temClass = $('#blocoCheckedRevendaAgrupamento .ios-ui-select').hasClass('checked');
+
+        if (isCheck === true && temClass === true)
+        {
+            $("#slcRevendaClienteLocalidade").attr("disabled", false);
+            $("#slcConsultorVendaClienteLocalidade").attr("disabled", true);
+            $("#ckClientesSemConsultor").attr("disabled", true);
+            $("#ckClientesSemConsultor").attr("checked", false);
+        }
+        else 
+        {
+            $("#slcRevendaClienteLocalidade").attr("disabled", true);
+            $("#slcConsultorVendaClienteLocalidade").attr("disabled", false);
+            $("#ckClientesSemConsultor").attr("disabled", false);
+        }
+    });
+
+    $("#slcConsultorVendaClienteLocalidade").change(function ()
+    {
+        let v = $(this).val();
+
+        if (v > 0) 
+        {
+            $("#ckClientesSemConsultor").attr("disabled", true);
+            $("#ckClientesSemConsultor").attr("checked", false);
+        }
+        else
+        {
+            $("#ckClientesSemConsultor").attr("disabled", false);
+        }
+    });
+
+    $('#relatorio-filtro-por-consultor').click(function ()
+    {
+        $('#relatorioFiltroPorPeriodoModal').modal('show');
+    });
+
+    consultaPopulaSelect('consultaDeCliente', '/Gestor/contasReceber/listarClientesPeriodo/' + ano + '/128/', null, false);
+    consultaPopulaSelect('consultorDeVendas', '/Gestor/contasReceber/listarConsultorDeVendasInterno/' + ano + '/128/', null, false);
+    consultaPopulaSelect('gerenteComercialCliente', '/Gestor/contasReceber/listarGerenteComercial/' + ano + '/128/', null, false);
+    consultaPopulaSelect('consultorTecnico', '/Gestor/contasReceber/listarConsultorTecnico/' + ano + '/128/', null, false);
+
+    $(".bloco_pesssoa_gerente_comercial").show();
+    $(".bloco_pesssoa_consultor_vendas").hide();
+    $(".bloco_pesssoa_consultor_tecnico").hide();
+
+    $(".bloco_pesssoa_gerente_comercial #gerenteComercialCliente").attr("disabled", false);
+    $(".bloco_pesssoa_consultor_vendas #consultorDeVendas").attr("disabled", true);
+    $(".bloco_pesssoa_consultor_tecnico #consultorTecnico").attr("disabled", true);
+
+    $("#agrupamentoConsultor").change(function ()
+    {
+        let v = $(this).val();
+
+        $(".bloco_pesssoa_gerente_comercial").hide();
+        $(".bloco_pesssoa_consultor_vendas").hide();
+        $(".bloco_pesssoa_consultor_tecnico").hide();
+
+        $(".bloco_pesssoa_gerente_comercial #gerenteComercialCliente").attr("disabled", true);
+        $(".bloco_pesssoa_consultor_vendas #consultorDeVendas").attr("disabled", true);
+        $(".bloco_pesssoa_consultor_tecnico #consultorTecnico").attr("disabled", true);
+
+        switch (v)
+        {
+            case 'CV':
+                $(".bloco_pesssoa_consultor_vendas").show();
+                $(".bloco_pesssoa_consultor_vendas #consultorDeVendas").attr("disabled", false);
+                break;
+
+            case 'CT':
+                $(".bloco_pesssoa_consultor_tecnico").show();
+                $(".bloco_pesssoa_consultor_tecnico #consultorTecnico").attr("disabled", false);
+                break;
+
+            default:
+                $(".bloco_pesssoa_gerente_comercial").show();
+                $(".bloco_pesssoa_gerente_comercial #gerenteComercialCliente").attr("disabled", false);
+                break;
+        }
+    });
+
+    if (idRelatorioEncaminhado && idRelatorioEncaminhado.length > 5)
+    {
+        $(`#${idRelatorioEncaminhado}`).trigger('click');
+    }
+</script>

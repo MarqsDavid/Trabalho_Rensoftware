@@ -1,0 +1,169 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Requisitos </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+                <a href="/Gestor/vagasDeEmprego/criarVagaDeEmprego/<?php echo date('Y'); ?>/164" class="btn btn-outline-secondary"><i class="mdi mdi-replay"></i> Voltar</a>
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="" class="btn btn-success" data-toggle="modal" data-target="#GestaoModalCadastroRequisitos"><i class="mdi mdi-table-edit"></i> Criar Novo</a>
+            </div>
+        </div>
+    </div>
+</div>
+ 
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="input-group footable-filtering-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Código ou Nome" value="<?php echo $filtro['nome'];?>" maxlength="75" placeholder="" name="nome" autocomplete="off">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span> Pesquisar</button>
+                            </div>
+                            <div class="input-group-append">
+                                <a href="/Gestor/vagasDeEmprego/departamento/<?php echo date('Y'); ?>/164" class="btn btn-block btn-outline-secondary"><span class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th width="72">Código</th>
+                                    <th>Requisito</th>
+                                    <th width="110">Cadastro</th>
+                                    <th width="70">Status</th>
+                                    <th width="90" width="122"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php
+                                $conversor = new conversaoHelper();
+                                foreach( $view_requisitos['dados'] as $requisitos ){ ?>
+                                    <tr>
+                                        <td><?php echo $requisitos['codigo'] ?></td>
+                                        <td><?php echo $requisitos['descricao'] ?></td>
+                                        <td><?php echo $conversor->ConvDate($requisitos['data_cad']) ?></td>
+                                        <td><?php echo $this->retornarStatus( $requisitos['status'] ) ?></td>
+                                        <td class="text-right" style="width: 90px;">
+                                            <a onclick="editarRequisitos('/Gestor/vagasDeEmprego/getRequisitos/<?php echo date(Y); ?>/164',<?php echo $requisitos['codigo'] ?>);" href="Javascript:void(0)" class="btn btn-outline-secondary btn-sm"><i class="fas fa-edit"></i></a>
+                                            <button onclick="GestaoAcaoConfirma('deletar','/Gestor/vagasDeEmprego/requisitosExcluir/<?php echo date(Y);?>/164/codigo/<?php echo $requisitos[codigo]; ?>',false)" class="btn btn-outline-secondary btn-sm" type="button" title="Excluir este registro"><i class="fas fa-times"></i></button>
+                                        </td>
+                                    </tr>
+                                <?php } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_requisitos['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="/Gestor/vagasDeEmprego/requisitosCadastrar/<?php echo date('Y'); ?>/164" method="post" class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalCadastroRequisitos" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Criar Requisito</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        
+        <div class="modal-body">
+            <div class="form-group col-md-12">
+                <label for="">Descrição *</label>
+                <textarea name="nomeRequisitoCad" rows="3" class="form-control"></textarea>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-info">Salvar</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</form>
+
+<form action="/Gestor/vagasDeEmprego/requisitosEditar/<?php echo date('Y'); ?>/164" method="post" class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalEditarRequisitos" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Editar Requisito</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="form-group col-md-12">
+                    <label for="">Nome *</label>
+                    <input type="hidden" name="codigoRequisitoEdi" class="form-control" autocomplete="off">
+                    <textarea name="nomeRequisitoEdi" rows="3" class="form-control"></textarea>
+                </div>
+                
+                <div class="form-group col-md-12">
+                    <strong>Situação</strong><br>
+                    <input class="with-gap" name="statusReqEdi" type="radio" value="1" id="selecionaAtivoSim">
+                    <label for="selecionaAtivoSim">Ativo</label>
+
+                    <input class="with-gap" name="statusReqEdi" type="radio" value="0" id="selecionaAtivoNao"> 
+                    <label for="selecionaAtivoNao">Inativo</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-info">Salvar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    </div>
+</form>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+<script>
+    function editarRequisitos(urlParametro = null, codigoOarametro = null)
+    {
+        let retornoPlanoConta = editarAjaxResponsabilidade(urlParametro, codigoOarametro);
+        retornoPlanoConta.done(function(data) {
+            var valorRetorno = JSON.parse(data);
+            $('input[name=codigoRequisitoEdi]').val(valorRetorno.codigo);
+            $('textarea[name=nomeRequisitoEdi]').val(valorRetorno.descricao);
+            if(valorRetorno.status == 0){
+                $('#selecionaAtivoSim').prop('checked',false);
+                $('#selecionaAtivoNao').prop('checked',true);
+            }
+            if(valorRetorno.status == 1){
+                $('#selecionaAtivoSim').prop('checked',true);
+                $('#selecionaAtivoNao').prop('checked',false);
+            }
+            $('#GestaoModalEditarRequisitos').modal('show');
+        });
+    }
+</script>

@@ -1,0 +1,299 @@
+<?php include_once "meta.html"; ?>
+<!--Header-->
+<?php
+    foreach ($_SESSION['dataEntidade'] as $dataEntidade) {
+              $nomeEmpresa        =  $dataEntidade['nomeEntidade'];
+              $tipoEntidade       =  $dataEntidade['tipo_entidade'];
+              $tipoUsuario        =  $dataEntidade['tipo_usuario'];
+              $nomePessoa         =  $dataEntidade['nome'];
+              $codigoEntidade     =  $dataEntidade['codigoEntidade'];
+              $codigoFuncionario  =  $dataEntidade['codigoFuncionario'];
+ }
+ 
+ $codUsuario = $this->auth->userData('codigo');
+ ?>
+
+<div class="navbar navbar-fixed-top navbar-inverse" style="background: #1c55e0; min-height: 74px;" role="navigation">
+  <div class="container" style="padding: 15px;">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/principal/index/<?php echo date('Y') ?>/1"><img
+          src="/public/img/logo-rensoftware.png" width="150"></a>
+
+      <ul class="nav navbar-nav navbar-left">
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" id="abreNotificaTopoLista">
+            <!--<span class="glyphicon glyphicon-bell"></span>-->
+            <div id="totalNovaNotificacao">
+              <span class="glyphicon glyphicon-bell" aria-hidden="true"></span>
+              <b class="caret"></b>
+            </div>
+          </a>
+
+          <ul class="dropdown-menu col-md-12" role="menu" style="min-width:400px; overflow: auto; max-height:450px;"
+            id="listaNotificacaoTopo">
+
+            <ul class="nav navbar-nav navbar-left visible-md">
+              <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" id="abreNotificaTopoLista">
+                  <!--<span class="glyphicon glyphicon-bell"></span>-->
+                  <div id="totalNovaNotificacao">
+                    <span class="glyphicon glyphicon-bell" aria-hidden="true"></span>
+                    <b class="caret"></b>
+                   
+                  </div>
+
+                </a>
+                
+                <ul class="dropdown-menu col-md-12" role="menu"
+                  style="min-width:400px; overflow: auto; max-height:450px;" id="listaNotificacaoTopo">
+
+              
+
+                  <center>
+                    <a href="#" onclick="limparTodosPopUpNotificacao(<?php echo $_SESSION['userData']['codigo'] ?>)"
+                      class="text-danger"><span class="glyphicon glyphicon-remove-circle" aria-hidden="true"></span>
+                      Fechar todos</a> | <a href="/notificacao/index/<?php echo date('Y') ?>/66">Ver todos...</a>
+                  </center>
+
+                  <li class="divider"></li>
+                 
+                </ul>
+              </li>
+            </ul>
+
+           
+
+    </div>
+    <div class="collapse navbar-collapse">
+
+      <ul class="nav navbar-nav navbar-right" style="background: #1c55e0">
+
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-user"></span>
+
+            <input type="hidden" id="tokenUserSocket" value="<?php echo $_SESSION['tokenUserSocket']['token'] ?>">
+            <input type="hidden" id="statuscanecaoSocket" value="<?php echo $_SESSION['tokenUserSocket']['conecao'] ?>">
+
+            <strong>Seja bem-vindo</strong>,
+
+            <span class="text-transforme dd">
+              <?php 
+                
+                $nomeArray  = $nomePessoa;
+                $nomeUser = explode(" ", $nomeArray);
+                echo $nomeUser[0].' '.$nomeUser[1];
+                
+                ?>
+            </span>
+            <b class="caret"></b>
+          </a>
+
+          <ul class="dropdown-menu" role="menu">
+            <?php
+              foreach ($_SESSION['dataPermissoes'] as $menuTop){
+                
+              if( $menuTop['codigo_visualizacao'] == 1 && $menuTop['codigo_sistema_web'] == 1){
+                {?>
+
+            <li class="">
+              <?php
+                    $anoAtualUrl = date("Y");
+                    $linkUrl = ($menuTop['tipo_link'] == 1) ? "{$menuTop['url']}/{$anoAtualUrl}/{$menuTop['codigo']}" : $menuTop['url'];
+                    $target = $menuTop['target'];
+                    $tagLink = "<a href='{$linkUrl}' target='{$target}'><strong>{$menuTop['icone']}</strong>{$menuTop['nome']}</a>";
+
+                    echo $tagLink;
+                }  ?>
+            </li>
+
+            <?php } }?>
+            <li class="divider"></li>
+            <li>
+              <a href="/login/logout" class=""> Sair
+                <span class="glyphicon glyphicon-share-alt"></span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <?php if ($this->VerificaPage(53) == true): ?>
+      <!-- Mudar status on-line ou off-line -->
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <span class="text-transforme">
+              <?php if ($_SESSION['dataEntidade'][0]['status_atendimento'] == 1): ?>
+              <button type="button" style="width:12px !important; height:12px !important;"
+                class="btn btn-success btn-circle btn-timeline" data-toggle="popover" data-placement="bottom"></button>
+              Disponível
+              <?php endif ?>
+
+              <?php if ($_SESSION['dataEntidade'][0]['status_atendimento'] == 0): ?>
+              <button type="button" style="width:12px !important; height:12px !important;"
+                class="btn btn-danger btn-circle btn-timeline" data-toggle="popover" data-placement="bottom"></button>
+              Indisponível
+              <?php endif ?>
+
+              <?php if ($_SESSION['dataEntidade'][0]['status_atendimento'] == 2): ?>
+              <button type="button" style="width:12px !important; height:12px !important;"
+                class="btn btn-warning btn-circle btn-timeline" data-toggle="popover" data-placement="bottom"></button>
+              Ocupado
+              <?php endif ?>
+
+            </span>
+            <b class="caret"></b>
+          </a>
+
+          <ul class="dropdown-menu" role="menu">
+            <li>
+              <a href="" onclick="alteraStatusFuncAtendimento(1);">
+                <button type="button" style="width:12px !important; height:12px !important;"
+                  class="btn btn-success btn-circle btn-timeline" data-toggle="popover"
+                  data-placement="bottom"></button>
+                Disponível
+              </a>
+            </li>
+            <li class="divider"></li>
+            <li>
+              <a href="" onclick="alteraStatusFuncAtendimento(0);">
+                <button type="button" style="width:12px !important; height:12px !important;"
+                  class="btn btn-danger btn-circle btn-timeline" data-toggle="popover" data-placement="bottom"></button>
+                Indisponível
+              </a>
+            </li>
+            <li>
+              <a href="" onclick="alteraStatusFuncAtendimento(2);">
+                <button type="button" style="width:12px !important; height:12px !important;"
+                  class="btn btn-warning btn-circle btn-timeline" data-toggle="popover"
+                  data-placement="bottom"></button>
+                Ocupado
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <?php endif ?>
+
+    </div><!-- /.nav-collapse -->
+
+
+  </div><!-- /.container -->
+</div><!-- /.navbar -->
+
+<body>
+
+  <div class="container">
+    <br><br>
+
+    <?php if (!is_null($this->getVersao())) :?>
+        <div class="raw text-center">
+            <p class="bloco_versao"><?php echo $this->getVersao(); ?></p>
+        </div>
+    <?php endif; ?>
+
+    <?php include_once "sidebarLeft.html"; ?>
+
+    <div class="tabbable tabs-below">
+      <ul class="nav nav-tabs navItensMenu" style="border-bottom-style: none;">
+        <li class="">
+          <a>
+            <span class="glyphicon glyphicon-map-marker"></span>
+            <span class="text-transforme"><?php echo mb_strtolower( $nomeEmpresa, 'UTF-8' ); ?></span>
+          </a>
+        </li>
+
+        <div class="btn-group pull-right hidden-xs">
+
+          <?php if ($_SESSION['tipoUsuario'] <= 9999) : ?>
+
+          <button type="button" class="btn btn-default" data-toggle="dropdown">
+            <span class="glyphicon glyphicon-cog"></span> Configuração
+          </button>
+
+          <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" style=" height: 34px; padding-top: 6px !important;">
+            <span class="caret"></span>
+            <span class="sr-only">Toggle Dropdown</span>
+          </button>
+
+          <ul class="dropdown-menu dropconfig" role="menu" style="min-width: 1120px; padding-bottom: 25px;">
+
+            <?php 
+         
+          foreach ( $_SESSION['dataPermissoes'] as $keyMenuConfig => $menuConfig )
+            if( $menuConfig['codigo_visualizacao'] == 3 && $menuConfig['codigo_sistema_web'] == 1) {
+
+            if($menuConfig['acesso_apenas_matriz'] == 1 && $codigoEntidade != 1 && $tipoEntidade != 1) {
+              unset($_SESSION['dataPermissoes'][$keyMenuConfig]);
+            }
+            
+            // Estes codigo serve simplismente para os seguintes propósitos: não aparecer no menu de configurações pois eles pertencem a grupos de páginas
+            $paginasGrupo = [ 154, 62, 63, 68, 61, 5, 52, 7, 20, 12, 9, 50, 17, 19, 64, 70, 80, ];
+            if(! in_array($menuConfig['codigo'], $paginasGrupo) ) {
+            ?>
+            <div class="col-md-2  text-center hover-icon" style="height: 100px; padding-top: 10px;">
+              <a href="<?php echo $menuConfig['url'].'/'.date('Y').'/'.$menuConfig['codigo']; ?>"
+                class="thumbnail size-icon" style="padding-top: 10px; border: none; text-decoration: none;">
+                <?php echo $menuConfig['icone']; ?>
+                <p><?php echo $menuConfig['nome']; ?></p>
+              </a>
+            </div>
+            <?php }}?>
+
+            <?php 
+            $permitidasAt = [ 62, 63, 68, 61, ];
+            if( count($this->retornarPaginasPermissoes( $permitidasAt, $_SESSION['dataPermissoes'] )) > 0 ){ ?>
+            <div class="col-md-2 text-center hover-icon" style="height: 100px; padding-top: 10px;">
+              <a href="/grupoPaginas/grupoAtendimento/<?php echo date('Y'); ?>/154" class="thumbnail size-icon"
+                style="padding-top: 10px; border: none; text-decoration: none;">
+                <span class="glyphicon glyphicon-headphones"></span>
+                <p>Grupo atendimentos Rensoftware</p>
+              </a>
+            </div>
+            <?php } ?>
+
+            <?php 
+            $permitidasUser = [ 5, 51, 52, 7, 20, 12, 9, ];
+            if( count($this->retornarPaginasPermissoes( $permitidasUser, $_SESSION['dataPermissoes'] )) > 0 ){ ?>
+            <div class="col-md-2 text-center hover-icon" style="height: 100px; padding-top: 10px;">
+              <a href="/grupoPaginas/grupoUsuario/<?php echo date('Y'); ?>/154" class="thumbnail size-icon"
+                style="padding-top: 10px; border: none; text-decoration: none;">
+                <span class="glyphicon glyphicon-cog"></span>
+                <p>Grupo Usuario / Permissão</p>
+              </a>
+            </div>
+            <?php } ?>
+
+            <?php 
+              $permitidasPedido = [50, 17, 19, 64, 70, 80,];
+              if( count($this->retornarPaginasPermissoes( $permitidasPedido, $_SESSION['dataPermissoes'] )) > 0 ) : 
+            ?>
+
+            <div class="col-md-2 text-center hover-icon" style="height: 100px; padding-top: 10px;">
+              <a href="/grupoPaginas/grupoPedidosProspect/<?php echo date('Y'); ?>/154" class="thumbnail size-icon"
+                style="padding-top: 10px; border: none; text-decoration: none;">
+                <span class="glyphicon glyphicon-cog"></span>
+                <p>Grupo Pedidos / Prospect</p>
+              </a>
+            </div>
+
+            <?php endif; ?>
+
+          </ul>
+
+          <?php endif; ?>
+
+      </ul>
+
+      <div class="tab-content">
+        <div class="row-offcanvas row-offcanvas-left">
+          <br>
+
+       

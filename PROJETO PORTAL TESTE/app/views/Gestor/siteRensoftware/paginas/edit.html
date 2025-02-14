@@ -1,0 +1,400 @@
+<?php 
+    include_once "app/views/Gestor/inc/headerGestorSiteFuncionalidades.html";
+
+    $ramoAtividade = $view_ramo_atividade[0];
+    
+    function ValidaChecked($f)
+    {
+        $sel = "";
+
+        if ($f["mostrar_no_site"] == 1) 
+        {
+            $sel = "checked";
+        }
+
+        return $sel;
+    }
+?>
+
+<style>
+    .custom-file-label::after {
+        padding: 0rem;
+        line-height: 0;
+        content: "";
+        border-left: 0px solid #ced4da;
+    }
+
+    .bootstrap-select,
+    .btn.bs-placeholder {
+        border: 0.6px solid #ccc !important;
+    }
+
+    .btn-light:not(:disabled):not(.disabled).active,
+    .btn-light:not(:disabled):not(.disabled):active,
+    .show>.btn-light.dropdown-toggle {
+        background-color: #fafafa;
+    }
+
+    .bootstrap-select ul.dropdown-menu li a {
+        font-size: 11.4pt;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Configurações da Página:
+            <?php echo $ramoAtividade["titulo"]; ?>
+        </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Edição</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="/Gestor/siteRensoftware/configuracaoPagina/<?php echo date('Y'); ?>/161"
+                    class="btn btn-outline-secondary">
+                    <i class="mdi mdi-reply"></i> Voltar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="/Gestor/siteRensoftware/paginaAtualizar/<?php echo date('Y'); ?>/161" method="POST" class="GestorCrudd">
+
+    <input type="hidden" name="codigo" value="<?php echo $ramoAtividade['codigo']; ?>" />
+    <input type="hidden" name="url_imagem" value="<?php echo $ramoAtividade['url_imagem']; ?>" />
+    <input type="hidden" name="url_video" value="<?php echo $ramoAtividade['url_video']; ?>" />
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body" style="padding: 0rem; min-height: 867.5px !important;">
+
+                    <?php if ($ramoAtividade["tipo_pagina"] == 1) : ?>
+
+                    <section> 
+                        <div class="row mt-4 mb-4 justify-content-center">
+                            <div class="col-lg-12">
+                                <div class="separadorFormulario mt_15 ml_15 mr_15">
+                                    <div class="text-info tituloSeparadorFormulario">
+                                        <strong>Informações sobre a página</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12 text-center mt-2">
+                                <img src="<?php echo $ramoAtividade['url_icone']; ?>" style="max-height: 100px;" />
+                            </div>
+
+                            <div class="col-lg-6 text-center mt-2">
+                                <div class="text-left">
+                                    <label for="" style="font-size: 12pt;">Título da página</label>
+                                    <input type="text" class="form-control"
+                                        value="<?php echo $ramoAtividade['titulo']; ?>" disabled />
+                                </div>
+
+                                <p class="mt-2">
+                                    <label for="" style="font-size: 12pt;">Resumo descritivo da página (Apresentação na
+                                        página principal)</label>
+                                    <textarea name="resumo" class="form-control summernote" rows="5" maxlength="400"
+                                        placeholder="Resumo descritivo da página"><?php echo $ramoAtividade["resumo"]; ?></textarea>
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <?php endif; ?>
+
+                    <section>
+                        <div class="row mt-4 mb-4 justify-content-center">
+                            <div class="col-lg-12">
+                                <div class="separadorFormulario mt_15 ml_15 mr_15">
+                                    <div class="text-info tituloSeparadorFormulario">
+                                        <strong>Configuração conteúdo da página</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12 mt-2">
+                                <div class="row ml_15 mr_15 mt-2 mb-2">
+                                    <div class="col-lg-4 text-center mt-2">
+                                        <table>
+                                            <tr>
+                                                <td>
+                                                    <img src="<?php echo $ramoAtividade['url_imagem']; ?>"
+                                                        style="max-height: 150px;" />
+
+                                                    <div class="col-md-12 mt-2 mb-2">
+                                                        <button type="button"
+                                                            class="btn btn-sm btn-outline-secondary pl-2 pr-2 btnAlterarImagem">
+                                                            <i class="fa fa-link"></i>
+                                                            Quero alterar a imagem
+                                                        </button>
+                                                    </div>
+
+                                                    <div class="custom-file">
+                                                        <input type="file" name="arquivo" class="custom-file-input"
+                                                            id="fileUpload" accept=".jpg,.jpeg,.png,.svg,.webm" />
+                                                        <label class="custom-file-label" for="fileUpload">Clique e
+                                                            selecione a
+                                                            imagem</label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+
+                                    <div class="col-lg-8">
+                                        <div class="text-center mt-2">
+                                            <div class="text-left">
+                                                <label for="" style="font-size: 12pt;">Título</label>
+                                                <input type="text" class="form-control"
+                                                    value="<?php echo $ramoAtividade['titulo']; ?>" disabled />
+                                            </div>
+
+                                            <p class="mt-2">
+                                                <label for="" style="font-size: 12pt;">Conteúdo página</label>
+                                                <textarea name="conteudo" class="form-control summernote" rows="10"
+                                                    maxlength="680"
+                                                    placeholder="Conteúdo da página"><?php echo $ramoAtividade["conteudo"]; ?></textarea>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mt-5 section-bg-padrao">
+                        <div class="container-fluid">
+                            <div class="row bg-padrao">
+                                <div class="col-lg-12">
+                                    <div class="separadorFormulario mt_15" style="border-bottom-color: #fff;">
+                                        <div class="text-white tituloSeparadorFormulario">
+                                            <strong>Configuração do vídeo</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-lg-4 mt-5 d-none d-lg-block">
+                                            <div
+                                                class="card mb-2 pt-2 pb-2 pl-2 pr-2 card-sup single-service card-border-0">
+                                                <h1 class="wow fadeInDown pt-2 pb-2 pl-3 pr-2 text-blue">
+                                                    <label for="" style="font-size: 12pt; margin-bottom: -4px;">Título
+                                                        do vídeo</label>
+                                                    <input type="text" name="titulo_video" class="form-control"
+                                                        maxlength="100"
+                                                        value="<?php echo $ramoAtividade['titulo_video']; ?>"
+                                                        placeholder="Título do vídeo" />
+                                                </h1>
+
+                                                <h4 class="pl-2 pr-2">
+                                                    <label for="" style="font-size: 12pt;"> Descrição </label>
+                                                    <textarea name="descricao_video" class="form-control" rows="8"
+                                                        maxlength="254"
+                                                        placeholder="Descrição do vídeo"><?php echo $ramoAtividade["descricao_video"]; ?></textarea>
+                                                </h4>
+
+                                                <br /><br /><br />
+
+                                                <h4 class="pt-2 pb-1 pl-2 pr-2 text-center text-primary"
+                                                    style="position: absolute; bottom: 0;">
+                                                    Assista o vídeo e <strong>conheça nossas soluções</strong>
+                                                </h4>
+                                                <br />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-8 mt-5 text-center d-none d-lg-block">
+                                            <video controls preload="metadata" controlsList="nodownload"
+                                                disablePictureInPicture class="video">
+                                                <source src="<?php echo $ramoAtividade['url_video']; ?>"
+                                                    type="video/mp4">
+                                            </video>
+
+                                            <div class="col-md-12 mt-2 mb-2">
+                                                <button type="button"
+                                                    class="btn btn-sm btn-outline-secondary pl-2 pr-2 btnAlterarVideo">
+                                                    <i class="fa fa-link"></i>
+                                                    Quero alterar o vídeo
+                                                </button>
+                                            </div>
+
+                                            <div class="custom-file mb-2">
+                                                <input type="file" name="arquivo_video" class="custom-file-input"
+                                                    id="fileUploadVideo" accept=".mp4,.webm,.ogg">
+                                                <label class="custom-file-label" for="fileUploadVideo">Clique e
+                                                    selecione o vídeo</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <?php if ($ramoAtividade["tipo_pagina"] == 1) : ?>
+
+                    <section>
+                        <div class="row mt-4 mb-4 justify-content-center">
+                            <div class="col-lg-12">
+                                <div class="separadorFormulario mt_15 ml_15 mr_15">
+                                    <div class="text-info tituloSeparadorFormulario">
+                                        <strong>Principais funcionalidades</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <?php
+                                $tam = ceil(count($view_funcionalidades) / 2);
+                                $funcoes1 = array_slice($view_funcionalidades, 0, $tam);
+                                $funcoes2 = array_slice($view_funcionalidades, $tam);
+                            ?>
+
+                            <div class="col-lg-6 mt-4">
+                                <div class="pl-3 pr-3">
+                                    <table class="table table-bordered table-striped table-hover">
+                                        <?php foreach ($funcoes1 as $funcao): ?>
+
+                                        <tr>
+                                            <td>
+                                                <?php echo $funcao["descricao"]; ?>
+                                            </td>
+                                            <td>
+                                                <div title="Marcar funcionalidade para página?">
+                                                    <input type="checkbox" class="ios" name="funcionalidades[]" value="<?php echo $funcao['codigo']; ?>" <?php echo ValidaChecked($funcao); ?> />
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <?php endforeach; ?>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 mt-4">
+                                <div class="pl-3 pr-3">
+                                    <table class="table table-bordered table-striped table-hover">
+                                        <?php foreach ($funcoes2 as $funcao): ?>
+
+                                        <tr>
+                                            <td>
+                                                <?php echo $funcao["descricao"]; ?>
+                                            </td>
+                                            <td>
+                                                <div title="Marcar funcionalidade para página?">
+                                                    <input type="checkbox" class="ios" name="funcionalidades[]" value="<?php echo $funcao['codigo']; ?>" <?php echo ValidaChecked($funcao); ?> />
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <?php endforeach; ?>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <?php endif; ?>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <button type="submit" class="btn btn-info btn-salvar"><i class="mdi mdi-account-check"></i>
+                        Salvar</button>
+                    <a href="/Gestor/siteRensoftware/configuracaoPagina/<?php echo date('Y'); ?>/161"
+                        class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<?php include_once "app/views/Gestor/inc/footerGestorSiteFuncionalidades.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+    $(".ios").iosCheckbox();
+
+    $("label[for='fileUpload']").addClass("text-muted");
+    $("#fileUpload").attr("disabled", true);
+
+    $("label[for='fileUpload2']").addClass("text-muted");
+    $("#fileUpload2").attr("disabled", true);
+
+    $("label[for='fileUploadVideo']").addClass("text-muted");
+    $("#fileUploadVideo").attr("disabled", true);
+
+    $(".btnAlterarImagem").click(function ()
+    {
+        let inp = $("#fileUpload").is(":disabled");
+
+        if (inp) 
+        {
+            AlterarLabel("Não quero alterar a imagem");
+            $("label[for='fileUpload']").removeClass("text-muted");
+            $("#fileUpload").attr("disabled", false);
+        }
+        else 
+        {
+            AlterarLabel("Quero alterar a imagem");
+            $("label[for='fileUpload']").addClass("text-muted");
+            $("#fileUpload").attr("disabled", true);
+
+        }
+    });
+
+    $(".btnAlterarImagem2").click(function ()
+    {
+        let inp = $("#fileUpload2").is(":disabled");
+
+        if (inp) 
+        {
+            AlterarLabel("Não quero alterar a imagem", ".btnAlterarImagem2");
+            $("label[for='fileUpload2']").removeClass("text-muted");
+            $("#fileUpload2").attr("disabled", false);
+        }
+        else 
+        {
+            AlterarLabel("Quero alterar a imagem", ".btnAlterarImagem2");
+            $("label[for='fileUpload2']").addClass("text-muted");
+            $("#fileUpload2").attr("disabled", true);
+
+        }
+    });
+
+    $(".btnAlterarVideo").click(function ()
+    {
+        let inp = $("#fileUploadVideo").is(":disabled");
+
+        if (inp) 
+        {
+            AlterarLabel("Não quero alterar o vídeo", ".btnAlterarVideo");
+            $("label[for='fileUploadVideo']").removeClass("text-muted");
+            $("#fileUploadVideo").attr("disabled", false);
+        }
+        else 
+        {
+            AlterarLabel("Quero alterar o vídeo", ".btnAlterarVideo");
+            $("label[for='fileUploadVideo']").addClass("text-muted");
+            $("#fileUploadVideo").attr("disabled", true);
+
+        }
+    });
+
+    function AlterarLabel(str, id = ".btnAlterarImagem")
+    {
+        $(id).html(`<i class='fa fa-link'></i> ${str}`);
+    }
+</script>

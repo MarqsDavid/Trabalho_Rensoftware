@@ -1,0 +1,95 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    
+    $status = [
+        1 => "Ativo", 
+        2 => "Inativo",
+    ];
+
+    $tipoPagina = [
+        1 => "Segmento",
+        2 => "Solução",
+    ];
+?>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0">Configurações de Página</h3> 
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="/Gestor/siteRensoftware/index/<?php echo date(Y); ?>/161" class="btn btn-outline-secondary">
+                    <i class="mdi mdi-reply"></i>
+                    Voltar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th>Título da página</th>
+                                    <th width="150px">Modelo</th>
+                                    <th width="150px"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <?php foreach ($view_ramos_atividades as $ra) : ?>
+
+                                <tr>
+                                    <td><?php echo $ra['titulo']; ?></td>
+                                    <td>
+                                        <span class="badge <?php echo ($ra['tipo_pagina'] == 1) ? 'badge-success' : 'badge-primary'; ?>">
+                                            <?php echo $tipoPagina[$ra['tipo_pagina']]; ?>
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="/Gestor/siteRensoftware/editarPagina/<?php echo date(Y); ?>/161/pagina/<?php echo $ra['codigo']; ?>"
+                                            class="btn btn-outline-secondary btn-sm btn_alterar" type="button"
+                                            title="Alterar">
+                                            <i class="fas fa-edit"></i>
+                                            Editar
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <?php endforeach; ?>
+
+                                <?php if (count($view_ramos_atividades) < 1) : ?>
+                                <tr>
+                                    <td colspan="2" class="text-center">
+                                        Nenhum registro encontrado!
+                                    </td>
+                                </tr>
+                                <?php endif; ?>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    const ano = new Date().getFullYear();
+</script>

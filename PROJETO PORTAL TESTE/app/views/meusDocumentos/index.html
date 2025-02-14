@@ -1,0 +1,160 @@
+<?php 
+    include_once "app/views/inc/header.html";
+    $conversor = new conversaoHelper();
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+
+    $ano = (isset($filtro['ano']) && !empty($filtro['ano'])) ? $filtro['ano'] : date('Y');
+
+    $tipoArquivo = [
+        0 => 'Não',
+        1 => 'Sim',
+    ];
+
+    $listaMeses = $conversor->getMes(true);
+    $listaAnos = $this->listaAnoFiltro(2);
+?>
+
+<div class="col-xs-12 col-sm-12 box-heading">
+
+    <div class="pull-right" style="width: 8%; padding-top: 5px;">
+        <?php if($filtro != []):?>
+        <a href="<?php printf('/meusDocumentos/index/%s/157', date('Y')); ?>" class="btn btn-default pull-right">
+            <span class="fa fa-remove"></span> Limpar Filtros
+        </a>
+        <?php endif; ?>
+    </div>
+
+    <strong>
+        <span class="glyphicon glyphicon-file"></span> Meus Documentos
+    </strong>
+
+</div>
+
+<br>
+
+<div class="row">
+    <div class="col-md-12">
+        <form method="GET" action="<?php printf('/meusDocumentos/index/%s/157/', date('Y')); ?>" class="form-horizontal"
+            name="formFiltroDocumentos">
+            <div class="row form-group">
+                <div class="col-sm-12 col-md-2">
+                    <label for="modeloDocumento">Ano</label>
+
+                    <select name="ano" class="form-control" id="ano">
+                        <?php foreach ($listaAnos as $k => $v) : ?>
+                        <option value="<?php echo $v; ?>" <?php echo ($v == $ano) ? 'selected' : ''; ?>>
+                            <?php echo $v; ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="col-sm-12 col-md-2">
+                    <label for="modeloDocumento">Tipo</label>
+
+                    <select name="tipo" class="form-control" id="modeloDocumento">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-12" style="margin-top: 10px;">
+        <table class="table table-hover table-bordered table-responsive centraliza_info">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Tipo</th>
+                    <th>Público</th>
+                    <th>Competência</th>
+                    <th>Enviado por</th>
+                    <th>&nbsp;</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <?php foreach ($view_arquivos["dados"] as $arq) : ?>
+
+                <?php
+                    $anoDaVez = $anoAtual;
+
+                    foreach ($listaAnos as $ano) 
+                    {
+                        if ($ano == $arq["ano"])
+                        {
+                            $anoDaVez = $ano;
+                        }
+                    }
+                ?>
+
+                <tr>
+                    <td><?php echo $arq['nome_arquivo']; ?></td>
+                    <td><?php echo $arq['tipo_nome']; ?></td>
+                    <td><?php echo $tipoArquivo[$arq['publico']]; ?></td>
+                    <td>
+                        <?php echo strtoupper($listaMeses[$arq['mes'] - 1]) . "/" . $anoDaVez; ?>
+
+                        <p class="small" title="Data de Registro">
+                            Registrado: <?php echo $conversor->ConvDate($arq['data_cadastro']); ?>
+                        </p>
+                    </td>
+                    <td><?php echo $arq['usuario_nome']; ?></td>
+                    <td class="text-center" width="100px">
+                        <a href="/meusDocumentos/consultaExibeArquivo/<?php echo date('Y'); ?>/157/arquivo/<?php echo $arq['codigo']; ?>"
+                            class="btn btn-default" target="_blank">
+                            <i class="fa fa-file"></i>
+                            Visualizar
+                        </a>
+                    </td>
+                </tr>
+
+                <?php endforeach; ?>
+
+                <?php if (count($view_arquivos) < 1) : ?>
+                <tr>
+                    <td colspan="5" class="text-center">
+                        Sem registro de documento(s)
+                    </td>
+                </tr>
+                <?php endif; ?>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.datepicker.js?v2.0.2.3"></script>
+<script src="/public/js/bootstrap-datepicker.pt-BR.js?v2.0.2.3"></script>
+
+<script>
+    const ano = new Date().getFullYear();
+    let tipoDocumento = "<?php echo (isset($filtro['tipo']) && !empty($filtro['tipo'])) ? $filtro['tipo'] : 'false'; ?>";
+
+    consultaPopulaSelect('modeloDocumento', `/meusDocumentos/listaTipoDocumento/${ano}/157`, tipoDocumento, false);
+
+    $(window).on('load', function ()
+    {
+        $('.selectpicker').selectpicker({
+            'selectedText': 'cat'
+        });
+    });
+
+    $('.datepicker').datepicker({
+        format: "dd/mm/yyyy",
+        language: "pt-BR",
+        forceParse: true,
+        autoclose: true
+    });
+
+    $('select[name="ano"]').change(function ()
+    {
+        $('form[name="formFiltroDocumentos"]').submit();
+    });
+
+    $('select[name="tipo"]').change(function ()
+    {
+        $('form[name="formFiltroDocumentos"]').submit();
+    });
+</script>

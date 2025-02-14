@@ -1,0 +1,220 @@
+<?php 
+  include_once "inc/meta.html"; 
+  $filtro = $this->getQueryStrinParametro($_SERVER["REQUEST_URI"]);
+  
+
+?>
+<style>
+  body {
+    background-color: #ebebeb;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1;
+  }
+
+  .redefinirSenhaPainel {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+    margin: 0 auto;
+  }
+
+  input[type=email]:focus,
+  input[type=password]:focus {
+    border-bottom: 2px solid rgb(28 85 224);
+  }
+
+  input:not([type]):focus:not([readonly]),
+  input[type=text]:not(.browser-default):focus:not([readonly]),
+  input[type=password]:not(.browser-default):focus:not([readonly]),
+  input[type=email]:not(.browser-default):focus:not([readonly]) {
+    border-bottom: 2px solid #009efb;
+    -webkit-box-shadow: 0 2px 0 0 #009efb;
+    box-shadow: 0 2px 0 0 #009efb;
+  }
+
+  input:not([type]),
+  input[type=text]:not(.browser-default),
+  input[type=password]:not(.browser-default),
+  input[type=email]:not(.browser-default) {
+    border-bottom: 1px solid #d4d4d4 !important;
+  }
+
+  .card .card-content {
+    padding: 5px 24px;
+    border-radius: 0 0 2px 2px;
+  }
+
+  .img-logo-login {
+    vertical-align: middle;
+    padding: 9px;
+  }
+
+  /* Alert de mensagem */
+
+  .alert {
+    padding: 10px;
+    background-color: #f2dede;
+    border-radius: 3px;
+    border-color: #ebccd1;
+    color: #a94442;
+  }
+
+  .closebtn {
+    margin-left: 15px;
+    color: white;
+    font-weight: bold;
+    float: right;
+    font-size: 22px;
+    line-height: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .closebtn:hover {
+    color: black;
+  }
+
+  .form-signin {
+    max-width: inherit;
+  }
+
+  .form-control {
+    border-color: #333;
+    -webkit-box-shadow: 0 0 #ffffff;
+    box-shadow: 0 0 #ffffff;
+    border-color: #fff;
+    border: 1px solid #fff;
+    border-radius: 0px;
+    padding: 10px 0 !important;
+    height: 30px !important;
+    margin: 15px auto;
+  }
+
+  .form-control:focus {
+    border-color: #fff;
+  }
+
+  .panel-body {
+    padding: 0px 15px 0px 15px;
+  }
+
+  .profile-img {
+    width: 25px;
+    height: 25px;
+    /* margin: 0 auto 10px; */
+    display: block;
+    /* border-radius: 50%; */
+    border: 1px solid #cccccc;
+    display: inline !important;
+    margin-right: 0 !important;
+  }
+
+  .img-responsive {
+    max-width: 55%;
+  }
+
+  .textoRodape {
+    display: none !important;
+  }
+
+  .panel-heading {
+    padding: 5px 15px !important;
+  }
+
+
+
+  .form-control {
+    font-size: 17px !important;
+    min-height: 38px;
+  }
+
+  .btn-lg {
+    font-size: 16px;
+    padding: 6px 15px;
+  }
+</style>
+
+<body>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-xs-11 col-sm-7 col-md-6 col-lg-4 redefinirSenhaPainel">
+
+        <div class="marginPanelLogin">
+          <?php  if( $this->GetParam('solicitar') == 1 ){?>
+          <?php if ($this->getParam('entidade')): ?>
+          <h3 class="panel-title text-center">
+            <img src="/public/img/logoLogin.png" class="img-responsive" style="margin: 0 auto;">
+          </h3>
+          <?php endif ?>
+          <br>
+          <div class="panel panel-default">
+            <div class="panel-heading" style="background-color: rgb(28 85 224);">
+
+              <h5 class="form-signin-heading icon-azul text-center"
+                style="color: #fff;font-size: 1.2em;font-family: 'Roboto', sans-serif;">
+
+                <img src="/public/img/logo-rensoftware.png" class="img-responsive" style="margin: 0 auto;">
+              </h5>
+            </div>
+            <div class="panel-body">
+
+              <form name="formApiWhats" id="formApiWhats" class="form-horizontal"
+                action="/apiWhatsApp/enviar" method="post">
+
+                <?php if ($this->getParam('msg')): ?>
+                <br>
+                <div id="alert-msg" style="text-align: center;">
+                  <div class="alert <?php echo ($this->getParam('status') == '1') ? 'alert-success' : 'alert-danger'; ?>">
+                    <span class="closebtn" onclick="this.parentElement.style.display='none';">×</span>
+                    <?php echo $this->getParam('msg'); ?>
+                  </div>
+                </div>
+                <?php endif ?>
+
+                <div style="text-align: end;">
+                  <input class="form-control" name="telefone" type="text" placeholder="Adicionar Telefone" required autofocus autocomplete="off" maxlength="16" onkeypress="mascara(this,mask_telefone)">
+                  <br>
+                  <button id="bt-login" class="btn btn-primary btn-lg"
+                    style="background-color: #346ef5; border-radius: 3px" type="submit">
+                    Enviar
+                    <i style="display: none;" id="refresh-login" class="fa fa-refresh fa-spin fa-fw margin-bottom"></i>
+                  </button>
+                  <a href="/login/index" class="btn btn-default btn-lg" style=" border-radius: 3px">Sair</a>
+                </div>
+              </form><br>
+            </div>
+          </div>
+
+          <?php }  if( $this->GetParam('novaSenha') == 1 ){?>
+
+          <?php if ($this->getParam('entidade')): ?>
+          <h3 class="panel-title text-center">
+            <img src="/public/img/logoLogin.png" class="img-responsive" style="margin: 0 auto;">
+          </h3>
+          <?php endif ?>
+          <br>
+          <div class="panel panel-default">
+            <div class="panel-heading" style="background-color: rgb(28 85 224);">
+
+              <h5 class="form-signin-heading icon-azul text-center"
+                style="color: #fff;font-size: 1.2em;font-family: 'Roboto', sans-serif;">
+
+                <img src="/public/img/logo-rensoftware.png" class="img-responsive" style="margin: 0 auto;">
+              </h5>
+            </div>
+         
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</body>
+
+<?php } ?>
+<?php include_once "inc/footer.html"; ?>

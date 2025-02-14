@@ -1,0 +1,99 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Clientes</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <a href="/Gestor/ajusteMensalidadeCliente/index/<?php echo date('Y'); ?>/163" class="btn btn-secondary"><i class="mdi mdi-reply"></i> Voltar</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <form method="get" action="" class="">
+                    <div class="input-group footable-filtering-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control"
+                                placeholder="Código, Nome, Razão ou CPF/CNPJ..."
+                                value="<?php echo $filtro['nome'];?>" maxlength="75" placeholder="" name="nome"
+                                autocomplete="off">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                    Pesquisar</button>
+                            </div>
+                            <div class="input-group-append">
+                                <a href="?"
+                                    class="btn btn-block btn-outline-secondary"><span
+                                        class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            
+                            <thead>
+                                <tr>
+                                    <th style="width: 100px;">Código</th>
+                                    <th>Nome</th>
+                                    <th style="width: 167px;">CPF/CNPJ</th>
+                                    <th>UF</th>
+                                    <th>Cidade</th>
+                                    <th class="text-right">Valor Antes</th>
+                                    <th class="text-right">Valor Após</th>
+                                    <th width='105'></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php 
+                                if( count($view_ajustes['dados']) > 0 ){
+                                foreach( $view_ajustes['dados'] as $ajusteDetalhes ){ ?>
+                                    <tr>
+                                        <td><?php echo $ajusteDetalhes['codigoCli']; ?></td>
+                                        <td><?php echo $ajusteDetalhes['nomeCli']; ?></td>
+                                        <td><?php echo $ajusteDetalhes['cnpjCli']; ?></td>
+                                        <td width='42'><?php echo $ajusteDetalhes['sigla']; ?></td>
+                                        <td><?php echo $ajusteDetalhes['nomeCidade']; ?></td>
+                                        <td class="text-right" width='124'>R$ <?php echo number_format($ajusteDetalhes['valorAntes'],2,',','.'); ?></td>
+                                        <td class="text-right" width='124'>R$ <?php echo number_format($ajusteDetalhes['valorDepois'],2,',','.'); ?></td>
+                                        <td>
+                                            <a href="/Gestor/ajusteMensalidadeCliente/aplicativos/<?php echo date('Y') ?>/163/cliente/<?php echo $ajusteDetalhes['codigoCli']; ?>" class="btn btn-outline-secondary btn-sm"><i class="fas fa-app"></i> Aplicativos</a>
+                                        </td>
+                                    </tr>
+                                <?php }}else{ ?>
+                                    <tr>
+                                        <td colspan="8" class="text-center">Sem resultado</td>
+                                    </tr>
+                                <?php } ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_ajustes['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

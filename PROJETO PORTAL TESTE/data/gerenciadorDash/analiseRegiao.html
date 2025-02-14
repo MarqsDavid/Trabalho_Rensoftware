@@ -1,0 +1,115 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['filtroSolicitacao'];?>
+
+<div class="tab-pane active" id="A">
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+
+        <!--inclui as tabes de tipos de arquivos-->
+        <?php include_once "app/views/gerenciadorDash/cabecalho.html"; ?>
+
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <div class="tab-content">
+                    <div class="tab-pane <?php if($this->getParam('tab') == 'fiscal' || !$this->getParam('tab')){echo 'active';} ?>" id="fiscal">
+                        <br />
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="3" class="text-center analisePorRegiaoColunaRegiao">REGIÃO</th>
+                                            </tr>
+                                            <tr>
+                                                <th colspan="2" class="text-center analisePorRegiaoParticipacao">PARTICIPAÇÃO</th>
+                                                <th colspan="2" class="text-center analisePorRegiaoMercado">MERCADO</th>
+                                                <th colspan="2" class="text-center analisePorRegiaoACrescer">À CRESCER</th>
+                                            </tr>
+                                            <tr>
+                                                <th class="text-right">ESTADO</th>
+                                                <th class="text-right">CIDADE</th>
+                                                <th class="text-right">ESTADO</th>
+                                                <th class="text-right">CIDADE</th>
+                                                <th class="text-right">ESTADO</th>
+                                                <th class="text-right">CIDADE</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php
+
+                                            //Totalisadores
+
+                                            $participacao_estado = array_sum(array_column($view_participacaoRegiao,estados_participacao));
+                                            $participacao_cidade = array_sum(array_column($view_participacaoRegiao,cidades_participacao));
+
+                                            $mercado_estado      = array_sum(array_column($view_participacaoRegiao,estados_mercado));
+                                            $mercado_cidade      = array_sum(array_column($view_participacaoRegiao,cidades_mercado));
+
+                                            $acrescer_estado     = $mercado_estado - $participacao_estado;
+                                            $acrescer_cidade     = $mercado_cidade - $participacao_cidade;
+
+                                            $i = 1;
+                                            foreach($view_participacaoRegiao as $participacaoRegiao):
+                                            ?>
+                                            <tr>
+                                                <td class="<?php echo ($i % 2 == 1 ? AnalisePorRegiao: ''); ?>"><?php echo $participacaoRegiao['regiao'];?></td>
+                                                <td class="text-right <?php echo ($i % 2 == 1 ? bodyAnalisePorRegiaoColunaRegiao: ''); ?>"><?php echo $participacaoRegiao['estados_participacao'];?></td>
+                                                <td class="text-right <?php echo ($i % 2 == 1 ? bodyAnalisePorRegiaoColunaRegiao: ''); ?>"><?php echo $participacaoRegiao['cidades_participacao'];?></td>
+                                                <td class="text-right <?php echo ($i % 2 == 1 ? bodyAnalisePorRegiaoParticipacao: ''); ?>"><?php echo $participacaoRegiao['estados_mercado'];?></td>
+                                                <td class="text-right <?php echo ($i % 2 == 1 ? bodyAnalisePorRegiaoParticipacao: ''); ?>"><?php echo $participacaoRegiao['cidades_mercado'];?></td>
+                                                <td class="text-right <?php echo ($i % 2 == 1 ? bodyAnalisePorRegiaoMercado: ''); ?>"><?php echo $participacaoRegiao['estados_mercado'] - $participacaoRegiao['estados_participacao'];?></td>
+                                                <td class="text-right <?php echo ($i % 2 == 1 ? bodyAnalisePorRegiaoMercado: ''); ?>"><?php echo $participacaoRegiao['cidades_mercado'] - $participacaoRegiao['cidades_participacao'];?></td>
+                                            </tr>
+                                            <?php
+                                            $i++;
+                                            endforeach;
+                                            ?>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="textoNegrito">
+                                                <td>
+                                                    TOTAL
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $participacao_estado;?>
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $participacao_cidade;?>
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $mercado_estado;?>
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $mercado_cidade;?>
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $acrescer_estado;?>
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $acrescer_cidade;?>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+<?php include_once "app/views/gerenciadorDash/rodape.html"; ?>
+
+<script src="/public/js/modulo/gestaoProjeto/listaSolicitacao.min.js?v.2.49"></script>

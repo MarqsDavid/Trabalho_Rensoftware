@@ -1,0 +1,121 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI]); ?>
+
+<div class="tab-pane active" id="A">
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+
+        <!--inclui as tabes de tipos de arquivos-->
+        <?php include_once "app/views/gerenciadorDash/cabecalho.html"; ?>
+
+        <div class="row">
+            <div class="">
+                <div class="">
+                    <form id="" class="form-inline" method="get" action="">
+                        <?php
+
+                        function retornaAno($i){
+                            $ano = [];
+                            for($j = 0; $j < $i; $j++){
+                                array_push($ano,date('Y') - $j);
+                            }
+                            return $ano;
+                        }
+                        $anosPeriodos = retornaAno(3);
+
+                        ?>
+                        <div class="btn-group col-md-2">
+                            <div class="">
+                                <select name="periodo_faturamento" id="" class="form-control">
+                                    <?php foreach($anosPeriodos as $anoC => $anoV):?>
+                                        <option <?php echo $filtro['periodo_faturamento'] == $anoV ? 'selected':'' ?> value="<?php echo $anoV;?>"><?php echo $anoV;?></option>
+                                    <?php endforeach;?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="btn-group col-md-2">
+                            <div class="">
+                                <select name="unidade_faturamento" id="" class="form-control selectpicker" data-live-search="true">
+                                    <option value="">Todos</option>
+                                        <?php foreach($view_listaUnidades as $listaRevendas):?>
+                                            <option <?php echo $filtro['unidade_faturamento'] == $listaRevendas['codigo'] ? 'selected':'' ?> value="<?php echo $listaRevendas['codigo']?>"><?php echo $listaRevendas['nome']?></option>
+                                        <?php endforeach;?>
+                                </select>
+                            </div>
+                            
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" name="enviarIndicacao" class="btn btn-default">
+                                <strong>
+                                    <span class="glyphicon glyphicon-search"></span>
+                                </strong>
+                                Filtrar
+                            </button>
+                        </div>
+                    </form>
+                    <br>
+                </div>        
+            </div>
+        </div>
+        
+        <div class="table-responsive" style="overflow-y:auto;">
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr class="text-uppercase">
+                        <th colspan="<?php echo count($view_mesesCabecalhoDoBancoDados) + 2;?>">Ano:
+                            <?php echo ($filtro['periodo_faturamento'] != '') ? $filtro['periodo_faturamento']: date('Y'); ?> - Análise anual de faturamento de:
+                            <?php echo ($filtro['unidade_faturamento'] !='') ? $view_nome_unidade[0]['revenda']:'Todas as revendas'; ?>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>FATURAMENTO</th>
+                        <?php
+                        foreach($view_mesesCabecalhoDoBancoDados as $meses){
+                            ?>
+                        <th class="text-uppercase text-right">
+                            <?php echo $view_mesesCabecalho[$meses];?>
+                        </th>
+                        <?php
+                        }
+                        ?>
+                        <th colspan="" class="text-right" style="background: #eee">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php 
+                    foreach($view_unidades as  $lateral_tabela => $valor):
+                        
+                    ?>
+                    <tr>
+                        <td>
+                            <?php echo $lateral_tabela;?>
+                        </td>
+                        <?php foreach($view_mesesCabecalhoDoBancoDados as $meses):
+                        
+                        if($lateral_tabela == 'Total de Clientes'){
+                            $valorTotal = ''.$valor[$meses];
+                        }else{
+                            $valorTotal = 'R$ '. number_format($valor[$meses], 2, ',', '.');
+                        }
+
+                        ?>
+                        <td class="text-right" style="min-width: 110px;">
+                            <?php echo $valorTotal;?>
+                        </td>
+                        <?php endforeach;?>
+                        <td class="text-right" style="background: #eee;min-width: 120px;">
+                                <?php echo number_format($view_totais[$lateral_tabela],2,',','.');?>
+                        </td>
+                    </tr>
+                    <?php endforeach;?>
+                </tbody>
+            </table>
+        </div>
+        
+        
+
+        <?php include_once "app/views/inc/footer.html"; ?>
+        <?php include_once "app/views/gerenciadorDash/rodape.html"; ?>
+
+        <script src="/public/js/modulo/gestaoProjeto/listaSolicitacao.min.js?v2.0.2.3"></script>

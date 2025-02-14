@@ -1,0 +1,245 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $conversor = new conversaoHelper();
+    $gestorSession = new GestorSession();
+    $parametroAba = ($this->GetParam("tab") != false) ? $this->GetParam("tab") : 'resumoVendasPeriodo';
+    $anosPeriodos = retornaAno(3);
+
+    $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']);
+   
+    function retornaAno($i) {
+        $ano = [];
+        
+        for($j = 0; $j < $i; $j++){
+            array_push($ano,date('Y') - $j);
+        }
+
+        return $ano;
+    }
+
+    function table_header($empresa = "", $estado = "")
+    {
+        echo "
+            <tbody>
+                <tr>
+                    <td colspan=9></td>
+                </tr>
+                <tr>
+                    <td style='font-weight:bold; background:#dfdede !important;text-transform: uppercase'; colspan=9 class=text>
+                        {$empresa} - {$estado}
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan=4 class=text-center>DADOS DO CLIENTE</td>
+                    <td colspan=5 class=text-center>DADOS DO CONTRATO</td>
+                </tr>
+                <tr>
+                    <th>EMPRESA CLIENTE</th>
+                    <th>RAMO DE ATIVIDADE</th>
+                    <th>UF</th>
+                    <th>CIDADE</th>
+                    <th>DATA</th>
+                    <th class='text-right'>Nº</th>
+                    <th class='text-right'>LICENÇA</th>
+                    <th class='text-right' style='width: 10%;'>TREINAMENTO</th>
+                    <th class='text-right'>RECORRÊNCIA</th>
+                </tr>
+            <tr>
+        ";
+    }
+
+    function table_footer( $contador = 1, $var_sub_totalisenca = 0,$var_sub_totalAdesao = 0, $var_sub_totalRecorrencia = 0)
+    {
+        echo "
+                <tr style='background: #dddddd; font-weight: bold'>
+                    <td colspan=>SUB-TOTAL </td>
+                    <td colspan=5>
+                            {$contador}
+                    </td>
+                    <td class='text-right'>
+                        {$var_sub_totalisenca}
+                    </td>
+                    <td class='text-right'>R$
+                        {$var_sub_totalAdesao}
+                    </td>
+                    <td class='text-right'>R$
+                        {$var_sub_totalRecorrencia}
+                    </td>
+                </tr>
+            </tbody>
+        ";
+    }
+?>
+
+<style>
+    .mr--10 {
+        margin-right: -10px !important;
+    }
+
+    .ml--10 {
+        margin-left: -10px !important;
+    }
+
+    .recebeDadosVindoDoBancoDeDetalhes table tr td,
+    .recebeDadosVindoDoBancoDeDetalhes table tr th {
+        background-color: #99abb4;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Resumo de Vendas</h3>
+
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Relatórios</li>
+        </ol>
+    </div>
+
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <!-- <a href="# class="btn btn-success">
+                    <i class="mdi mdi-reply"></i>
+                    Voltar
+                </a> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body" style="min-height: 607.5px !important">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs customTabMenu" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link <?php echo $parametroAba == 'resumoVendasPeriodo' ? 'active' : ''; ?> show abaResumoVendasPeriodo"
+                                    data-toggle="tab" href="#resumoVendasPeriodo" role="tab" aria-selected="true">
+                                    <i class="fa fa-calendar"></i>
+                                    Resumo de vendas por período
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link <?php echo ($parametroAba == 'analiseAnualFaturamento' ? 'active' : '' ); ?> show abaAnaliseAnualFaturamento"
+                                    data-toggle="tab" href="#analiseAnualFaturamento" role="tab" aria-selected="true">
+                                    <i class="fa fa-calendar-check"></i>
+                                    Análise anual de faturamento
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link <?php echo ($parametroAba == 'participacaoPorRegiao' ? 'active' : ''); ?> show abaParticipacaoPorRegiao"
+                                    data-toggle="tab" href="#participacaoPorRegiao" role="tab" aria-selected="true">
+                                    <i class="fa fa-map"></i>
+                                    Participação por região
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link <?php echo ($parametroAba == 'analisePorRegiao' ? 'active' : '' ); ?> show abaAnalisePorRegiao"
+                                    data-toggle="tab" href="#analisePorRegiao" role="tab" aria-selected="true">
+                                    <i class="fa fa-map-marker-alt"></i>
+                                    Análise por região
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="tab-content">
+                    <div class="tab-pane <?php echo (!isset($parametroAba) || $parametroAba == 'resumoVendasPeriodo') ? 'active' : ''; ?> show"
+                        id="abaResumoVendasPeriodo" role="tabpanel">
+
+                        <?php
+                            if (!isset($parametroAba) || $parametroAba == 'resumoVendasPeriodo') : 
+                                include_once "app/views/Gestor/resumoVendas/partials/resumoVendasPeriodo.html"; 
+                            endif;
+                        ?>
+
+                    </div><!-- ./resumoVendasPeriodo -->
+
+                    <div class="tab-pane <?php echo ($parametroAba == 'analiseAnualFaturamento' ? 'active' : '' ); ?>"
+                        id="abaAnaliseAnualFaturamento" role="tabpanel">
+
+                        <?php
+                            if ($parametroAba == 'analiseAnualFaturamento') : 
+                                include_once "app/views/Gestor/resumoVendas/partials/analiseAnualFaturamento.html"; 
+                            endif;
+                        ?>
+                        <?php include_once "app/views/Gestor/resumoVendas/partials/analiseAnualFaturamento.html"; ?>
+
+                    </div><!-- ./analiseAnualFaturamento -->
+
+                    <div class="tab-pane <?php echo ($parametroAba == 'participacaoPorRegiao' ? 'active' : '' ); ?>"
+                        id="abaParticipacaoPorRegiao" role="tabpanel">
+
+                        <?php
+                            if ($parametroAba == 'participacaoPorRegiao') : 
+                                include_once "app/views/Gestor/resumoVendas/partials/participacaoRensoft.html"; 
+                            endif;
+                        ?>
+
+                    </div><!-- ./participacaoPorRegiao -->
+
+                    <div class="tab-pane <?php echo ($parametroAba == 'analisePorRegiao' ? 'active' : '' ); ?>"
+                        id="abaAnalisePorRegiao" role="tabpanel">
+
+                        <?php
+                            if ($parametroAba == 'analisePorRegiao') : 
+                                include_once "app/views/Gestor/resumoVendas/partials/analiseRegiao.html"; 
+                            endif;
+                        ?>
+
+                    </div><!-- ./analisePorRegiao -->
+                </div><!-- ./tabs -->
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php 
+    include_once "app/views/Gestor/inc/footer.html"; 
+?>
+
+<script>
+    var dataAtual = new Date().getFullYear();
+
+    $('.customTabMenu .nav-link').click(function () {
+        let subTab = $(this).attr('href').replace("#", "");
+        let parametros = { tab: subTab };
+        adicionaParametroUrlAmigavel(parametros, "<?php echo $_SERVER['REQUEST_URI']; ?>", true);
+
+        window.location.reload();
+    });
+
+    consultaPopulaSelect('regiao_dash', '/ajax/getRegiao', 0, false);
+    consultaPopulaSelect('estado_dash', '/ajax/getEstados', 0, false);
+
+    $('#estado_dash').on('change', function () {
+        var cidade = $(this).val();
+        consultaPopulaSelect('cidade_dash', '/ajax/getCidades/uf/' + cidade, 0, true);
+    });
+
+    consultaPopulaSelect('franquia_dash', '/ajax/getUnidade', null, false);
+    consultaPopulaSelect('franquia_dash_faturamento', '/ajax/getUnidade', null, false);
+
+    /*ESSAS FUNÇOES SÃO RESPONSAVEL PELA ABA DE A ANALISE DE FATURAMENTO  */
+    $('.mostraMasterDetalhesDaConsulta').click(function () {
+        $('.mostraMasterDetalhesDaConsulta td').css('background', '#f9f9f9');
+        $(this).find("td").css('background', '#d9dddf');
+    });
+
+    function mostrDetalhesResumoParticipacaoPorRegiao(paramId, filtro) {
+        var urlDetalhe = "/Gestor/resumoVendas/mostraDetelhesParticipacaoPorRegiao/" + dataAtual + "/158" + filtro;
+        $('.recebeDadosVindoDoBancoDeDetalhes').hide();
+        $('#tabela' + paramId + '').show('slow');
+        consultaPopula(paramId, urlDetalhe);
+    }
+/* FIM - ESSAS FUNÇOES SÃO RESPONSAVEL PELA ABA DE A ANALISE DE FATURAMENTO  */
+</script>

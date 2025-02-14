@@ -1,0 +1,42 @@
+<!-- Nova release -->
+<form class="GestorCrudd" action="/Gestor/releases/gravar/<?php echo date(Y) ?>/169" method="post">
+<div class="modal fade" id="novoRelease" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" style="width: 70%; max-width:800px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Cadastrar release no projeto: <strong id="labelRelaseNovoProjeto"></strong></h4>
+            </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>Nome*</label>
+                            <input type="hidden" id="idProjeto" name="idProjeto">
+                            <input type="text" name="nome" class="form-control">
+                            <span class="help-block"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <label>Conteúdo*</label>
+                            <textarea class="form-control editor" name="conteudo"></textarea>
+                            <span class="help-block"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <input class="btn btn-primary bt-submit" type="submit" name="btnCadNoticia" value="Salvar">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+
+        </div>
+    </div>
+</div>
+</form>

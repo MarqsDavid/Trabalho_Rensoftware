@@ -1,0 +1,697 @@
+<?php 
+    include_once "app/views/Gestor/inc/header.html";
+    $filtroFuncionario = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); 
+
+    $arrayMes = [
+        "1"  => "Janeiro",
+        "2"  => "Fevereiro",
+        "3"  => "Março",
+        "4"  => "Abril",
+        "5"  => "Maio",
+        "6"  => "Junho",
+        "7"  => "Julho",
+        "8"  => "Agosto",
+        "9"  => "Setembro",
+        "10" => "Outubro",
+        "11" => "Novembro",
+        "12" => "Dezembro",
+    ];
+
+    $arrayAno = [];
+
+    for ($i = date("Y"); $i >= (date("Y") - 4); $i--)
+    {
+        array_push($arrayAno, $i);
+    }
+?>
+
+<style>
+    .select2-container {
+        width: 140px !important;
+    }
+
+    .item-rodape-grafico:first-child {
+        border-left: 0;
+    }
+
+    .item-rodape-grafico {
+        padding: 20px 27px;
+        border-left: 1px solid rgba(0, 0, 0, .125);
+    }
+
+    .rodape-grafico {
+        border-top: 1px solid rgba(0, 0, 0, .125);
+    }
+
+    .text-info {
+        color: #326cf5 !important;
+    }
+
+    .text-success {
+        color: #4ab858 !important;
+    }
+
+    .destaque-label {
+        font-weight: 600 !important;
+    }
+
+    .font-weight-500 {
+        font-weight: 500;
+    }
+
+    .bg-success {
+        background-color: #28a745 !important;
+    }
+
+    .bg-laranja {
+        background-color: #ff5722 !important;
+    }
+
+    .float-md-right {
+        float: right !important;
+    }
+
+    .ano-dashboard {
+        width: auto;
+    }
+
+    .mes-dashboard {
+        width: auto;
+        margin-right: 8px;
+    }
+
+    .componentesFiltro select {
+        margin: 0 auto !important;
+    }
+
+    .icone-atalho-dashboard {
+        font-size: 25px;
+        color: #03a9f4;
+    }
+
+    .texto-atalho-dashboard {
+        margin-top: -10.5px;
+        font-weight: 500;
+        color: #fff;
+    }
+
+    .bg-atalho-dashboard {
+        background: #042c8e;
+    }
+
+    .itens-atalho-dashboard ul {
+        margin: 0 !important;
+        padding: 0 !important;
+        /* list-style: none; */
+        width: 100%;
+        /* cursor: pointer; */
+    }
+
+    .itens-atalho-dashboard ul li {
+        display: inline !important;
+        width: 14.28% !important;
+        float: left;
+        text-align: center;
+        border-right: solid 1px #00164a;
+        border-left: solid 1px #003acc;
+        padding-bottom: 11px;
+        padding-top: 5px;
+    }
+
+    .itens-atalho-dashboard ul li:last-child {
+        border-right: 0;
+    }
+
+    .itens-atalho-dashboard ul li:first-child {
+        border-left: 0;
+    }
+
+    .itens-atalho-dashboard ul li:hover {
+        background: #011a58;
+    }
+
+    .itens-atalho-dashboard ul li a {
+        display: block;
+    }
+
+    .itens-atalho-dashboard ul li:last-child {
+        display: none !important;
+        background: transparent
+    }
+
+    .itens-atalho-dashboard-iconefas {
+        line-height: inherit;
+    }
+
+    .rodar {
+        -webkit-transform: rotate(180deg);
+        -moz-transform: rotate(180deg);
+        -o-transform: rotate(180deg);
+        -ms-transform: rotate(180deg);
+        transform: rotate(180deg);
+    }
+
+    .inverter {
+        -webkit-transform: scaleX(-1);
+        transform: scaleX(-1);
+    }
+
+    .mes-dashboard {
+        width: auto;
+        margin-right: 8px;
+    }
+
+    .ano-dashboard {
+        width: auto;
+    }
+
+    .card-dashboard-recebimento-atraso {
+        background: #ecffef;
+        border-color: #4ab858 !important;
+    }
+
+    .card-dashboard-pagamento-atraso {
+        background: #fbded5;
+        border-color: #ff5722 !important;
+    }
+
+    @media (max-width: 576px) {
+        .bg-atalho-dashboard {
+            background: #fff;
+        }
+
+        .itens-atalho-dashboard ul li {
+            width: 50% !important;
+            padding: 4px;
+            border: 0;
+            outline: 5px solid #fff;
+            background: #042c8e;
+            margin-bottom: 5px;
+        }
+
+        .itens-atalho-dashboard ul li:nth-child(2) {
+            display: none !important;
+        }
+
+        .tituloCardFiltro {
+            text-align: center;
+        }
+
+        .componentesFiltro select {
+            margin: 0 auto !important;
+        }
+    }
+
+    @media (min-width: 577px) and (max-width: 950px) {
+        .bg-atalho-dashboard {
+            background: #fff;
+        }
+
+        .itens-atalho-dashboard ul li {
+            width: 25% !important;
+            padding: 4px;
+            border: 0;
+            outline: 5px solid #fff;
+            background: #042c8e;
+            box-sizing: border-box;
+            margin-bottom: 5px;
+        }
+
+        .itens-atalho-dashboard ul li:last-child {
+            display: block !important;
+        }
+    }
+</style>
+
+<br>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 col-12 col-md-12 col-lg-12">
+            <div class="card bg-atalho-dashboard itens-atalho-dashboard">
+                <ul>
+                    <li>
+                        <a href="/Gestor/clientes/index/<?php echo date('Y'); ?>/124">
+                            <i class="mdi mdi-account-multiple icone-atalho-dashboard"></i>
+                            <div class="text-center texto-atalho-dashboard">
+                                Cliente
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gestor/fornecedor/index/<?php echo date('Y'); ?>/126">
+                            <i class="mdi mdi-truck icone-atalho-dashboard"></i>
+                            <div class="text-center texto-atalho-dashboard">
+                                Fornecedor
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gestor/contasReceber/index/<?php echo date('Y'); ?>/128">
+                            <i class="fas fa-chart-line icone-atalho-dashboard itens-atalho-dashboard-iconefas"></i>
+                            <div class="text-center texto-atalho-dashboard">
+                                Receber
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gestor/contasPagar/index/<?php echo date('Y'); ?>/127">
+                            <i
+                                class="fas fa-chart-line icone-atalho-dashboard itens-atalho-dashboard-iconefas inverter"></i>
+                            <div class="text-center texto-atalho-dashboard">
+                                Pagar
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gestor/sistemaLiberador/index/<?php echo date('Y'); ?>/166">
+                            <i class="mdi mdi-key-change icone-atalho-dashboard"></i>
+                            <div class="text-center texto-atalho-dashboard">
+                                Liberações
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gestor/pedidos/index/<?php echo date('Y'); ?>/125">
+                            <i class="mdi mdi-file-document icone-atalho-dashboard"></i>
+                            <div class="text-center texto-atalho-dashboard">
+                                Faturar Pedido
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/Gestor/emissaoNotaFiscalServico/index/<?php echo date('Y'); ?>/149">
+                            <i class="mdi mdi-file-document icone-atalho-dashboard"></i>
+                            <div class="text-center texto-atalho-dashboard">
+                                Gerenciar NFS-e
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-12 col-md-12 col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="">
+                        <div class="row">
+
+                            <div class="col-md-5 componentesFiltro">
+                                <select id="atualizarAnoSearch">
+                                    <?php foreach ($arrayAno as $ano): ?>
+                                        <option value="<?php echo $ano; ?>"><?php echo $ano; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+
+                                <select id="atualizarMesSearch">
+                                    <?php foreach($arrayMes as $kMes => $vMes ) : ?>
+                                        <option value="<?php echo $kMes ?>" <?php echo (date('m') == $kMes ? 'selected' :'');?> ><?php echo $vMes; ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <div class="col-md-7 tituloCardFiltro text-right" style="color: rgb(255 99 132);">
+                                <i class="fas fa-calendar-alt align-middle"></i> <strong class="align-middle">Alterar
+                                    Data
+                                    do Dashboard</strong>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-md-6 col-lg-6">
+                    <div class="card bg-success pl-lg-4 pt-lg-2 pb-lg-2">
+                        <div class="card-body">
+                            <span class="font-weight-500 font-14 text-white">A Receber Hoje</span>
+                            <h2 class="font-light mb-0 text-white">R$ <span id="lblTotalReceberHoje">0,00</span></h2>
+                            <span class="text-white font-weight-500 font-14">Restante do mês: <strong
+                                    id="lblTotalReceberRestanteMes">0,00</strong></span>
+
+                            <a href="/Gestor/contasReceber/novo/<?php echo date('Y') ?>/128"
+                                class="btn btn-outline-light mt-3" title="Realizar novo lançamento">Novo Recebimento</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="card bg-laranja pl-lg-4 pt-lg-2 pb-lg-2">
+                        <div class="card-body">
+                            <span class="font-weight-500 font-14 text-white">A Pagar Hoje</span>
+                            <h2 class="font-light mb-0 text-white">R$ <span id="lblTotalPagarHoje">0,00</span></h2>
+                            <span class="text-white font-weight-500 font-14">Restante do mês: <strong
+                                    id="lblTotalPagarRestanteMes">0,00</strong></span>
+
+                            <a href="/Gestor/contasPagar/novo/<?php echo date('Y') ?>/127"
+                                class="btn btn-outline-light mt-3" title="Realizar novo lançamento">Novo Pagamento</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="card card-dashboard-recebimento-atraso pl-lg-4 pt-lg-2 pb-lg-2">
+                        <div class="card-body">
+                            <span class="font-weight-500 font-14 text-inverse">Recebimentos em Atraso</span>
+                            <h2 class="font-light mb-0 text-success">R$ <span id="lblTotalReceberEmAtraso">0,00</span>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-6">
+                    <div class="card card-dashboard-pagamento-atraso pl-lg-4 pt-lg-2 pb-lg-2">
+                        <div class="card-body">
+                            <span class="font-weight-500 font-14 text-inverse">Pagamentos em Atraso</span>
+                            <h2 class="font-light mb-0 text-laranja">R$ <span id="lblTotalPagarEmAtraso">0,00</span>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+            <div class="card">
+                <div class="card-header card-header-tranparente">
+                    <h4 class="m-b-0">Liberações</h4>
+                </div>
+                <div class="card-body">
+                    <div class="chartjs-size-monitor"
+                        style="position: absolute; inset: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;">
+                        <div class="chartjs-size-monitor-expand"
+                            style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                            <div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div>
+                        </div>
+                        <div class="chartjs-size-monitor-shrink"
+                            style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                            <div style="position:absolute;width:200%;height:200%;left:0; top:0"></div>
+                        </div>
+                    </div>
+                    <canvas id="vendaPorTipoPagamento" width="568" height="284"
+                        style="display: block; width: 568px; height: 284px;" class="chartjs-render-monitor"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+
+            <div class="card">
+                <div class="card-header card-header-tranparente">
+                    <h4 class="m-b-0">Pedidos de Venda</h4>
+                </div>
+
+                <div class="card-body">
+                    <div class="chart-container" style="position: relative; max-height:400px; height:auto;">
+                        <div class="chartjs-size-monitor"
+                            style="position: absolute; inset: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;">
+                            <div class="chartjs-size-monitor-expand"
+                                style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                                <div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div>
+                            </div>
+                            <div class="chartjs-size-monitor-shrink"
+                                style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                                <div style="position:absolute;width:200%;height:200%;left:0; top:0"></div>
+                            </div>
+                        </div>
+                        <div id="graficoFaturamentoVendas">
+                            <canvas id="chartPedidosDeVendas" width="568" height="284"
+                                style="display: block; width: 568px; height: 284px;"
+                                class="chartjs-render-monitor"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-header-tranparente text-center rodape-grafico">
+                    <div class="row">
+                        <div class="col-md-6 col-6 item-rodape-grafico">
+                            <span class="font-weight-500 font-14 text-inverse">Vendas Faturadas</span>
+                            <h4 class="destaque-label m-b-0 text-success"><span id="lblTotalVendaFaturadas">0</span>
+                            </h4>
+                        </div>
+                        <div class="col-md-6 col-6 item-rodape-grafico">
+                            <span class="font-weight-500 font-14 text-inverse">Vendas não Faturadas</span>
+                            <h4 class="destaque-label m-b-0 font-light text-danger"><span
+                                    id="lblTotalVendaNaoFaturadas">0</span></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+            <div class="card">
+                <div class="card-header card-header-tranparente">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="m-b-0">Clientes</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="chart-container">
+                        <div class="chartjs-size-monitor"
+                            style="position: absolute; inset: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;">
+                            <div class="chartjs-size-monitor-expand"
+                                style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                                <div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div>
+                            </div>
+                            <div class="chartjs-size-monitor-shrink"
+                                style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;">
+                                <div style="position:absolute;width:200%;height:200%;left:0; top:0"></div>
+                            </div>
+                        </div>
+                        <canvas id="tiposClientesGrafico" width="568" height="284"
+                            style="display: block; width: 568px; height: 284px;"
+                            class="chartjs-render-monitor"></canvas>
+                    </div>
+                </div>
+
+                <div class="card-header-tranparente text-center rodape-grafico">
+                    <div class="row">
+                        <div class="col-md-6 col-6 item-rodape-grafico">
+                            <span class="font-weight-500 font-14 text-inverse">Clientes Enterprise</span>
+                            <h4 class="destaque-label m-b-0 font-light text-info"> <span
+                                    id="lblTotalClientesEnterprise">0</span></h4>
+                        </div>
+                        <div class="col-md-6 col-6 item-rodape-grafico">
+                            <span class="font-weight-500 font-14 text-inverse">Clientes EasyRen</span>
+                            <h4 class="destaque-label m-b-0 text-info"> <span id="lblTotalClientesEasyRen">0</span></h4>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script>
+    $.get("/Gestor/inicio/totalizadorDashBoard/<?php echo date('Y'); ?>/134",
+        { dataInicial: "12/12/2021", dataFinal: "12/12/2021" },
+        function (data)
+        {
+            let res = JSON.parse(data);
+            $('#lblTotalReceberHoje').text(res.ReceberHoje)
+            $('#lblTotalPagarHoje').text(res.PagarHoje)
+            $('#lblTotalReceberEmAtraso').text(res.ReceberEmAtraso)
+            $('#lblTotalPagarEmAtraso').text(res.PagarEnAtraso)
+
+            $('#lblTotalReceberRestanteMes').text(res.VencimentoRestante);
+            $('#lblTotalPagarRestanteMes').text(res.pagamentoRestante);
+        });
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0?v2.0.2.3"></script>
+<script>
+    atualizarAnoSearchFn();
+
+    $("#atualizarAnoSearch").change(function ()
+    {
+        liberacoes.destroy();
+        graficoVendasMes.destroy();
+        atualizarAnoSearchFn();
+    });
+
+    $("#atualizarMesSearch").change(function ()
+    {
+        liberacoes.destroy();
+        graficoVendasMes.destroy();
+        atualizarAnoSearchFn();
+
+    });
+
+    function atualizarAnoSearchFn()
+    {
+        var atualizarAnoSearch = $("#atualizarAnoSearch").val();
+        var atualizarMesSearch = $("#atualizarMesSearch").val();
+
+        $.get("/Gestor/inicio/liberacoes/<?php echo date('Y'); ?>/134", { atualizarAnoSearch, atualizarMesSearch }, function (data)
+        {
+            let res = JSON.parse(data);
+            liberacoesChart(res.qtdLiberado, res.qtdNaoLiberado);
+        });
+
+        $.get("/Gestor/inicio/graficoPedidosVendas/<?php echo date('Y'); ?>/134", { atualizarAnoSearch, atualizarMesSearch }, function (data)
+        {
+            let res = JSON.parse(data);
+            pedidosDeVendasChart(res.faturados, res.naoFaturados)
+        });
+    }
+
+    $.get("/Gestor/inicio/graficoClientes/<?php echo date('Y'); ?>/134", function (data)
+    {
+        let res = JSON.parse(data);
+        ClientesChart(res.qtdEnterprise, res.qtdEasyRen)
+    });
+
+    function valorBR(tooltipItem)
+    {
+        let numero = parseFloat(tooltipItem);
+        numero = numero.toFixed(2).split('.');
+        numero[0] = numero[0].split(/(?=(?:...)*$)/).join('.');
+        return numero.join(',');
+    }
+
+    var liberacoes;
+
+    function liberacoesChart(qtdLiberado, qtdNaoLiberado)
+    {
+        let vendaPorTipoPagamento = document.getElementById('vendaPorTipoPagamento').getContext('2d');
+
+        liberacoes = new Chart(vendaPorTipoPagamento, {
+            type: 'pie',
+            data: {
+                labels: [qtdLiberado + ' Clientes liberado', qtdNaoLiberado + ' Clientes não liberado'],
+                datasets: [{
+                    data: [qtdLiberado, qtdNaoLiberado],
+                    backgroundColor: [
+                        'rgba(52, 110, 245)',
+                        'rgba(252, 75, 108)',
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+
+    var graficoVendasMes;
+
+    function pedidosDeVendasChart(faturados, naoFaturados)
+    {
+        let chartPedidosDeVendas = document.getElementById('chartPedidosDeVendas').getContext('2d');
+
+        graficoVendasMes = new Chart(chartPedidosDeVendas, {
+            type: 'bar',
+            data: {
+                labels: ["Vendas Faturadas", "Vendas não Faturadas"],
+                datasets: [{
+                    data: [faturados, naoFaturados],
+                    backgroundColor: [
+                        '#4ab858',
+                        '#fc4b6c',
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                legend: {
+                    display: false
+                },
+                scales: {
+                    xAxes: [{
+                        barPercentage: 0.4,
+                        ticks: {
+                            beginAtZero: true
+                        },
+                        gridLines: {
+                            drawOnChartArea: false,
+                            display: false
+                        }
+                    }],
+                    yAxes: [{
+                        ticks: {
+                            maxTicksLimit: 5
+                        },
+                        gridLines: {
+                            drawBorder: false
+                        }
+                    }]
+                }
+            }
+        });
+        
+        $('#lblTotalVendaFaturadas').text(faturados)
+        $('#lblTotalVendaNaoFaturadas').text(naoFaturados)
+    }
+
+    var graficoClientesMes;
+
+    function ClientesChart(Enterprise, easyRen)
+    {
+        let tiposClientesGrafico = document.getElementById('tiposClientesGrafico').getContext('2d');
+
+        graficoClientesMes = new Chart(tiposClientesGrafico, {
+            type: 'bar',
+            data: {
+                labels: ["Clientes Enterprise", "Clientes EasyRen"],
+                datasets: [{
+                    data: [Enterprise, easyRen],
+                    backgroundColor: [
+                        '#326cf5',
+                        '#326cf5'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                legend: {
+                    display: false
+                },
+                scales: {
+
+                    xAxes: [{
+                        barPercentage: 0.4,
+                        ticks: {
+                            beginAtZero: true
+                        },
+                        gridLines: {
+                            drawOnChartArea: false,
+                            display: false
+                        }
+                    }],
+                    yAxes: [{
+                        ticks: {
+                            maxTicksLimit: 5
+                        },
+                        gridLines: {
+                            drawBorder: false
+                        }
+                    }]
+                }
+            }
+        });
+
+        $('#lblTotalClientesEnterprise').text(Enterprise);
+        $('#lblTotalClientesEasyRen').text(easyRen);
+    }
+</script>

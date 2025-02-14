@@ -1,0 +1,226 @@
+<?php include_once "app/views/inc/header.html"; ?>
+
+<div class="tab-pane active" id="A">
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+        <div class="col-xs-12 col-sm-12 box-heading">
+            <strong><span class="glyphicon glyphicon-list"></span> Integrador Contábil</strong> - <?php echo $view_listaClienteContabilidade[0]['nomeContabilidade']; ?>
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <div class="panel panel-primary">
+                    <!-- Default panel contents -->
+                    <div class="panel-heading">Lista de clientes</div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Pesquisar" name="buscaCliente">
+                                <div class="input-group-btn">
+                                    <button class="btn btn-default" type="submit"><i class="glyphicon glyphicon-search"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- List group -->
+                    <div class="list-group">
+                        <?php foreach($view_listaClienteContabilidade as $cliente): ?>
+                        <a href="/iContabil/dadosFiscais/<?php echo date(Y) ?>/11/empresa/<?php echo $this->criptografaParametro($cliente['token']) ?>" class="list-group-item">
+                            <strong><?php echo $cliente['nome'] ?></strong> - <small><?php echo $cliente['cnpjCpf'] ?></small><br/>
+                            <small><?php echo $cliente['razao'] ?>, <?php echo $cliente['nomeCidadecliente'] ?>-<?php echo $cliente['siglaUfcliente'] ?></small>
+                        </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="row">
+
+                    <div class="col-md-12">
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <?php
+                                    if($this->getQueryStrinParametro($_SERVER[REQUEST_URI])["mesAtual"] == true){
+                                        echo 'Mês atual <span class="caret"></span>';
+                                        $pInicial = date('Y-m-01');
+                                        $pFinal   = date('Y-m-t');
+                                    }
+                                    else{
+                                        echo 'Mês anterior <span class="caret"></span>';
+                                        $pInicial = date('Y-m-01', strtotime('-1 Month'));
+                                        $pFinal   = date('Y-m-t', strtotime('-1 Month'));
+                                    }
+                                ?>
+                            </button>
+                            <ul class="dropdown-menu pull-right open">
+                                <li>
+                                    <a href="<?php echo $_SERVER['REDIRECT_URL'] ?>?mesAtual=true">Mês atual</a>
+                                </li>
+                                <li>
+                                    <a href="<?php echo $_SERVER['REDIRECT_URL'] ?>">Mês anterior</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <a href="<?php echo $_SERVER['REQUEST_URI'] ?>" class="btn btn-primary" type="submit"><span class="glyphicon glyphicon-refresh"></span> Atualizar</a>
+
+                        <span>
+                            <span class="glyphicon glyphicon-calendar" aria-hidden="true"></span>
+                            <span style="font-size: 16px;"><?php echo substr($pInicial, 8, 2).' '.$this->converteData->Mes(substr($pInicial, 5, -3)).' '.substr($pInicial, 0, 4); ?> à <?php echo substr($pFinal, 8, 2).' '.$this->converteData->Mes(substr($pFinal, 5, -3)).' '.substr($pFinal, 0, 4); ?></span>
+                        </span>
+
+                        <hr>
+
+                    </div>
+
+                    <!--<div class="col-md-12">
+                        <div class="panel panel-default">
+                            &lt;!&ndash; Default panel contents &ndash;&gt;
+                            <div class="panel-heading">Clientes</div>
+
+                            <div class="panel-body">
+                                <h1 class="text-center">
+                                    <span class="fs1" aria-hidden="true" data-icon=""></span>
+                                    <?php echo count($view_listaClienteContabilidade) ?>
+                                </h1>
+                            </div>
+
+                            <div class="panel-footer">&nbsp;</div>
+
+                        </div>
+                    </div>-->
+
+                    <div class="col-md-6">
+                        <div class="panel panel-default">
+                            <!-- Default panel contents -->
+                            <div class="panel-heading">Total de clientes que enviram arquivos</div>
+
+                            <div class="panel-body">
+                                <h1 class="text-center text-success">
+                                    <i class="fa fa-file-code-o" aria-hidden="true"></i>
+                                    <?php echo $view_totalArquivo ?>
+                                </h1>
+                            </div>
+
+                            <div class="panel-footer text-right">
+                                <a href="/iContabil/totalArquivo/<?php echo date('Y') ?>/11/codigoContabilidade/<?php echo $this->criptografaParametro($view_listaClienteContabilidade[0]['codigoContabilidade']) ?>/pInicial/<?php echo $pInicial ?>/pFinal/<?php echo $pFinal ?>/enviado/true">Ver detalhes <i class="fa fa-arrow-circle-o-right" aria-hidden="true"></i> </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="panel panel-default">
+                            <!-- Default panel contents -->
+                            <div class="panel-heading">Total de clientes que não enviaram arquivo</div>
+
+                            <div class="panel-body">
+                                <h1 class="text-center text-danger">
+                                    <i class="fa fa-file-code-o" aria-hidden="true"></i>
+                                    <?php echo count($view_listaClienteContabilidade) - $view_totalArquivo ?>
+                                </h1>
+                            </div>
+
+                            <div class="panel-footer text-right">
+                                <a href="/iContabil/totalArquivo/<?php echo date('Y') ?>/11/codigoContabilidade/<?php echo $this->criptografaParametro($view_listaClienteContabilidade[0]['codigoContabilidade']) ?>/pInicial/<?php echo $pInicial ?>/pFinal/<?php echo $pFinal ?>/enviado/false">Ver detalhes <i class="fa fa-arrow-circle-o-right" aria-hidden="true"></i> </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <div class="panel panel-default">
+                            <!-- Default panel contents -->
+                            <div class="panel-heading">Arquivos fiscais</div>
+
+                            <div class="panel-body">
+                                <div>
+                                    <canvas id="canvasLine"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<?php include_once "app/views/inc/footer.html"; ?>
+
+<script>
+
+    var randomScalingFactor = function() {
+        return Math.round(Math.random() * 100);
+        //return 0;
+    };
+    var randomColorFactor = function() {
+        return Math.round(Math.random() * 255);
+    };
+    var randomColor = function(opacity) {
+        return 'rgba(' + randomColorFactor() + ',' + randomColorFactor() + ',' + randomColorFactor() + ',' + (opacity || '.3') + ')';
+    };
+
+
+    var dadosConfig = consultaRead('/iContabil/getListaArquivosFiscais/<?php echo date(Y) ?>/11', '<?php echo implode(',', array_column($view_listaClienteContabilidade, "cnpjCpf")) ?>').responseJSON;
+
+    var configLine = {
+        type: 'line',
+        data: {
+            labels: dadosConfig.mes,
+            datasets: [
+                {
+                    label: dadosConfig.label,
+                    data: dadosConfig.data,
+                    fill: false
+                }
+            ]
+        }
+
+    };
+
+    $.each(configLine.data.datasets, function(i, dataset) {
+        dataset.borderColor = randomColor(0.4);
+        dataset.backgroundColor = randomColor(0.5);
+        dataset.pointBorderColor = randomColor(0.7);
+        dataset.pointBackgroundColor = randomColor(0.5);
+        dataset.pointBorderWidth = 1;
+    });
+
+    window.onload = function() {
+        var ctx = document.getElementById("canvasLine").getContext("2d");
+        window.myLine = new Chart(ctx, configLine);
+    };
+</script>
+
+<script>
+    $('[name="buscaCliente"]').keyup(function (e) {
+        var code = e.keyCode || e.which;
+        if (code == '9') return;
+        if (code == '27') $(this).val(null);
+        var $rows = $(this).closest('.panel').find('.list-group a');
+        var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+        $rows.show().filter(function () {
+            var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+            return !~text.indexOf(val);
+        }).hide();
+    });
+</script>

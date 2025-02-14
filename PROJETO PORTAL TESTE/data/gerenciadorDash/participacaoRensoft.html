@@ -1,0 +1,159 @@
+<?php include_once "app/views/inc/header.html"; ?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER[REQUEST_URI])['filtroSolicitacao'];
+
+?>
+
+<div class="tab-pane active" id="A">
+
+
+    <br class="visible-xs">
+    <div class="col-xs-12 col-sm-12 zeroPadding">
+
+        <!--inclui as tabes de tipos de arquivos-->
+        <?php include_once "app/views/gerenciadorDash/cabecalho.html"; ?>
+
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <div class="tab-content">
+                    <div class="tab-pane <?php if($this->getParam('tab') == 'fiscal' || !$this->getParam('tab')){echo 'active';} ?>" id="fiscal">
+                        <br />
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="colunaTabelaParticipacaoRegial">REGIÃO</th>
+                                                <th class="colunaTabelaParticipacaoFranquia">FRANQUIA/REVENDAS ATIVAS</th>
+                                                <th class="text-right">CILENTES</th>
+                                                <th class="text-right">LICENÇA</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php 
+
+                                            $total_franquia = 0;
+                                            $total_clientes = 0;
+                                            $total_lisenca  = 0;
+
+                                            foreach($view_listaParticipacao as $lista):
+                                            $total_franquia += $lista['totalRevendas'];
+                                            $total_clientes += $lista['totalClientes'];
+                                            $total_lisenca  += $lista['totalAplicativos'];
+                                            ?>
+                                            <tr>
+                                                <td>
+                                                    <a href="?regiao=<?php echo $lista['regiao'] ?>"> <?php echo $lista['regiao'] ?></a>
+                                                </td>
+                                                <td>
+                                                    <?php echo $lista['totalRevendas'] ?>
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $lista['totalClientes'] ?>
+                                                </td>
+                                                <td class="text-right">
+                                                    <?php echo $lista['totalAplicativos'] ?>
+                                                </td>
+                                            </tr>
+                                            <?php endforeach;?>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td class="textoNegrito">TOTAL</td>
+                                                <td class="textoNegrito">
+                                                    <?php echo number_format($total_franquia, 0, ',', '.');?>
+                                                </td>
+                                                <td class="textoNegrito text-right">
+                                                    <?php echo number_format($total_clientes, 0, ',', '.');?>
+                                                </td>
+                                                <td class="textoNegrito text-right">
+                                                    <?php echo number_format($total_lisenca, 0, ',', '.');?>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-bordered table-hover table-striped cursorLink">
+                                    <thead>
+                                        <tr>
+                                            <th>Revenda/Franquia</th>
+                                            <th class="text-right">Clientes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php
+                                        $i = 1;
+
+                                        foreach($view_participantesMasterDetalhes as $chave => $participantes):
+                                        ?>
+                                        <tr class="mostraMasterDetalhesDaConsulta">
+                                            <td onclick='mostrDetalhesResumoParticipacaoPorRegiao("ParticipacaoRegiao<?php echo $chave;?>","?regiao=<?php echo $participantes[regiaoUf]?>&revenda=<?php echo $participantes[Revendacodigo]?>")'>
+                                               <span><?php echo $participantes['Revenda'];?></span>
+                                            </td>
+
+                                            <td onclick='mostrDetalhesResumoParticipacaoPorRegiao("ParticipacaoRegiao<?php echo $chave;?>","?regiao=<?php echo $participantes[regiaoUf]?>&revenda=<?php echo $participantes[Revendacodigo]?>")' class="text-right tamanhoColuna">
+                                                <?php echo $participantes['Qtdclientes'];?>
+                                            </td>
+
+                                        </tr>
+                                        <tr style="display: none" class="recebeDadosVindoDoBancoDeDetalhes" id="tabelaParticipacaoRegiao<?php echo $chave;?>">
+                                            <td colspan="3">
+                                                <table class="table table-striped table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Estado</th>
+                                                            <th class="tamanhoColunaGriInternaMeio">Cidade</th>
+                                                            <th class="text-right tamanhoColunaGriInterna">Clientes</th>
+                                                        </tr>
+                                                    </thead>
+                                               
+                                                    <tbody id="modeloParticipacaoRegiao<?php echo $chave;?>" style="display: none;">
+                                                        <td>@@estadoCliente@@</td>
+                                                        <td class="">@@cidadeCliente@@</td>
+                                                        <td class="text-right">@@Qtdclientes@@</td>
+                                                    </tbody>
+                            
+                                                    <tbody id="ParticipacaoRegiao<?php echo $chave;?>"></tbody>
+                                                        
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                          <td colspan="3" style="display:none;"></td>  
+                                        </tr>
+                                        <?php
+                                        $i++;
+                                        endforeach;
+                                        ?>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <?php include_once "app/views/inc/footer.html"; ?>
+    <?php include_once "app/views/gerenciadorDash/rodape.html"; ?>
+
+    <script src="/public/js/modulo/gestaoProjeto/listaSolicitacao.min.js?v.2.49"></script>
+    <script src="/public/js/modulo/dashBoard/dashBoard.js?v.2.49"></script>
+    <script>
+        var dataAtual = "<?php echo date(Y)?>";
+    </script>

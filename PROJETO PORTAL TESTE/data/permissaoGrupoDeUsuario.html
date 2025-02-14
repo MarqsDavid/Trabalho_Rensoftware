@@ -1,0 +1,365 @@
+<?php include_once "inc/header.html"; ?>
+
+    <div class="tab-pane active" id="A">
+          
+    <?php include_once "inc/sidebarLeft.html"; ?>
+      <br class="visible-xs">
+      <div class="col-xs-12 col-sm-12 zeroPadding">
+      <div class="col-xs-12 col-sm-12 box-heading">
+       <strong><span class="glyphicon glyphicon-list"></span> Permissão de usuário por grupo</strong> 
+    </div>
+        <br>          
+          
+         <ul class="nav nav-tabs faq-cat-tabs">
+          <li><a href="/usuarioPermissoes/index/<?php echo date('Y') ?>/7"><font><font>Grupos de usuários</font></font></a></li>
+          <li class="active"><a href="#"><font><font><span class="glyphicon glyphicon-cog"></span> Configurar permissão por grupo
+          </font></font></a></li>
+        </ul>
+
+        <div class="tab-content faq-cat-content">
+          <div class="tab-pane active in fade" id="faq-cat-1">
+
+          <div class="alert" style="display: none;"></div>
+
+              <?php if (!$this->getParam('grupo')) { ?>
+              
+              <form action="/usuarioPermissoes/permissaoGrupoDeUsuario/<?php echo date('Y') ?>/7/grupo/1" method="post">
+              
+              <div class="btn-group">
+              <button type="button" class="btn btn-primary disabled"><span class="glyphicon glyphicon-user"></span> Selecione um ou mais grupos</button>
+              <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-share-alt"></span> Avançar</button>
+            </div>
+            <hr>
+            
+            <!--tabela de grupos de usuario-->
+              <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="checkTodosGrupos" onchange='checkar("grupos", "checkTodosGrupos")'></th>
+                    <th>Título</th>
+                  </tr>
+                </thead>
+                <tbody id="grupos">
+
+                  <?php foreach ($view_listaTipoUsuario as $grupo) { ?> 
+                  <tr>
+                    <td style="width:4%;"><div class="btn btn-default"><input type="checkbox" name="grupo[]" value="<?php echo $grupo['codigo'] ?>" class="checkPagina"></div></td>
+                    <td><strong><?php echo $grupo['nome'] ?></strong></td>
+                  </tr>
+                  <?php } ?>
+                </tbody>
+                </table>
+                  <!--fim da tabela de grupos de usuario-->
+                  <br>
+                  </form>
+
+                  <?php } ?>
+
+                  <?php if ($this->getParam('grupo')) { ?>
+                  
+                  <form name="formUsuario" id="formUsuario"  class="form-horizontal crud form1" action="#" param="POST,/usuarioPermissoes/gravaPermissaoGrupo/<?php echo date('Y') ?>/7/grupo/<?php echo $this->getParam('grupo'); ?>, /usuarioPermissoes/index/<?php echo date('Y'); ?>/7" method="post">
+
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-primary disabled"><span class="glyphicon glyphicon-user"></span> Escolha as opções abaixo</button>
+                    <a href="/usuarioPermissoes/permissaoGrupoDeUsuario/<?php echo date('Y'); ?>/7" class="btn btn-primary"><span class="glyphicon glyphicon-chevron-left"></span> Voltar para os grupos</a>
+
+                      <div class="col-md-4">
+                        <select id="tipoEvento" name="tipoEvento" class="form-control" onchange='modalInfo((this.options[this.selectedIndex].value));'>
+                          <option value="">Opções de atualização</option>
+                          <option value="1">Cadastrar sugestão de permissão</option>
+                          <option value="2">Atualização parcial</option>
+                          <option value="3">Atualizar total</option>
+                        </select>
+                      </div>
+
+                      <span class="loand"><img src="/public/img/loading.gif" width="30" height="30"></span>
+                      <button class="btn btn-success" type="submit"><span class="glyphicon glyphicon-ok"></span> Salvar configurações</button>
+                    </div>
+                    <hr>
+
+                  <?php  foreach ($view_idGrupos as $codGrupos) { ?>
+                          <input type="hidden" name="codGruposs[]" value="<?php echo $codGrupos; ?>">
+                          <div id="paginasSelecionadas"></div>
+                  <?php } ?>
+                  <div class="well">
+
+                  <?php foreach ($view_listapermissaoAcaoGrupo as $AcoesPermitidas) { 
+                        $AcoesPerm[] = $AcoesPermitidas['tipo_acao'];
+                      } ?>
+                     
+                    <label class="control-label" for="tipoEvento1">Ações do usuário</label>
+                    &nbsp;
+                    <div class="btn btn-default"><input type="checkbox" name="acao[]" id="tipoEvento1" value="1"
+                    <?php if (in_array(1, $AcoesPerm)) { echo "checked";} ?>>
+                    </div>
+                    Visualizar
+                    &nbsp;
+                    <div class="btn btn-default"><input type="checkbox" name="acao[]" id="tipoEvento2" value="2"
+                    <?php if (in_array(2, $AcoesPerm)) { echo "checked";} ?>>
+                    </div>
+                    Cadastrar
+                    &nbsp;
+                    <div class="btn btn-default"><input type="checkbox" name="acao[]" id="tipoEvento3" value="3"
+                    <?php if (in_array(3, $AcoesPerm)) { echo "checked";} ?>
+                    ></div>
+                    Editar
+                    &nbsp;
+                    <div class="btn btn-default"><input type="checkbox" name="acao[]" id="tipoEvento3" value="4"
+                    <?php if (in_array(4, $AcoesPerm)) { echo "checked";} ?>
+                    ></div>
+                    Excluir
+                    &nbsp;                   
+                    
+                  </div>
+
+                  <style>
+                  .dataTables_wrapper{width: 50% !important; clear: right !important; float: left;}
+                  </style>
+
+                  <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatablePerm" style="width:100% !important;">
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" id="checkTodos1" onchange='checkar("paginaNormal", "checkTodos1")'></th>
+                        <th>Páginas do sistema</th>
+
+                      </tr>
+                    </thead>
+                    <tbody id="paginaNormal">
+
+                      <?php foreach ($view_listapermissaoGrupo as $permitidas) { 
+                        $permissoes[] = $permitidas['codigo_pagina'];
+                      } ?>
+                       
+                      <?php foreach ($view_listaPagina as $pagina) { ?>
+                      <?php if (!in_array($pagina['codigo'], $permissoes)) { ?>
+
+                      <tr id="<?php echo $pagina['codigo'] ?>">
+
+                        <td style="width:4%;">                            
+                            <div class="btn btn-default" id="cor<?php echo $pagina['codigo'] ?>"><input type="checkbox" onclick='addRemPermPagina(<?php echo $pagina['codigo'] ?>), addPagina(<?php echo $pagina['codigo'] ?>);' class="checkPagina" id="ck<?php echo $pagina['codigo'] ?>" name="pagina[<?php echo $pagina['codigo'] ?>]" value="<?php echo $pagina['codigo'] ?>"></div>
+                          </td>
+                           
+                           <td>
+                            <?php echo $pagina['icone'] ?> <strong><?php echo $pagina['nome'] ?></strong>
+                           </td>   
+
+                      </tr>
+
+                         <?php } }?>
+
+                       </tbody>
+                       <table>
+
+                       <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable" style="width:100%; float:left">
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" id="checkTodos2" onchange='checkar("paginaPermitida", "checkTodos2")'></th>
+                        <th>Páginas permitidas</th>
+
+                      </tr>
+                    </thead>
+                    <tbody id="paginaPermitida">
+                       
+                      <?php foreach ($view_listaPagina as $pagina) { ?>
+                       <?php if (in_array($pagina['codigo'], $permissoes)) { ?>
+                      <tr id="<?php echo $pagina['codigo'] ?>">
+                        <td style="width:4%;">                             
+                            <div class="btn btn-info" id="cor<?php echo $pagina['codigo'] ?>"><input type="checkbox" onclick='addRemPermPagina(<?php echo $pagina['codigo'] ?>),addPagina(<?php echo $pagina['codigo'] ?>);' class="checkPagina" name="pagina[<?php echo $pagina['codigo'] ?>]" value="<?php echo $pagina['codigo'] ?>" checked></div>
+                           </td>
+                        <td>
+                             <?php echo $pagina['icone'] ?> <strong><?php echo $pagina['nome'] ?></strong>
+                          
+                        </td>
+                      </tr>
+                      <?php } } ?>
+
+                       </tbody>
+                       <table>
+
+                         </form>
+
+                         <div class="modal fade" id="modalInfoAcao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                              <h4 class="modal-title text-info" id="myModalLabel"><div id="textoTitulo"></div></h4>
+                            </div>
+                            <div class="modal-body">
+                            <div class="alerta alert-info" role="alert">
+                            <div id="textoInfo"></div>
+                           </div>
+
+                            </div>
+                            <div class="modal-footer">
+                             <a href="#" class="btn btn-primary" data-dismiss="modal" onclick='limpaInfo();'>Entendi.</a>
+                            </div>
+                          
+                        </div>
+                      </div>
+                    </div><!--fim do modal de informação sobre cada tipo de evento-->
+
+                        <?php } ?>
+                      </div>
+
+                  
+
+                  </div>  
+                 
+      </div>
+    
+    </div>
+
+    <div class="row"></div>
+
+
+<?php include_once "inc/footer.html"; ?>
+
+ <script type="text/javascript">
+
+    $('#datatablePerm').dataTable({
+      "bPaginate": false,
+      "bInfo": false,
+      "bLengthChange": false,
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+
+
+  });
+
+</script>
+
+<script type="text/javascript">
+
+    $('#datatable').dataTable({
+      "bPaginate": false,
+      "bInfo": false,
+      "bLengthChange": false,
+      "oLanguage": {
+        "sPaginationType": "full_numbers",          
+        "sProcessing":   "Processando...",
+        "sLengthMenu":   "Mostrar _MENU_ registros",
+        "sZeroRecords":  "Não foram encontrados resultados",
+        "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+        "sInfoEmpty":    "0 a 0 de 0 registros",
+        "sInfoFiltered": "(total _MAX_)",
+        "sInfoPostFix":  "",
+        "sSearch":       "Buscar:",
+        "sUrl":          "",
+        "oPaginate": {
+          "sFirst":    "<<",
+          "sPrevious": "Anterior",
+          "sNext":     "Seguinte",
+          "sLast":     ">>"
+        }
+      }
+
+
+  });
+
+</script>
+
+<script>
+    function modalInfo(op){
+
+    $('#modalInfoAcao').modal({show: true, keyboard: true, backdrop: true, backdrop: 'static'});
+
+    if (op == 1) {
+    $('#textoTitulo').append("Sugestão de permissão");
+    $('#textoInfo').append("Esta opção não afeta as permissões dos usuários ja cadastrados e sim aos novos usuários. Sempre que um novo usuário for cadastrado tanto via API quanto via formulário este receberá automaticamente as permissões de acordo com o grupo em que ele fará parte.");
+    };
+
+     if (op == 2) {
+    $('#textoTitulo').append("Atualização parcial");
+    $('#textoInfo').append("<strong>Está opção atualiza os usuários ja existentes no sistema apenas nas páginas que forem marcadas ou desmarcadas, ou seja:</strong> Se você seleciona um grupo e desmarca apenas a página <strong>PERFIL</strong> todos os usuários do grupo não terão acesso mais a está página. Da mesma forma se for selecionado um grupo e for marcado apenas as páginas <strong>CENTRO DE DOWNLOADS E VCONTROL</strong> todos os usuários deste grupo passarão a ter acesso a estas página.");
+    };
+
+    if (op == 3) {
+    $('#textoTitulo').append("Atualização geral");
+    $('#textoInfo').append("<strong>Esta opção atualiza todos os usuários do grupo selecionado com as permissões configuradas, ou seja:</strong> Se existir um usuário com permissão personalizada, no momento da atualização este passará as mesmas permissões que os demais usuários do mesmo grupo");
+    };
+    
+    }
+
+    function limpaInfo(){
+    $('#textoTitulo').html('');        
+    $('#textoInfo').html('');
+    }
+
+    function addPagina(codigo){
+    $('#paginasSelecionadas').append('<input type="hidden" class="codigos" name="codPaginas[]" value="'+codigo+'">');
+    }
+
+    function limpaPost(){
+    $('.codigos').remove();        
+    }
+
+    function limpaPost(){
+    $('.codigos').remove();        
+    }
+
+    function addRemPermPagina(c){
+      //se for checkado é porque ta adicionando
+      if ($( "#ck"+c+"").is(':checked') )
+         {
+           $( "#"+c+"").clone().appendTo( "#paginaPermitida" );
+           $( "#paginaNormal #"+c+"").remove();
+           $( "#cor"+c+"").attr( "class" , "btn btn-info" );
+        }
+      else{
+          $( "#"+c+"").clone().appendTo( "#paginaNormal" );
+          $( "#paginaPermitida #"+c+"").remove();
+          $( "#cor"+c+"").attr( "class" , "btn btn-default" );
+      }  
+
+    };
+
+</script>
+
+          <script src="/public/js/ajaxCrud.js?v.2.49"></script> 
+
+          <script type="text/javascript">
+
+              $('.collapse').on('show.bs.collapse', function() {
+                var id = $(this).attr('id');
+                $('a[href="#' + id + '"]').closest('.panel-heading').addClass('active-faq');
+                $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-minus"></i>');
+              });
+              $('.collapse').on('hide.bs.collapse', function() {
+                var id = $(this).attr('id');
+                $('a[href="#' + id + '"]').closest('.panel-heading').removeClass('active-faq');
+                $('a[href="#' + id + '"] .panel-title span').html('<i class="glyphicon glyphicon-plus"></i>');
+              });
+
+          </script>
+
+            <script>
+            function checkar(idTbody, idCheckTodos){
+
+                if ($( "#"+idCheckTodos+"").is(':checked')){
+
+                $("#"+idTbody+" .checkPagina").prop("checked", true);
+
+              }else{
+
+                $("#"+idTbody+" .checkPagina").prop("checked", false);
+              }
+            }
+          </script>
+

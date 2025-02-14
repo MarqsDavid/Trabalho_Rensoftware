@@ -1,0 +1,126 @@
+</div>
+</div>
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalProgressoProcesso" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <!--
+                    <span class="text-center msg-progresso"></span>
+                    <div class="progress progress-striped active page-progress-bar">
+                        <div class="progress-bar statusProgressoBarra"></div>
+                    </div>
+                -->
+                <span class="load">
+                    <img src="/public/img/loading.gif" width="60" height="60"> Aguarde...
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+  <hr>
+  <p class="text-center text-muted">
+  Rensoftware Desenvolvimento de Sistemas LTDA. - © Copyright <?php echo date('Y'); ?> - Todos os direitos reservados.
+  </p>
+</footer>
+
+<?php include_once "modalCompartilhar.html"; ?>
+
+<script src="/public/js/jquery.1.11.0.js?v.2.49"></script>
+<script src="/public/js/bootstrap.js?v.2.49"></script>
+<script src="/public/js/jquery.dataTables.js?v.2.49"></script>
+<script src="/public/js/mascara.js?v.2.49"></script>
+<script src="/public/js/validacao.form.js?v.2.49"></script>
+<script src="/public/js/bootstrap-select.js?v.2.49"></script>
+<script src="/public/js/tab-vertical-personalizada.js?v.2.49"></script>
+<script src="/public/js/chart/dist/Chart.bundle.js?v.2.49"></script>
+<script src="/public/js/renScript.js?v.2.49"></script>
+
+<script src="/public/js/summerNote/summernote.js?v.2.49"></script>
+<!--notificação-->
+
+<script type="text/javascript" src="/system/lib/notifica/pnotify.core.js?v.2.49"></script>
+<script type="text/javascript" src="/system/lib/notifica/pnotify.desktop.js?v.2.49"></script>
+<script type="text/javascript" src="/system/lib/notifica/pnotify.buttons.js?v.2.49"></script>
+
+
+<script type="text/javascript">
+  function MM_goToURL() {
+   var i, args=MM_goToURL.arguments; document.MM_returnValue = false;
+   for (i=0; i<(args.length-1); i+=2) eval(args[i]+".location='"+args[i+1]+"'");
+  }
+</script>
+
+<script type='text/javascript'>
+  $('[data-toggle=offcanvas]').click(function(e) {
+      
+      $( ".sidebar-offcanvas" ).css( "background-color", "#f60" );
+      $('.row-offcanvas').toggleClass("active");
+
+  });
+</script>
+
+</body>
+</html>
+
+<?php include_once "modalConfirmacao.html"; ?>
+
+
+<?php  if( $this->GetParam('ac') != ""){
+    include_once "alertamensagens.html";
+}?>
+
+
+<script type="text/javascript">
+
+    var tokenClienteSocket = null;
+
+    if($('#tokenUserSocket').val()){
+        tokenClienteSocket = $('#tokenUserSocket').val();
+    }
+
+    if($('#tokenUserSocket').val()){
+        tokenClienteSocket = $('#tokenUserSocket').val();
+
+        webSocketInit(tokenClienteSocket);
+
+        sockOnopen();
+
+        sockOnmessage();
+
+        sockOnerror();
+
+        sockOnclose();
+    }
+
+</script>
+
+<script type="text/javascript">
+  $(window).load(function() {
+    $('.btn-submit').attr('disabled', false);
+  });
+</script>
+
+
+<?php
+    if($_SESSION['setAlertMsg']){?>
+
+        <script type="text/javascript">
+            notifica(
+                    "Alerta",
+                    "<?php echo $_SESSION['setAlertMsg']['descricao'] ?>",
+                    false,
+                    "<?php echo $_SESSION['setAlertMsg']['tipoMsg'] ?>",
+                    true,
+                    "<?php echo $_SESSION['setAlertMsg']['tempoDuracao'] ?>",
+                    false,
+                    true
+            );
+        </script>
+
+<?php } unset($_SESSION['setAlertMsg']); ?>

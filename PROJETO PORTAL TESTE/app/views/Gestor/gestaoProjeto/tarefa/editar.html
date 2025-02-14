@@ -1,0 +1,795 @@
+<?php
+    include_once "app/views/Gestor/inc/header.html"; 
+    $configuracao = model::configuracao(); 
+    $urlArquivo = $configuracao['bucketAction']['urlS3'].$configuracao['bucketAction']['bucketPastaGestaoProjeto'];
+
+    function funcionarioResponsavelTarefa(array $funcionario) {
+        return ($funcionario["codigoParticipante"] === $funcionario["id_funcionario_responsavel"]) ? "checked='checked'" : "";
+    }
+?>
+
+<link href="/public/css/bootstrap-select.css?v2.0.2.3" rel="stylesheet">
+<link href="/public/css/froala_editor.css?v2.0.2.3" type="text/css" rel="stylesheet" />
+<style>
+    .froala-editor.f-basic {
+        z-index: 10;
+    }
+
+    .eventosProspect {
+        border-radius: 6px;
+        border: 1px solid #dedede;
+        border-left: 4px solid #dedede;
+    }
+
+    [type=radio].with-gap:checked+label:after,
+    [type=radio].with-gap:checked+label:before,
+    [type=radio]:checked+label:after {
+        background-color: #346ef5;
+        border: 2px solid #346ef5;
+    }
+
+    .containerConteudoParticipante {
+        overflow: scroll;
+        height: 320px;
+    }
+</style>
+
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Tarefas da Release -
+            <?php echo $view_tarefa['codigo']; ?>
+        </h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Edição</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <a href="<?php echo $this->getEstadoUrl('/releases/itensDeRelease');?>" class="btn btn-success"><i
+                        class="mdi mdi-reply"></i> Voltar </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs customtab2" role="tablist" id="myTab">
+                            <li class="nav-item">
+                                <a href="#dados"
+                                    onclick="alteraUrl('/Gestor/releases/tarefaEditar/<?php echo date(Y); ?>/169/id/<?php echo $this->GetParam(id); ?>#dados')"
+                                    role="tab" data-toggle="tab"
+                                    class="nav-link show <?php echo (empty($this->GetParam('tab')) || $this->GetParam('tab') == 'dados') ? 'active' : ''; ?>">
+                                    Dados
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#participante"
+                                    onclick="alteraUrl('/Gestor/releases/tarefaEditar/<?php echo date(Y); ?>/169/id/<?php echo $this->GetParam(id); ?>/tab/participante/#participante')"
+                                    role="tab" data-toggle="tab"
+                                    class="nav-link show <?php echo ($this->GetParam('tab') == 'participante') ? 'active' : ''; ?>">
+                                    Participantes
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#comentario"
+                                    onclick="alteraUrl('/Gestor/releases/tarefaEditar/<?php echo date(Y); ?>/169/id/<?php echo $this->GetParam(id); ?>/tab/comentario/#comentario')"
+                                    role="tab" data-toggle="tab"
+                                    class="nav-link show <?php echo ($this->GetParam('tab') == 'comentario') ? 'active' : ''; ?>">
+                                    Comentários
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#anexo"
+                                    onclick="alteraUrl('/Gestor/releases/tarefaEditar/<?php echo date(Y); ?>/169/id/<?php echo $this->GetParam(id); ?>/tab/anexo/#anexo')"
+                                    role="tab" data-toggle="tab"
+                                    class="nav-link show <?php echo ($this->GetParam('tab') == 'anexo') ? 'active' : ''; ?>">
+                                    Anexos
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <br />
+                        <div class="tab-content" id="tabPage">
+                            <div class="tab-pane <?php echo (empty($this->GetParam('tab')) || $this->GetParam('tab') == 'dados') ? 'active show' : ''; ?>"
+                                id="dados" role="tab">
+                                <form id="formRequestSolicitacao" class="GestorCrudd"
+                                    action="/Gestor/releases/tarefaAlterar/<?php echo date(Y) ?>/169/id/<?php echo $this->criptografaParametro($view_tarefa['codigo']); ?>"
+                                    method="post">
+
+                                    <!-- <input type="hidden" name="solicitacao"
+                                        value="<?php echo $view_tarefa[id_solicitacao]; ?>" /> -->
+                                        <input type="hidden" name="solicitacaoCodigo" value="<?php echo $view_tarefa['id_solicitacao']; ?>" />
+
+                                    <div class="row">
+                                        <div class="col-md-9 form-group">
+                                            <label>Descrição * </label>
+                                            <input type="text" name="nome" class="form-control"
+                                                value="<?php echo $view_tarefa['titulo']; ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Prioridade *</label>
+                                            <select id="prioridadeTarefa" name="prioridade" class="form-control"
+                                                data-live-search="true">
+                                                <option value="">Selecione</option>
+                                            </select>
+                                            <span class="help-block"></span>
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Início previsto *</label>
+                                            <input type="text" name="inicioPrevisto" class="form-control datepicker"
+                                                autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_data)"
+                                                value="<?php echo $this->converteData->ConvDate($view_tarefa['inicio_previsto']); ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Fim previsto *</label>
+                                            <input type="text" name="fimPrevisto" class="form-control datepicker"
+                                                autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_data)"
+                                                value="<?php echo $this->converteData->ConvDate($view_tarefa['fim_previsto']); ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Início real</label>
+                                            <input type="text" name="inicioReal" class="form-control datepicker"
+                                                autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_data)"
+                                                value="<?php echo $this->converteData->ConvDate($view_tarefa['inicio_real']); ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Fim real</label>
+                                            <input type="text" name="fimReal" class="form-control datepicker"
+                                                autocomplete="off" maxlength="10" onkeypress="mascara(this,mask_data)"
+                                                value="<?php echo $this->converteData->ConvDate($view_tarefa['fim_real']); ?>">
+                                            <span class="help-block"></span>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <label>Status</label>
+                                            <select id="statusTarefa" name="statusTarefa" class="form-control"
+                                                data-live-search="true" <?php echo ($this->VerificaAction(67) == false)
+                                                ? 'disabled' : '' ?>>
+                                                <option value="">Selecione</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-3 form-group" id="divSolicitacaoTarefa">
+                                            <label>Solicitação</label>
+                                            <select id="solicitacaoTarefa" name="solicitacao" class="form-control"
+                                                data-live-search="true">
+                                                <!-- <option value="">Pesquisar pelo nome ou código</option> -->
+                                                <option value="<?php echo $view_tarefa['id_solicitacao']; ?>"><?php echo $view_tarefa['id_solicitacao']; ?></option>
+                                            </select>
+                                            <span class="help-block"></span>
+                                        </div>
+
+                                        <div class="col-md-6 form-group" id="">
+                                            <label>Projeto</label>
+                                            <select id="selectProjeto" name="projeto" class="form-control"
+                                                data-live-search="true">
+                                                <option value="">Selecione</option>
+                                            </select>
+                                            <span class="help-block"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 form-group">
+                                            <textarea class="form-control" id="edit"
+                                                name="conteudo"><?php echo htmlentities($view_conteudo[0]['texto']); ?></textarea>
+                                            <span class="help-block"></span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <button type="button" id="btn-adicionar-anexo"
+                                                class="btn btn-outline-secondary btn-sm">
+                                                <i class="fas fa-upload"></i>
+                                                Anexar Imagem
+                                            </button>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="table-responsive ">
+                                                <div class="dataTables_wrapper dt-bootstrap4">
+                                                    <table
+                                                        class="display nowrap table table-hover table-bordered table-striped tabela"
+                                                        cellspacing="0" tableexport-key="tableexport-1">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="">Imagem</th>
+                                                                <th class="">Título</th>
+                                                                <th class=""></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <!-- $bucket = model::configuracao()['bucketAction']['bucketPastaGestaoProjeto']; -->
+                                                            <?php
+                                                                
+                                                                $bucket = model::configuracao()['bucketAction'];
+                                                                $link = $bucket['protocolo'].$bucket['urlPublica']."/".$bucket['bucketPastaGestaoProjeto'];
+                                                                foreach($view_anexosTarefas as $anexoTarefa):
+                                                            ?>
+                                                            <tr>
+                                                                 <td width="5%"
+                                                                onclick="abriModalImg('<?php echo $anexoTarefa[titulo];?>', '<?php echo $link.$anexoTarefa[link_imagem]?>')">
+                                                                <img src="<?php echo $link.$anexoTarefa['link_imagem']?>"
+                                                                    alt="<?php echo $anexoTarefa['titulo'];?>"
+                                                                    class="img-fluid" />
+                                                            </td>
+                                                            <td>
+                                                                <a target="_blank"
+                                                                    href="<?php echo $link.$anexoTarefa['link_imagem']?>">
+                                                                    <?php echo $anexoTarefa['titulo'];?>
+                                                                </a>
+                                                            </td>
+
+
+                                                                <td width="100px" class="text-center">
+                                                                    <!-- <a class="btn btn-outline-secondary btn-sm"
+                                                                        target="_blank"
+                                                                        href="<?php echo $link.$anexoTarefa['link_imagem']?>">
+                                                                        <i class="fa fa-download"></i>
+                                                                    </a> -->
+                                                                    <button type="button"
+                                                                        class="btn btn-sm btn-outline-secondary"
+                                                                        onclick="editarAnexoTarefa('<?php echo $anexoTarefa[codigo]?>', '<?php echo $anexoTarefa[titulo]?>')">
+                                                                        <i class="fas fa-pencil-alt"></i>
+                                                                    </button>
+                                                                    <button type="button"
+                                                                        class="btn btn-sm btn-outline-secondary"
+                                                                        onclick="removerAnexoTarefa('/Gestor/releases/anexoTarefaApagar/<?php echo date(Y)?>/169/codigo/<?php echo $anexoTarefa[codigo]?>')">
+                                                                        <i class="fa fa-trash"></i>
+                                                                    </button>
+                                                                </td>
+                                                            </tr>
+                                                            <?php
+                                                                endforeach;
+                                                            ?>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="tab-pane <?php echo ($this->GetParam('tab') == 'participante') ? 'active show' : ''; ?>"
+                                id="participante" role="tab">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card card-default">
+                                            <div class="card-header"><strong>Funcionários matriz</strong>
+                                                <?php if ($this->VerificaActionGestor(63)) : ?>
+                                                <a href="#" class="btn btn-outline-secondary btn-xs float-right"
+                                                    onclick="addParticipante(6)">
+                                                    <i class="fa fa-plus"></i> Participante
+                                                </a>
+                                                <?php endif; ?>
+                                            </div>
+                                            <ul class="list-group">
+                                                <?php if(count($view_participantes) > 0): ?>
+                                                    <?php foreach($view_participantes as $funcionarioParticipante): ?>
+                                                        <li class="list-group-item">
+                                                            <div class="d-flex justify-content-between">
+                                                                <?php echo $funcionarioParticipante['nomeFuncionario'] ?>
+                                                                <?php if ($this->VerificaActionGestor(63)) : ?>
+                                                                    <div class="d-flex justify-content-between" style="gap: 0.75rem">
+                                                                        <div class="d-flex" title="Marcar funcionário como responsável da tarefa">
+                                                                            <input type="checkbox" class="ios" name="id_funcionario_responsavel" value="<?php echo $funcionarioParticipante['codigoParticipante']; ?>" onclick="marcarFuncionarioComoResponsavel(this, '<?php echo $view_tarefa[codigo]; ?>')" <?php echo funcionarioResponsavelTarefa($funcionarioParticipante); ?>/>
+                                                                        </div>
+            
+                                                                        <button type="button"
+                                                                            class="btn btn-outline-secondary btn-xs float-right"
+                                                                            onclick='removerParticipanteRelease("/Gestor/releases/tarefaRemoverParticipante/<?php echo date(Y) ?>/169/participacao/<?php echo $this->criptografaParametro($funcionarioParticipante[codigoParticipacao]) ?>")'>
+                                                                            Remover
+                                                                        </button>
+                                                                    </div>
+                                                                <?php endif; ?>
+                                                            </div>
+                                                        </li>
+                                                    <?php endforeach; ?>
+                                                <?php else: ?>
+                                                    <li class="list-group-item text-muted">Não existem funcionários participantes!</li>
+                                                <?php endif; ?>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane <?php echo ($this->GetParam('tab') == 'comentario') ? 'active show' : ''; ?>"
+                                id="comentario" role="tab">
+                                <div class="row">
+                                    <?php if ($this->VerificaActionGestor(65)) : ?>
+                                    <div class="col-md-12">
+                                        <a data-toggle="modal" data-target="#modalAddComentario"
+                                            class="btn btn-outline-secondary">
+                                            <i class="fa fa-plus"></i>
+                                            Novo comentário
+                                        </a>
+                                    </div>
+                                    <?php endif; ?>
+
+                                    <div class="col-md-12">
+                                        <?php foreach($view_comentarios as $comentario): ?>
+                                        <div class="info-block block-info eventosProspect pl-2 mt-3">
+                                            <p class="mb-0">
+                                                <strong>
+                                                    <?php echo $comentario['funcionario']; ?>
+                                                </strong> -
+                                                <small>
+                                                    <?php echo $this->converteData->ConvDateTime($comentario['data_cadastro']); ?>
+                                                </small>
+                                            </p>
+                                            <p class="mb-0">
+                                                <?php echo $comentario['comentario']; ?>
+                                            </p>
+                                            <p class="mb-1">
+                                                <?php if ($this->VerificaActionGestor(65)) : ?>
+                                                <a href="#" onclick='removerComentarioSolicitacao("/Gestor/releases/tarefaRemoverComentario/<?php echo date(Y) ?>/169/comentario/<?php echo $this->criptografaParametro($comentario[codigo]) ?>")' class="btn btn-outline-secondary btn-xs">
+                                                    <i class="fa fa-trash"></i> Excluir
+                                                </a>
+                                                <?php endif; ?>
+                                            </p>
+                                        </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane <?php echo ($this->GetParam('tab') == 'anexo') ? 'active show' : ''; ?>"
+                                id="anexo" role="tab">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="table-responsive m-t-10">
+                                            <div class="dataTables_wrapper dt-bootstrap4">
+                                                <table
+                                                    class="display nowrap table table-hover table-striped table-bordered tabela">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Arquivo</th>
+                                                            <th>Link</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <?php foreach($view_anexos as $anexo): ?>
+                                                        <tr>
+                                                            <td>
+                                                                <span style="word-break: break-word;">
+                                                                    <?php echo $anexo['nome_original'] ?>
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                <a style="word-break: break-word;"
+                                                                    href="<?php echo $urlArquivo.'/'.$anexo['arquivo'] ?>"
+                                                                    target="_blank">
+                                                                    <?php echo $urlArquivo.'/'.$anexo['arquivo'] ?>
+                                                                </a>
+                                                            </td>
+                                                            <td class="text-center" width="90px">
+                                                                <a class="btn btn-outline-secondary btn-sm"
+                                                                    target="_blank"
+                                                                    href="<?php echo $urlArquivo.'/'.$anexo['arquivo'] ?>">
+                                                                    <i class="fa fa-download"></i>
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                        <?php endforeach; ?>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group btn-acoes-form mt-3">
+                    <button type="submit" class="btn btn-info btn-salvar" form="formRequestSolicitacao">
+                        <i class="mdi mdi-account-check"></i>
+                        Salvar
+                    </button>
+
+                    <a href="<?php echo $this->getEstadoUrl('/releases/index_action'); ?>"
+                        class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalAddComentario" tabindex="-1" role="dialog" aria-labelledby="modalAddComentario" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Adicionar comentário</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+
+            <form class="GestorCrudd"
+                action="/Gestor/releases/tarefaAdicionarComentario/<?php echo date(Y) ?>/169/idTarefa/<?php echo $this->criptografaParametro($view_tarefa['codigo']); ?>"
+                method="post">
+
+                <div class="modal-body">
+                    <div class="form-group" id="modalAddComentarioEditorComentario">
+                        <textarea class="form-control contador-caractere" name="textoComentario" rows="6" maxlength="1500" placeholder="Texto do comentário" onkeyup="calcularPreencimentoCaracteres('modalAddComentarioEditorComentario')"></textarea>
+                        <span class="label bg-secondary label-contador-caractere"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<form action="" id="formModalConfirmaDelete" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmaDelete" tabindex="-1" role="dialog" aria-labelledby="modalConfirmaDelete"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>Deseja remover este registro?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form action="" id="formModalConfirmarOperacao" method="post" class="GestorCrudd">
+    <div class="modal fade" id="modalConfirmarOperacao" tabindex="-1" role="dialog"
+        aria-labelledby="modalConfirmarOperacao" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Confirmar</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </div>
+                <style>
+                    .aUploadClass>a {
+                        width: 100% !important;
+                    }
+                </style>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12" id="msg"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Confirmar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="modal fade" id="filtroSolicitacao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Adicionar Participante</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+
+            <form id="formAddParticipante" name="formAddParticipante" class="GestorCrudd" action="" method="post">
+                <div class="modal-body modalBarraRolagem">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Digite o nome para pesquisar"
+                                id="nomeBuscaNovoParticipante">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-info" onclick="buscaNovoParticipante()">
+                                    <i class="fa fa-search"></i> Pesquisar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="containerConteudoParticipante">
+                        <table class="table table-striped table-bordered table-hover">
+                            <tbody id="modelolistaNovoParticipante" style="display: none;">
+                                <tr onclick='marcarCampoCheckado("@@codigo@@")' class="cursorLink">
+                                    <td style="width: 5%;">
+                                        <input type="checkbox" id="ck@@codigo@@" name="participante[]"
+                                            value="@@codigo@@">
+                                        <i id="iconeck@@codigo@@" class="far fa-square" style="font-size: 11pt;"></i>
+                                    </td>
+                                    <td>@@nome@@</td>
+                                </tr>
+                            </tbody>
+                            <tbody id="listaNovoParticipante"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" id="bt-submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Sair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<form action="/Gestor/releases/uploadAnexoImagem/<?php echo date('Y'); ?>/169" method="POST" enctype="multipart/form-data" class="GestorCrudd">
+    <input type="hidden" name="codigo_tarefa" id="codigo_tarefa" value="<?php echo $this->getParam(id); ?>" />
+
+    <div class="modal fade" id="modalAnexarImagem" tabindex="-1" role="dialog" aria-labelledby="modalAnexarImagem" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAnexarImagemTitle">Anexar Imagem</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12 mb-2">
+                            <div class="form-group">
+                                <label class="" for="titulo">Título do arquivo</label>
+                                <input type="text" name="titulo" id="titulo" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-12 bloco-anexo-tarefa">
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" name="arquivo" class="custom-file-input" id="fileUpload">
+                                    <label class="custom-file-label" for="fileUpload">Selecionar arquivo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <img src="/public/img/loading.gif" height="30" class="ml-2 loand">
+                    <button type="submit" class="btn btn-info bt-submit">Enviar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<div class="modal" tabindex="-1" id="imgModal">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 0px;">
+        <div class="modal-content" style="background: transparent; border:none; box-shadow: none;">
+            <div class="modal-header" style="background-color: #fff; border-radius: 3px;">
+                <h4 class="modal-title">Imagem</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body" style="padding: 20px 0;">
+                <img src="#" alt="#" class="img-responsive" style="margin: 0; width: 100%" />
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/froala_editor.min.js?v2.0.2.3"></script>
+<script src="/public/js/langs/pt_br.js?v2.0.2.3"></script>
+<script src="/public/js/jquery.form.min.js?v2.0.2.3"></script>
+<script>
+    var anoAtual = "<?php echo date('Y'); ?>";
+    var idTarefa = "<?php echo $this->getParam(id); ?>";
+    var idProjeto = "<?php echo $view_tarefa[id_projeto]; ?>";
+
+    $(function ()
+    {
+        const options = {
+            inlineMode: false,
+            borderColor: "#ccc",
+            editorClass: "form-control",
+            height: 400,
+            language: "pt_br",
+            plainPaste: true,
+            buttons: ['bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', 'fontFamily', 'fontSize', 'color', 'formatBlock', 'blockStyle', 'inlineStyle', 'align', 'insertOrderedList', 'insertUnorderedList', 'indent', 'createLink', 'table', 'undo', 'redo', 'insertHorizontalRule', 'removeFormat', 'fullscreen']
+        };
+        $('#edit').editable(options);
+
+        $('.froala-element').on('keyup', function ()
+        {
+            $('#edit').val($(this).html());
+        });
+    });
+
+    consultaPopulaSelect('prioridadeTarefa', '/ajax/getPrioridadeSolicitacao', "<?php echo $view_tarefa['id_prioridade']; ?>");
+    consultaPopulaSelect('solicitacaoTarefa', "/Gestor/projetos/getSolicitacao/<?php echo date('Y'); ?>/171?nome=<?php echo $view_tarefa[id_solicitacao]; ?>");
+    consultaPopulaSelect('statusTarefa', '/ajax/getStatusTarefa', "<?php echo $view_tarefa['id_status_tarefa']; ?>");
+    consultaPopulaSelect('selectProjeto', '/Gestor/releases/getProjetos/' + anoAtual + '/169', idProjeto, true);
+
+    $('#divSolicitacaoTarefa input').attr('placeholder', 'Pesquise pelo código ou nome e pressione a tecla Enter');
+
+    function removerComentario(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    var tipoNovoParticipante;
+
+    function addParticipante(tipo)
+    {
+        $('#filtroSolicitacao').modal();
+        $('#formAddParticipante').attr('action', "/Gestor/releases/tarefaAdicionarParticipante/" + anoAtual + "/169/id/" + idTarefa + "/tipo/" + tipo);
+
+        tipoNovoParticipante = tipo;
+        listaNovoParticipante(tipo);
+    }
+    function listaNovoParticipante(tipo, filtro = '')
+    {
+        if (tipo == 6)
+        {
+            url = '/ajax/getFuncionarioRevenda';
+        }
+        consultaPopula('listaNovoParticipante', url + filtro);
+    }
+    function buscaNovoParticipante()
+    {
+
+        var nome = $('#nomeBuscaNovoParticipante').val();
+        if (nome != '')
+        {
+            filtro = '?nome=' + nome;
+            listaNovoParticipante(tipoNovoParticipante, filtro);
+        }
+
+    }
+    //desabilita o evento submit ao dar enter no campo de busca
+    $('#nomeBuscaNovoParticipante').keypress(function (e)
+    {
+        if (e.which == 13)
+        {
+            e.preventDefault();
+            buscaNovoParticipante();
+        }
+    });
+
+    function marcarCampoCheckado(codigo)
+    {
+        let id = `#iconeck${codigo}`;
+
+        if ($(id).hasClass("fa-check-square"))
+        {
+            $(`input#ck${codigo}`).attr("checked", false);
+            $(id).removeClass("fa-check-square").addClass("fa-square");
+        }
+        else 
+        {
+            $(`input#ck${codigo}`).attr("checked", true);
+            $(id).removeClass("fa-square").addClass("fa-check-square");
+        }
+    }
+
+    function removerParticipanteRelease(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    function removerComentarioSolicitacao(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+        $("#formModalConfirmaDelete").attr("method", "GET");
+
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    function removerAnexoTarefa(url)
+    {
+        $("#formModalConfirmaDelete").attr("action", url);
+
+        $("#formModalConfirmaDelete").attr("method", "POST");
+        $("#modalConfirmaDelete").modal("show");
+    }
+
+    var ano = new Date().getFullYear();
+
+    $("#btn-adicionar-anexo").on("click", function ()
+    {
+        $("#modalAnexarImagem").parent().attr("action", "/Gestor/releases/uploadAnexoImagem/" + ano + "/169");
+        $("#titulo").val("");
+        $(".bloco-anexo-tarefa").removeClass("d-none");
+        $("#modalAnexarImagem").modal("show");
+    })
+
+    function editarAnexoTarefa(codigo, titulo)
+    {
+        $("#modalAnexarImagem").parent().attr('action', '/Gestor/releases/anexoTarefaEditar/' + ano + '/169/codigo/' + codigo);
+        $('#titulo').val(titulo);
+        $(".bloco-anexo-tarefa").addClass("d-none");
+        $("#modalAnexarImagem").modal("show");
+    }
+
+    $("input[type='file']#fileUpload").change(function ()
+    {
+        let fileName = $(this).val();
+        let souceReplace = "C:\\fakepath\\";
+
+        if (fileName.indexOf(souceReplace))
+        {
+            fileName.replace(souceReplace, '');
+        }
+
+        fileName = fileName.substring(fileName.lastIndexOf('\\') + 1, fileName.length);
+
+        setTimeout(() => { $("label[for='fileUpload']").html(`${fileName}`); }, 5);
+    });
+
+    function abriModalImg(titulo, url)
+    {
+        $("#imgModal .modal-title").text(titulo);
+        $("#imgModal .modal-body img").attr("src", url);
+        $("#imgModal").modal("show");
+    }
+    
+    calcularPreencimentoCaracteres('modalAddComentarioEditorComentario');    
+
+    function marcarFuncionarioComoResponsavel(element, codigoTarefa) {
+        const codigoFuncionario = element.value;
+        
+        if (codigoFuncionario > 1) {
+            const anoAtual = new Date().getFullYear();
+            const url = `/Gestor/releases/marcarFuncionarioComoResponsavel/${anoAtual}/169`;
+            const obj = {
+                codigoFuncionario: codigoFuncionario,
+                codigoTarefa: codigoTarefa,
+                acao: !element.getAttribute("checked")
+            };
+
+            editarAjaxResponsabilidadePortal(url, obj).then((response) => {
+                const objResponse = JSON.parse(response);
+                notifica(objResponse.tipo, objResponse.msg, objResponse.texto, objResponse.tempo);
+            });
+        }
+    }
+</script>

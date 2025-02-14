@@ -1,0 +1,299 @@
+<?php include_once "inc/header.html"; ?>
+
+    <div class="tab-pane active" id="A">
+          
+    
+      <br class="visible-xs">
+      <div class="col-xs-12 col-sm-12 zeroPadding">
+      <div class="col-xs-12 col-sm-12 box-heading">
+      <strong><span class="glyphicon glyphicon-comment" aria-hidden="true"></span> Permissão de notificação</strong>
+    </div>
+    <div class="alert" style="display: none;"></div>
+                  
+          <div class="panel-body">
+            <div class="form-group">
+               
+               <?php if (!$this->getParam('p')): ?>
+              <a href="/configuracaoNotificacao/buscaUsuario/<?php echo date('Y') ?>/64/p/buscaUsuario" class="btn btn-success" onclick='ativarTab();'><span class="glyphicon glyphicon-cog"></span> Configurar novo usuário</a>
+              <hr>
+              <!--tabela de grupos de usuario-->
+               <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable">
+                <thead>
+                  <tr>
+                    <th>Título</th>
+                    <th>Contatos</th>
+                    <th>Permissões</th>
+                  </tr>
+                </thead>
+                <tbody id="grupos">
+                  <?php foreach ($view_listaPermissaoNotificacao as $permissao) {
+                    if (!in_array($permissao['nome'], $inicio)) {
+                      $inicio[] = $permissao['nome'];
+                    ?> 
+                  <tr>
+                    <td><strong><?php echo $permissao['nome'] ?></strong></td>
+                    <td><a href="/configuracaoNotificacao/dadosUsuario/<?php echo date('Y') ?>/64/p/dados/user/<?php echo $permissao['codigoUsuario'] ?>" class="btn btn-default"><span class="glyphicon glyphicon-phone"></span> Celular / Email</a></td>
+                    <td><a href="/configuracaoNotificacao/verPermissao/<?php echo date('Y') ?>/64/p/permissao/user/<?php echo $permissao['codigoUsuario'] ?>/nomeUser/<?php echo $permissao['nome'] ?>" class="btn btn-default"><span class="glyphicon glyphicon-cog"></span> Permissões</a>
+                   </td>
+                  </tr>
+                  <?php } }?>
+                </tbody>
+                </table>
+                  <!--fim da tabela de grupos de usuario-->
+
+                <?php endif ?>
+
+                <?php if ($this->getParam('p') == 'buscaUsuario'): ?>
+              <form action="/configuracaoNotificacao/selecionaNotificacao/<?php echo date('Y') ?>/64/p/permissao/lista/varios" method="post">
+              <div class="btn-group">
+              <button type="button" class="btn btn-primary disabled"><span class="glyphicon glyphicon-user"></span> Selecione um ou mais usuários</button>
+              <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-share-alt"></span> Avançar</button>
+              <a href="/configuracaoNotificacao/index/<?php echo date('Y') ?>/64" class="btn btn-default">Sair</a>
+            </div>
+            <hr>
+            
+              <!--tabela de grupos de usuario-->
+               <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="checkall"></th>
+                    <th>Usuário</th>
+                    <th>Grupo</th>
+                  </tr>
+                </thead>
+                <tbody id="usuarios">
+                  <?php foreach ($view_listaUsuario as $usuario) { ?> 
+                  <tr>
+                    <td style="width:4%;"><div class="btn btn-default"><input type="checkbox" onclick='addUsuario("<?php echo $usuario['nome'] ?>");' name="usuario[]" value="<?php echo $usuario['codigo'] ?>"></div></td>
+                    <td><strong><?php echo $usuario['nome'] ?></strong></td>
+                    <td><strong><?php echo $usuario['grupoUsuario'] ?></strong></td>
+                  </tr>
+                  <?php } ?>
+                </tbody>
+                </table>
+            </form>
+                  <!--fim da tabela de grupos de usuario-->
+
+                <?php endif ?>
+
+              <?php if ($this->getParam('p') == 'permissao'): ?>
+
+              <form name="formUsuario" id="formUsuario" action="#" param="POST,/configuracaoNotificacao/gravaPermissaoNotificacao/<?php echo date('Y') ?>/64, /configuracaoNotificacao/index/<?php echo date('Y') ?>/64" method="post" class="form-horizontal crud form1">
+              <div class="btn-group">
+              <a href="/configuracaoNotificacao/index/<?php echo date('Y') ?>/64/p/buscaUsuario" class="btn btn-primary"><span class="glyphicon glyphicon-user"></span> Buscar usuários</a>
+              <span class="loand"><img src="/public/img/loading.gif" width="30" height="30"></span>
+              <button type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Salvar</button>
+              <a href="/configuracaoNotificacao/index/<?php echo date('Y') ?>/64" class="btn btn-default">Sair</a>
+            </div>
+            <hr> 
+             <span class="label label-info"><?php echo $this->getParam('nomeUser'); ?></span>
+            <?php foreach ($_POST['nomeUsuario'] as $nomes): ?>
+              <span class="label label-info"><?php echo $nomes; ?></span>
+            <?php endforeach ?>
+
+            <hr>
+            <?php if ($this->getParam('user')): ?>
+              <input type="hidden" name="usuarios[]" value="<?php echo $this->getParam('user'); ?>"> 
+             <?php endif ?> 
+
+            <?php  foreach ($_POST['usuario'] as $codUser) { ?>
+                <input type="hidden" name="usuarios[]" value="<?php echo $codUser; ?>">
+                  <?php } ?>                      
+              <!--tabela de grupos de usuario-->
+               <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="datatable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="checkall"></th>
+                    <th>Ação</th>
+                    <th>Email</th>
+                    <th>Sms</th>
+                    <th>PopUp</th>
+                  </tr>
+                </thead>
+                <?php 
+                foreach ($view_listaPermissaoNotificacao as $permitidas) {
+                  $acaoPerm[] = $permitidas['codigo_acao_notificacao'];
+                  $email[$permitidas['codigo_acao_notificacao']] = $permitidas['envio_email'];
+                  $sms[$permitidas['codigo_acao_notificacao']] = $permitidas['envio_sms'];
+                  $popup[$permitidas['codigo_acao_notificacao']] = $permitidas['mostrar_popup'];
+                 }
+                 ?>
+                <tbody id="grupos">
+                  <?php foreach ($view_listaAcaoNotificacao as $acao) { ?>
+
+                  <tr>
+                    <td style="width:4%;"><div class="btn btn-default">
+                    <input type="checkbox" name="acao[]" value="<?php echo $acao['codigo'] ?>" <?php if (in_array($acao['codigo'], $acaoPerm)){echo "checked";} ?>></div></td>
+                    <td><strong><?php echo $acao['descricao'] ?></strong></td>
+                    <td style="width:4%;"><div class="btn btn-default"><input type="checkbox" value="1" name="email[<?php echo $acao['codigo'] ?>]" <?php if ($email[$acao['codigo']] == 1){echo "checked";} ?>></div></td>
+                    <td style="width:4%;"><div class="btn btn-default"><input type="checkbox" value="1" name="sms[<?php echo $acao['codigo'] ?>]" <?php if ($sms[$acao['codigo']] == 1){echo "checked";} ?>></div></td>
+                    <td style="width:4%;"><div class="btn btn-default"><input type="checkbox" value="1" name="popup[<?php echo $acao['codigo'] ?>]" <?php if ($popup[$acao['codigo']] == 1){echo "checked";} ?>></div></td>
+                  </tr>
+
+                  <?php } ?>
+                </tbody>
+                </table>
+            </form>
+                  <!--fim da tabela de grupos de usuario-->
+
+                <?php endif ?>
+
+             <?php if ($this->getParam('p') == 'dados'): ?>
+
+              <form name="formUsuario" id="formUsuario" action="#" param="POST,/configuracaoNotificacao/gravaPermissaoNotificacaoDados/<?php echo date('Y') ?>/64, /configuracaoNotificacao/index/<?php echo date('Y') ?>/64" method="post" class="form-horizontal form1 crud">
+              <div class="btn-group">             
+              <button type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Salvar</button>
+              <a href="/configuracaoNotificacao/index/<?php echo date('Y') ?>/64" class="btn btn-default">Sair</a>
+              <span class="loand"><img src="/public/img/loading.gif" width="30" height="30"></span>
+            </div>
+            <hr> 
+             <span class="label label-info"><?php echo $view_listaPermissaoNotificacao[0]['nome']; ?></span>
+            <hr>
+            <?php if ($this->getParam('user')): ?>
+              <input type="hidden" name="usuario" value="<?php echo $this->getParam('user'); ?>"> 
+             <?php endif ?> 
+
+              <!-- Text input-->
+            <div class="form-group">
+              <div class="col-md-6">
+                <label for="" class="text-muted"><h3>Lista de email(s)</h3></label>
+                <div id="listaEmail">
+
+                <?php
+                $dados = json_decode($view_listaInfoCliente[0]['dados'], true);
+                 ?>
+                  
+                  <?php if ($dados['email'] == ""): ?>
+                 
+                  <div class="input-group">
+                    <input class="form-control" type="email" placeholder="Informe o endereço de email" name="email[]" value="<?php echo $view_listaPermissaoNotificacao[0]['email']; ?>">
+                    <div class="input-group-addon">@</div>
+                  </div>
+                   <span class="help-block"> </span>
+                  <?php endif ?>
+
+                   <?php $classeEmail = 1 ?>
+                   <?php foreach ($dados['email'] as $infoEmail): ?>
+                    <div class="input-group e<?php echo $classeEmail; ?>">
+                    <input class="form-control" type="email" placeholder="Informe o endereço de email" name="email[]" value="<?php echo $infoEmail; ?>">
+                    <div class="input-group-addon">
+                    <a href="#" onclick='removeEmail("e<?php echo $classeEmail; ?>")'><span class="glyphicon glyphicon-remove text-danger"></span></a>
+                    </div>
+                  </div>
+                   <span class="help-block"></span>          
+                   <?php $classeEmail++; endforeach ?>  
+
+                </div>
+                <a href="#" class="btn btn-default" onclick='addEmail("email", "listaEmail", "Informe o endereço de email");'><span class="glyphicon glyphicon-plus text-success"></span> Add Email</a>
+              </div>
+
+              <div class="col-md-6">
+              <label for="" class="text-muted"><h3>Número de celular(s)</h3></label>
+                <div id="listaCelular">
+                  
+                  <?php if ($dados['sms'] == ""): ?>
+                  <div class="input-group">
+                    <input class="form-control" type="text" placeholder="Informe o número de celular" name="sms[]" value="<?php echo $view_listaPermissaoNotificacao[0]['celular']; ?>" onkeypress="mascara(this,mask_telefone)" maxlength="16">
+                    <div class="input-group-addon"><span class="glyphicon glyphicon-phone"></span></div>
+                  </div>
+                   <span class="help-block"> </span>          
+                  <?php endif ?>
+
+                  <?php $classeSMS = 1 ?>
+                  <?php foreach ($dados['sms'] as $infoSms): ?>
+                  <div class="input-group s<?php echo $classeSMS; ?>">
+                    <input class="form-control" type="text" placeholder="Informe o número de celular" name="sms[]" value="<?php echo $infoSms; ?>" onkeypress="mascara(this,mask_telefone)" maxlength="16">
+                    <div class="input-group-addon">
+                     <a href="#" onclick='removeEmail("s<?php echo $classeSMS; ?>")'><span class="glyphicon glyphicon-remove text-danger"></span></a> 
+                    </div>
+                  </div>
+                   <span class="help-block"> </span>  
+
+                  <?php $classeSMS++; endforeach ?>
+                </div>
+                <a href="#" class="btn btn-default" onclick='addEmail("sms", "listaCelular", "Informe o número de celular", "16", "mascara(this,mask_telefone)");'><span class="glyphicon glyphicon-plus text-success"></span> Add Celular</a>
+              </div>
+            </div>        
+          
+            </form>
+                  <!--fim da tabela de grupos de usuario-->
+
+                <?php endif ?>
+
+            </div>
+          </div>
+          
+      </div>
+ 
+</div>
+</div>
+
+
+
+
+
+<?php include_once "inc/footer.html"; ?>
+
+<script src="/public/js/ajaxCrud.js?v.2.49"></script>
+
+<script type="text/javascript">
+    $('#datatable').dataTable({
+            "iDisplayLength": 25,
+            "aLengthMenu": [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+            "sPaginationType": "full_numbers",
+            "oLanguage": {
+            "sPaginationType": "full_numbers",          
+            "sProcessing":   "Processando...",
+            "sLengthMenu":   "Mostrar _MENU_ registros",
+            "sZeroRecords":  "Não foram encontrados resultados",
+            "sInfo":         "_START_ a _END_ de _TOTAL_ registros",
+            "sInfoEmpty":    "0 a 0 de 0 registros",
+            "sInfoFiltered": "(total _MAX_)",
+            "sInfoPostFix":  "",
+            "sSearch":       "Buscar:",
+            "sUrl":          "",
+            "oPaginate": {
+                "sFirst":    "<<",
+                "sPrevious": "Anterior",
+                "sNext":     "Seguinte",
+                "sLast":     ">>"
+            }
+        }
+    });
+</script>
+
+<script type="text/javascript">
+
+  $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+    e.target // activated tab
+    e.relatedTarget // previous tab
+    
+  });
+
+</script>
+
+ 
+<script>  
+ $(function () {  
+   $('.checkall').on('click', function () {  
+     $(this).closest('table').find(':checkbox').prop('checked', this.checked);  
+   });  
+ });  
+ </script>
+
+ <script>  
+ function addUsuario(nome){
+  $('#usuarios').append('<input type="hidden" name="nomeUsuario[]" value="'+nome+'">');
+ };
+
+  function addEmail(nomeInput,id, msg, tamanho, mascara){
+      
+      classeInput = Math.floor((Math.random() * 500) + 1);
+
+      $('#'+id+'').append('<div class="input-group '+classeInput+'"><input class="form-control" type="text" placeholder="'+msg+'" onkeypress="'+mascara+'" maxlength="'+tamanho+'" name="'+nomeInput+'[]"><div class="input-group-addon"><a href="#" onclick="removeEmail('+classeInput+')" class="'+classeInput+'"><span class="glyphicon glyphicon-remove text-danger"></span></a></div></div><span class="help-block"> </span>');      
+    };
+
+    function removeEmail(key){
+      $( "div").remove("."+key+"");
+    }
+ </script>

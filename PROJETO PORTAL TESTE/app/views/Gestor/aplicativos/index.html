@@ -1,0 +1,892 @@
+<?php include_once "app/views/Gestor/inc/header.html"; ?>
+
+<style>
+    /* Este ecript serve para alterar os botões da paginação dos produtos  */
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: #009efb !important;
+        border: 1px solid #009efb !important;
+    }
+
+    /* FIM - Este ecript serve para alterar os botões da paginação dos produtos  */
+</style>
+<?php $filtroaplivativos = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+<div class="row page-titles">
+    <div class="col-md-5 col-8 align-self-center">
+        <h3 class="text-themecolor m-b-0 m-t-0"> Aplicativos</h3>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active">Lista</li>
+        </ol>
+    </div>
+    <div class="col-md-7 col-4 align-self-center col-12">
+        <div class="d-flex m-t-10 justify-content-end">
+            <div class="d-flex m-r-20 m-l-10">
+                <?php if( $this->VerificaActionGestor(31) == false ){ ?>
+                <a href="" class="btn btn-success disabled"><i class="mdi mdi-table-edit"></i> Criar Novo</a>
+                <?php } else { ?>
+                <a href="" class="btn btn-success" data-toggle="modal" data-target="#GestaoModalCadastroAplicaivos"><i
+                        class="mdi mdi-table-edit"></i> Criar Novo</a>
+                <?php } ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" action="" class="">
+                    <div class="input-group footable-filtering-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Código ou Nome..."
+                                value="<?php echo $filtroaplivativos['nome'];?>" maxlength="75" placeholder=""
+                                name="nome" autocomplete="off">
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-info"><span class="fas fa-search"></span>
+                                    Pesquisar</button>
+                            </div>
+                            <div class="input-group-append">
+                                <a href="/Gestor/aplicativos/index/<?php echo date('Y'); ?>/123"
+                                    class="btn btn-block btn-outline-secondary"><span
+                                        class="mdi mdi-format-list-bulleted"></span> Listar todos</a>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <br><strong>Situação</strong><br>
+                            <input class="with-gap" name="ativo" type="radio" value="1" id="selecionaAtivoSim" <?php
+                                echo (isset($filtroaplivativos['ativo']) && $filtroaplivativos['ativo']==1 ||
+                                !isset($filtroaplivativos['ativo'])) ? 'checked' : '' ?>>
+                            <label for="selecionaAtivoSim">Ativo</label>
+
+                            <input class="with-gap" name="ativo" type="radio" value="0" id="selecionaAtivoNao" <?php
+                                echo (isset($filtroaplivativos['ativo']) && $filtroaplivativos['ativo']==0) ? 'checked'
+                                : '' ?>>
+                            <label for="selecionaAtivoNao">Inativo</label>
+                        </div>
+
+                        <div class="form-group" style="margin-left: 20px">
+                            <br><strong>Comercial</strong><br>
+                            <input class="with-gap" name="comercial" type="radio" checked value="1"
+                                id="selecionaComercialSimFiltro" <?php echo (isset($filtroaplivativos['comercial']) &&
+                                $filtroaplivativos['comercial']==1 || !isset($filtroaplivativos['comercial']))
+                                ? 'checked' : '' ?>>
+                            <label for="selecionaComercialSimFiltro">Sim</label>
+
+                            <input class="with-gap" name="comercial" type="radio" value="0"
+                                id="selecionaComercialNaoFiltro" <?php echo (isset($filtroaplivativos['comercial']) &&
+                                $filtroaplivativos['comercial']==0) ? 'checked' : '' ?>>
+                            <label for="selecionaComercialNaoFiltro">Não</label>
+                        </div>
+
+                        <div class="form-group" style="margin-left: 20px">
+                            <br><strong>KIT</strong><br>
+                            <input class="with-gap" name="kit" type="radio" value="sim" id="selecionaKitSimFiltro" <?php
+                                echo (isset($filtroaplivativos['kit']) && $filtroaplivativos['kit']=='sim' ) ? 'checked'
+                                : '' ?>>
+                            <label for="selecionaKitSimFiltro">Sim</label>
+
+                            <input class="with-gap" name="kit" type="radio" value="nao" id="selecionaKitNaoFiltro" <?php
+                                echo (isset($filtroaplivativos['kit']) && $filtroaplivativos['kit']=='nao' ||
+                                !isset($filtroaplivativos['kit'])) ? 'checked' : '' ?>>
+                            <label for="selecionaKitNaoFiltro">Não</label>
+                        </div>
+
+                        <div class="form-group" style="margin-left: 20px">
+                            <br><strong>Aplicativo EasyRen</strong><br>
+                            <input class="with-gap" name="easyren" type="radio" value="sim"
+                                id="aplicativoEasyRenFiltroSim" <?php echo (isset($filtroaplivativos['easyren']) &&
+                                $filtroaplivativos['easyren']=='sim' ) ? 'checked' : '' ?>>
+                            <label for="aplicativoEasyRenFiltroSim">Sim</label>
+
+                            <input class="with-gap" name="easyren" type="radio" value="nao"
+                                id="aplicativoEasyRenFiltroNao" <?php echo (isset($filtroaplivativos['easyren']) &&
+                                $filtroaplivativos['easyren']=='nao' || !isset($filtroaplivativos['easyren']))
+                                ? 'checked' : '' ?>>
+                            <label for="aplicativoEasyRenFiltroNao">Não</label>
+                        </div>
+
+
+                    </div>
+                </form>
+
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <th style="width: 82px;">Código</th>
+                                    <th>Nome</th>
+                                    <th style="width: 60px;">Ativo</th>
+                                    <th style="width: 100px;">Comercial</th>
+                                    <th style="width: 60px;">KIT</th>
+                                    <th style="width: 166px">Aplicativo EasyRen</th>
+                                    <th style="width: 195px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php 
+                                    foreach($view_listaAplicativos['dados'] as $app):
+                                ?>
+                                <tr>
+                                    <td>
+                                        <?php echo $app['codigo'];?>
+                                    </td>
+                                    <td>
+                                        <?php echo $app['nome'];?>
+                                    </td>
+                                    <td>
+                                        <?php echo ($app['status'] == '1') ? 'SIM':'NÃO';?>
+                                    </td>
+                                    <td>
+                                        <?php echo ($app['comercial'] == '1') ? 'SIM':'NÃO';?>
+                                    </td>
+                                    <td>
+                                        <?php echo ($app['kit'] == 'sim') ? 'SIM':'NÃO';?>
+                                    </td>
+                                    <td>
+                                        <?php echo ($app['tipoAplicativo'] == '1') ? 'SIM':'NÃO';?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php if (in_array($app['codigo'], [28])) : ?>
+                                        <button onclick="chamaModalUploadAplicativo(<?php echo $app['codigo']; ?>)"
+                                            class="btn btn-outline-secondary btn-sm"
+                                            title="Atualizar versão aplicativo">
+                                            <i class="fas fa-upload"></i>
+                                        </button>
+                                        <?php endif; ?>
+                                        <?php if( $this->VerificaActionGestor(32) == false ){ ?>
+                                        <button disabled class="btn btn-outline-secondary btn-sm"><i
+                                                class="fas fa-edit"></i></button>
+                                        <?php } else { ?>
+                                        <button
+                                            onclick="editarAplicativos('/Gestor/aplicativos/ajaxEditar/<?php echo date(Y);?>/123',<?php echo $app['codigo'];?>);"
+                                            class="btn btn-outline-secondary btn-sm"><i
+                                                class="fas fa-edit"></i></button>
+                                        <?php } ?>
+
+                                        <?php if( $this->VerificaActionGestor(33) == false ){ ?>
+                                        <a href="#"
+                                            class="mdi mdi-table-large btn btn-outline-secondary btn-sm disabled"></a>
+                                        <?php } else { ?>
+                                        <a href="/Gestor/aplicativos/tabelaPreco/<?php echo date(Y);?>/123/codigoAplicativo/<?php echo $app['codigo'];?>"
+                                            title="Tabela de preço"
+                                            class="mdi mdi-table-large btn btn-outline-secondary btn-sm"></a>
+                                        <?php } ?>
+
+                                        <?php if($app['kit'] == 'sim'): ?>
+
+                                        <button title="Configurar Kit"
+                                            onclick="selecionarKitAplicativoBuscar(<?php echo $app['codigo'];?>,<?php echo $app['tipoAplicativo'];?>);"
+                                            class="btn btn-outline-secondary btn-sm" type="button"><i
+                                                class="mdi mdi-settings"></i></button>
+
+                                        <?php else: ?>
+                                        <button disabled title="Configurar Kit" class="btn btn-outline-secondary btn-sm"
+                                            type="button"><i class="mdi mdi-settings"></i></button>
+                                        <?php endif; ?>
+
+                                        <?php if( $this->VerificaActionGestor(35) == false ){ ?>
+                                        <button class="btn btn-outline-secondary btn-sm" disabled type="button"><i
+                                                class="fas fa-times"></i></button>
+                                        <?php } else { ?>
+                                        <button
+                                            onclick="GestaoAcaoConfirma('deletar','/Gestor/aplicativos/deletar/<?php echo date(Y);?>/123/codigo/<?php echo $app[codigo]; ?>',false)"
+                                            class="btn btn-outline-secondary btn-sm" type="button"
+                                            title="Excluir este registro"><i class="fas fa-times"></i></button>
+                                        <?php } ?>
+
+                                    </td>
+                                </tr>
+                                <?php
+                                    endforeach;
+                                ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="paginacao">
+                            <nav aria-label="Page navigation">
+                                <?php echo $view_listaAplicativos['paginacao'];?>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Responsável para cadastro -->
+<!-- Modal -->
+<form action="/Gestor/aplicativos/cadastrar/<?php echo date('Y');?>/123" method="post" class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalCadastroAplicaivos" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Criar Aplicativo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="height: 356px;">
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ul class="nav nav-tabs customtab2" role="tablist">
+                                <li class="nav-item"> <a class="nav-link show active" data-toggle="tab"
+                                        href="#dadosCadastro" role="tab" aria-selected="true"><span
+                                            class="hidden-sm-up"></span> <span class="hidden-xs-down"> Dados</span></a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#imagem" role="tab"
+                                        aria-selected="false"><span class="hidden-sm-up"></span> <span
+                                            class="hidden-xs-down"> Imagem </span></a> </li>
+                            </ul><br>
+
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="dadosCadastro" role="tabpanel">
+
+                                    <div class="row">
+                                        <div class="form-group col-md-12">
+                                            <div id="divChecadoPrincipalProduto"
+                                                style="right: 14px; top: -9px; position: absolute;">
+                                                <label>Principal ?</label>
+                                                <input type="checkbox" class="ios" id="elementoChecadoPrincipalProduto"
+                                                    name="principalDoKit">
+                                            </div>
+                                            <label for="">Nome *</label>
+                                            <input type="text" name="nomeApp" class="form-control" autocomplete="off">
+                                        </div>
+
+                                        <div class="form-group col-md-4">
+                                            <strong>Comercial</strong>
+                                            <select name="comercial">
+                                                <option value="1">Sim</option>
+                                                <option value="0">Não</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-4">
+                                            <strong>Kit</strong>
+                                            <select name="kit" id="verificarKitSimNao">
+                                                <option value="sim">Sim</option>
+                                                <option value="nao">Não</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-4" style="padding-left: 0px;">
+                                            <strong>Aplicativo EasyRen</strong>
+                                            <select name="easyRen">
+                                                <option value="sim">Sim</option>
+                                                <option value="nao">Não</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-12">
+                                            <label for="">Observação</label>
+                                            <textarea name="descricaoApp" class="form-control" id="" cols="30"
+                                                rows="2"></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="tab-pane" id="imagem" role="tabpanel">
+                                    <div class="row">
+                                        <div class="col-md-6" style="display: inline;">
+                                            <div style="display: inline;">
+                                                <?php
+                                                $bucket = model::configuracao()['bucketAction'];
+                                                ?>
+                                                <img class="preview_image"
+                                                    src="<?php echo $bucket['urlS3'].$bucket['bucketIcone'].'/'.$bucket['pastaIcone'].'/padrao.jpg'; ?>"
+                                                    width="152px" height="157px" style="border:none;">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <div>
+                                                <input id="arquivoCad" name="arquivo" class="input-file btn btn-default"
+                                                    title="Selecionar imagem" type="file" onchange="preview(this);">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</form>
+<!-- FIM - Modal Responsável para cadastro -->
+
+<!-- Modal Responsável para Edição -->
+<!-- Modal -->
+<form action="/Gestor/aplicativos/update/<?php echo date('Y');?>/123" method="post" class="GestorCrudd">
+    <div class="modal fade" id="GestaoModalEditarAplicaivos" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Editar Aplicativo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ul class="nav nav-tabs customtab2" role="tablist">
+                                <li class="nav-item"> <a class="nav-link show active" data-toggle="tab"
+                                        href="#dadosCadastroEditar" role="tab" aria-selected="true"><span
+                                            class="hidden-sm-up"></span> <span class="hidden-xs-down"> Dados</span></a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#imagemEditar"
+                                        role="tab" aria-selected="false"><span class="hidden-sm-up"></span> <span
+                                            class="hidden-xs-down"> Imagem </span></a> </li>
+                            </ul><br>
+
+                            <div class="tab-content">
+                                <div class="tab-pane show active" id="dadosCadastroEditar" role="tabpanel">
+                                    <div class="row">
+
+                                        <div class="form-group col-md-12">
+                                            <div id="divChecadoPrincipalProdutoEditar"
+                                                style="right: 14px; top: -9px; position: absolute;">
+                                                <label>Principal ?</label>
+                                                <input type="checkbox" class="ios"
+                                                    id="elementoChecadoPrincipalProdutoEditar" name="principalDoKit">
+                                            </div>
+                                            <label for="">Nome *</label>
+                                            <input type="text" name="nomeApp" id="nomeAppEditar" class="form-control"
+                                                autocomplete="off">
+                                            <input type="hidden" name="idAppEditar" id="idAppEditar"
+                                                class="form-control" autocomplete="off">
+                                        </div>
+
+                                        <!-- //////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+                                        <div class="form-group col-md-6">
+                                            <strong>Comercial</strong>
+                                            <select name="comercialEditar" id="comercialEditar">
+                                                <option value="1">Sim</option>
+                                                <option value="0">Não</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <strong>Kit</strong>
+                                            <select name="kiteditar" id="kiteditar">
+                                                <option value="sim">Sim</option>
+                                                <option value="nao">Não</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <strong>Aplicativo EasyRen</strong>
+                                            <select name="easyRen" id="easyRenEditar">
+                                                <option value="sim">Sim</option>
+                                                <option value="nao">Não</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <strong>Ativo</strong>
+                                            <select name="ativoEditar" id="ativoEditar">
+                                                <option value="1">Sim</option>
+                                                <option value="0">Não</option>
+                                            </select>
+                                        </div>
+                                        <!-- //////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+                                        <div class="form-group col-md-12">
+                                            <label for="">Observação</label>
+                                            <textarea name="descricaoApp" class="form-control" id="descricaoAppEditar"
+                                                cols="30" rows="2"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane" id="imagemEditar" role="tabpanel">
+                                    <div class="col-md-6">
+                                        <div>
+                                            <img class="preview_imageEditar" id="preview_imageEditar" src=""
+                                                width="152px" height="157px" style="border:none;">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div>
+                                            <input id="arquivoEdit" name="arquivo" class="input-file btn btn-default"
+                                                title="Selecionar imagem" type="file" onchange="previewEditar(this);">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- FIM - Modal Responsável para Edição -->
+
+<!-- modal para configurações do kit de aplicativos -->
+<div class="modal fade" id="GestaoModalCadastroKitAplicativo" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Criar Kit Aplicativos</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="input-group">
+                    <input type="text" class="form-control col-md-12 inputSearch" placeholder="Nome do aplicativo"
+                        id="idPesquisarPessoa" name="PesquisaCliente" autofocus="" autocomplete="off" value="">
+                </div>
+            </div>
+
+            <form action="/Gestor/aplicativos/criarKitApp/<?php echo date('Y');?>/123" method="post"
+                class="GestorCrudd">
+                <input type="hidden" name="codigoAplicativoCriarKit" id="codigoAplicativoCriarKit">
+                <div class="modal-body" style="margin-top: -14px;">
+                    <div class="" style="height: 400px;overflow: auto;">
+                        <table class="table table-hover table-striped table-bordered" id="tableSearch">
+                            <tbody id="tabelaKitPopula"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Salvar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- FIM - modal para configurações do kit de aplicativos -->
+
+<!-- modal para configurações do kit de aplicativos -->
+<form action="/Gestor/aplicativos/atualizarVersao/<?php echo date('Y'); ?>/123" method="POST"
+    enctype="multipart/form-data" class="GestorCrudd">
+    <input type="hidden" name="codigo_aplicativo" id="codigo_aplicativo" />
+
+    <div class="modal fade" id="modalAtualizarVersaoAplicativo" tabindex="-1" role="dialog"
+        aria-labelledby="modalAtualizarVersaoAplicativo" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAtualizarVersaoAplicativoTitle">Atualizar Versão Aplicativo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-8">
+                            <label>Arquivo</label>
+
+                            <div class="input-group">
+                                <div class="custom-file">
+                                    <input type="file" name="arquivo" class="custom-file-input" id="fileUpload"
+                                        aria-describedby="fileUploadLabel">
+                                    <label class="custom-file-label" for="fileUpload" id="fileUploadLabel">Selecionar
+                                        arquivo</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-4">
+                            <label for="fileVersao">Versão</label>
+                            <input type="text" name="versao" class="form-control" id="fileVersao" placeholder="1.0.0.0">
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th>Versão</th>
+                                <th>Atualização</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaVersaoAplicativo"></tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <img src="/public/img/loading.gif" height="30" class="ml-2 loand">
+                    <button type="submit" class="btn btn-info bt-submit">Enviar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<!-- FIM - modal para configurações do kit de aplicativos -->
+
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
+
+<script src="/public/js/bootstrap.file-input.js"></script>
+<script>
+
+    $(function ()
+    {
+        $('body').on('keyup', 'input.inputSearch', function ()
+        {
+            var valor = $(this).val().toUpperCase();
+            $("#tableSearch tbody tr").show();
+            var nth = "#tableSearch td:nth-child(" + (2).toString() + ")";
+            $(nth).each(function ()
+            {
+                if ($(this).text().toUpperCase().indexOf(valor) < 0)
+                {
+                    $(this).parent().hide();
+                }
+            });
+        })
+    });
+
+    function editarAplicativos(urlParametro = null, codigoOarametro = null)
+    {
+        let retornoAplicativo = editarAjaxResponsabilidade(urlParametro, codigoOarametro);
+
+        retornoAplicativo.done(function (data)
+        {
+            var valorRetorno = JSON.parse(data);
+
+            $('#idAppEditar').val(valorRetorno.codigo);
+            $('#nomeAppEditar').val(valorRetorno.nome);
+            $('#descricaoAppEditar').val(valorRetorno.observacao);
+
+            if (valorRetorno.status == 1)
+            {
+                changeCombo('ativoEditar', 1);
+            } else
+            {
+                changeCombo('ativoEditar', 0);
+            }
+
+            if (valorRetorno.kit == 'sim')
+            {
+                changeCombo('kiteditar', 'sim');
+            } else
+            {
+                changeCombo('kiteditar', 'nao');
+
+                verificarKitSimNaoEditar(valorRetorno.kit);
+
+                if (valorRetorno.principalDoKit == 'sim')
+                {
+                    $('#elementoChecadoPrincipalProdutoEditar').attr('checked', 'checked');
+                    $('#divChecadoPrincipalProdutoEditar > .ios-ui-select').addClass('checked');
+                } else
+                {
+                    $('#elementoChecadoPrincipalProdutoEditar').prop('checked', false);
+                    $('#divChecadoPrincipalProdutoEditar > .ios-ui-select').removeClass('checked');
+                }
+            }
+
+            if (valorRetorno.comercial == 1)
+            {
+                changeCombo('comercialEditar', 1);
+            }
+
+            if (valorRetorno.tipoAplicativo == 1)
+            {
+                changeCombo("easyRenEditar", 'sim');
+            } else
+            {
+                changeCombo("easyRenEditar", 'nao');
+            }
+
+            $("#preview_imageEditar").attr('src', valorRetorno.img);
+
+            $('#GestaoModalEditarAplicaivos').modal('show');
+        });
+    }
+
+    function preview(input) 
+    {
+        if (input.files && input.files[0])
+        {
+            var reader = new FileReader();
+
+            reader.onload = function (e)
+            {
+                $('.preview_image')
+                    .attr('src', e.target.result)
+                    .width(152)
+                    .height(157);
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function previewEditar(input)
+    {
+        if (input.files && input.files[0])
+        {
+            var reader = new FileReader();
+
+            reader.onload = function (e)
+            {
+                $('.preview_imageEditar')
+                    .attr('src', e.target.result)
+                    .width(152)
+                    .height(157);
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Esta função serve para mostrar os aplicativos no modal e selecionar grupos de kit
+    function selecionarKitAplicativoBuscar(codigoApp, tipo)
+    {
+        let retornaAtualizaValorBoleto = editarAjaxResponsabilidade('/Gestor/aplicativos/buscarKitApp/<?php echo date(Y);?>/123/codigoApp/' + codigoApp + '/tipo/' + tipo);
+
+        $('#GestaoModalCadastroKitAplicativo').modal('show');
+
+        retornaAtualizaValorBoleto.done(function (data)
+        {
+
+            var valorRetorno = JSON.parse(data);
+            $('#tabelaKitPopula').empty();
+            var checked;
+
+            for (let i = 0; valorRetorno.length > i; i++)
+            {
+                if (valorRetorno[i].relacionado == 'sim')
+                {
+                    checked = 'checked';
+                } else
+                {
+                    checked = '';
+                }
+                $('#tabelaKitPopula').append("<tr><td style='width: 72px;'><input type='checkbox' " + checked + "='" + checked + "' value='" + valorRetorno[i].codigo + "' class='iosCheckbox' name='aplicativoSelecionado[]'></td><td>" + valorRetorno[i].nome + "</td></tr>");
+            }
+            $('#codigoAplicativoCriarKit').val(codigoApp);
+            $(".iosCheckbox").iosCheckbox();
+            tablelaRender();
+        });
+    }
+    // FIM - Esta função serve para mostrar os aplicativos no modal e selecionar grupos de kit
+
+    function tablelaRender()
+    {
+        $('#datatable').dataTable({
+            destroy: true,
+            "lengthMenu": [10, 25, 50],
+            "search": "Buscar",
+            "language": {
+                "zeroRecords": "Sem registro de busca",
+                "search": "Buscar registro:",
+                paginate: {
+                    first: '«',
+                    previous: '‹',
+                    next: '›',
+                    last: '»'
+                },
+                aria: {
+                    paginate: {
+                        first: 'First',
+                        previous: 'Previous',
+                        next: 'Next',
+                        last: 'Last'
+                    }
+                },
+                "info": "Página _PAGE_ de _PAGES_",
+                "lengthMenu": "Mostrar _MENU_",
+                responsive: true
+            }
+        });
+        $('#datatable').css('width', '100%');
+        $('#datatable > thead > tr > td:eq(0)').css('width', '35px');
+    }
+    //// Funcão referente ao Cadastro de aplicativos
+    //// Aqui entra as funcionalidades de verificar se ele é kit ou não,
+    //// se for, não deixar o elemento aparecendo, se não deixar o elemento aparecendo.
+
+
+    $("#verificarKitSimNao").change(function ()
+    {
+        verificarKitSimNao($(this).val());
+    });
+
+    // Esta função está sendo utilizada com o mesmo valor na seguite função que deverar ser apagada: verificaProdutoPrincipalNoKit
+    verificarKitSimNao($("#verificarKitSimNao").val());
+    function verificarKitSimNao(el)
+    {
+        if (el == 'sim')
+        {
+            $('#divChecadoPrincipalProduto').hide();
+            $('#divChecadoPrincipalProduto > .ios-ui-select').removeClass('checked');
+            $('#elementoChecadoPrincipalProduto').attr('checked', false);
+        } else
+        {
+            $('#divChecadoPrincipalProduto').show();
+        }
+    }
+
+    $("#kiteditar").change(function ()
+    {
+        verificarKitSimNaoEditar($(this).val());
+    });
+
+    $(document).on("click", ".btnDeletaVersaoAplicativo", (e) =>
+    {
+        if (e.currentTarget.dataset.url)
+        {
+            return GestaoAcaoConfirma("deletar", e.currentTarget.dataset.url);
+        }
+    });
+
+    function verificarKitSimNaoEditar(el)
+    {
+        if (el == 'sim')
+        {
+            $('#divChecadoPrincipalProdutoEditar').hide();
+            $('#divChecadoPrincipalProdutoEditar > .ios-ui-select').removeClass('checked');
+            $('#elementoChecadoPrincipalProdutoEditar').attr('checked', false);
+        } else
+        {
+            $('#divChecadoPrincipalProdutoEditar').show();
+        }
+    }
+
+    function changeCombo(el, select = null)
+    {
+        $("#" + el + " option").each(function ()
+        {
+            if ($(this).val() == select)
+            {
+                $(this).prop('selected', true);
+            } else
+            {
+                $(this).prop('selected', false);
+            }
+        });
+    }
+
+    function chamaModalUploadAplicativo(codigo)
+    {
+        let listaCodigoApps = [28];
+        let ano = new Date().getFullYear();
+        let url = `/Gestor/aplicativos/listaVersao/${ano}/123/codigo/${codigo}`;
+        let html = `
+            <tr>
+                <td colspan="2" class="text-center">
+                    <img src="/public/img/loading.gif" height="28" /> Consultando lista de versão
+                </td>
+            </tr>
+        `;
+        $("#listaVersaoAplicativo").html(html);
+
+        httpClient(url).then((response) => 
+        {
+            html = ``;
+
+            if (response.length)
+            {
+                let versao = "";
+
+                response.forEach(item =>
+                {
+                    versao = (item.versao) ? item.versao : '';
+                    html += `
+                        <tr>
+                            <td>${versao}</td>
+                            <td>${filtroData(item.data_cad)}</td>
+                            <td class="text-center" width="15%">
+                                <button type="button" class="btn btn-outline-secondary btn-sm btnDeletaVersaoAplicativo" data-url="/Gestor/aplicativos/deletarVersao/${ano}/123/codigo/${item.codigo}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                if (versao)
+                {
+                    $("#modalAtualizarVersaoAplicativo #fileVersao").attr("placeholder", versao);
+                }
+            }
+            else
+            {
+                html = `
+                    <tr>
+                        <td colspan="2" class="text-center">Nenhum registro encontrado</td>
+                    </tr>
+                `;
+            }
+
+            $("#listaVersaoAplicativo").html(html);
+        });
+
+        $("#codigo_aplicativo").val(codigo);
+        $("#modalAtualizarVersaoAplicativo").modal("show");
+    }
+
+    function filtroData(date)
+    {
+        if (date)
+        {
+            let time = date.split(" ");
+            time = (time[1]) ? time[1] : "";
+
+            let newDate = new Date(date);
+            return newDate.toLocaleDateString("pt-BR", { timeZone: "UTC" }) + " " + time;
+        }
+    }
+
+    $("#fileVersao").on("keypress", (e) => 
+    {
+        if (e.key != ".")
+        {
+            if (![1, 2, 3, 4, 5, 6, 7, 8, 9, 0].includes(parseInt(e.key)))
+            {
+                e.preventDefault();
+                notifica("error", "Atenção", "Informação inválida para definir versão", 4000);
+            }
+        }
+    });
+
+    $("input[type='file']#fileUpload").change(function ()
+    {
+        let fileName = $(this).val();
+        let souceReplace = "C:\\fakepath\\";
+
+        if (fileName.indexOf(souceReplace))
+        {
+            fileName.replace(souceReplace, '');
+        }
+
+        fileName = fileName.substring(fileName.lastIndexOf('\\') + 1, fileName.length);
+
+        // $(this).next().html(`${fileName}`);
+        setTimeout(() => { $("label[for='fileUpload']").html(`${fileName}`); }, 5);
+    });
+</script>

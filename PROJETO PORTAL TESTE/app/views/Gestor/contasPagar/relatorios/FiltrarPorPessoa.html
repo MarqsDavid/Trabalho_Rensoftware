@@ -1,0 +1,127 @@
+<?php include_once "app/views/Gestor/inc/headerRelatorios.html";?>
+<?php $filtro = $this->getQueryStrinParametro($_SERVER['REQUEST_URI']); ?>
+
+<style>
+    tfoot {
+        font-weight: bold;
+    }
+
+    .negrito {
+        font-weight: bold;
+    }
+</style>
+
+<br>
+
+<div class="row">
+    <!-- Localidade -->
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-localidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 title">
+                        <h3 class="m-b-0 m-t-0"> Relatório de Contas a Pagar por Pessoa</h3>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Exportar
+                                </button>
+                                <div class="dropdown-menu" id="exportLink">
+                                    <button class="dropdown-item botaoExportar print" id="print">Imprimir</button>
+                                    <button tableexport-id="2280ca-xlsx" class="dropdown-item botaoExportar excel xlsx"
+                                        id="excel">Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                            <thead>
+                                <tr>
+                                    <td class="negrito">Período</td>
+                                    <td colspan="8"><?php echo "{$filtro['dataInicial']} a {$filtro['dataFinal']}";?>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="negrito">Nome</td>
+                                    <td colspan="8"><?php echo $view_pessoaUtilizante['nome']; ?></td>
+                                </tr>
+                                <tr>
+                                    <td class="negrito">Razão</td>
+                                    <td colspan="8"></td>
+                                </tr>
+                                <tr>
+                                    <td class="negrito">CPF/CNPJ</td>
+                                    <td colspan="8"><?php echo $view_pessoaUtilizante['numeroDocumento']; ?></td>
+                                </tr>
+                                <tr>
+                                    <th>Documento</th>
+                                    <th>Emissão</th>
+                                    <th>Vencimento</th>
+                                    <th>Data Pagamento</th>
+                                    <th class="text-right">Valor R$</th>
+                                    <th class="text-right">Juros R$</th>
+                                    <th class="text-right">Multa R$</th>
+                                    <th class="text-right">Pago R$</th>
+                                    <th class="text-right">Total Débito R$</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php 
+                                    foreach($view_relatorioListar as $cliente):
+                                ?>
+                                <tr>
+                                    <td><?php echo $cliente['numeroDocumento']; ?></td>
+                                    <td><?php echo $this->converteData->ConvDate($cliente['emissao']); ?></td>
+                                    <td><?php echo $this->converteData->ConvDate($cliente['vencimento']); ?></td>
+                                    <td><?php echo $this->converteData->ConvDate($cliente['dataPagamento']); ?></td>
+                                    <td class="text-right"><?php echo number_format($cliente['valorPago'],2,',','.'); ?>
+                                    </td>
+                                    <td class="text-right">
+                                        <?php echo number_format($cliente['valorJuros'],2,',','.'); ?></td>
+                                    <td class="text-right">
+                                        <?php echo number_format($cliente['valorMulta'],2,',','.'); ?></td>
+                                    <td class="text-right">
+                                        <?php echo number_format($cliente['valorRestante'],2,',','.'); ?></td>
+                                    <td class="text-right">
+                                        <?php echo number_format($cliente['totalDebito'],2,',','.'); ?></td>
+                                </tr>
+                                <?php
+                                endforeach;
+                                ?>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td>Total Débito R$</td>
+                                    <td colspan="8">
+                                        <?php echo number_format(array_sum(array_column($view_relatorioListar,'totalDebito')),2,',','.'); ?>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Total Pago R$</td>
+                                    <td colspan="8">
+                                        <?php echo number_format(array_sum(array_column($view_relatorioListar,'valorPago')),2,',','.'); ?>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Total Restante R$</td>
+                                    <td colspan="8">
+                                        <?php echo number_format(array_sum(array_column($view_relatorioListar,'valorRestante')),2,',','.'); ?>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>

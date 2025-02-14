@@ -1,0 +1,83 @@
+<?php include_once "app/views/Gestor/inc/headerRelatorios.html";?>
+
+<br>
+
+<div class="row">
+    <!-- Localidade -->
+    <div class="col-md-12">
+        <div class="card card-relatorio" id="relatorio-localidade">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-10 title">
+                        <h3 class="m-b-0 m-t-0"> Relatório Usuários ativos e inativos </h3>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="text-right" id="btnExport">
+                            <div class="btn-group">
+                                <button class="btn btn-outline-secondary  print" id="print">Imprimir</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-t-10">
+                    <div class="dataTables_wrapper dt-bootstrap4">
+                        <table class="display nowrap table table-hover table-striped table-bordered tabela"
+                            cellspacing="0" tableexport-key="tableexport-1">
+                           
+                            <thead>
+                                <tr>
+                                    <td style="font-weight:bold;">Data</td>
+                                    <td colspan="8"><?php echo date("d/m/Y"); ?></td>
+                                </tr>
+                            </thead>
+
+                         
+
+                            <thead>
+                                <tr>
+                                    <th>Nome Funcionário</th>
+                                    <th>Usuário</th>
+                                    <th>Tipo</th>
+                                    <th>Status</th>
+                                  </tr>
+                            </thead>
+                            
+                            <tbody>
+                                <?php foreach ($view_listaUsuario as $lista ){?>
+                                <tr>
+                                  <td style="width: 220px;"><?php echo $lista['nomefuncionario']; ?></td>
+                                  <td><?php echo $lista['nomefuncionario'] ?></td>
+                                  <td><?php echo $lista['nometipousuario'] ?></td>
+                                  <td>
+                                    <?php if ($lista['status'] == 1) {
+                                        $acao = '<span class="glyphicon glyphicon-remove-circle"></span> Desativar';
+                                        $valor = 0;
+                                        $btn = 'btn-primary';
+                                        $status = 'Ativo';
+                                        $msg = 'Esta página não será mais visualizada no sistema';
+                                      }
+                                      else{
+                                        $acao = '<span class="glyphicon glyphicon-ok-circle"></span> Ativar'; 
+                                        $valor = 1; 
+                                        $btn = 'btn-danger'; 
+                                        $status = 'Inativo'; 
+                                        $msg = 'Esta página será visualizada no sistema';
+                                      } ?>
+                                      <?php echo $status; ?>
+                                  </td>
+                                </tr>
+                                <?php } ?>
+            
+                              </tbody>
+                            
+                           
+                            
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php include_once "app/views/Gestor/inc/footer.html"; ?>
