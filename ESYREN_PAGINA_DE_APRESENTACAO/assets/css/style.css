@@ -1524,13 +1524,16 @@ section {
   margin-top: 100px;
   align-items: center;
   gap: 0.5rem;
-  font-size: 30px;
+  font-size: 35px;
   transition: 0.3s;
 }
 
 @media (max-width: 1280px) and (max-height: 1024px) {
   .mobile-g-pedidos .button-text {
     margin-top: 10px;
+  }
+  .button-text {
+    font-size: 30px;
   }
 }
 

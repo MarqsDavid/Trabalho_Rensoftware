@@ -244,6 +244,137 @@
             background-color: #0072d6;
             text-transform: uppercase;
         }
+
+        /* Estilos específicos para dispositivos móveis */
+        @media (max-width: 768px) {
+            /* Ajustes da sidebar */
+            .sidebar {
+                min-height: auto;
+                border-radius: 20px;
+                padding: 1rem;
+                margin: 0.5rem;
+                background-color: #002B7F;
+            }
+
+            .sidebar h2 {
+                font-size: 1.3rem;
+                text-align: center;
+                margin: 0.5rem 0;
+            }
+
+            /* Botões da sidebar */
+            .sidebar-btn {
+                width: 100%;
+                padding: 0.8rem;
+                margin: 0.4rem 0;
+                font-size: 0.9rem;
+                border-radius: 15px;
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            /* Área de conteúdo principal */
+            .content-wrapper {
+                padding: 1rem !important;
+                margin: 0.5rem;
+                border-radius: 20px;
+            }
+
+            /* Barra de pesquisa */
+            .search-box {
+                margin: 0.5rem 0 1rem 0;
+            }
+
+            .search-box input {
+                font-size: 0.9rem;
+                padding: 0.7rem;
+            }
+
+            /* Accordion items */
+            .accordion-item {
+                margin-bottom: 0.8rem;
+                border-radius: 15px !important;
+            }
+
+            .accordion-button {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+                border-radius: 15px !important;
+            }
+
+            .accordion-body {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            /* Botão CTA */
+            #botao-home {
+                width: 100%;
+                margin: 1rem 0;
+                padding: 0.8rem;
+                font-size: 0.9rem;
+                border-radius: 15px;
+            }
+
+            /* Ajustes de espaçamento */
+            .mb-5 {
+                margin-bottom: 1.5rem !important;
+            }
+
+            .mt-5 {
+                margin-top: 1.5rem !important;
+            }
+
+            /* Container principal */
+            .container-fluid {
+                padding: 0.5rem;
+            }
+
+            /* Grid system */
+            .row {
+                margin: 0;
+            }
+
+            .col-12 {
+                padding: 0.5rem;
+            }
+
+            /* Botão voltar */
+            .voltar-btn {
+                width: 100%;
+                margin: 0.5rem 0;
+                padding: 0.7rem;
+                font-size: 0.9rem;
+                border-radius: 15px;
+            }
+
+            /* Resultados da pesquisa */
+            .search-results {
+                max-height: 250px;
+                border-radius: 15px;
+            }
+
+            .search-result-item {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            /* Animação suave ao trocar de seção */
+            .content-section {
+                animation: fadeIn 0.2s ease-out;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(5px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
     </style>
 </head>
 

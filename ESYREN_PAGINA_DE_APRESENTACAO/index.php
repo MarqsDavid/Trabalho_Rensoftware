@@ -549,6 +549,7 @@
             .img-custom {
                 margin-left: -200px;
             }
+
         }
 
         @media (max-width: 767px) {
@@ -1573,8 +1574,12 @@
                 text-align: center;
             }
 
+            #texto-centralizado {
+                text-align: center !important;
+            }
+
             /* Centraliza o botão em dispositivos móveis */
-            .mt-5.d-flex.justify-content-start {
+            .mt-4.d-flex.justify-content-start {
                 justify-content: center !important;
             }
         }
@@ -1637,7 +1642,7 @@
             }
 
             /* Ajuste do botão "Teste gratuitamente" */
-            .mt-5.d-flex.justify-content-start {
+            .mt-4.d-flex.justify-content-start {
                 margin-left: 0 !important;
                 justify-content: center !important;
                 padding: 0 20px;
@@ -1665,7 +1670,7 @@
                 margin: 40px auto 0 10% !important;
             }
 
-            .mt-5.d-flex.justify-content-start {
+            .mt-4.d-flex.justify-content-start {
                 margin-left: 15% !important;
             }
         }
@@ -1982,7 +1987,7 @@
 
         @media (max-width: 1280px) and (max-height: 1024px) {
             .swiper-slide.last-slide.expanded {
-                width: 100% !important;
+                width: 101% !important;
             }
         }
 
@@ -2206,10 +2211,6 @@
             transition: background-color 0.3s ease;
         }
 
-        #customNav .nav-arrow:hover {
-            background-color: #e28f1c;
-        }
-
         #customNav .nav-arrow:disabled {
             background-color: #cccccc;
             cursor: not-allowed;
@@ -2259,11 +2260,6 @@
             transition: background-color 0.3s ease;
         }
 
-        #customNav .nav-arrow:hover,
-        #videoNav .nav-arrow:hover {
-            background-color: #e28f1c;
-        }
-
         #customNav .nav-arrow:disabled,
         #videoNav .nav-arrow:disabled {
             background-color: #cccccc;
@@ -2310,11 +2306,13 @@
         /* Ajustes específicos para resoluções 1333x768 e 1366x768 */
         @media (max-width: 1366px) and (max-height: 768px) {
             #header {
-                padding-top: 60px; /* Reduzido de 90px */
+                padding-top: 60px;
+                /* Reduzido de 90px */
             }
 
             .logo-m {
-                max-width: 180px; /* Reduz o tamanho do logo */
+                max-width: 180px;
+                /* Reduz o tamanho do logo */
             }
 
             #hero #title-home {
@@ -2322,18 +2320,21 @@
             }
 
             .estilo-banner-t {
-                font-size: 2.2rem; /* Reduz o tamanho do título */
+                font-size: 2.2rem;
+                /* Reduz o tamanho do título */
                 line-height: 1.3;
             }
 
             .estilo-banner-p {
-                font-size: 1.1rem; /* Reduz o tamanho do parágrafo */
+                font-size: 1.1rem;
+                /* Reduz o tamanho do parágrafo */
                 margin-top: 2rem !important;
                 margin-bottom: 2rem !important;
             }
 
             #botao-home {
-                padding: 10px 20px; /* Reduz o padding do botão */
+                padding: 10px 20px;
+                /* Reduz o padding do botão */
                 font-size: 1rem;
             }
 
@@ -2343,22 +2344,350 @@
             }
 
             .nav-link {
-                font-size: 1.2rem !important; /* Reduz o tamanho da fonte do menu */
+                font-size: 1.2rem !important;
+                /* Reduz o tamanho da fonte do menu */
             }
         }
 
         /* Ajuste específico para 1333x768 */
         @media (max-width: 1333px) and (max-height: 768px) {
             #header {
-                padding-top: 55px; /* Ligeiramente menor que 1366x768 */
+                padding-top: 55px;
+                /* Ligeiramente menor que 1366x768 */
             }
 
             .logo-m {
-                max-width: 170px; /* Ligeiramente menor */
+                max-width: 170px;
+                /* Ligeiramente menor */
             }
 
             .estilo-banner-t {
-                font-size: 2.1rem; /* Ligeiramente menor */
+                font-size: 2.1rem;
+                /* Ligeiramente menor */
+            }
+        }
+
+        /* Ajustes responsivos gerais */
+        @media (max-width: 767px) {
+
+            /* Ajustes de texto */
+            h1 {
+                font-size: 2rem !important;
+            }
+
+            h2 {
+                font-size: 1.75rem !important;
+            }
+
+            h3 {
+                font-size: 1.5rem !important;
+            }
+
+            p {
+                font-size: 1rem !important;
+            }
+
+            /* Ajustes de containers e seções */
+            .container {
+                padding: 0 15px;
+            }
+
+            .section-title {
+                text-align: center !important;
+                margin-left: 0 !important;
+                padding: 0 20px;
+            }
+
+            /* Ajustes de altura para seções */
+            .background-section,
+            #gestao-pedidos {
+                height: auto !important;
+                min-height: auto !important;
+                padding: 40px 0;
+            }
+
+            /* Ajustes de botões */
+            .btn-custom,
+            .btn-orange,
+            #botao-home {
+                width: 100%;
+                max-width: 300px;
+                margin: 10px auto;
+                display: block;
+            }
+
+            /* Ajustes de imagens */
+            .img-fluid {
+                max-width: 100%;
+                height: auto;
+                margin: 20px auto;
+            }
+        }
+
+        /* Ajustes para tablets */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .container {
+                max-width: 95%;
+            }
+
+            .col-md-6 {
+                padding: 20px;
+            }
+
+            .section-title {
+                margin-left: 5% !important;
+            }
+        }
+
+        /* Ajustes específicos para carrossel */
+        @media (max-width: 767px) {
+            #customCarousel .carousel-item .d-flex {
+                flex-direction: column;
+            }
+
+            .icon-card {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .swiper-slide iframe {
+                height: 300px !important;
+            }
+        }
+
+        /* Ajustes para navegação */
+        @media (max-width: 991px) {
+            #navbar {
+                display: none !important;
+            }
+
+            .navbar-mobile {
+                display: block;
+            }
+        }
+
+        /* Ajustes específicos para resoluções 1366x768 */
+        @media (max-width: 1366px) and (max-height: 768px) {
+
+            /* Ajustes para o carrossel de logos */
+            #customCarousel .carousel-inner {
+                display: flex;
+                align-items: center;
+                width: 100%;
+            }
+
+            #customCarousel .carousel-item {
+                display: flex !important;
+                justify-content: space-between;
+                width: 100%;
+                padding: 0;
+            }
+
+            #customCarousel .row {
+                display: flex;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Ajustes para os containers dos logos */
+            #customCarousel .col-md-3 {
+                flex: 1;
+                padding: 5px;
+                max-width: 180px;
+                /* Reduzido o tamanho máximo */
+                margin: 0 8px;
+                /* Reduzido o espaçamento entre os logos */
+            }
+
+            #customCarousel .icon-card {
+                background-color: #e6e6e6;
+                border-radius: 20px;
+                /* Reduzido o border-radius */
+                padding: 10px;
+                /* Reduzido o padding */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 60px;
+                /* Reduzida a altura */
+                width: 100%;
+            }
+
+            #customCarousel .icon-card img {
+                max-width: 75%;
+                /* Reduzido o tamanho máximo da imagem */
+                height: auto;
+                object-fit: contain;
+            }
+
+            /* Ajuste do container principal */
+            .container {
+                max-width: 100%;
+                padding: 0 15px;
+            }
+        }
+
+        /* Ajustes para o container flex em dispositivos móveis */
+        @media (max-width: 767px) {
+            .d-flex.flex-column.flex-md-row {
+                margin-left: 0 !important;
+                padding: 15px !important;
+                /* Reduzido de 20px para 15px */
+                flex-direction: column !important;
+                min-height: auto !important;
+                /* Permite que a altura seja determinada pelo conteúdo */
+            }
+
+            /* Ajustes para o bloco de texto */
+            .d-flex.flex-column.justify-content-center.align-items-start {
+                text-align: center !important;
+                align-items: center !important;
+                padding: 10px !important;
+                /* Reduzido de 15px para 10px */
+            }
+
+            /* Ajusta tamanho das fontes */
+            .d-flex.flex-column.justify-content-center h3 {
+                font-size: 1.2rem !important;
+                /* Reduzido de 1.5rem */
+                text-align: center !important;
+                margin-bottom: 10px;
+                /* Reduzido de 15px */
+            }
+
+            .d-flex.flex-column.justify-content-center h1 {
+                font-size: 2rem !important;
+                /* Reduzido de 2.5rem */
+                text-align: center !important;
+                margin-bottom: 15px;
+                /* Reduzido de 20px */
+            }
+
+            /* Ajustes para o botão */
+            #botao-home.appointment-btn-topo {
+                width: 100% !important;
+                font-size: 1rem !important;
+                padding: 12px 15px !important;
+                margin: 15px auto !important;
+                text-align: center !important;
+                min-width: 200px;
+                max-width: 90%;
+            }
+
+            /* Ajustes para o bloco de imagem */
+            .d-flex.justify-content-center.align-items-start {
+                margin-top: 20px !important;
+                /* Reduzido de 30px */
+                width: 100% !important;
+            }
+
+            .d-flex.justify-content-center.align-items-start img {
+                max-width: 80% !important;
+                /* Reduzido de 90% */
+                height: auto !important;
+                margin: 0 auto !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .button-container .btn-custom {
+                font-size: 0.6rem !important;
+                /* Reduz o tamanho da fonte dos botões */
+                padding: 8px 12px !important;
+                /* Reduz o padding dos botões */
+                margin-left: 10px !important;
+                /* Remove margem lateral em telas pequenas */
+            }
+
+            .btn-custom span {
+                margin-left: 0px !important;
+            }
+
+            element.style {
+                width: 30px;
+                height: 30px;
+                margin-right: 8px;
+            }
+
+            .info-extra {
+                left: 10px !important;
+                right: 0 !important;
+                width: 100%;
+                margin: -40px auto 0;
+                text-align: center;
+            }
+        }
+
+        /* Ajustes para telas muito pequenas (smartphones) */
+        @media (width: 375px) {
+            .button-container .btn-custom {
+                font-size: 0.8rem;
+                /* Reduz o tamanho da fonte dos botões */
+                padding: 8px 12px;
+                /* Reduz o padding dos botões */
+                margin-left: 0 !important;
+                /* Remove margem lateral em telas pequenas */
+            }
+
+
+            .button-container .btn-custom img {
+                width: 25px;
+                /* Reduz o tamanho dos ícones */
+                height: 25px;
+                margin-right: 6px;
+            }
+
+            .info-extra {
+                left: 0 !important;
+                /* Ajusta posicionamento */
+                right: 0 !important;
+                width: 100%;
+                font-size: 0.85rem;
+                /* Reduz tamanho do texto na info extra */
+            }
+
+            .info-extra h4 {
+                font-size: 1rem;
+                /* Reduz tamanho do título na info extra */
+            }
+
+            .info-extra p {
+                font-size: 0.8rem;
+                /* Reduz tamanho do texto descritivo */
+            }
+
+            .info-extra img {
+                width: 30px;
+                /* Reduz tamanho da imagem na info extra */
+                height: 30px;
+            }
+
+            #botao-home.appointment-btn-topo {
+                font-size: 0.9rem !important;
+                padding: 10px 12px !important;
+            }
+        }
+
+        /* Ajustes para telas ainda menores */
+        @media (max-width: 320px) {
+            .button-container .btn-custom {
+                font-size: 0.7rem;
+                padding: 6px 10px;
+            }
+
+            .button-container .btn-custom img {
+                width: 20px;
+                height: 20px;
+                margin-right: 4px;
+            }
+
+            .info-extra h4 {
+                font-size: 0.9rem;
+            }
+
+            .info-extra p {
+                font-size: 0.75rem;
             }
         }
     </style>
@@ -2394,7 +2723,7 @@
             <!-- Menu para desktop -->
             <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
                 <ul>
-                    <li><a class="nav-link scrollto active" href="#" style="font-size: 1.5rem;">Planos</a></li>
+                    <li><a class="nav-link scrollto active" href="planos.php" style="font-size: 1.5rem;">Planos</a></li>
                     <li><a class="nav-link scrollto" href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a></li>
                 </ul>
             </nav>
@@ -2414,10 +2743,10 @@
             <div class="offcanvas-body">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#" style="font-size: 1.5rem;">Planos</a>
+                        <a class="nav-link active" href="planos.php" style="font-size: 1.5rem;">Planos</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a>
+                        <a class="nav-link" href="https://api.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a>
                     </li>
                     <li class="nav-item mt-3">
                         <a href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank"
@@ -2481,13 +2810,13 @@
                 </div>
 
                 <div class="d-flex flex-column flex-md-row"
-                    style="background-color: #002471; border-radius: 30px; padding: 10px;">
+                    style="background-color: #002471; border-radius: 30px; padding: 5px; margin-left: -50px;">
 
                     <!-- Bloco de Texto -->
                     <div class="d-flex flex-column justify-content-center align-items-start p-3"
                         style="width: 100%; text-align: left;">
-                        <h3 style="color: #ebebeb;">Ferramentas versáteis e intuitivas que tornam a gestão mais</h3>
-                        <h1 style="color: #e28f1c;">Simples e eficiente.</h1>
+                        <h3 style="color: #ebebeb; font-size: 2.0rem;">Ferramentas versáteis e intuitivas que tornam a gestão mais</h3>
+                        <h1 style="color: #e28f1c; font-size: 3.4rem; font-weight: bold;">Simples e eficiente.</h1>
                         <a href="#" id="botao-home" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
                             data-bs-target="#formularioModal"
                             style="width: auto; padding: 10px 20px; text-align: left;">Teste
@@ -2504,26 +2833,25 @@
             </div>
         </section>
 
-        <section class="bg-categorias separador-interno-50">
+        <section class="bg-categorias separador-interno-30">
             <div class="container">
                 <div class="col-md-12">
                     <div class="row justify-content-center">
-                        <!-- Título adicionado -->
-                        <h1 style="color: #002471; font-size: 3rem; text-align: center; margin-bottom: 40px; font-weight: bold;">
+                        <!-- Título -->
+                        <h1 style="color: #002471; font-size: 2.5rem; text-align: center; margin-bottom: 30px; font-weight: bold;">
                             Conheça os segmentos que já atendemos:
                         </h1>
 
-                        <div class="swiper mySwiper2">
+                        <div class="swiper mySwiper2" style="margin-bottom: 20px;">
                             <div class="swiper-wrapper">
-
+                                <!-- Slides existentes com ajustes de tamanho -->
                                 <div class="swiper-slide">
-                                    <div class="stats-item">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone01.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Vestuário</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                    <div class="stats-item" style="padding: 15px;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone01.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Vestuário</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
-                                                    title="Vestuário"> Vestuários
+                                                <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário" title="Vestuário"> Vestuários
                                             </h4>
                                             <li>Grade de produtos </li>
                                             <li>Imagens do produto na venda</li>
@@ -2533,12 +2861,12 @@
                                 </div>
 
                                 <div class="swiper-slide">
-                                    <div class="stats-item">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone02.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Quiosque</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                    <div class="stats-item" style="padding: 15px; ">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone02.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Quiosque</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/quiosque.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/quiosque.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
                                                     title="Quiosque"> Quiosque
                                             </h4>
                                             <li>PDV Android Compacto</li>
@@ -2549,12 +2877,12 @@
                                 </div>
 
                                 <div class="swiper-slide">
-                                    <div class="stats-item">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone03.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Oficinas</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                    <div class="stats-item" style="padding: 15px;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone03.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Oficinas</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/oficina.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/oficina.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
                                                     title="Oficinas"> Oficinas
                                             </h4>
                                             <li>Ordem de Serviço</li>
@@ -2565,12 +2893,12 @@
                                 </div>
 
                                 <div class="swiper-slide">
-                                    <div class="stats-item">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone04.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Lojas de enxovais</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                    <div class="stats-item" style="padding: 15px;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone04.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Lojas de enxovais</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/travesseiros.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/travesseiros.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
                                                     title="Lojas de enxovais"> Lojas de enxovais
                                             </h4>
                                             <li>Grade de Produtos</li>
@@ -2581,12 +2909,12 @@
                                 </div>
 
                                 <div class="swiper-slide">
-                                    <div class="stats-item">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone05.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Lojas para presentes</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                    <div class="stats-item" style="padding: 15px;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone05.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Lojas para presentes</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/surpresa.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/surpresa.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
                                                     title="Lojas para presentes">Lojas para presentes
                                             </h4>
                                             <li>Venda simples e rápida</li>
@@ -2597,12 +2925,12 @@
                                 </div>
 
                                 <div class="swiper-slide">
-                                    <div class="stats-item">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone06.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Papelarias</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                    <div class="stats-item" style="padding: 15px;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone06.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Papelarias</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/papelaria.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/papelaria.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
                                                     title="Vestuário">Papelarias
                                             </h4>
                                             <li>Catálogo de Produtos ONLINE</li>
@@ -2613,12 +2941,12 @@
                                 </div>
 
                                 <div class="swiper-slide">
-                                    <div class="stats-item">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone07.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Lojas de esportes</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                    <div class="stats-item" style="padding: 15px;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone07.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Lojas de esportes</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/esportes.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/esportes.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
                                                     title="esportes">Lojas de esportes
                                             </h4>
                                             <li>Grade de Produtos</li>
@@ -2628,13 +2956,13 @@
                                     </div>
                                 </div>
 
-                                <div class="swiper-slide ">
-                                    <div class="stats-item ">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone08.png" alt="" class="img-fluid ocultarimg">
-                                        <p class="text-center original-text">Perfumarias</p>
-                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card">
+                                <div class="swiper-slide">
+                                    <div class="stats-item" style="padding: 15px;">
+                                        <img src="assets/img/imgfront/icones-segmentos/icone08.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
+                                        <p class="text-center original-text" style="font-size: 0.9em;">Perfumarias</p>
+                                        <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/perfumaria.png" class="img-fluid icones" style="width: 15%;" alt="Vestuário"
+                                                <img src="assets/img/imgfront/icones-segmentos/perfumaria.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
                                                     title="perfumaria">Perfumarias
                                             </h4>
                                             <li>Venda simples e rápida</li>
@@ -2645,13 +2973,13 @@
                                 </div>
                                 <div class="swiper-slide last-slide">
                                     <div class="stats-item-segmentos" style="background-color: #F1F2F4; border-radius: 30px !important;">
-                                        <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid imgtop">
-                                        <p class="text-center original-text original-text-top">Veja todos os segmentos atendidos</p>
+                                        <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid imgtop" style="max-width: 80%;">
+                                        <p class="text-center original-text original-text-top" style="font-size: 0.9em;"><strong>Veja todos os segmentos atendidos</strong></p>
 
                                         <div class="row ocultar animate__fadeIn">
                                             <div class="col-md-2 text-center mt-3">
                                                 <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid">
-                                                <p class="text-center original-text">Veja todos os segmentos atendidos</p>
+                                                <p class="text-center original-text"><strong>Veja todos os segmentos atendidos</strong></p>
                                             </div>
                                             <div class="col-md-3 text-start">
                                                 <ul class="mt-3">
@@ -2701,7 +3029,6 @@
                                 <button class="nav-arrow" id="nextButton">&#8250;</button>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -2741,14 +3068,14 @@
                     <!-- Coluna da imagem -->
                     <div class="col-md-6 col-12 text-center">
                         <img src="assets/img/imgfront/easyren-gestao.png" title="MD-e Busca NF-e" alt="MD-e Busca NF-e"
-                            class="img-fluid mt-3">
+                            class="img-fluid" style="width: 114%; max-width: none;">
                     </div>
 
                     <!-- Coluna do texto -->
                     <div class="col-md-6 col-12 text-start">
                         <div class="text-center p-4 bg-white rounded" style="max-width: 80%; margin: 0 auto;">
-                            <h1 class="fs-3 mb-5 text-start" style="font-size: 1.5rem; color: #002471;">
-                                O <span class="highlight" style="color: #e28f1c;">Easyren</span> transforma sua gestão
+                            <h1 class="fs-3 mb-5 text-start" style="font-size: 2.0rem !important; color: #002471;">
+                                O Easyren <span class="highlight" style="color: #e28f1c;">transforma</span> sua gestão
                                 em uma
                                 <span class="highlight" style="color: #e28f1c;">experiência</span> simples e fácil.
                             </h1>
@@ -2758,8 +3085,8 @@
                                 <div class="button-container">
                                     <button class="btn btn-custom mb-4" onclick="toggleInfo(this, event)">
                                         <div class="d-flex align-items-center justify-content-between">
+                                            <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 35px; height: 35px; margin-right: 8px;">
                                             <div class="d-flex align-items-center">
-                                                <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 30px; height: 30px; margin-right: 8px;">
                                                 <span>Controle financeiro simplificado</span>
                                             </div>
                                             <span class="bi bi-chevron-right toggle-icon"></span>
@@ -2776,15 +3103,15 @@
                                 <div class="button-container">
                                     <button class="btn btn-custom mb-4" style="margin-left: 80px;" onclick="toggleInfo(this, event)">
                                         <div class="d-flex align-items-center justify-content-between">
+                                            <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 35px; height: 35px; margin-right: 8px;">
                                             <div class="d-flex align-items-center">
-                                                <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 30px; height: 30px; margin-right: 8px;">
                                                 <span>Gestão de estoque intuitiva</span>
                                             </div>
                                             <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
                                     </button>
                                     <div class="info-extra" style="left: 81px; right: -79px;"> <!-- Ajustado apenas para este elemento -->
-                                        <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 35px; height: 35px; margin-bottom: 10px;">
                                         <h4 style="color:#e28f1c;">Gestão de estoque intuitiva</h4>
                                         <p>Controle seu estoque de forma eficiente, com alertas automáticos e relatórios detalhados.</p>
                                     </div>
@@ -2794,15 +3121,15 @@
                                 <div class="button-container">
                                     <button class="btn btn-custom mb-4" onclick="toggleInfo(this, event)">
                                         <div class="d-flex align-items-center justify-content-between">
+                                            <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 35px; height: 35px; margin-right: 8px;">
                                             <div class="d-flex align-items-center">
-                                                <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 30px; height: 30px; margin-right: 8px;">
                                                 <span>Automatização de processos</span>
                                             </div>
                                             <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
                                     </button>
                                     <div class="info-extra">
-                                        <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 35px; height: 35px; margin-bottom: 10px;">
                                         <h4 style="color:#e28f1c;">Automatização de processos</h4>
                                         <p>Automatize tarefas repetitivas, economize tempo e aumente a produtividade.</p>
                                     </div>
@@ -2812,38 +3139,41 @@
                                 <div class="button-container">
                                     <button class="btn btn-custom mb-4" style="margin-left: 80px;" onclick="toggleInfo(this, event)">
                                         <div class="d-flex align-items-center justify-content-between">
+                                            <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 35px; height: 35px; margin-right: 8px;">
                                             <div class="d-flex align-items-center">
-                                                <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 30px; height: 30px; margin-right: 8px;">
                                                 <span>PDV inteligente</span>
                                             </div>
                                             <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
                                     </button>
                                     <div class="info-extra" style="left: 81px; right: -79px;"> <!-- Ajustado apenas para este elemento -->
-                                        <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 35px; height: 35px; margin-bottom: 10px;">
                                         <h4 style="color:#e28f1c;">PDV inteligente</h4>
                                         <p>Gerencie suas vendas de forma eficiente, com relatórios em tempo real e integração com o seu sistema.</p>
                                     </div>
                                 </div>
-
                                 <div class="mt-5">
-                                    <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                                    <a href="#" id="botao-home" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
+                                        data-bs-target="#formularioModal"
+                                        style="width: auto; padding: 10px 20px; text-align: left;">Teste
+                                        gratuitamente</a>
                                 </div>
+
                             </div>
                         </div>
                     </div>
 
 
                     <div style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-                        <h3>
-                            <span style="color: #e28f1c; font-weight: bold;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 0;">
+                            <span style="color: #FF8C00; font-weight: bold;">
                                 Soluções pensadas
                             </span>
                             <span style="color: #002471; font-weight: bold;">
                                 para cada necessidade
                             </span>
                         </h3>
-                        <h1 style="font-size: 4rem; color: #002471; font-weight: bold;">
+                        <h1 style="font-size: 4.8rem; color: #002471; font-weight: bold; margin-top: -10px;">
                             do seu negócio
                         </h1>
                     </div>
@@ -2861,7 +3191,7 @@
             </div>
 
             <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
-                style="max-width: 500px; margin: 50px auto 0 20%; position: relative;">
+                style="max-width: 500px; margin: 80px auto 0 20%; position: relative;">
                 <div class="carousel-inner" id="carouselHove">
                     <!-- Primeiro Slide -->
                     <div class="carousel-item active"
@@ -2950,8 +3280,11 @@
             </div>
 
             <!-- Botão Teste Gratuitamente mais à direita -->
-            <div class="mt-5 d-flex justify-content-start" style="margin-left: 28%;">
-                <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+            <div class="mt-4 d-flex justify-content-start" style="margin-left: 26%;">
+                <a href="#" id="botao-home" class="appointment-btn-topo btn-light scrollto" data-bs-toggle="modal"
+                    data-bs-target="#formularioModal"
+                    style="width: auto; padding: 10px 20px;">Teste
+                    gratuitamente</a>
             </div>
         </section>
 
@@ -2975,7 +3308,7 @@
                 </div>
             </div>
 
-            <div style="background-image: linear-gradient(to bottom, #012B85  54%, white 30%);">
+            <div style="background-image: linear-gradient(to bottom, #012B85  53%, white 30%);">
                 <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
                     <div class="container" style="margin-top: 100px;">
                         <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
@@ -3107,11 +3440,14 @@
                         <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
                             <h1 class="text-white mobile-text" style="font-size: 32px;">Resultados comprovados</h1>
                             <h1 class="text-white mobile-text" style="font-size: 32px;">por nossos clientes</h1>
-                            <h2 style="margin-top: 20px; font-size: 26px; color: #002471;">Empresas de diversos
+                            <h2 style="margin-top: 60px; font-size: 26px; color: #002471;">Empresas de diversos
                                 segmentos já confiaram
                                 no Easyren. Veja como</h2>
-                            <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
-                                <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                            <div class="mt-4 d-flex justify-content-start" style="margin-left: 0;">
+                                <a href="#" id="botao-home" class="appointment-btn-topo btn-light scrollto" data-bs-toggle="modal"
+                                    data-bs-target="#formularioModal"
+                                    style="width: auto; padding: 10px 20px;">Teste
+                                    gratuitamente</a>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -3134,7 +3470,7 @@
                     <div class="row align-items-center">
                         <!-- Coluna de texto -->
                         <div class="col-12 col-md-6" style="padding-top: 40px;">
-                            <p class="mt-5 mb-4" style="font-size: 1.0rem; font-weight: bold;">
+                            <p class="mt-5 mb-4" id="texto-centralizado" style="font-size: 1.0rem; font-weight: bold;">
                                 O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma
                                 visão geral do
                                 desempenho de seus negócios sempre que precisar. Ele permite acesso rápido às principais
@@ -3288,7 +3624,7 @@
                         </h3>
 
                         <!-- Botão de teste gratuito -->
-                        <div class="mt-5 d-flex justify-content-start" style="margin-left: 0;">
+                        <div class="mt-4 d-flex justify-content-start" style="margin-left: 0;">
                             <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
                         </div>
                     </div>
@@ -3314,6 +3650,9 @@
             var swiper = new Swiper(".mySwiper", {
                 slidesPerView: 1,
                 spaceBetween: 30,
+                speed: 1500, // Aumentado para 1.5 segundos
+                effect: 'slide',
+                loop: false,
                 pagination: {
                     el: ".swiper-pagination",
                     clickable: true,
@@ -3336,6 +3675,22 @@
                             resetVideo(container);
                         });
                     }
+                },
+                // Configurações para uma transição mais suave
+                touchEventsTarget: 'wrapper',
+                touchRatio: 0.8, // Reduzido para movimento mais suave
+                touchAngle: 45,
+                cssMode: false,
+                resistance: true,
+                resistanceRatio: 0.65, // Ajustado para mais resistência
+                longSwipesRatio: 0.2, // Requer menos movimento para mudar de slide
+                longSwipesMs: 300, // Tempo mínimo para considerar um swipe longo
+                followFinger: true,
+                grabCursor: true,
+                // Easing personalizado para movimento mais suave
+                easing: {
+                    in: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                    out: 'cubic-bezier(0.4, 0, 0.2, 1)'
                 }
             });
 
