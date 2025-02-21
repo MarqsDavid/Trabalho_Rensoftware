@@ -247,6 +247,7 @@
 
         /* Estilos específicos para dispositivos móveis */
         @media (max-width: 768px) {
+
             /* Ajustes da sidebar */
             .sidebar {
                 min-height: auto;
@@ -369,6 +370,7 @@
                     opacity: 0;
                     transform: translateY(5px);
                 }
+
                 to {
                     opacity: 1;
                     transform: translateY(0);
@@ -398,7 +400,7 @@
                 <button data-section="custo-pagamento" class="sidebar-btn">Custo e Pagamento</button>
                 <button data-section="diferenciais" class="sidebar-btn">Diferenciais</button>
                 <button data-section="integracoes-expansao" class="sidebar-btn">Integrações e Expansão</button>
-                <div onclick="window.location.href='../index.php'" class="d-flex justify-content-center">
+                <div onclick="window.history.back()" class="d-flex justify-content-center" style="cursor: pointer;">
                     <button class="voltar-btn">Voltar</button>
                 </div>
             </div>
@@ -420,7 +422,7 @@
                     <div class="accordion" id="faqAccordion">
                         <!-- Item 1 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#faq1"
@@ -438,7 +440,7 @@
 
                         <!-- Item 2 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#faq2"
@@ -457,7 +459,7 @@
 
                         <!-- Item 3 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#faq3"
@@ -476,7 +478,7 @@
 
                         <!-- Item 4 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#faq4"
@@ -494,7 +496,7 @@
 
                         <!-- Item 5 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#faq5"
@@ -525,7 +527,7 @@
                     <div class="accordion" id="funcionalidadesAccordion">
                         <!-- Item 1 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#func1"
@@ -545,7 +547,7 @@
 
                         <!-- Item 2 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#func2"
@@ -564,7 +566,7 @@
 
                         <!-- Item 3 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#func3"
@@ -583,7 +585,7 @@
 
                         <!-- Item 4 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#func4"
@@ -603,7 +605,7 @@
                         </div>
                         <!-- Item 5 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#func5"
@@ -621,7 +623,7 @@
                         </div>
                         <!-- Item 6 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#func6"
@@ -651,7 +653,7 @@
                     <div class="accordion" id="suporteAccordion">
                         <!-- Item 1 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#sup1"
@@ -668,7 +670,7 @@
                         </div>
                         <!-- Item 2 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#sup2"
@@ -684,7 +686,7 @@
                         </div>
                         <!-- Item 3 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#sup3"
@@ -712,7 +714,7 @@
                     <div class="accordion" id="custoAccordion">
                         <!-- Item 1 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#custo1"
@@ -728,7 +730,7 @@
                         </div>
                         <!-- Item 2 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#custo2"
@@ -744,7 +746,7 @@
                         </div>
                         <!-- Item 3 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#custo3"
@@ -760,7 +762,7 @@
                         </div>
                         <!-- Item 4 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#custo4"
@@ -777,7 +779,7 @@
                         </div>
                         <!-- Item 5 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#custo5"
@@ -804,7 +806,7 @@
                     <div class="accordion" id="diferenciaisAccordion">
                         <!-- Item 1 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#dif1"
@@ -831,7 +833,7 @@
                     <div class="accordion" id="integracoesAccordion">
                         <!-- Item 1 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#int1"
@@ -847,7 +849,7 @@
                         </div>
                         <!-- Item 2 -->
                         <div class="accordion-item mb-3"
-                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden;">
+                            style="border: 2px solid #D0D0D0; border-radius: 30px; overflow: hidden; background-color: #d3d3d3;">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#int2"

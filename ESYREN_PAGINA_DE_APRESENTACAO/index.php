@@ -2211,10 +2211,7 @@
             transition: background-color 0.3s ease;
         }
 
-        #customNav .nav-arrow:disabled {
-            background-color: #cccccc;
-            cursor: not-allowed;
-        }
+
 
         #customNav,
         #videoNav {
@@ -2260,11 +2257,6 @@
             transition: background-color 0.3s ease;
         }
 
-        #customNav .nav-arrow:disabled,
-        #videoNav .nav-arrow:disabled {
-            background-color: #cccccc;
-            cursor: not-allowed;
-        }
 
         .config-input {
             border-color: #c7c7c7;
@@ -2723,7 +2715,7 @@
             <!-- Menu para desktop -->
             <nav id="navbar" class="navbar order-last order-lg-0 d-none d-lg-flex">
                 <ul>
-                    <li><a class="nav-link scrollto active" href="planos.php" style="font-size: 1.5rem;">Planos</a></li>
+                    <li><a class="nav-link scrollto active" href="./pages/planos.php" style="font-size: 1.5rem;">Planos</a></li>
                     <li><a class="nav-link scrollto" href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a></li>
                 </ul>
             </nav>
@@ -2743,7 +2735,7 @@
             <div class="offcanvas-body">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link active" href="planos.php" style="font-size: 1.5rem;">Planos</a>
+                        <a class="nav-link active" href="./pages/planos.php" style="font-size: 1.5rem; color: #002471;">Planos</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="https://api.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" target="blank" style="font-size: 1.5rem;">Contato</a>
@@ -2806,7 +2798,7 @@
 
                 <div class="section-title mb-4">
                     <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">Uma solução completa</h2>
-                    <h3 style="font-size: 2rem; color: #002471; font-weight: bold;">para o seu negócio.</h3>
+                    <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">para o seu negócio.</h2>
                 </div>
 
                 <div class="d-flex flex-column flex-md-row"
@@ -3044,7 +3036,7 @@
                     </div>
                     <!-- Segunda coluna (para dispositivos móveis e desktop) -->
                     <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
-                        <h1 class="button-text">Precificação Inteligente</h1>
+                        <h1 class="button-text"><strong>Precificação Inteligente</strong></h1>
                         <p class="button-text-p">
                             <span class="n-laranja">Evite prejuízos,</span> eliminando erros na hora de precificar e
                             <span class="n-laranja">garanta preços
