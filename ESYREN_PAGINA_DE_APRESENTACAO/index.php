@@ -585,7 +585,7 @@
             }
 
             .icon-card {
-                width: 100% !important;
+               
                 margin: 10px 0 !important;
             }
 
@@ -2487,28 +2487,22 @@
                 flex: 1;
                 padding: 5px;
                 max-width: 180px;
-                /* Reduzido o tamanho máximo */
                 margin: 0 8px;
-                /* Reduzido o espaçamento entre os logos */
             }
 
             #customCarousel .icon-card {
                 background-color: #e6e6e6;
                 border-radius: 20px;
-                /* Reduzido o border-radius */
                 padding: 10px;
-                /* Reduzido o padding */
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 height: 60px;
-                /* Reduzida a altura */
                 width: 100%;
             }
 
             #customCarousel .icon-card img {
                 max-width: 75%;
-                /* Reduzido o tamanho máximo da imagem */
                 height: auto;
                 object-fit: contain;
             }
@@ -2682,6 +2676,56 @@
                 font-size: 0.75rem;
             }
         }
+
+        .carousel-item {
+            transition: transform 0.5s ease-in-out !important; /* Ajuste a duração da transição aqui */
+        }
+
+        /* Ajustes específicos para resoluções 1366x768 */
+        @media (max-width: 1366px) and (max-height: 768px) {
+            #customCarousel .icon-card {
+                margin: 0 20px !important; /* Reduzido de 30px para 20px */
+                background-color: #d3d3d3 !important;
+                padding: 15px !important; /* Reduzido de 20px para 15px */
+                border-radius: 30px !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                width: 260px !important;
+                height: 80px !important;
+            }
+        }
+
+        /* Ajustes específicos para resoluções 1366x768 */
+        @media (max-width: 1366px) and (max-height: 768px) {
+            #customCarousel .icon-card {
+                margin: 0 10px !important;
+                background-color: #F1F2F4 !important;
+                padding: 15px !important;
+                border-radius: 20px !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                width: 200px !important;
+                height: 60px !important;
+            }
+            
+            #customCarousel .img-carousel {
+                width: 80px !important;
+                height: 80px !important;
+                object-fit: contain !important;
+            }
+            
+            #customCarousel .row {
+                gap: 15px !important;
+            }
+            
+            #customCarousel .carousel-item {
+                padding: 20px 0 !important;
+            }
+        }
+
+        
     </style>
 
 
@@ -2698,7 +2742,7 @@
     <?php include "./assets/modal/modal-cadastro.html"; ?>
     <?php include "./assets/modal/modal-termos-uso.html"; ?>
     <?php include "./assets/modal/modal-token.html"; ?>
-    <header id="header" style="padding-top: 90px;">
+    <header id="header" class="py-3">
         <div class="container d-flex align-items-center">
             <!-- Logo -->
             <a href="#" class="logo me-auto">
@@ -2747,7 +2791,6 @@
                 </ul>
             </div>
         </div>
-
 
         <div id="hero" class="align-items-center">
             <div class="container">
@@ -3027,25 +3070,23 @@
         </section>
 
 
-        <section id="gestao-pedidos" class="gestao-pedidos bg-cliente pt-1 details" style="height: 80vh;">
+        <section id="gestao-pedidos" class="gestao-pedidos bg-cliente pt-1 details">
             <div class="container p-4">
-                <div class="row">
-                    <!-- Primeira coluna (para dispositivos móveis e desktop) -->
-                    <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
+                <div class="row align-items-center min-vh-75"> <!-- Adicionado align-items-center e min-vh-75 -->
+                    <!-- Primeira coluna -->
+                    <div class="col-12 col-md-6 text-start mobile-g-pedidos">
                         <!-- Conteúdo da primeira coluna -->
                     </div>
-                    <!-- Segunda coluna (para dispositivos móveis e desktop) -->
-                    <div class="col-12 col-md-6 text-start mt-5 mobile-g-pedidos">
-                        <h1 class="button-text"><strong>Precificação Inteligente</strong></h1>
+                    <!-- Segunda coluna -->
+                    <div class="col-12 col-md-6 text-start mobile-g-pedidos">
+                        <h1 class="button-text mb-4"><strong>Precificação Inteligente</strong></h1>
                         <p class="button-text-p">
                             <span class="n-laranja">Evite prejuízos,</span> eliminando erros na hora de precificar e
-                            <span class="n-laranja">garanta preços
-                                competitivos</span> que impulsionam o lucro do seu negócio.<br><br>
+                            <span class="n-laranja">garanta preços competitivos</span> que impulsionam o lucro do seu negócio.<br><br>
 
                             O Easyren é o seu braço direito digital que cuida da parte chata, para
-                            <span class="n-laranja"> você ter mais tempo livre</span> para <span
-                                class="n-laranja">inovar e
-                                conquistar</span> clientes!
+                            <span class="n-laranja">você ter mais tempo livre</span> para 
+                            <span class="n-laranja">inovar e conquistar</span> clientes!
                         </p>
                     </div>
                 </div>
@@ -3176,7 +3217,7 @@
 
         </section>
 
-        <section class="background-section separador-interno-50" style="height: 80vh;">
+        <section class="background-section separador-interno-50 min-vh-100">
             <div class="section-title mb-4 text-start" style="margin-left: 20%;">
                 <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
                 <h3 style="font-size: 3rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
@@ -3312,25 +3353,25 @@
                                             <div class="col-6 col-md-3">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/central do ipone.png"
-                                                        alt="" class="img-fluid img-carousel">
+                                                        alt="" class="img-fluid img-carousel" style="width: 100px; height: 100px;">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/couro norte.png" alt=""
-                                                        class="img-fluid img-carousel">
+                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/div construções_.png" alt=""
-                                                        class="img-fluid img-carousel">
+                                                        class="img-fluid img-carousel" style="width: 150px; height: 150px;">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/print.png" alt=""
-                                                        class="img-fluid img-carousel">
+                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
                                                 </div>
                                             </div>
                                         </div>
@@ -3343,25 +3384,25 @@
                                             <div class="col-6 col-md-3">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/prisma.png" alt=""
-                                                        class="img-fluid img-carousel">
+                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/central do ipone.png" alt=""
-                                                        class="img-fluid img-carousel">
+                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/couro norte.png" alt=""
-                                                        class="img-fluid img-carousel">
+                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
                                                 </div>
                                             </div>
                                             <div class="col-6 col-md-3 d-none d-md-block">
                                                 <div class="icon-card">
                                                     <img src="./assets/icones/div construções_.png" alt=""
-                                                        class="img-fluid img-carousel">
+                                                        class="img-fluid img-carousel" style="width: 150px; height: 150px;">
                                                 </div>
                                             </div>
                                         </div>

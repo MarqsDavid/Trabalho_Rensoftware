@@ -1532,6 +1532,7 @@ section {
   .mobile-g-pedidos .button-text {
     margin-top: 10px;
   }
+
   .button-text {
     font-size: 30px;
   }
@@ -1720,4 +1721,50 @@ section {
 
 #cidade {
   border-radius: 40px !important;
+}
+
+/* Ajustes para responsividade */
+.gestao-pedidos {
+  min-height: auto;
+  /* Remove altura fixa */
+  padding: 4rem 0;
+  /* Adiciona padding vertical consistente */
+}
+
+.button-text {
+  margin-top: 0;
+  /* Remove margem fixa */
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  /* Fonte responsiva */
+  padding: 1rem 1.5rem;
+}
+
+.button-text-p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  /* Fonte responsiva */
+  padding: 1.5rem;
+}
+
+/* Media queries ajustadas */
+@media (max-width: 991px) {
+  .mobile-g-pedidos {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    margin-top: 1.5rem !important;
+  }
+
+  .button-text {
+    text-align: center;
+  }
+}
+
+@media (min-width: 992px) {
+  .mobile-g-pedidos {
+    padding-left: 2rem;
+  }
+}
+
+/* Classe auxiliar para altura mínima */
+.min-vh-75 {
+  min-height: 75vh;
 }
