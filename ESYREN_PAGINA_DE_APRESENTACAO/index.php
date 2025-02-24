@@ -3533,11 +3533,11 @@
                             </div>
                         </div>
                         <div class="col-md-6 d-flex flex-column justify-content-center" style=" padding-left: 120px;">
-                            <h1 class="text-white mobile-text" style="font-size: 32px;">Resultados comprovados</h1>
-                            <h1 class="text-white mobile-text" style="font-size: 32px;">por nossos clientes</h1>
-                            <h2 style="margin-top: 60px; font-size: 26px; color: #002471;">Empresas de diversos
-                                segmentos já confiaram
-                                no Easyren. Veja como</h2>
+                            <h1 class="text-white mobile-text" style="font-size: 32px; font-family: 'HelveticaLight', sans-serif;"><strong>Resultados comprovados</strong></h1>
+                            <h1 class="text-white mobile-text" style="font-size: 32px; font-family: 'HelveticaLight', sans-serif;"><strong>por nossos clientes</strong></h1>
+                            <h2 style="margin-top: 60px; font-size: 26px; color: #002471; font-family: 'HelveticaLight', sans-serif;"><strong>Empresas de diversos
+                                    segmentos já confiaram
+                                    no Easyren. Veja como</strong></h2>
                             <div class="mt-4 d-flex justify-content-start" style="margin-left: 0;">
                                 <a href="#" id="botao-home" class="appointment-btn-topo btn-light scrollto" data-bs-toggle="modal"
                                     data-bs-target="#formularioModal"
