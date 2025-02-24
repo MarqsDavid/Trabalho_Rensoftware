@@ -1130,7 +1130,6 @@
         .btn-custom {
             position: relative;
             transition: all 0.8s ease-in-out;
-            /* Aumentado para 0.8s e adicionado ease-in-out */
             border: 1px solid #dee2e6;
             width: 100%;
         }
@@ -1139,7 +1138,6 @@
             background-color: #002471;
             color: white;
             border-radius: 30px 30px 0 0;
-            /* Bordas superiores arredondadas */
             z-index: 3;
             position: relative;
         }
@@ -1147,9 +1145,7 @@
         .info-extra {
             position: absolute;
             left: 10%;
-            /* Adicionado margem à esquerda */
             right: 10%;
-            /* Adicionado margem à direita */
             background-color: #002471;
             color: white;
             padding: 0;
@@ -1173,29 +1169,24 @@
             padding: 20px;
             max-height: 300px;
             border-radius: 0 0 30px 30px;
-            /* Mantém as bordas inferiores arredondadas quando visível */
         }
 
         .toggle-icon {
             transition: transform 0.8s ease-in-out;
-            /* Aumentado para 0.8s e adicionado ease-in-out */
         }
 
         .btn-custom.active .toggle-icon {
             transform: rotate(90deg);
         }
 
-        /* Ajuste para garantir que os botões não ativos fiquem abaixo */
         .button-container:not(:has(.btn-custom.active)) {
             z-index: 1;
         }
 
-        /* Garante que o conteúdo expandido fique por cima */
         .collapse.position-absolute {
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
-        /* Ajuste para mobile */
         @media (max-width: 768px) {
             .collapse.position-absolute {
                 width: calc(100% - 16px) !important;
@@ -1699,9 +1690,31 @@
         }
 
 
+        #carouselHove {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+
         #carouselHove:hover {
-            transform: scale(1.1);
-            transition: 500ms linear;
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.4),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            border-radius: 30px;
+        }
+
+        #carouselHove:hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.15);
+            z-index: 1;
+            border-radius: 30px;
         }
 
         /* Estilo para o GIF */
