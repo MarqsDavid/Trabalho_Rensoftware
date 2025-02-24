@@ -1097,14 +1097,7 @@
             transform-origin: center;
         }
 
-        .carousel-item .icon-animation {
-            transition: all 0.3s ease;
-        }
 
-        .carousel-item:hover .icon-animation {
-            transform: scale(1.2) translateY(-10px);
-            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
-        }
 
         .accordion-button:hover {
             background-color: #d3d3d3 !important;
@@ -1716,6 +1709,15 @@
             z-index: 1;
             border-radius: 30px;
         }
+
+        #carouselHove .carousel-item .icon-animation {
+    transition: all 0.3s ease;
+}
+
+#carouselHove:hover .icon-animation {
+    transform: scale(1) translateY(-3px); /* Reduzido de 1.2/10px para 1.1/5px */
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.15)); /* Reduzido de 10px/15px para 5px/10px */
+}
 
         /* Estilo para o GIF */
         .gif-cliente {
@@ -2807,6 +2809,14 @@
 
         .carousel-item {
             transform-style: preserve-3d;
+        }
+
+        #carouselHove h5 {
+            transition: color 0.3s ease;
+        }
+
+        #carouselHove:hover h5 {
+            color: #e28f1c !important;
         }
     </style>
 
