@@ -2732,9 +2732,68 @@
         /* Ajuste para ícones em telas de celulares */
         @media (max-width: 767px) {
             .info-extra img {
-                width: 35px !important; /* Ajustado para 35px em telas pequenas */
-                height: 35px !important; /* Ajustado para 35px em telas pequenas */
+                width: 35px !important;
+                /* Ajustado para 35px em telas pequenas */
+                height: 35px !important;
+                /* Ajustado para 35px em telas pequenas */
             }
+        }
+
+        /* Ajustes para transições ultra suaves do carousel */
+        .carousel-item {
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel .row {
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .icon-card {
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center;
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+
+        .carousel-item.active .icon-card {
+            animation: smoothFadeInScale 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes smoothFadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+                filter: blur(2px);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05) translateY(-5px);
+                filter: blur(0px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        /* Ajuste para suavizar a transição entre slides */
+        .carousel-inner {
+            perspective: 2000px;
+        }
+
+        .carousel-item {
+            transform-style: preserve-3d;
         }
     </style>
 
@@ -3225,7 +3284,7 @@
         <section class="background-section separador-interno-50 min-vh-90">
             <div class="section-title mb-4 text-start" style="margin-left: 20%; ">
                 <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
-                <h3 style="font-size: 3rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
+                <h3 style="font-size: 3rem; color: #002471; font-weight: bold;">empresas como a sua.</h3>
             </div>
 
             <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
@@ -3661,7 +3720,10 @@
 
                         <!-- Botão de teste gratuito -->
                         <div class="mt-4 d-flex justify-content-start" style="margin-left: 0;">
-                            <a href="#formularioModal" id="botao-home" data-bs-toggle="modal" data-bs-target="#formularioModal" class="btn btn-orange px-3 py-1 fs-6">Teste gratuitamente</a>
+                            <a href="#" id="botao-home" class="appointment-btn-topo btn-light mt-4 scrollto" data-bs-toggle="modal"
+                                data-bs-target="#formularioModal"
+                                style="width: auto; padding: 10px 20px; text-align: left;">Teste
+                                gratuitamente</a>
                         </div>
                     </div>
                 </div>
