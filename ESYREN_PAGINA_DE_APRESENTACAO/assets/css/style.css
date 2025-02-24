@@ -1534,7 +1534,7 @@ section {
   }
 
   .button-text {
-    font-size: 30px;
+    font-size: 35px !important;
   }
 }
 
@@ -1564,7 +1564,7 @@ section {
 
 .background-section {
   background-image: url('../imagens/banerinteiro.png');
-  background-position: center top;
+  background-position: center calc(100% - 20px);
   /* Ajuste conforme necessário */
   background-repeat: no-repeat;
   background-size: cover;
@@ -1734,7 +1734,7 @@ section {
 .button-text {
   margin-top: 0;
   /* Remove margem fixa */
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-size: clamp(2.7rem, 3vw, 2.2rem);
   /* Fonte responsiva */
   padding: 1rem 1.5rem;
 }

@@ -585,7 +585,7 @@
             }
 
             .icon-card {
-               
+
                 margin: 10px 0 !important;
             }
 
@@ -2678,15 +2678,18 @@
         }
 
         .carousel-item {
-            transition: transform 0.5s ease-in-out !important; /* Ajuste a duração da transição aqui */
+            transition: transform 0.5s ease-in-out !important;
+            /* Ajuste a duração da transição aqui */
         }
 
         /* Ajustes específicos para resoluções 1366x768 */
         @media (max-width: 1366px) and (max-height: 768px) {
             #customCarousel .icon-card {
-                margin: 0 20px !important; /* Reduzido de 30px para 20px */
+                margin: 0 20px !important;
+                /* Reduzido de 30px para 20px */
                 background-color: #d3d3d3 !important;
-                padding: 15px !important; /* Reduzido de 20px para 15px */
+                padding: 15px !important;
+                /* Reduzido de 20px para 15px */
                 border-radius: 30px !important;
                 display: flex !important;
                 justify-content: center !important;
@@ -2702,30 +2705,37 @@
                 margin: 0 10px !important;
                 background-color: #F1F2F4 !important;
                 padding: 15px !important;
-                border-radius: 20px !important;
+                border-radius: 30px !important;
                 display: flex !important;
                 justify-content: center !important;
                 align-items: center !important;
-                width: 200px !important;
-                height: 60px !important;
+                width: 100% !important;
+                height: 70px !important;
+                margin-top: 50px !important;
             }
-            
+
             #customCarousel .img-carousel {
                 width: 80px !important;
                 height: 80px !important;
                 object-fit: contain !important;
             }
-            
+
             #customCarousel .row {
                 gap: 15px !important;
             }
-            
+
             #customCarousel .carousel-item {
                 padding: 20px 0 !important;
             }
         }
 
-        
+        /* Ajuste para ícones em telas de celulares */
+        @media (max-width: 767px) {
+            .info-extra img {
+                width: 35px !important; /* Ajustado para 35px em telas pequenas */
+                height: 35px !important; /* Ajustado para 35px em telas pequenas */
+            }
+        }
     </style>
 
 
@@ -2792,7 +2802,7 @@
             </div>
         </div>
 
-        <div id="hero" class="align-items-center">
+        <div id="hero" class="align-items-center mt-5"> <!-- Adicionada a classe mt-5 -->
             <div class="container">
                 <div class="row align-items-center">
                     <!-- Texto -->
@@ -2883,14 +2893,14 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone01.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Vestuário</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Vestuário</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
                                                 <img src="assets/img/imgfront/icones-segmentos/vestuario.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário" title="Vestuário"> Vestuários
                                             </h4>
-                                            <li>Grade de produtos </li>
-                                            <li>Imagens do produto na venda</li>
-                                            <li>Emissão de etiquetas </li>
+                                            <li style="color: #002471;">Grade de produtos </li>
+                                            <li style="color: #002471;">Imagens do produto na venda</li>
+                                            <li style="color: #002471;">Emissão de etiquetas </li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2898,15 +2908,14 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px; ">
                                         <img src="assets/img/imgfront/icones-segmentos/icone02.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Quiosque</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Quiosque</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/quiosque.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
-                                                    title="Quiosque"> Quiosque
+                                                <img src="assets/img/imgfront/icones-segmentos/quiosque.png" class="img-fluid icones" style="width: 12%;" alt="Quiosque" title="Quiosque"> Quiosque
                                             </h4>
-                                            <li>PDV Android Compacto</li>
-                                            <li>Fluxo de caixa simples</li>
-                                            <li>Controle de pedidos </li>
+                                            <li style="color: #002471;">PDV Android Compacto</li>
+                                            <li style="color: #002471;">Fluxo de caixa simples</li>
+                                            <li style="color: #002471;">Controle de pedidos </li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2914,15 +2923,14 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone03.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Oficinas</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Oficinas</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/oficina.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
-                                                    title="Oficinas"> Oficinas
+                                                <img src="assets/img/imgfront/icones-segmentos/oficina.png" class="img-fluid icones" style="width: 12%;" alt="Oficinas" title="Oficinas"> Oficinas
                                             </h4>
-                                            <li>Ordem de Serviço</li>
-                                            <li>Estoque Flutuante</li>
-                                            <li>Comissão</li>
+                                            <li style="color: #002471;">Ordem de Serviço</li>
+                                            <li style="color: #002471;">Estoque Flutuante</li>
+                                            <li style="color: #002471;">Comissão</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2930,15 +2938,14 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone04.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Lojas de enxovais</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Lojas de enxovais</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/travesseiros.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
-                                                    title="Lojas de enxovais"> Lojas de enxovais
+                                                <img src="assets/img/imgfront/icones-segmentos/travesseiros.png" class="img-fluid icones" style="width: 12%;" alt="Lojas de enxovais" title="Lojas de enxovais"> Lojas de enxovais
                                             </h4>
-                                            <li>Grade de Produtos</li>
-                                            <li>Catálogo de Produtos ONLINE</li>
-                                            <li>Imagens do produto na venda</li>
+                                            <li style="color: #002471;">Grade de Produtos</li>
+                                            <li style="color: #002471;">Catálogo de Produtos ONLINE</li>
+                                            <li style="color: #002471;">Imagens do produto na venda</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2946,15 +2953,14 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone05.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Lojas para presentes</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Lojas para presentes</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/surpresa.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
-                                                    title="Lojas para presentes">Lojas para presentes
+                                                <img src="assets/img/imgfront/icones-segmentos/surpresa.png" class="img-fluid icones" style="width: 12%;" alt="Lojas para presentes" title="Lojas para presentes"> Lojas para presentes
                                             </h4>
-                                            <li>Venda simples e rápida</li>
-                                            <li>Catálogo de Produtos ONLINE</li>
-                                            <li>Imagens do produto na vend</li>
+                                            <li style="color: #002471;">Venda simples e rápida</li>
+                                            <li style="color: #002471;">Catálogo de Produtos ONLINE</li>
+                                            <li style="color: #002471;">Imagens do produto na venda</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2962,15 +2968,14 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone06.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Papelarias</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Papelarias</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/papelaria.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
-                                                    title="Vestuário">Papelarias
+                                                <img src="assets/img/imgfront/icones-segmentos/papelaria.png" class="img-fluid icones" style="width: 12%;" alt="Papelarias" title="Papelarias"> Papelarias
                                             </h4>
-                                            <li>Catálogo de Produtos ONLINE</li>
-                                            <li>Cotação ONLINE</li>
-                                            <li>Geração de Boleto</li>
+                                            <li style="color: #002471;">Catálogo de Produtos ONLINE</li>
+                                            <li style="color: #002471;">Cotação ONLINE</li>
+                                            <li style="color: #002471;">Geração de Boleto</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2978,15 +2983,14 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone07.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Lojas de esportes</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Lojas de esportes</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/esportes.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
-                                                    title="esportes">Lojas de esportes
+                                                <img src="assets/img/imgfront/icones-segmentos/esportes.png" class="img-fluid icones" style="width: 12%;" alt="Lojas de esportes" title="Lojas de esportes"> Lojas de esportes
                                             </h4>
-                                            <li>Grade de Produtos</li>
-                                            <li>Catálogo de Produtos ONLINE</li>
-                                            <li>Imagens do produto na venda</li>
+                                            <li style="color: #002471;">Grade de Produtos</li>
+                                            <li style="color: #002471;">Catálogo de Produtos ONLINE</li>
+                                            <li style="color: #002471;">Imagens do produto na venda</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -2994,59 +2998,58 @@
                                 <div class="swiper-slide">
                                     <div class="stats-item" style="padding: 15px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone08.png" alt="" class="img-fluid ocultarimg" style="max-width: 80%;">
-                                        <p class="text-center original-text" style="font-size: 0.9em;">Perfumarias</p>
+                                        <p class="text-center original-text" style="font-size: 0.9em; color: #002471;">Perfumarias</p>
                                         <ul class="new-text hidden animate__animated animate__fadeIn texto-card" style="font-size: 0.85em;">
                                             <h4 class="ocultar-card">
-                                                <img src="assets/img/imgfront/icones-segmentos/perfumaria.png" class="img-fluid icones" style="width: 12%;" alt="Vestuário"
-                                                    title="perfumaria">Perfumarias
+                                                <img src="assets/img/imgfront/icones-segmentos/perfumaria.png" class="img-fluid icones" style="width: 12%;" alt="Perfumarias" title="Perfumarias"> Perfumarias
                                             </h4>
-                                            <li>Venda simples e rápida</li>
-                                            <li>Catálogo de Produtos ONLINE</li>
-                                            <li>Imagens do produto na venda</li>
+                                            <li style="color: #002471;">Venda simples e rápida</li>
+                                            <li style="color: #002471;">Catálogo de Produtos ONLINE</li>
+                                            <li style="color: #002471;">Imagens do produto na venda</li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="swiper-slide last-slide">
                                     <div class="stats-item-segmentos" style="background-color: #F1F2F4; border-radius: 30px !important;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid imgtop" style="max-width: 80%;">
-                                        <p class="text-center original-text original-text-top" style="font-size: 0.9em;"><strong>Veja todos os segmentos atendidos</strong></p>
+                                        <p class="text-center original-text original-text-top" style="font-size: 0.9em; color: #002471;"><strong>Veja todos os segmentos atendidos</strong></p>
 
                                         <div class="row ocultar animate__fadeIn">
                                             <div class="col-md-2 text-center mt-3">
-                                                <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid">
-                                                <p class="text-center original-text"><strong>Veja todos os segmentos atendidos</strong></p>
+                                                <img src="assets/img/imgfront/icones-segmentos/icone-fechar.png" alt="" class="img-fluid">
+                                                <p class="text-center original-text" style="color: #002471;"><strong>Veja todos os segmentos atendidos</strong></p>
                                             </div>
                                             <div class="col-md-3 text-start">
                                                 <ul class="mt-3">
-                                                    <li>Acessórios automotivos</li>
-                                                    <li>Armarinhos em geral</li>
-                                                    <li>Artigos de festa</li>
-                                                    <li>Loja de presentes</li>
-                                                    <li>Artigos vestuário e acessórios</li>
-                                                    <li>Assistência técnica</li>
-                                                    <li>Auto elétrica</li>
+                                                    <li style="color: #002471;">Acessórios automotivos</li>
+                                                    <li style="color: #002471;">Armarinhos em geral</li>
+                                                    <li style="color: #002471;">Artigos de festa</li>
+                                                    <li style="color: #002471;">Loja de presentes</li>
+                                                    <li style="color: #002471;">Artigos vestuário e acessórios</li>
+                                                    <li style="color: #002471;">Assistência técnica</li>
+                                                    <li style="color: #002471;">Auto elétrica</li>
                                                 </ul>
                                             </div>
                                             <div class="col-md-3 text-start">
                                                 <ul class="mt-3">
-                                                    <li>Auto peças</li>
-                                                    <li>Loja de caça pesca</li>
-                                                    <li>Loja de esportes</li>
-                                                    <li>Loja de aviamentos</li>
-                                                    <li>Revenda de gás</li>
-                                                    <li>Loja de eletrodomésticos</li>
-                                                    <li>Loja de enxovais</li>
+                                                    <li style="color: #002471;">Auto peças</li>
+                                                    <li style="color: #002471;">Loja de caça pesca</li>
+                                                    <li style="color: #002471;">Loja de esportes</li>
+                                                    <li style="color: #002471;">Loja de aviamentos</li>
+                                                    <li style="color: #002471;">Revenda de gás</li>
+                                                    <li style="color: #002471;">Loja de eletrodomésticos</li>
+                                                    <li style="color: #002471;">Loja de enxovais</li>
                                                 </ul>
                                             </div>
                                             <div class="col-md-3 text-start">
                                                 <ul class="mt-3">
-                                                    <li>Loja de informática</li>
-                                                    <li>Loja de ferragens e ferramentas</li>
-                                                    <li>Loja instrumentos musicais</li>
-                                                    <li>Loja de bomboniere</li>
-                                                    <li>Loja de brinquedos</li>
-                                                    <li>Loja de cosméticos</li>
-                                                    <li>Loja de lubrificantes</li>
+                                                    <li style="color: #002471;">Loja de informática</li>
+                                                    <li style="color: #002471;">Loja de ferragens e ferramentas</li>
+                                                    <li style="color: #002471;">Loja instrumentos musicais</li>
+                                                    <li style="color: #002471;">Loja de bomboniere</li>
+                                                    <li style="color: #002471;">Loja de brinquedos</li>
+                                                    <li style="color: #002471;">Loja de cosméticos</li>
+                                                    <li style="color: #002471;">Loja de lubrificantes</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -3085,7 +3088,7 @@
                             <span class="n-laranja">garanta preços competitivos</span> que impulsionam o lucro do seu negócio.<br><br>
 
                             O Easyren é o seu braço direito digital que cuida da parte chata, para
-                            <span class="n-laranja">você ter mais tempo livre</span> para 
+                            <span class="n-laranja">você ter mais tempo livre</span> para
                             <span class="n-laranja">inovar e conquistar</span> clientes!
                         </p>
                     </div>
@@ -3124,10 +3127,12 @@
                                             </div>
                                             <span class="bi bi-chevron-right toggle-icon"></span>
                                         </div>
+
                                     </button>
+
                                     <div class="info-extra">
-                                        <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 40px; height: 40px; margin-bottom: 10px;">
-                                        <h4 style="color:#e28f1c;">Controle financeiro simplificado</h4>
+                                        <img src="./assets/icones/icones neos/financeiro.png" alt="Imagem 1" style="width: 50px; height: 50px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c; margin-top: 30px; font-size: calc(0.9rem + .3vw);">Controle financeiro simplificado</h4>
                                         <p>Gerencie suas finanças com facilidade, acompanhe receitas e despesas em tempo real.</p>
                                     </div>
                                 </div>
@@ -3144,8 +3149,8 @@
                                         </div>
                                     </button>
                                     <div class="info-extra" style="left: 81px; right: -79px;"> <!-- Ajustado apenas para este elemento -->
-                                        <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 35px; height: 35px; margin-bottom: 10px;">
-                                        <h4 style="color:#e28f1c;">Gestão de estoque intuitiva</h4>
+                                        <img src="./assets/icones/icones neos/estoque.png" alt="Imagem 2" style="width: 50px; height: 50px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c; margin-top: 30px; font-size: calc(0.9rem + .3vw);">Gestão de estoque intuitiva</h4>
                                         <p>Controle seu estoque de forma eficiente, com alertas automáticos e relatórios detalhados.</p>
                                     </div>
                                 </div>
@@ -3162,8 +3167,8 @@
                                         </div>
                                     </button>
                                     <div class="info-extra">
-                                        <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 35px; height: 35px; margin-bottom: 10px;">
-                                        <h4 style="color:#e28f1c;">Automatização de processos</h4>
+                                        <img src="./assets/icones/icones neos/procesos.png" alt="Imagem 3" style="width: 50px; height: 50px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c; margin-top: 30px; font-size: calc(0.9rem + .3vw);">Automatização de processos</h4>
                                         <p>Automatize tarefas repetitivas, economize tempo e aumente a produtividade.</p>
                                     </div>
                                 </div>
@@ -3180,8 +3185,8 @@
                                         </div>
                                     </button>
                                     <div class="info-extra" style="left: 81px; right: -79px;"> <!-- Ajustado apenas para este elemento -->
-                                        <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 35px; height: 35px; margin-bottom: 10px;">
-                                        <h4 style="color:#e28f1c;">PDV inteligente</h4>
+                                        <img src="./assets/icones/icones neos/pdv.png" alt="Imagem 4" style="width: 50px; height: 50px; margin-bottom: 10px;">
+                                        <h4 style="color:#e28f1c; margin-top: 30px; font-size: calc(0.9rem + .3vw);">PDV inteligente</h4>
                                         <p>Gerencie suas vendas de forma eficiente, com relatórios em tempo real e integração com o seu sistema.</p>
                                     </div>
                                 </div>
@@ -3217,14 +3222,14 @@
 
         </section>
 
-        <section class="background-section separador-interno-50 min-vh-100">
-            <div class="section-title mb-4 text-start" style="margin-left: 20%;">
+        <section class="background-section separador-interno-50 min-vh-90">
+            <div class="section-title mb-4 text-start" style="margin-left: 20%; ">
                 <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">A escolha ideal para</h2>
                 <h3 style="font-size: 3rem; color: #002471; font-weight: bold;">empresa como a sua.</h3>
             </div>
 
             <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
-                style="max-width: 500px; margin: 80px auto 0 20%; position: relative;">
+                style="max-width: 500px; margin: 80px auto 0 20%; position: relative; "> <!-- Adicionado margin-top -->
                 <div class="carousel-inner" id="carouselHove">
                     <!-- Primeiro Slide -->
                     <div class="carousel-item active"
@@ -3233,10 +3238,9 @@
                             style="height: 250px; width: 100%; text-align: center; border-radius: 30px;">
                             <div>
                                 <h5>Suporte humanizado:</h5>
-                                <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.
-                                </p>
+                                <p>Nosso time está disponível para resolver dúvidas em temp real e com pessoas reais.</p>
                                 <img src="./assets/icones/icones neos/bater-papo.png" alt="Imagem 4"
-                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px;">
+                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px; margin-top: 20px;">
                                 <span></span>
                             </div>
                         </div>
@@ -3251,7 +3255,7 @@
                                 <h5>Treinamento:</h5>
                                 <p>Comece a usar em minutos, sem complicações.</p>
                                 <img src="./assets/icones/icones neos/cronometro.png" alt="Imagem 4"
-                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px;">
+                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px; margin-top: 20px;">
                                 <span></span>
                             </div>
                         </div>
@@ -3266,14 +3270,13 @@
                                 <h5>Software web:</h5>
                                 <p>Acesse de qualquer lugar com total segurança.</p>
                                 <img src="./assets/icones/icones neos/nuvem.png" alt="Imagem 4" class="icon-animation"
-                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                    style="width: 50px; height: 50px; margin-right: 8px; margin-top: 20px;">
                                 <span></span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Quinto Slide -->
-
                     <div class="carousel-item"
                         style="background-color: #002471; color: white; border-radius: 30px; cursor: pointer;">
                         <div class="d-flex justify-content-center align-items-center"
@@ -3282,7 +3285,7 @@
                                 <h5>Custo-benefício incomparável:</h5>
                                 <p>Invista menos e obtenha mais resultados.</p>
                                 <img src="./assets/icones/icones neos/grafico.png" alt="Imagem 4" class="icon-animation"
-                                    style="width: 50px; height: 50px; margin-right: 8px;">
+                                    style="width: 50px; height: 50px; margin-right: 8px; margin-top: 20px;">
                                 <span></span>
                             </div>
                         </div>
@@ -3297,7 +3300,7 @@
                                 <h5>Design intuitivo:</h5>
                                 <p>Interface fácil para qualquer nível de usuário.</p>
                                 <img src="./assets/icones/icones neos/usabilidade.png" alt="Imagem 4"
-                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px;">
+                                    class="icon-animation" style="width: 50px; height: 50px; margin-right: 8px; margin-top: 20px;">
                                 <span></span>
                             </div>
                         </div>
