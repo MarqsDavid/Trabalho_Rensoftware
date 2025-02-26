@@ -10,6 +10,454 @@
     <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="../assets/css/planos.css">
 </head>
+<style>
+    .bg-custom-blue {
+        background-color: #002687;
+    }
+
+    .text-orange {
+        color: #FF8C00;
+    }
+
+    .btn-orange {
+        background-color: #FF8C00;
+        color: white;
+        border-radius: 50px;
+        padding: 15px 40px;
+        font-size: 18px;
+        margin: 20px 0;
+        width: 100%;
+        max-width: 250px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-orange:hover {
+        background-color: #e67e00;
+        color: white;
+    }
+
+    .card .btn-orange {
+        display: block;
+        margin: 20px auto;
+    }
+
+    .card {
+        border-radius: 30px;
+        padding: 35px;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        transform: translate(0, 0);
+        /* Posição inicial */
+    }
+
+    .card:hover {
+        transform: translate(10px, -10px);
+        /* Move 10px para direita e 10px para cima */
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        /* Sombra mais pronunciada */
+    }
+
+    .card-destacado {
+        background-color: #002471;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+        color: #002687;
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .card-destacado .card-title {
+        color: white;
+    }
+
+    .price-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 20px 0;
+    }
+
+    .price {
+        display: flex;
+        align-items: baseline;
+        font-weight: bold;
+        font-family: Arial, sans-serif;
+        position: relative;
+    }
+
+    .price .currency {
+        font-size: 1.2rem;
+        color: #002687;
+        margin-right: 2px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .card-destacado .price .currency {
+        color: white;
+    }
+
+    .price .amount {
+        font-size: 4rem;
+        line-height: 1;
+        color: #002687;
+        position: relative;
+        z-index: 2;
+    }
+
+    .card-destacado .price .amount {
+        color: white;
+    }
+
+    .price .decimals {
+        font-size: 1.2rem;
+        margin-left: 2px;
+        color: #002687;
+        position: relative;
+        z-index: 2;
+    }
+
+    .card-destacado .price .decimals {
+        color: white;
+    }
+
+    .price::before {
+        content: '';
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-color: #FF8C00;
+        border-radius: 50%;
+        left: -1px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1;
+    }
+
+    .price-suffix {
+        font-size: 0.9rem;
+        color: #002687;
+        margin-left: 5px;
+        display: block;
+        text-align: center;
+    }
+
+    .card-destacado .price-suffix {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .description {
+        color: #002687;
+        font-size: 14px;
+        margin: 20px 0;
+    }
+
+    .card-destacado .description {
+        color: white;
+    }
+
+    .resources-title {
+        color: #002687;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .card-destacado .resources-title {
+        color: white;
+    }
+
+    .resources-list {
+        text-align: left;
+        color: #002687;
+        list-style: none;
+        padding: 0;
+    }
+
+    .card-destacado .resources-list {
+        color: white;
+    }
+
+    .mais-vendidos {
+        color: #FF8C00;
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .navbar {
+        padding: 15px 0;
+    }
+
+    .navbar-brand img {
+        height: 45px;
+    }
+
+    .nav-link {
+        font-size: 16px;
+        margin: 0 20px;
+        font-weight: 500;
+    }
+
+    .btn-orange {
+        background-color: #FF8C00;
+        color: white;
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-size: 16px;
+        border: none;
+    }
+
+    .header-section {
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .header-title {
+        font-size: 64px;
+        color: #002687;
+        font-weight: bold;
+        margin-bottom: 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .header-subtitle {
+        font-size: 64px;
+        color: #FF8C00;
+        font-weight: bold;
+        margin-bottom: 30px;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .header-description {
+        font-size: 28px;
+        color: #002687;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    body {
+
+        min-height: 100vh;
+    }
+
+    .planos-section {
+        position: relative;
+        padding-bottom: 60px;
+        margin-top: -40px;
+    }
+
+    .container.pb-5 {
+        padding-bottom: 3rem !important;
+    }
+
+    .card {
+        border-radius: 30px;
+        padding: 35px;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background-color: #f1f2f4;
+    }
+
+    .card-destacado {
+        background-color: #002471;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .list-unstyled {
+        color: #002687;
+    }
+
+    .card-destacado .list-unstyled,
+    .card-destacado .mb-2 {
+        color: white;
+    }
+
+    .fw-bold {
+        color: #002687;
+    }
+
+    .card-destacado .fw-bold {
+        color: white;
+    }
+
+    #custom-hero {
+        background-color: #002E88;
+        padding: 60px 60px !important;
+        min-height: 280px;
+        display: flex;
+        align-items: center;
+        border-radius: 24px !important;
+    }
+
+    #custom-hero .text-orange {
+        color: #FF8A00;
+    }
+
+    #custom-hero .rounded-4 {
+        border-radius: 24px !important;
+    }
+
+    #custom-hero .hero-text {
+        font-size: 3.2rem;
+        line-height: 1.2;
+        font-weight: 600;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+    }
+
+    .custom-hero-bg {
+        background-color: #002E88;
+        padding: 40px;
+        border-radius: 32px !important;
+        height: 305px;
+    }
+
+    @media (max-width: 1280px) and (min-width: 1024px) {
+        .custom-hero-bg {
+            height: 260px;
+        }
+    }
+
+    .hero-text {
+        font-size: 2.5rem;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+
+    .accordion-item {
+        border: 2px solid #E8E8E8;
+        /* Borda dos itens do acordeão */
+        border-radius: 30px;
+        /* Arredondamento dos cantos */
+        overflow: hidden;
+        /* Esconde o conteúdo que ultrapassa os limites */
+    }
+
+    .accordion-header {
+        /* Estilo do cabeçalho do acordeão */
+    }
+
+    .accordion-button {
+        border-radius: 30px;
+        /* Arredondamento dos botões */
+        box-shadow: none !important;
+        /* Remove a sombra padrão */
+    }
+
+    .accordion-body {
+        border-radius: 0 0 15px 15px;
+        /* Arredondamento do fundo do corpo do acordeão */
+        color: #002471;
+        /* Cor do texto */
+    }
+
+    /* Estilo para o botão "Mais dúvidas" */
+    #botao-mais-duvidas {
+        background-color: #e28f1c;
+        /* Cor de fundo */
+        color: white;
+        /* Cor do texto */
+        transition: all 0.3s ease;
+        /* Transição suave */
+    }
+
+    .offcanvas {
+        max-width: 300px;
+    }
+
+    .offcanvas-title {
+        color: #002471;
+        font-weight: bold;
+    }
+
+    .offcanvas .nav-link {
+        padding: 0.5rem 1rem;
+        color: #002471;
+    }
+
+    .offcanvas .nav-link:hover {
+        background-color: #f8f9fa;
+    }
+
+    .offcanvas .btn-primary {
+        background-color: #002471;
+        border: none;
+    }
+
+    .offcanvas .btn-primary:hover {
+        background-color: #001d5a;
+    }
+
+    .navbar-nav .nav-item .nav-link {
+        font-size: 1.5rem;
+        /* Tamanho da fonte dos links */
+        color: #002471;
+        /* Cor do texto dos links */
+    }
+
+    .btn-close {
+        /* Estilo do botão de fechar */
+        color: white;
+        /* Cor do ícone de fechar */
+    }
+
+    .accordion-button:hover {
+        background-color: #d3d3d3 !important;
+        color: #001d5a !important;
+    }
+
+    #btn-hover:hover {
+        background-color: white !important;
+        color: #e28f1c !important;
+    }
+
+    .accordion-button.active {
+        background-color: #d3d3d3 !important;
+        /* Cor de fundo cinza */
+        color: #002471 !important;
+        /* Cor do texto */
+    }
+
+    .accordion-button::after {
+        display: none;
+        /* Oculta a seta padrão */
+    }
+
+    .bg-categorias {
+        background: url(../assets/imagens/elipse.png);
+        background-repeat: no-repeat;
+        background-position: right 200px top -250px;
+        background-size: 20%;
+    }
+
+    @media (max-width: 991px) {
+        footer .col-12 img {
+            margin-left: 0 !important;
+            margin-bottom: 2rem;
+        }
+
+        footer h2 {
+            font-size: 2.2rem !important;
+            text-align: center;
+        }
+
+        footer .btn {
+            display: block;
+            margin: 0 auto;
+            max-width: 300px;
+        }
+    }
+</style>
 
 <body>
     <!-- Navbar -->
@@ -23,9 +471,9 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="d-none d-lg-flex align-items-center">
-                <a href="../index.php" class="nav-link text-white me-5" style="font-size: 18px;">Inicio</a>
-                <a href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" class="nav-link text-white me-5" target="_blank" style="font-size: 18px;">Contato</a>
-                <a id="btn-hover" href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank" class="btn btn-orange" style="font-size: 18px;">Entrar</a>
+                <a href="../index.php" class="nav-link text-white me-5" style="font-size: 1.5rem; font-family: 'Montserrat', sans-serif;">Inicio</a>
+                <a href="https://web.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site" class="nav-link text-white me-5" target="_blank" style="font-size: 1.5rem; font-family: 'Montserrat', sans-serif;">Contato</a>
+                <a id="btn-hover" href="https://app.easyren.com.br/Autenticacao/IdentificaEmpresa" target="_blank" class="btn btn-orange" style="font-size: 18px; font-family: 'Montserrat', sans-serif; font-weight: bold;">Entrar</a>
             </div>
         </div>
     </nav>
@@ -54,11 +502,11 @@
 
 
     <!-- Header -->
-    <div class="header-section">
+    <div class="bg-categorias header-section">
         <div class="container">
-            <h1 class="header-title">Impulsione seu negócio</h1>
-            <h1 class="header-subtitle">com a escolha certa!</h1>
-            <p class="header-description">Teste 15 dias grátis sem informar dados de pagamento.</p>
+            <h1 class="header-title" style="font-size: 3.3rem; color: #002471; font-weight: bold; margin-top: -10px;"><strong>Impulsione seu negócio</strong></h1>
+            <h1 class="header-subtitle"><strong>com a escolha certa!</strong></h1>
+            <p class="header-description" style="font-size: 1.5rem; margin-top: -15px;">Teste 15 dias grátis sem informar dados de pagamento.</p>
         </div>
     </div>
 
@@ -70,7 +518,7 @@
                     <!-- Plano Gestão -->
                     <div class="col-md-4">
                         <div class="card h-100">
-                            <h3 class="card-title">EasyRen Gestão</h3>
+                            <h3 class="card-title text-center">EasyRen Gestão</h3>
                             <div class="price-container">
                                 <div class="price">
                                     <span class="currency">R$</span>
@@ -90,8 +538,8 @@
                                 <li>• Módulo Financeiro</li>
                                 <li>• Módulo Gestão</li>
                                 <li>• Módulo Fiscal</li>
-                                <li>• Loja Virtual</li>
                                 <li>• Módulo Compras</li>
+                                <li>• Loja Virtual</li>
                             </ul>
                         </div>
                     </div>
@@ -99,7 +547,7 @@
                     <!-- Plano Manifestação -->
                     <div class="col-md-4">
                         <div class="card h-100 card-destacado">
-                            <h3 class="card-title">EasyRen Manifestação</h3>
+                            <h3 class="card-title text-center">EasyRen Manifestação</h3>
                             <div class="price-container">
                                 <div class="price">
                                     <span class="currency">R$</span>
@@ -128,7 +576,7 @@
                     <!-- Plano Fiscal -->
                     <div class="col-md-4">
                         <div class="card h-100">
-                            <h3 class="card-title">EasyRen Fiscal</h3>
+                            <h3 class="card-title text-center">EasyRen Fiscal</h3>
                             <div class="price-container">
                                 <div class="price">
                                     <span class="currency">R$</span>
@@ -155,9 +603,9 @@
 
     <section id="hero-section" class="container section-spacing mt-5">
         <div class="row align-items-center justify-content-center g-4">
-            <div class="col-md-7">
-                <div class="custom-hero-bg text-white rounded-4 py-5">
-                    <h1 class="hero-text">
+            <div class="col-12 col-md-7">
+                <div class="custom-hero-bg text-white rounded-4 py-3 py-md-5 d-flex align-items-center">
+                    <h1 class="hero-text ps-3 ps-md-5" style="font-size: clamp(1.8rem, 4vw, 2.7rem);">
                         Mais que um sistema,<br>
                         um <span class="text-orange">investimento estratégico</span><br>
                         para o seu negócio.
@@ -173,16 +621,70 @@
     <!-- Seção de Imagens -->
     <section id="image-section" class="container section-spacing mt-2">
         <div class="row justify-content-center g-4">
-            <div class="col-md-5">
-                <img src="../assets/imagens/pessoa02a.jpg" class="img-fluid rounded-5" alt="Descrição">
+            <div class="col-12 col-md-5">
+                <img src="../assets/imagens/pessoa02a.png" class="img-fluid rounded-5" alt="Descrição">
             </div>
-            <div class="col-md-7">
-                <div class="custom-hero-bg text-white rounded-4 mt-4 py-5">
-                    <h2 class="hero-text">
-                        Mais que um sistema,<br>
-                        um <span class="text-orange">investimento estratégico</span><br>
-                        para o seu negócio.
+            <div class="col-12 col-md-7">
+                <div class="custom-hero-bg text-white rounded-4 mt-1 py-3 py-md-5 d-flex align-items-center">
+                    <h2 class="hero-text ps-3 ps-md-5" style="font-size: clamp(1.8rem, 4vw, 2.7rem);">
+                        Gestão sem complicação:<br>
+                        <span class="text-orange">mais tempo, mais lucro!</span><br>
+
                     </h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials py-5">
+        <div class="container">
+            <!-- Título da seção -->
+            <div class="text-center mb-5" style="font-family: 'HelveticaLight';">
+                <h2 class="display-5 fw-bold mt-5 mb-5" style="color: #002687;">
+                    Clientes de segmentos diversos já obtiveram<br>
+                    resultados comprovados com o Easyren. <span style="color: #FF8C00;">Confira o<br>
+                        que eles dizem.</span>
+                </h2>
+            </div>
+
+            <!-- Cards de depoimentos -->
+            <div class="row justify-content-center g-4 mb-5 mt-5">
+                <!-- Depoimento 1 -->
+                <div class="col-md-6">
+                    <div class="card h-100" style="background-color: #002687; border-radius: 25px; border: none; transform: none !important; padding: 5px;">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <img src="../assets/imagens/depoimento 1 1.png" alt="Karina Alencar"
+                                    class="rounded-circle me-3" style="width: 160px; height: 160px; object-fit: cover;">
+                                <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.8rem; line-height: 1;">
+                                    <h5 class="mb-1">Karina Alencar - sócia</h5>
+                                    <p class="mb-0">proprietária Mary Makes<br>Araguaina-TO</p>
+                                </div>
+                            </div>
+                            <p class="card-text text-white fs-5" style="font-family: 'HelveticaLight';">
+                                "Tem superado as nossas expectativas desde a parte do financeiro quanto à parte de vendas, em todos esses aspectos a gente tem se surpreendido e a gente fica muito feliz."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="col-md-6">
+                    <div class="card h-100" style="background-color: #002687; border-radius: 25px; border: none; transform: none !important; padding: 5px;">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <img src="../assets/imagens/depoimento 2 1.png" alt="Jaqueline"
+                                    class="rounded-circle me-3" style="width: 170px; height: 170px; object-fit: cover;">
+                                <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.8rem; line-height: 1;">
+                                    <h5 class="mb-1">Jaqueline - proprietária</h5>
+                                    <p class="mb-0">MB Latas Araguaina-TO</p>
+                                </div>
+                            </div>
+                            <p class="card-text text-white fs-5" style="font-family: 'HelveticaLight';">
+                                "Estou muito satisfeita com o Easyren! Por ser online. Consigo acessar em qualquer horário. Às vezes, chego em casa sem ter tido tempo de conferir as coisas, mas posso acessar tudo de lá e verificar o caixa certinho."
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -297,9 +799,43 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
+
+    <footer class="py-5" style="background-image: linear-gradient(to bottom, white  28%,  #012B85 10%);">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Coluna da esquerda com a imagem -->
+                <div class="col-12 col-lg-5">
+                    <img src="../assets/imagens/personas easyren 1.png" alt="Especialistas" class="img-fluid"
+                        style="max-width: 120%; margin-left: -80px; margin-bottom: -50px;">
+                </div>
+
+                <!-- Coluna da direita com o texto -->
+                <div class="col-12 col-lg-7 text-white text-lg-start ps-lg-5 mt-5 pt-5" >
+                    <h2 style="font-size: 2.2rem; line-height: 1.2; font-weight: 600; margin-bottom: 2rem;" class="mt-5 pt-4 ms-5">
+                        Ainda tem dúvida sobre como o<br>
+                        Easyren pode ajudar a organizar<br>
+                        a gestão da sua empresa?
+                    </h2>
+                    <a href="https://api.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site"
+                        class="btn btn-lg px-4 py-2 rounded-pill fw-bold mb-5 ms-5"
+                        target="_blank"
+                        style="background-color: #FF8A00; 
+                              border: none;
+                              color: white;
+                              font-size: 1.25rem;
+                              transition: all 0.3s ease;">
+                        Fale com especialista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
     <script src="../assets/js/planos.js"></script>
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

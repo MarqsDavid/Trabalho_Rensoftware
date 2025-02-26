@@ -1406,18 +1406,25 @@
         }
 
         #customNav .nav-arrow {
-            width: 30px;
-            height: 30px;
+            width: 40px;
+            /* Aumentado de 30px */
+            height: 40px;
+            /* Aumentado de 30px */
+            border-radius: 50%;
+            border: none;
             background-color: #002471;
             color: white;
-            border: none;
-            border-radius: 50%;
             cursor: pointer;
-            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: background-color 0.3s ease;
+            font-size: 24px;
+            /* Aumentado para a seta ficar maior */
+            line-height: 0;
+            /* Ajuda na centralização vertical */
+            padding-bottom: 3px;
+            /* Ajuste fino para centralização vertical */
         }
 
         #customNav .nav-arrow:hover {
@@ -1691,7 +1698,7 @@
         }
 
         #carouselHove:hover {
-            box-shadow: 
+            box-shadow:
                 0 15px 30px rgba(0, 0, 0, 0.4),
                 0 5px 15px rgba(0, 0, 0, 0.3);
             cursor: pointer;
@@ -1711,13 +1718,15 @@
         }
 
         #carouselHove .carousel-item .icon-animation {
-    transition: all 0.3s ease;
-}
+            transition: all 0.3s ease;
+        }
 
-#carouselHove:hover .icon-animation {
-    transform: scale(1) translateY(-3px); /* Reduzido de 1.2/10px para 1.1/5px */
-    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.15)); /* Reduzido de 10px/15px para 5px/10px */
-}
+        #carouselHove:hover .icon-animation {
+            transform: scale(1) translateY(-3px);
+            /* Reduzido de 1.2/10px para 1.1/5px */
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.15));
+            /* Reduzido de 10px/15px para 5px/10px */
+        }
 
         /* Estilo para o GIF */
         .gif-cliente {
@@ -1938,7 +1947,7 @@
         }
 
         /* Animação do título e ícone */
-        .info-extra h4,
+        
         .info-extra img {
             opacity: 0;
             transform: translateX(-100%);
@@ -1947,7 +1956,7 @@
         }
 
         /* Quando o botão está ativo, anima o título e o ícone */
-        .btn-custom.active+.info-extra h4,
+        
         .btn-custom.active+.info-extra img {
             animation: slideInTitle 1.2s ease-in-out forwards;
         }
@@ -2213,8 +2222,10 @@
 
 
         #customNav .nav-arrow {
-            width: 30px;
-            height: 30px;
+            width: 40px;
+            /* Aumentado de 30px */
+            height: 40px;
+            /* Aumentado de 30px */
             border-radius: 50%;
             border: none;
             background-color: #002471;
@@ -2224,6 +2235,12 @@
             align-items: center;
             justify-content: center;
             transition: background-color 0.3s ease;
+            font-size: 24px;
+            /* Aumentado para a seta ficar maior */
+            line-height: 0;
+            /* Ajuda na centralização vertical */
+            padding-bottom: 3px;
+            /* Ajuste fino para centralização vertical */
         }
 
 
@@ -2260,7 +2277,9 @@
         #customNav .nav-arrow,
         #videoNav .nav-arrow {
             width: 30px;
+            /* Aumentado de 30px */
             height: 30px;
+            /* Aumentado de 30px */
             border-radius: 50%;
             border: none;
             background-color: #002471;
@@ -2270,6 +2289,12 @@
             align-items: center;
             justify-content: center;
             transition: background-color 0.3s ease;
+            font-size: 24px;
+            /* Aumentado para a seta ficar maior */
+            line-height: 0;
+            /* Ajuda na centralização vertical */
+            padding-bottom: 5px;
+            /* Ajuste fino para centralização vertical */
         }
 
 
@@ -2931,7 +2956,7 @@
                     </span>
                 </div>
 
-                <div class="section-title mb-4">
+                <div class="section-title mb-4" style="margin-left: -30px;">
                     <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">Uma solução completa</h2>
                     <h2 style="font-size: 3rem; color: #002471; font-weight: bold;">para o seu negócio.</h2>
                 </div>
@@ -3092,9 +3117,9 @@
                                     </div>
                                 </div>
                                 <div class="swiper-slide last-slide">
-                                    <div class="stats-item-segmentos" style="background-color: #F1F2F4; border-radius: 30px !important;">
+                                    <div class="stats-item-segmentos" style="background-color: #F1F2F4; border-radius: 30px !important; padding: 12px;">
                                         <img src="assets/img/imgfront/icones-segmentos/icone09.png" alt="" class="img-fluid imgtop" style="max-width: 80%;">
-                                        <p class="text-center original-text original-text-top" style="font-size: 0.9em; color: #002471;"><strong>Veja todos os segmentos atendidos</strong></p>
+                                        <p class="text-center original-text original-text-top" style="font-size: 0.9em; color: #002471;"><strong>Veja todos os <br> segmentos atendidos</strong></p>
 
                                         <div class="row ocultar animate__fadeIn">
                                             <div class="col-md-2 text-center mt-3">
@@ -3285,7 +3310,7 @@
 
 
                     <div style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-                        <h3 style="font-size: 1.8rem; margin-bottom: 0;">
+                        <h3 style="font-size: 1.7rem; margin-bottom: 0;">
                             <span style="color: #FF8C00; font-weight: bold;">
                                 Soluções pensadas
                             </span>
