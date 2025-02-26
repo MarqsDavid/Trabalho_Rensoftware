@@ -814,7 +814,7 @@
                 </div>
 
                 <!-- Coluna da direita com o texto -->
-                <div class="col-12 col-lg-7 text-white text-lg-start ps-lg-5 mt-5 pt-5" >
+                <div class="col-12 col-lg-7 text-white text-lg-start ps-lg-5 mt-5 pt-5">
                     <h2 style="font-size: 2.2rem; line-height: 1.2; font-weight: 600; margin-bottom: 2rem;" class="mt-5 pt-4 ms-5">
                         Ainda tem dúvida sobre como o<br>
                         Easyren pode ajudar a organizar<br>
