@@ -12,3 +12,500 @@
   font-family: 'HelveticaLight';
   src: url('../fonts/HelveticaNeueLight.otf') format('opentype');
 }
+.bg-custom-blue {
+  background-color: #002687;
+}
+
+.text-orange {
+  color: #FF8C00;
+}
+
+.btn-orange {
+  background-color: #FF8C00;
+  color: white;
+  border-radius: 50px;
+  padding: 15px 40px;
+  font-size: 18px;
+  margin: 20px 0;
+  width: 100%;
+  max-width: 250px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-orange:hover {
+  background-color: #e67e00;
+  color: white;
+}
+
+.card .btn-orange {
+  display: block;
+  margin: 20px auto;
+}
+
+.card {
+  border-radius: 30px;
+  padding: 35px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  transform: translate(0, 0);
+  /* Posição inicial */
+}
+
+.card:hover {
+  transform: translate(10px, -10px);
+  /* Move 10px para direita e 10px para cima */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+  /* Sombra mais pronunciada */
+}
+
+.card-destacado {
+  background-color: #002471;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+  color: #002687;
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.card-destacado .card-title {
+  color: white;
+}
+
+.price-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.price .currency {
+  font-size: 1.2rem;
+  color: #002687;
+  margin-right: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.card-destacado .price .currency {
+  color: white;
+}
+
+.price .amount {
+  font-size: 4rem;
+  line-height: 1;
+  color: #002687;
+  position: relative;
+  z-index: 2;
+}
+
+.card-destacado .price .amount {
+  color: white;
+}
+
+.price .decimals {
+  font-size: 1.2rem;
+  margin-left: 2px;
+  color: #002687;
+  position: relative;
+  z-index: 2;
+}
+
+.card-destacado .price .decimals {
+  color: white;
+}
+
+.price::before {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background-color: #FF8C00;
+  border-radius: 50%;
+  left: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.price-suffix {
+  font-size: 0.9rem;
+  color: #002687;
+  margin-left: 5px;
+  display: block;
+  text-align: center;
+}
+
+.card-destacado .price-suffix {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.description {
+  color: #002687;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.card-destacado .description {
+  color: white;
+}
+
+.resources-title {
+  color: #002687;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.card-destacado .resources-title {
+  color: white;
+}
+
+.resources-list {
+  text-align: left;
+  color: #002687;
+  list-style: none;
+  padding: 0;
+}
+
+.card-destacado .resources-list {
+  color: white;
+}
+
+.mais-vendidos {
+  color: #FF8C00;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.navbar {
+  padding: 15px 0;
+}
+
+.navbar-brand img {
+  height: 45px;
+}
+
+.nav-link {
+  font-size: 16px;
+  margin: 0 20px;
+  font-weight: 500;
+}
+
+.btn-orange {
+  background-color: #FF8C00;
+  color: white;
+  border-radius: 30px;
+  padding: 8px 25px;
+  font-size: 16px;
+  border: none;
+}
+
+.header-section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.header-title {
+  font-size: 64px;
+  color: #002687;
+  font-weight: bold;
+  margin-bottom: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.header-subtitle {
+  font-size: 64px;
+  color: #FF8C00;
+  font-weight: bold;
+  margin-bottom: 30px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.header-description {
+  font-size: 28px;
+  color: #002687;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+
+  min-height: 100vh;
+}
+
+.planos-section {
+  position: relative;
+  padding-bottom: 60px;
+  margin-top: -40px;
+}
+
+.container.pb-5 {
+  padding-bottom: 3rem !important;
+}
+
+.card {
+  border-radius: 30px;
+  padding: 35px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: #f1f2f4;
+}
+
+.card-destacado {
+  background-color: #002471;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.list-unstyled {
+  color: #002687;
+}
+
+.card-destacado .list-unstyled,
+.card-destacado .mb-2 {
+  color: white;
+}
+
+.fw-bold {
+  color: #002687;
+}
+
+.card-destacado .fw-bold {
+  color: white;
+}
+
+#custom-hero {
+  background-color: #002E88;
+  padding: 60px 60px !important;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  border-radius: 24px !important;
+}
+
+#custom-hero .text-orange {
+  color: #FF8A00;
+}
+
+#custom-hero .rounded-4 {
+  border-radius: 24px !important;
+}
+
+#custom-hero .hero-text {
+  font-size: 3.2rem;
+  line-height: 1.2;
+  font-weight: 600;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+}
+
+.custom-hero-bg {
+  background-color: #002E88;
+  padding: 40px;
+  border-radius: 32px !important;
+  height: 305px;
+}
+
+@media (max-width: 1280px) and (min-width: 1024px) {
+  .custom-hero-bg {
+      height: 260px;
+  }
+}
+
+.hero-text {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.accordion-item {
+  border: 2px solid #E8E8E8;
+  /* Borda dos itens do acordeão */
+  border-radius: 30px;
+  /* Arredondamento dos cantos */
+  overflow: hidden;
+  /* Esconde o conteúdo que ultrapassa os limites */
+}
+
+.accordion-header {
+  /* Estilo do cabeçalho do acordeão */
+}
+
+.accordion-button {
+  border-radius: 30px;
+  /* Arredondamento dos botões */
+  box-shadow: none !important;
+  /* Remove a sombra padrão */
+}
+
+.accordion-body {
+  border-radius: 0 0 15px 15px;
+  /* Arredondamento do fundo do corpo do acordeão */
+  color: #002471;
+  /* Cor do texto */
+}
+
+/* Estilo para o botão "Mais dúvidas" */
+#botao-mais-duvidas {
+  background-color: #e28f1c;
+  /* Cor de fundo */
+  color: white;
+  /* Cor do texto */
+  transition: all 0.3s ease;
+  /* Transição suave */
+}
+
+.offcanvas {
+  max-width: 300px;
+}
+
+.offcanvas-title {
+  color: #002471;
+  font-weight: bold;
+}
+
+.offcanvas .nav-link {
+  padding: 0.5rem 1rem;
+  color: #002471;
+}
+
+.offcanvas .nav-link:hover {
+  background-color: #f8f9fa;
+}
+
+.offcanvas .btn-primary {
+  background-color: #002471;
+  border: none;
+}
+
+.offcanvas .btn-primary:hover {
+  background-color: #001d5a;
+}
+
+.navbar-nav .nav-item .nav-link {
+  font-size: 1.5rem;
+  /* Tamanho da fonte dos links */
+  color: #002471;
+  /* Cor do texto dos links */
+}
+
+.btn-close {
+  /* Estilo do botão de fechar */
+  color: white;
+  /* Cor do ícone de fechar */
+}
+
+.accordion-button:hover {
+  background-color: #d3d3d3 !important;
+  color: #001d5a !important;
+}
+
+#btn-hover:hover {
+  background-color: white !important;
+  color: #e28f1c !important;
+}
+
+.accordion-button.active {
+  background-color: #d3d3d3 !important;
+  /* Cor de fundo cinza */
+  color: #002471 !important;
+  /* Cor do texto */
+}
+
+.accordion-button::after {
+  display: none;
+  /* Oculta a seta padrão */
+}
+
+.bg-categorias {
+  background: url(../assets/imagens/elipse.png);
+  background-repeat: no-repeat;
+  background-position: right 200px top -250px;
+  background-size: 20%;
+}
+
+@media (max-width: 991px) {
+  footer .col-12 img {
+      margin-left: 0 !important;
+      margin-bottom: 2rem;
+  }
+
+  footer h2 {
+      font-size: 2.2rem !important;
+      text-align: center;
+  }
+
+  footer .btn {
+      display: block;
+      margin: 0 auto;
+      max-width: 300px;
+  }
+}
+
+#botao-home {
+  background: #e28f1c;
+  color: #fff;
+  border-radius: 50px;
+  padding: 8px 25px;
+  white-space: nowrap;
+  transition: 0.3s;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "HelveticaLight", sans-serif;
+  font-weight: bold;
+  width: 40%;
+  height: 38px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+#botao-home:hover {
+  background: #fff;
+  color: #e28f1c;
+}
+
+/* Adicionando media queries para responsividade */
+@media (max-width: 768px) {
+  #botao-home {
+      width: 80%;
+      /* Aumenta a largura em telas menores */
+      font-size: 16px;
+      /* Reduz o tamanho da fonte */
+      margin: 0 auto;
+      /* Centraliza o botão */
+      padding: 10px 15px;
+      /* Ajusta o padding */
+  }
+}
+
+@media (max-width: 480px) {
+  #botao-home {
+      width: 90%;
+      /* Aumenta ainda mais a largura em telas muito pequenas */
+      font-size: 14px;
+      /* Reduz ainda mais o tamanho da fonte */
+      height: auto;
+      /* Altura automática baseada no conteúdo */
+      min-height: 38px;
+      /* Altura mínima para manter o botão visível */
+  }
+}
