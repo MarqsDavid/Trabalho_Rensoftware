@@ -815,12 +815,12 @@
 
                 <!-- Coluna da direita com o texto -->
                 <div class="col-12 col-lg-7 text-white text-lg-start ps-lg-5 mt-5 pt-5">
-                    <h2 style="font-size: 2.2rem; line-height: 1.2; font-weight: 600; margin-bottom: 2rem;" class="mt-5 pt-4 ms-5">
+                    <h2 style="font-size: 2.2rem; line-height: 1.2; font-weight: 600; margin-bottom: 2rem; font-family: 'HelveticaLight';" class="mt-5 pt-4 ms-5">
                         Ainda tem dúvida sobre como o<br>
                         Easyren pode ajudar a organizar<br>
                         a gestão da sua empresa?
                     </h2>
-                    <a href="https://api.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site"
+                    <a id="btn-hover" href="https://api.whatsapp.com/send?phone=556384121040&text=Olá, estou entrando em contato pelo site"
                         class="btn btn-lg px-4 py-2 rounded-pill fw-bold mb-5 ms-5"
                         target="_blank"
                         style="background-color: #FF8A00; 
