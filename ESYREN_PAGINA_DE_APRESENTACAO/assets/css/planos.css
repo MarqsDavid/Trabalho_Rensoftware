@@ -435,7 +435,7 @@ body {
 }
 
 .bg-categorias {
-  background: url(../assets/imagens/elipse.png);
+  background: url(../imagens/elipse.png);
   background-repeat: no-repeat;
   background-position: right 200px top -250px;
   background-size: 20%;
@@ -508,4 +508,49 @@ body {
       min-height: 38px;
       /* Altura mínima para manter o botão visível */
   }
+}
+.config-input {
+    border-color: #c7c7c7;
+    font-size: 15px !important;
+    display: initial !important;
+    padding: 18px !important;
+    border-radius: 50px !important;
+}
+.modal-content {
+  border-radius: 20px 20px !important;
+}
+
+.modal-header {
+  /* display: inherit!important; */
+  display: flex !important;
+  border-bottom: none !important;
+}
+.main-btn {
+    display: inline-block;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    border: 1px solid #0072d6;
+    padding: 0 40px;
+    font-size: 15px;
+    line-height: 48px;
+    border-radius: 50px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 5;
+    -webkit-transition: all 0.3s ease-out 0s;
+    -moz-transition: all 0.3s ease-out 0s;
+    -ms-transition: all 0.3s ease-out 0s;
+    -o-transition: all 0.3s ease-out 0s;
+    transition: all 0.3s ease-out 0s;
+    -webkit-box-shadow: 0px 5px 8px 0px rgb(28 85 224 / 55%);
+    -moz-box-shadow: 0px 5px 8px 0px rgba(28, 85, 224, 0.55);
+    box-shadow: 0px 5px 8px 0px rgb(28 85 224 / 55%);
+    background-color: #0072d6;
+    text-transform: uppercase;
 }

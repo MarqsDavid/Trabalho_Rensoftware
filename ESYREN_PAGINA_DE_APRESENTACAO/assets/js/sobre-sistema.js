@@ -1,8 +1,8 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const buttons = document.querySelectorAll('.sidebar-btn');
 
     buttons.forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             // Remove a classe active de todos os botões
             buttons.forEach(btn => {
                 btn.removeAttribute('id');
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('searchInput');
     const searchResults = document.getElementById('searchResults');
 
-    searchInput.addEventListener('input', function() {
+    searchInput.addEventListener('input', function () {
         const searchTerm = this.value.toLowerCase();
 
         if (searchTerm === '') {
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Lidar com cliques nos resultados
-    searchResults.addEventListener('click', function(e) {
+    searchResults.addEventListener('click', function (e) {
         const resultItem = e.target.closest('.search-result-item');
         if (!resultItem) return;
 
@@ -112,9 +112,63 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Fechar resultados quando clicar fora
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         if (!searchResults.contains(e.target) && e.target !== searchInput) {
             searchResults.style.display = 'none';
         }
     });
 });
+
+let etapaAtual = 1;
+const totalEtapas = 3;
+
+document.getElementById('btnEnviarToken').addEventListener('click', function() {
+  if (etapaAtual === 1) {
+    var nome = document.getElementById('nome').value;
+    var email = document.getElementById('email').value;
+
+    if (nome && email) {
+      navegarEtapa(etapaAtual + 1);
+    } else {
+      // alert('Por favor, preencha todos os campos.');
+      exibirAlerta('Por favor, preencha todos os campos.');
+    }
+  } else if (etapaAtual === 2) {
+    navegarEtapa(etapaAtual + 1);
+  }
+});
+
+// Evento para o botão Voltar
+document.getElementById('btnVoltar').addEventListener('click', function() {
+  if (etapaAtual > 1) {
+    navegarEtapa(etapaAtual - 1);
+  }
+});
+
+function navegarEtapa(etapa) {
+  if (etapa > totalEtapas || etapa < 1) return;
+
+  document.getElementById('etapa1').style.display = 'none';
+  document.getElementById('etapa2').style.display = 'none';
+  document.getElementById('etapa3').style.display = 'none';
+
+  document.getElementById(`etapa${etapa}`).style.display = 'inline-grid';
+  
+  etapaAtual = etapa;
+
+  // Mostrar ou esconder os botões conforme a etapa atual
+  if (etapaAtual === totalEtapas) {
+    document.getElementById('btnEnviarToken').style.display = 'none';
+    document.getElementById('btnEnviarFinal').style.display = 'inline';
+  } else {
+    document.getElementById('btnEnviarToken').style.display = 'inline';
+    document.getElementById('btnEnviarFinal').style.display = 'none';
+  }
+
+  // Mostrar ou esconder o botão "Voltar"
+  if (etapaAtual === 1) {
+    document.getElementById('btnVoltar').style.display = 'none';
+  } else {
+    document.getElementById('btnVoltar').style.display = 'inline';
+  }
+}

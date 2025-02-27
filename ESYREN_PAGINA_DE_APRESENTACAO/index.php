@@ -1782,7 +1782,6 @@
             background-color: #002471;
             color: white;
             border-radius: 30px 30px 0 0;
-            /* Bordas superiores arredondadas */
             z-index: 3;
             position: relative;
         }
@@ -1888,20 +1887,7 @@
             }
         }
 
-        /* Opção muito lenta (2 segundos) */
-        .carousel-item {
-            transition: transform 2s ease-in-out !important;
-        }
 
-        /* Opção super lenta (2.5 segundos) */
-        .carousel-item {
-            transition: transform 2.5s ease-in-out !important;
-        }
-
-        /* Opção extremamente lenta (3 segundos) */
-        .carousel-item {
-            transition: transform 3s ease-in-out !important;
-        }
 
         /* Estilo para o container do vídeo */
         .card-item-video {
@@ -1947,7 +1933,7 @@
         }
 
         /* Animação do título e ícone */
-        
+
         .info-extra img {
             opacity: 0;
             transform: translateX(-100%);
@@ -1956,7 +1942,7 @@
         }
 
         /* Quando o botão está ativo, anima o título e o ícone */
-        
+
         .btn-custom.active+.info-extra img {
             animation: slideInTitle 1.2s ease-in-out forwards;
         }
@@ -2586,8 +2572,9 @@
                 font-size: 2rem !important;
                 /* Reduzido de 2.5rem */
                 text-align: center !important;
-                margin-bottom: 15px;
+                margin-bottom: -15px;
                 /* Reduzido de 20px */
+                /* margin-left: 30px; */
             }
 
             /* Ajustes para o botão */
@@ -2842,6 +2829,163 @@
 
         #carouselHove:hover h5 {
             color: #e28f1c !important;
+        }
+
+        .icon-card {
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .carousel-inner .row {
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide-item {
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .icon-card {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .img-carousel {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            margin: 0 auto;
+            max-width: 100vw;
+            /* Limita a largura máxima */
+        }
+
+        .carousel-inner {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            /* Garante que o conteúdo não vaze */
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+        }
+
+        .carousel-slide {
+            flex: 0 0 25%;
+            min-width: 25%;
+            padding: 10px;
+            box-sizing: border-box;
+            opacity: 1;
+            transition: opacity 1.5s ease;
+        }
+
+        .icon-card {
+            background: #f0f0f0;
+            border-radius: 30px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1.5s ease;
+            margin: 0 auto;
+            /* Centraliza o card */
+            max-width: 100%;
+            /* Evita que o card ultrapasse o container */
+        }
+
+        .img-carousel {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            transition: all 1.5s ease;
+        }
+
+        /* Responsividade ajustada */
+        @media (max-width: 768px) {
+            .carousel-container {
+                padding: 0;
+                /* Remove padding em telas pequenas */
+                overflow-x: hidden;
+                /* Previne scroll horizontal */
+            }
+
+            .carousel-slide {
+                flex: 0 0 100%;
+                min-width: 100%;
+                padding: 5px;
+                /* Reduz o padding em telas menores */
+            }
+
+            .icon-card {
+                padding: 10px;
+                width: 90%;
+                /* Reduz largura do card */
+                margin: 0 auto;
+            }
+
+            .img-carousel {
+                width: 60px;
+                /* Reduz tamanho da imagem */
+                height: 60px;
+            }
+        }
+
+        /* Ajuste específico para telas muito pequenas */
+        @media (max-width: 320px) {
+            .carousel-slide {
+                padding: 2px;
+            }
+
+            .icon-card {
+                padding: 8px;
+                width: 85%;
+            }
+
+            .img-carousel {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* Tablets */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .carousel-slide {
+                flex: 0 0 50%;
+                min-width: 50%;
+            }
+
+            .icon-card {
+                width: 95%;
+            }
+        }
+
+        /* Previne bugs em diferentes orientações do dispositivo */
+        @media screen and (orientation: landscape) and (max-height: 500px) {
+            .carousel-container {
+                max-height: 80vh;
+            }
+
+            .icon-card {
+                padding: 10px;
+            }
+
+            .img-carousel {
+                width: 40px;
+                height: 40px;
+            }
         }
     </style>
 
@@ -3454,67 +3598,28 @@
             <div style="background-image: linear-gradient(to bottom, #012B85  53%, white 30%);">
                 <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
                     <div class="container" style="margin-top: 100px;">
-                        <div id="customCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div id="customCarousel" class="carousel-container">
                             <div class="carousel-inner">
-                                <!-- Grupo 1 -->
-                                <div class="carousel-item active">
-                                    <div class="d-flex justify-content-center align-items-center w-100">
-                                        <div class="row justify-content-center align-items-center w-100">
-                                            <div class="col-6 col-md-3">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/central do ipone.png"
-                                                        alt="" class="img-fluid img-carousel" style="width: 100px; height: 100px;">
-                                                </div>
-                                            </div>
-                                            <div class="col-6 col-md-3 d-none d-md-block">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/couro norte.png" alt=""
-                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
-                                                </div>
-                                            </div>
-                                            <div class="col-6 col-md-3 d-none d-md-block">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/div construções_.png" alt=""
-                                                        class="img-fluid img-carousel" style="width: 150px; height: 150px;">
-                                                </div>
-                                            </div>
-                                            <div class="col-6 col-md-3 d-none d-md-block">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/print.png" alt=""
-                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
-                                                </div>
-                                            </div>
+                                <div class="carousel-track">
+                                    <!-- Slides em linha horizontal -->
+                                    <div class="carousel-slide">
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/central do ipone.png" alt="" class="img-carousel">
                                         </div>
                                     </div>
-                                </div>
-                                <!-- Grupo 2 -->
-                                <div class="carousel-item">
-                                    <div class="d-flex justify-content-center align-items-center w-100">
-                                        <div class="row justify-content-center align-items-center w-100">
-                                            <div class="col-6 col-md-3">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/prisma.png" alt=""
-                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
-                                                </div>
-                                            </div>
-                                            <div class="col-6 col-md-3 d-none d-md-block">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/central do ipone.png" alt=""
-                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
-                                                </div>
-                                            </div>
-                                            <div class="col-6 col-md-3 d-none d-md-block">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/couro norte.png" alt=""
-                                                        class="img-fluid img-carousel" style="width: 100px; height: 100px;">
-                                                </div>
-                                            </div>
-                                            <div class="col-6 col-md-3 d-none d-md-block">
-                                                <div class="icon-card">
-                                                    <img src="./assets/icones/div construções_.png" alt=""
-                                                        class="img-fluid img-carousel" style="width: 150px; height: 150px;">
-                                                </div>
-                                            </div>
+                                    <div class="carousel-slide">
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/couro norte.png" alt="" class="img-carousel">
+                                        </div>
+                                    </div>
+                                    <div class="carousel-slide">
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/div construções_.png" alt="" class="img-carousel" style="width: 150px; height: 150px;">
+                                        </div>
+                                    </div>
+                                    <div class="carousel-slide">
+                                        <div class="icon-card">
+                                            <img src="./assets/icones/print.png" alt="" class="img-carousel">
                                         </div>
                                     </div>
                                 </div>
@@ -4263,6 +4368,121 @@
                         overlay.style.transform = `translateX(${currentPosition * 20}px)`;
                     }
                 }
+            });
+        </script>
+
+
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const track = document.querySelector('.carousel-track');
+                const slides = document.querySelectorAll('.carousel-slide');
+                let isAnimating = false;
+
+                // Configurações de tempo
+                const TRANSITION_TIME = 1500;
+                const INTERVAL_TIME = 3000;
+
+                // Função para obter a largura do slide baseado no tamanho da tela
+                function getSlidePercentage() {
+                    if (window.innerWidth <= 768) {
+                        return 100; // Mobile: 100%
+                    } else if (window.innerWidth <= 1024) {
+                        return 50; // Tablet: 50%
+                    }
+                    return 25; // Desktop: 25%
+                }
+
+                function setupInfiniteLoop() {
+                    slides.forEach(slide => {
+                        const clone = slide.cloneNode(true);
+                        track.appendChild(clone);
+                    });
+                }
+
+                function moveSlide() {
+                    if (isAnimating) return;
+                    isAnimating = true;
+
+                    const slidePercentage = getSlidePercentage();
+                    track.style.transition = `transform ${TRANSITION_TIME}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+                    track.style.transform = `translateX(-${slidePercentage}%)`;
+
+                    setTimeout(() => {
+                        track.style.transition = 'none';
+                        const firstSlide = track.firstElementChild;
+                        track.appendChild(firstSlide);
+                        track.style.transform = 'translateX(0)';
+
+                        setTimeout(() => {
+                            track.style.transition = `transform ${TRANSITION_TIME}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+                            isAnimating = false;
+                        }, 50);
+                    }, TRANSITION_TIME);
+                }
+
+                function moveSlidePrev() {
+                    if (isAnimating) return;
+                    isAnimating = true;
+
+                    const slidePercentage = getSlidePercentage();
+                    const lastSlide = track.lastElementChild;
+                    track.style.transition = 'none';
+                    track.style.transform = `translateX(-${slidePercentage}%)`;
+                    track.insertBefore(lastSlide, track.firstElementChild);
+
+                    track.offsetHeight; // Force reflow
+
+                    track.style.transition = `transform ${TRANSITION_TIME}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+                    track.style.transform = 'translateX(0)';
+
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, TRANSITION_TIME);
+                }
+
+                // Inicialização
+                setupInfiniteLoop();
+                let autoPlayInterval = setInterval(moveSlide, INTERVAL_TIME);
+
+                // Event listeners para controles
+                const prevButton = document.getElementById('prevButton');
+                const nextButton = document.getElementById('nextButton');
+
+                if (nextButton) {
+                    nextButton.addEventListener('click', () => {
+                        clearInterval(autoPlayInterval);
+                        moveSlide();
+                    });
+                }
+
+                if (prevButton) {
+                    prevButton.addEventListener('click', () => {
+                        clearInterval(autoPlayInterval);
+                        moveSlidePrev();
+                    });
+                }
+
+                // Pausa no hover
+                track.addEventListener('mouseenter', () => {
+                    clearInterval(autoPlayInterval);
+                });
+
+                // Reinicia ao sair do hover
+                track.addEventListener('mouseleave', () => {
+                    clearInterval(autoPlayInterval);
+                    autoPlayInterval = setInterval(moveSlide, INTERVAL_TIME);
+                });
+
+                // Ajusta o carrossel quando a tela é redimensionada
+                let resizeTimer;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        track.style.transition = 'none';
+                        track.style.transform = 'translateX(0)';
+                    }, 250);
+                });
             });
         </script>
 

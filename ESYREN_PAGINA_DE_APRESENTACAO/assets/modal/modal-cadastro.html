@@ -1,120 +1,139 @@
-<div class="modal fade" id="formularioModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div class="modal fade" id="formularioModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+  aria-labelledby="staticBackdropLabel" aria-hidden="true">
   <div class="modal-dialog" style="max-width: 540px;">
     <div class="modal-content">
       <div class="modal-body">
         <div class="row">
           <div class="col-md-12">
             <div class="modal-header">
-              
-              <i class="bi bi-backspace" id="btnVoltar" style="font-size: 14px;font-family: 'HelveticaLight', sans-serif;font-style: normal !important; display: none; cursor: pointer;"> Anterior </i>
-             
+
+              <i class="bi bi-backspace" id="btnVoltar"
+                style="font-size: 14px;font-family: 'HelveticaLight', sans-serif;font-style: normal !important; display: none; cursor: pointer;">
+                Anterior </i>
+
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <tbody>
-            <form action="php/functions.php" role="form" method="POST" class="renjax p-2" id="cadastroLead"
-                      enctype="multipart/form-data">
+              <form action="php/functions.php" role="form" method="POST" class="renjax p-2" id="cadastroLead"
+                enctype="multipart/form-data">
 
-                          <input type="hidden" name="action" value="validarToken">
-                          <input type="hidden" name="token_app" value="pidcVHuKvq2DHJWwvN9hs">
-                          <input type="hidden" name="Content-Type" value="application/x-www-form-urlencoded">
-                          <input type="hidden" name="valorsoma" id="valorsoma" value="<?php echo $numero; ?>">
-                          <input type="hidden" name="tipoPessoa" id="tipoPessoa" value="1">
-                          <input type="hidden" name="categoria" id="categoria">
+                <input type="hidden" name="action" value="validarToken">
+                <input type="hidden" name="token_app" value="pidcVHuKvq2DHJWwvN9hs">
+                <input type="hidden" name="Content-Type" value="application/x-www-form-urlencoded">
+                <input type="hidden" name="valorsoma" id="valorsoma" value="<?php echo $numero; ?>">
+                <input type="hidden" name="tipoPessoa" id="tipoPessoa" value="1">
+                <input type="hidden" name="categoria" id="categoria">
 
 
                 <!-- Etapa 1: Nome e E-mail -->
                 <div id="etapa1">
                   <div class="mb-3 text-center">
                     <label for="exampleInputEmail1" class="form-label form-cadastro-texto">
-                      <h1 class="p-text-topo" style="color:#012F91; font-size: 30px;">Comece seu teste <span class="n-laranja">grátis!</span></h1>
-                      <p style="color: #012f91;padding: 20px; font-size: 15px;">Teste sem custos, configure com agilidade e praticidade e simplifique a gestão da sua empresa agora.</p>
-                      <input type="text" class="form-control form-cadastro  text-center mb-3 config-input" id="nome" name="nome" placeholder="Nome" required>
-                      <input type="email" class="form-control form-cadastro  text-center mb-3 config-input" id="email" name="email" placeholder="E-mail" required>
+                      <h1 class="p-text-topo" style="color:#012F91; font-size: 30px;">Comece seu teste <span
+                          class="n-laranja">grátis!</span></h1>
+                      <p style="color: #012f91;padding: 20px; font-size: 15px;">Teste sem custos, configure com
+                        agilidade e praticidade e simplifique a gestão da sua empresa agora.</p>
+                      <input type="text" class="form-control form-cadastro  text-center mb-3 config-input" id="nome"
+                        name="nome" placeholder="Nome" required>
+                      <input type="email" class="form-control form-cadastro  text-center mb-3 config-input" id="email"
+                        name="email" placeholder="E-mail" required>
                       <div id="alert-container"></div>
                     </label>
                   </div>
                 </div>
 
-               
 
-              <!-- Etapa 2: Nome e E-mail -->
+
+                <!-- Etapa 2: Nome e E-mail -->
                 <div id="etapa2" style="display: none;">
                   <div class="mb-3 text-center">
-                      <h1 class="p-text-topo" style="color:#012F91; font-size: 30px;">Comece seu teste <span class="n-laranja">grátis!</span></h1>
-                      <p style="color: #012f91;padding: 20px;font-size: 15px;">Teste sem custos, configure com agilidade e praticidade e simplifique a gestão da sua empresa agora.</p>
-                      <input type="text" id="telefone"  name="telefone" class="form-control form-cadastro  text-center mb-3 config-input" placeholder="Telefone/Whatsapp" required>
-                      <input type="text" id="cnpjCpf" name="cnpjCpf" class="form-control form-cadastro  text-center  config-input" placeholder="CPF/CNPJ" required>
+                    <h1 class="p-text-topo" style="color:#012F91; font-size: 30px;">Comece seu teste <span
+                        class="n-laranja">grátis!</span></h1>
+                    <p style="color: #012f91;padding: 20px;font-size: 15px;">Teste sem custos, configure com agilidade e
+                      praticidade e simplifique a gestão da sua empresa agora.</p>
+                    <input type="text" id="telefone" name="telefone"
+                      class="form-control form-cadastro  text-center mb-3 config-input" placeholder="Telefone/Whatsapp"
+                      required>
+                    <input type="text" id="cnpjCpf" name="cnpjCpf"
+                      class="form-control form-cadastro  text-center  config-input" placeholder="CPF/CNPJ" required>
                   </div>
                 </div>
 
-              <!-- Etapa 3: Nome e E-mail -->
+                <!-- Etapa 3: Nome e E-mail -->
                 <div id="etapa3" style="display: none;">
 
-                <div class="mb-3 text-center">
-                  <h1 class="p-text-topo" style="color:#012F91; font-size: 30px;">Comece seu teste <span class="n-laranja">grátis!</span></h1>
-                  <p style="color: #012f91;padding: 20px;font-size: 15px;">Teste sem custos, configure com agilidade e praticidade e simplifique a gestão da sua empresa agora.</p>
-                  <div class="container">
-                   
-                    <div class="row">
-                      <div class="col-md-12">
-                        
-                        <div class="input-container">
-                          <input type="password" id="senha" name="senha" class="form-control form-cadastro text-center mb-3 config-input" placeholder="Senha" required>
-                          <span id="toggleSenha" class="eye-icon" style="cursor: pointer;">
+                  <div class="mb-3 text-center">
+                    <h1 class="p-text-topo" style="color:#012F91; font-size: 30px;">Comece seu teste <span
+                        class="n-laranja">grátis!</span></h1>
+                    <p style="color: #012f91;padding: 20px;font-size: 15px;">Teste sem custos, configure com agilidade e
+                      praticidade e simplifique a gestão da sua empresa agora.</p>
+                    <div class="container">
+
+                      <div class="row">
+                        <div class="col-md-12">
+
+                          <div class="input-container">
+                            <input type="password" id="senha" name="senha"
+                              class="form-control form-cadastro text-center mb-3 config-input" placeholder="Senha"
+                              required>
+                            <span id="toggleSenha" class="eye-icon" style="cursor: pointer;">
                               <i id="eyeIcon" toggle="#senha" class="fa fa-fw fa-eye toggle-password field-icon"></i>
-                          </span>
-                      </div>
-                      </div>
-                      <div class="col-md-6">
-                        <select class="form-control form-cadastro  text-center mb-3 config-input select-estado"
-                          name="codigo_estado" id="estado" required>
-                          <option value="" disabled selected>Estado</option>
-                          <option value="1">Acre</option>
-                          <option value="2">Alagoas</option>
-                          <option value="3">Amapá</option>
-                          <option value="4">Amazonas</option>
-                          <option value="5">Bahia</option>
-                          <option value="6">Ceará</option>
-                          <option value="7">Distrito Federal</option>
-                          <option value="8">Espírito Santo</option>
-                          <option value="9">Goiás</option>
-                          <option value="10">Maranhão</option>
-                          <option value="11">Mato Grosso</option>
-                          <option value="12">Mato Grosso do Sul</option>
-                          <option value="13">Minas Gerais</option>
-                          <option value="14">Pará</option>
-                          <option value="15">Paraíba</option>
-                          <option value="16">Paraná</option>
-                          <option value="17">Pernambuco</option>
-                          <option value="18">Piauí</option>
-                          <option value="19">Rio de Janeiro</option>
-                          <option value="20">Rio Grande do Sul</option>
-                          <option value="21">Rio Grande do Norte</option>
-                          <option value="22">Rondônia</option>
-                          <option value="23">Roraima</option>
-                          <option value="24">Santa Catarina</option>
-                          <option value="25">São Paulo</option>
-                          <option value="26">Sergipe</option>
-                          <option value="27">Tocantins</option>
-                        </select>
-                      </div>
-                      <div class="col-md-6">
-                        <select class="form-control form-cadastro text-center  config-input" name="codigo_cidade" id="cidade"
-                          placeholder="Cidade" required>
-                          <option>Cidade</option>
-                        </select>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <select class="form-control form-cadastro  text-center mb-3 config-input select-estado"
+                            name="codigo_estado" id="estado" required>
+                            <option value="" disabled selected>Estado</option>
+                            <option value="1">Acre</option>
+                            <option value="2">Alagoas</option>
+                            <option value="3">Amapá</option>
+                            <option value="4">Amazonas</option>
+                            <option value="5">Bahia</option>
+                            <option value="6">Ceará</option>
+                            <option value="7">Distrito Federal</option>
+                            <option value="8">Espírito Santo</option>
+                            <option value="9">Goiás</option>
+                            <option value="10">Maranhão</option>
+                            <option value="11">Mato Grosso</option>
+                            <option value="12">Mato Grosso do Sul</option>
+                            <option value="13">Minas Gerais</option>
+                            <option value="14">Pará</option>
+                            <option value="15">Paraíba</option>
+                            <option value="16">Paraná</option>
+                            <option value="17">Pernambuco</option>
+                            <option value="18">Piauí</option>
+                            <option value="19">Rio de Janeiro</option>
+                            <option value="20">Rio Grande do Sul</option>
+                            <option value="21">Rio Grande do Norte</option>
+                            <option value="22">Rondônia</option>
+                            <option value="23">Roraima</option>
+                            <option value="24">Santa Catarina</option>
+                            <option value="25">São Paulo</option>
+                            <option value="26">Sergipe</option>
+                            <option value="27">Tocantins</option>
+                          </select>
+                        </div>
+                        <div class="col-md-6">
+                          <select class="form-control form-cadastro text-center  config-input" name="codigo_cidade"
+                            id="cidade" placeholder="Cidade" required>
+                            <option>Cidade</option>
+                          </select>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div class="mb-1 mt-3 form-check text-center">               
-                    <label class="form-check-label" for="exampleCheck1">
-                        <input type="checkbox" class="form-check-input" id="termos_de_contrato" require="" style="border: 1px solid #c3bcbc;">
-                        Concordo com os <a href="#" style="color:#007dab;font-size: 15px;" data-bs-toggle="modal" data-bs-target="#modaltermos">Termo de Uso</a> </label>                
-                  </div>
-  
+                    <div class="mb-1 mt-3 form-check text-center">
+                      <label class="form-check-label" for="exampleCheck1">
+                        <input type="checkbox" class="form-check-input" id="termos_de_contrato" require=""
+                          style="border: 1px solid #c3bcbc;">
+                        Concordo com os <a href="#" style="color:#007dab;font-size: 15px;" data-bs-toggle="modal"
+                          data-bs-target="#modaltermos">Termo de Uso</a> </label>
+                    </div>
+
                     <div class="mt-1" style="font-size: 11px;color: #232323; text-align: center;">
-                      Ao enviar este formulário, você concorda com a utilização dos dados<br>informados para um contato comercial.
+                      Ao enviar este formulário, você concorda com a utilização dos dados<br>informados para um contato
+                      comercial.
                     </div>
                     <!-- <div class="col-md-3">
                       <div class="form-outline mb-2">
@@ -126,39 +145,48 @@
                       </div>
                     </div> -->
 
+                  </div>
                 </div>
-              </div>
 
                 <div class="d-grid gap-2 mb-3">
                   <div class="row justify-content-center">
                     <div class="col-md-5 text-center">
                       <button type="button" id="btnEnviarToken" class="btn appointment-btn main-btn mb-3 mt-3 ms-0">
-                        <img class="preloader img-fluid d-none me-1" src="assets/img/preloader.gif" title="Preloader" alt="Preloader" width="25">Próximo
+                        <img class="preloader img-fluid d-none me-1" src="assets/img/preloader.gif" title="Preloader"
+                          alt="Preloader" width="25">Próximo
                       </button>
-                      <button type="submit" id="btnEnviarFinal" class="btn appointment-btn main-btn mb-3 mt-3 ms-0" style="display: none;">
-                        <img class="preloader img-fluid d-none me-1" src="assets/img/preloader.gif" title="Preloader" alt="Preloader" width="25">Enviar
+                      <button type="submit" id="btnEnviarFinal" class="btn appointment-btn main-btn mb-3 mt-3 ms-0"
+                        style="display: none;">
+                        <img class="preloader img-fluid d-none me-1" src="assets/img/preloader.gif" title="Preloader"
+                          alt="Preloader" width="25">Enviar
                       </button>
 
-                      
-                  </div>
-                  <div class="pt-1 mb-4 text-center">
-                                <div class="alert alert-success alert-dismissible mt-2 d-none mensagem-token mensagem-formulario fade show text-center" role="alert">
-                                  <span></span>
-                                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
-                
-                                <div class="alert alert-danger-token alert-dismissible d-none mensagem-token fade show mt-2 text-center" role="alert" 
-                                  style="background: #ffe2bb;border: none;">
-                                    <span></span>
-                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
-                                </div>
 
-                              <div class="alert mensagem-formulario alert-danger d-none mt-3" role="alert" style="background: #ffe2bb;
-                                border: none;"> <span></span>  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button></div>
-                              
-                            </div>
+                    </div>
+                    <div class="pt-1 mb-4 text-center">
+                      <div
+                        class="alert alert-success alert-dismissible mt-2 d-none mensagem-token mensagem-formulario fade show text-center"
+                        role="alert">
+                        <span></span>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"
+                          aria-label="Close"></button>
+                      </div>
+
+                      <div
+                        class="alert alert-danger-token alert-dismissible d-none mensagem-token fade show mt-2 text-center"
+                        role="alert" style="background: #ffe2bb;border: none;">
+                        <span></span>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"
+                          aria-label="Close"></button>
+                      </div>
+
+                      <div class="alert mensagem-formulario alert-danger d-none mt-3" role="alert" style="background: #ffe2bb;
+                                border: none;"> <span></span> <button type="button" class="btn-close btn-close-white"
+                          data-bs-dismiss="alert" aria-label="Close"></button></div>
+
                     </div>
                   </div>
+                </div>
 
               </form>
             </tbody>
@@ -174,62 +202,61 @@
 
 
 
-
 <script>
 
-//senha
-const toggleSenha = document.getElementById("toggleSenha");
-const senhaInput = document.getElementById("senha");
-const eyeIcon = document.getElementById("eyeIcon");
+  //senha
+  const toggleSenha = document.getElementById("toggleSenha");
+  const senhaInput = document.getElementById("senha");
+  const eyeIcon = document.getElementById("eyeIcon");
 
-toggleSenha.addEventListener("click", function() {
+  toggleSenha.addEventListener("click", function () {
     if (senhaInput.type === "password") {
-        senhaInput.type = "text";  
-        eyeIcon.classList.remove("fa-eye"); 
-        eyeIcon.classList.add("fa-eye-slash"); 
+      senhaInput.type = "text";
+      eyeIcon.classList.remove("fa-eye");
+      eyeIcon.classList.add("fa-eye-slash");
     } else {
-        senhaInput.type = "password";  
-        eyeIcon.classList.remove("fa-eye-slash"); 
-        eyeIcon.classList.add("fa-eye"); 
+      senhaInput.type = "password";
+      eyeIcon.classList.remove("fa-eye-slash");
+      eyeIcon.classList.add("fa-eye");
     }
-});
+  });
 
 
 
 
-function mascaraTelefone(event) {
-  let input = event.target;
-  let valor = input.value.replace(/\D/g, '');
-  valor = valor.replace(/^(\d{2})(\d{1})(\d)/, '($1) $2 $3'); 
-  valor = valor.replace(/(\d)(\d{4})$/, '$1-$2');
-  input.value = valor;
-}
-
-
-function mascaraCpf(event) {
-  let input = event.target;
-  let valor = input.value.replace(/\D/g, ''); 
-  valor = valor.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4'); 
-  input.value = valor;
-}
-
-function mascaraCnpj(event) {
-  let input = event.target;
-  let valor = input.value.replace(/\D/g, ''); 
-  valor = valor.replace(/^(\d{2})(\d{4})(\d{4})(\d{2})$/, '$1.$2.$3/$4'); 
-  valor = valor.replace(/(\d)(\d{4})$/, '$1-$2'); 
-  input.value = valor;
-}
-
-document.getElementById("telefone").addEventListener("input", mascaraTelefone);
-document.getElementById("cnpjCpf").addEventListener("input", function(event) {
-  let valor = event.target.value.replace(/\D/g, '');
-  if (valor.length > 11) {
-    mascaraCnpj(event);
-  } else {
-    mascaraCpf(event);
+  function mascaraTelefone(event) {
+    let input = event.target;
+    let valor = input.value.replace(/\D/g, '');
+    valor = valor.replace(/^(\d{2})(\d{1})(\d)/, '($1) $2 $3');
+    valor = valor.replace(/(\d)(\d{4})$/, '$1-$2');
+    input.value = valor;
   }
-});
+
+
+  function mascaraCpf(event) {
+    let input = event.target;
+    let valor = input.value.replace(/\D/g, '');
+    valor = valor.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+    input.value = valor;
+  }
+
+  function mascaraCnpj(event) {
+    let input = event.target;
+    let valor = input.value.replace(/\D/g, '');
+    valor = valor.replace(/^(\d{2})(\d{4})(\d{4})(\d{2})$/, '$1.$2.$3/$4');
+    valor = valor.replace(/(\d)(\d{4})$/, '$1-$2');
+    input.value = valor;
+  }
+
+  document.getElementById("telefone").addEventListener("input", mascaraTelefone);
+  document.getElementById("cnpjCpf").addEventListener("input", function (event) {
+    let valor = event.target.value.replace(/\D/g, '');
+    if (valor.length > 11) {
+      mascaraCnpj(event);
+    } else {
+      mascaraCpf(event);
+    }
+  });
 
 
 </script>
@@ -237,24 +264,23 @@ document.getElementById("cnpjCpf").addEventListener("input", function(event) {
 
 <style>
   .input-container {
-      position: relative;
+    position: relative;
   }
-  
+
   .eye-icon {
-      position: absolute;
-      right: 35px;
-      top: 40%;
-      color: #e2e1e1;
-      transform: translateY(-50%);
-      font-size: 17px;
-  }
-
-  @media (max-width: 576px){
-.eye-icon {
-    color: #e2e1e1 !important;
-    right: 24px;
+    position: absolute;
+    right: 35px;
+    top: 40%;
+    color: #e2e1e1;
+    transform: translateY(-50%);
     font-size: 17px;
-}
   }
 
+  @media (max-width: 576px) {
+    .eye-icon {
+      color: #e2e1e1 !important;
+      right: 24px;
+      font-size: 17px;
+    }
+  }
 </style>

@@ -14,6 +14,14 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../assets/css/sobre-sistema.css">
 
+
+    <style>
+        .modal-header {
+            /* display: inherit!important; */
+            display: flex !important;
+            border-bottom: none !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -516,9 +524,8 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
     <!-- Adicionar antes do fechamento do body -->
-    <script src="../assets/js/sobre-sistena.js"></script>
+    <script src="../assets/js/sobre-sistema.js"></script>
     </script>
 </body>
 
