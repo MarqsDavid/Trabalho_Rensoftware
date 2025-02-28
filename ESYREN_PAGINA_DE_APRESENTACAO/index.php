@@ -1286,7 +1286,7 @@
         }
 
         .texto-card {
-            font-size: 12px !important;
+            font-size: 11px !important;
             text-align: left;
             padding-top: 7px;
         }
@@ -2987,6 +2987,16 @@
                 height: 40px;
             }
         }
+
+        /* Ajuste para transições ultra rápidas do carousel */
+        #carouselExampleSlidesOnly .carousel-item {
+            transition: transform 0.7s ease-in-out !important;
+        }
+
+        /* Garante que a animação seja aplicada também ao entrar */
+        #carouselExampleSlidesOnly .carousel-item.active {
+            transition: transform 0.7s ease-in-out !important;
+        }
     </style>
 
 
@@ -3480,7 +3490,7 @@
             </div>
 
             <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel"
-                style="max-width: 500px; margin: 80px auto 0 20%; position: relative; "> <!-- Adicionado margin-top -->
+                style="max-width: 500px; margin: 80px auto 0 20%; position: relative;"> <!-- Adicionado margin-top -->
                 <div class="carousel-inner" id="carouselHove">
                     <!-- Primeiro Slide -->
                     <div class="carousel-item active"

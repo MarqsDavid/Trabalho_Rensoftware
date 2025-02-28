@@ -213,7 +213,7 @@
                             <div class="d-flex align-items-center mb-4">
                                 <img src="../assets/imagens/depoimento 1 1.png" alt="Karina Alencar"
                                     class="rounded-circle me-3" style="width: 160px; height: 160px; object-fit: cover;">
-                                <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.8rem; line-height: 1;">
+                                <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.6rem; line-height: 1;">
                                     <h5 class="mb-1">Karina Alencar - sócia</h5>
                                     <p class="mb-0">proprietária Mary Makes<br>Araguaina-TO</p>
                                 </div>
@@ -232,7 +232,7 @@
                             <div class="d-flex align-items-center mb-4">
                                 <img src="../assets/imagens/depoimento 2 1.png" alt="Jaqueline"
                                     class="rounded-circle me-3" style="width: 170px; height: 170px; object-fit: cover;">
-                                <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.8rem; line-height: 1;">
+                                <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.6rem; line-height: 1;">
                                     <h5 class="mb-1">Jaqueline - proprietária</h5>
                                     <p class="mb-0">MB Latas Araguaina-TO</p>
                                 </div>
