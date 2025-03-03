@@ -4494,6 +4494,35 @@
                     }, 250);
                 });
             });
+
+
+            function navegarEtapa(etapa) {
+                if (etapa > totalEtapas || etapa < 1) return;
+
+                document.getElementById('etapa1').style.display = 'none';
+                document.getElementById('etapa2').style.display = 'none';
+                document.getElementById('etapa3').style.display = 'none';
+
+                document.getElementById(`etapa${etapa}`).style.display = 'inline-grid';
+
+                etapaAtual = etapa;
+
+                // Mostrar ou esconder os botões conforme a etapa atual
+                if (etapaAtual === totalEtapas) {
+                    document.getElementById('btnEnviarToken').style.display = 'none';
+                    document.getElementById('btnEnviarFinal').style.display = 'inline';
+                } else {
+                    document.getElementById('btnEnviarToken').style.display = 'inline';
+                    document.getElementById('btnEnviarFinal').style.display = 'none';
+                }
+
+                // Mostrar ou esconder o botão "Voltar"
+                if (etapaAtual === 1) {
+                    document.getElementById('btnVoltar').style.display = 'none';
+                } else {
+                    document.getElementById('btnVoltar').style.display = 'inline';
+                }
+            }
         </script>
 
     </main>

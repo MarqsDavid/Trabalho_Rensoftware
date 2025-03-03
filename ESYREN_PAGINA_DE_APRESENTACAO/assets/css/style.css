@@ -1690,7 +1690,7 @@ section {
 }
 
 .modal-header {
-  display: inherit !important;
+  /* display: inherit !important; */
   border-bottom: none;
 }
 

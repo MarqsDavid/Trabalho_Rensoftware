@@ -9,7 +9,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.png">
     <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="../assets/css/planos.css">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
 </head>
 
@@ -215,7 +215,7 @@
                                     class="rounded-circle me-3" style="width: 160px; height: 160px; object-fit: cover;">
                                 <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.6rem; line-height: 1;">
                                     <h5 class="mb-1">Karina Alencar - sócia</h5>
-                                    <p class="mb-0">proprietária Mary Makes<br>Araguaina-TO</p>
+                                    <h5 class="mb-0">proprietária Mary Makes<br>Araguaina-TO</h5>
                                 </div>
                             </div>
                             <p class="card-text text-white fs-5" style="font-family: 'HelveticaLight';">
@@ -234,7 +234,7 @@
                                     class="rounded-circle me-3" style="width: 170px; height: 170px; object-fit: cover;">
                                 <div class="text-white" style="font-family: 'HelveticaLight'; font-size: 1.6rem; line-height: 1;">
                                     <h5 class="mb-1">Jaqueline - proprietária</h5>
-                                    <p class="mb-0">MB Latas Araguaina-TO</p>
+                                    <h5 class="mb-0">MB Latas Araguaina-TO</h5>
                                 </div>
                             </div>
                             <p class="card-text text-white fs-5" style="font-family: 'HelveticaLight';">
@@ -251,7 +251,7 @@
         <div class="container">
             <div class="row">
                 <!-- Coluna da esquerda -->
-                <div class="col-12 col-md-4 mb-4 mb-md-0 text-center text-md-start">
+                <div class="col-12 col-md-4 mb-4 mb-md-0 text-center text-md-start mt-5 pt-4">
                     <h3 style="color: #FFA500;">Quer saber mais?</h3>
                     <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                         dúvidas.</h2>
