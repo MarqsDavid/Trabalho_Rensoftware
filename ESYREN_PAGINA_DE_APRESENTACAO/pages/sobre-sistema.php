@@ -16,11 +16,30 @@
 
 
     <style>
-        .modal-header {
-            /* display: inherit!important; */
-            display: flex !important;
-            border-bottom: none !important;
-        }
+.modal-content {
+  border-radius: 20px 20px !important;
+}
+
+.config-input {
+  border-color: #c7c7c7 !important;
+  font-size: 15px !important;
+  display: initial !important;
+  padding: 18px !important;
+  border-radius: 50px !important;
+}
+
+.modal-content {
+  width: 90%;
+}
+
+.modal-header {
+
+  border-bottom: none;
+}
+.n-laranja {
+  font-weight: bold;
+  color: #FF9400;
+}
     </style>
 </head>
 
@@ -521,6 +540,17 @@
     </div>
 
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.16.0/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/imask"></script>
+
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="../assets/js/functions.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/validacao.js?v1.0.0.1"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

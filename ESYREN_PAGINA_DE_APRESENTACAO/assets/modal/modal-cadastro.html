@@ -14,8 +14,9 @@
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <tbody>
-              <form action="php/functions.php" role="form" method="POST" class="renjax p-2" id="cadastroLead"
-                enctype="multipart/form-data">
+              <form
+                action="<?php echo (basename($_SERVER['PHP_SELF']) == 'index.php' ? 'php/functions.php' : '../php/functions.php'); ?>"
+                role="form" method="POST" class="renjax p-2" id="cadastroLead" enctype="multipart/form-data">
 
                 <input type="hidden" name="action" value="validarToken">
                 <input type="hidden" name="token_app" value="pidcVHuKvq2DHJWwvN9hs">
@@ -152,12 +153,12 @@
                   <div class="row justify-content-center">
                     <div class="col-md-5 text-center">
                       <button type="button" id="btnEnviarToken" class="btn appointment-btn main-btn mb-3 mt-3 ms-0">
-                        <img class="preloader img-fluid d-none me-1" src="assets/img/preloader.gif" title="Preloader"
+                        <img class="preloader img-fluid d-none me-1" src="<?php echo (basename($_SERVER['PHP_SELF']) == 'index.php' ? 'assets/img/preloader.gif' : '../assets/img/preloader.gif'); ?>" title="Preloader"
                           alt="Preloader" width="25">Próximo
                       </button>
                       <button type="submit" id="btnEnviarFinal" class="btn appointment-btn main-btn mb-3 mt-3 ms-0"
                         style="display: none;">
-                        <img class="preloader img-fluid d-none me-1" src="assets/img/preloader.gif" title="Preloader"
+                        <img class="preloader img-fluid d-none me-1" src="<?php echo (basename($_SERVER['PHP_SELF']) == 'index.php' ? 'assets/img/preloader.gif' : '../assets/img/preloader.gif'); ?>" title="Preloader"
                           alt="Preloader" width="25">Enviar
                       </button>
 
