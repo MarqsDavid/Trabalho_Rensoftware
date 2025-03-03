@@ -3756,12 +3756,13 @@
             <div class="container">
                 <div class="row">
                     <!-- Coluna da esquerda -->
-                    <div class="col-md-4">
+
+                    <div class="col-12 col-md-4 mb-4 mb-md-0 text-center text-md-start mt-5 pt-4">
                         <h3 style="color: #FFA500;">Quer saber mais?</h3>
                         <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-3 mt-4 fs-5" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
+                        <button id="btn-hover" onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-3 mt-4 fs-5" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
                             Mais dúvidas
                         </button>
                     </div>
