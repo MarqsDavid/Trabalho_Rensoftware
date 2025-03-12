@@ -68,6 +68,7 @@ async function iniciarServidor() {
         
         const query = `
     SELECT 
+      NV.O_V,
       NV.NUMVENDA, 
       NV.DESCRICAO, 
       NV.QUANTIDADE AS QUANTIDADE,
@@ -77,14 +78,16 @@ async function iniciarServidor() {
       MAX(NV.BAIXADO) as BAIXADO,
       MAX(NV2.CODLOJA) as CODLOJA,
       MAX(NV2.NOMEUSUARIO) AS [Atendente],
+      NV2.TOTALVENDA,
+	    NV2.DATA_FATURAMENTO,
       NV.IP_MAQUINA
     FROM NVENDI2 NV WITH (NOLOCK)
     LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
     LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
     WHERE NV2.CODLOJA = ${codLoja}
     AND NV.IP_MAQUINA = '${ipmaquina}'
-    AND NV.O_V NOT IN (1, 2)
-    GROUP BY NV.NUMVENDA, NV.DESCRICAO, NV.QUANTIDADE, NV.UNITARIO1, NV.NVTOTAL, NV.IP_MAQUINA 
+    AND NV.O_V = 0
+    GROUP BY NV.O_V, NV.NUMVENDA, NV.DESCRICAO, NV.QUANTIDADE, NV.UNITARIO1, NV.NVTOTAL, NV2.TOTALVENDA, NV2.DATA_FATURAMENTO, NV.IP_MAQUINA 
     ORDER BY NV.NUMVENDA DESC`;
 
         const result = await sql.query(query);
@@ -101,7 +104,7 @@ async function iniciarServidor() {
       try {
         await sql.connect(dbConfig);
         const query = `
-      SELECT IP_MAQUINA FROM NVENDI2`;
+      SELECT IP_MAQUINA FROM NVENDI2 `;
 
         const result = await sql.query(query);
         res.json(result.recordset);

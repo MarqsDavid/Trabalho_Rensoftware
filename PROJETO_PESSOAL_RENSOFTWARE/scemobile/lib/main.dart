@@ -421,26 +421,230 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   final _streamController = StreamController<List>.broadcast();
   Timer? _timer;
+  Set<String> _processedVendas = {};  // Para controlar vendas já processadas
+  Map<String, bool> _activeModals = {}; // Para controlar modais ativos
+  Set<String> _completedVendas = {}; // Para controlar vendas que não devem mais ser consultadas
 
   @override
   void initState() {
     super.initState();
-    // Carrega os dados iniciais
     _loadVendas();
-    
-    // Configura um timer para atualizar a cada 2 segundos
     _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
       _loadVendas();
     });
   }
 
+  void _showVendaModal(BuildContext context, Map<String, dynamic> venda, bool isFaturamento) {
+    String vendaId = venda['NUMVENDA'].toString();
+    
+    // Se for faturamento e existe um modal de orçamento aberto para esta venda, fecha ele
+    if (isFaturamento && _activeModals['orcamento_$vendaId'] == true) {
+      Navigator.of(context).pop();
+      _activeModals.remove('orcamento_$vendaId');
+    }
+
+    // Marca o modal como ativo
+    String modalKey = isFaturamento ? 'faturado_$vendaId' : 'orcamento_$vendaId';
+    _activeModals[modalKey] = true;
+
+    showDialog(
+      context: context,
+      barrierDismissible: !isFaturamento,
+      builder: (BuildContext context) {
+        if (isFaturamento) {
+          Future.delayed(const Duration(seconds: 5), () {
+            if (context.mounted && _activeModals[modalKey] == true) {
+              Navigator.of(context).pop();
+              _activeModals.remove(modalKey);
+              _completedVendas.add(vendaId);
+              _processedVendas.add('faturado_$vendaId'); // Garante que está marcado como faturado
+            }
+          });
+        }
+
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: Row(
+            children: [
+              Icon(
+                isFaturamento ? Icons.sentiment_very_satisfied : Icons.shopping_cart,
+                color: Theme.of(context).colorScheme.primary,
+                size: isFaturamento ? 32 : 24,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isFaturamento ? 'Venda Faturada com Sucesso!' : 'Orçamento Criado!',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: isFaturamento ? 20 : 18,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Venda Nº ${venda['NUMVENDA']}',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Valor Total: R\$ ${double.parse(venda['TOTALVENDA'].toString()).toStringAsFixed(2)}',
+                style: const TextStyle(fontSize: 18),
+              ),
+              if (isFaturamento) ...[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.check_circle,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Faturamento concluído com sucesso!',
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.primary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            if (!isFaturamento)
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  _activeModals.remove('orcamento_$vendaId');
+                  _completedVendas.add(vendaId);
+                  
+                  // Mostra o modal de agradecimento
+                  _showThankYouModal(context);
+                },
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.primary,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                ),
+                child: const Text('OK'),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _showThankYouModal(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        // Fecha o modal automaticamente após 3 segundos
+        Future.delayed(const Duration(seconds: 3), () {
+          if (context.mounted) {
+            Navigator.of(context).pop();
+          }
+        });
+
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.sentiment_very_satisfied,
+                size: 48,
+                color: Colors.amber,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Muito obrigado!',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _loadVendas() async {
     try {
-      final dados = await getVendas(widget.ipMaquina);
+      final List dados = await getVendas(widget.ipMaquina);
+      
+      // Filtra as vendas que já foram completadas
+      final List vendasFiltradas = dados.where((venda) => 
+        !_completedVendas.contains(venda['NUMVENDA'].toString())
+      ).toList();
+      
+      // Adiciona logs para debug
+      print('Vendas filtradas: ${vendasFiltradas.length}');
+      
+      for (var venda in vendasFiltradas) {
+        String vendaId = venda['NUMVENDA'].toString();
+        
+        // Adiciona logs para debug de cada venda
+        print('Processando venda $vendaId:');
+        print('DATA_FATURAMENTO: ${venda['DATA_FATURAMENTO']}');
+        print('TOTALVENDA: ${venda['TOTALVENDA']}');
+        print('Processada anteriormente: ${_processedVendas.contains('faturado_$vendaId')}');
+        
+        // Verifica se a venda foi faturada
+        if (venda['DATA_FATURAMENTO'] != null && 
+            venda['DATA_FATURAMENTO'].toString().isNotEmpty &&
+            !_processedVendas.contains('faturado_$vendaId')) {
+          
+          print('Mostrando modal de faturamento para venda $vendaId');
+          _processedVendas.add('faturado_$vendaId');
+          _completedVendas.add(vendaId); // Adiciona à lista de vendas completadas
+          
+          if (mounted) {
+            _showVendaModal(context, venda, true);
+          }
+        }
+        // Verifica se é um novo orçamento
+        else if (venda['TOTALVENDA'] != null && 
+                 venda['DATA_FATURAMENTO'] == null &&
+                 !_processedVendas.contains('orcamento_$vendaId') &&
+                 !_processedVendas.contains('faturado_$vendaId')) {
+          
+          print('Mostrando modal de orçamento para venda $vendaId');
+          _processedVendas.add('orcamento_$vendaId');
+          
+          if (mounted) {
+            _showVendaModal(context, venda, false);
+          }
+        }
+      }
+
       if (!_streamController.isClosed) {
-        _streamController.add(dados);
+        _streamController.add(vendasFiltradas);
       }
     } catch (e) {
+      print('Erro ao carregar vendas: $e');
       if (!_streamController.isClosed) {
         _streamController.addError(e);
       }
