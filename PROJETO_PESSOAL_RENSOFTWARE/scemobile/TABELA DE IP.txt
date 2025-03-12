@@ -1,0 +1,21 @@
+ALTER TABLE [dbo].[NVENDI2] 
+ADD [IP_MAQUINA] NVARCHAR(255) NULL;
+
+
+CREATE TRIGGER trg_UpdateIP_Maquina
+ON [dbo].[NVENDI2]
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    DECLARE @ip_maquina NVARCHAR(255);
+
+    -- Captura o IP da máquina da sessão atual
+    SELECT @ip_maquina = client_net_address 
+    FROM sys.dm_exec_connections 
+    WHERE session_id = @@SPID;
+
+    -- Atualiza o campo IP_MAQUINA na tabela
+    UPDATE [dbo].[NVENDI2]
+    SET [IP_MAQUINA] = @ip_maquina
+    WHERE NUMVENDA IN (SELECT NUMVENDA FROM inserted);
+END;
