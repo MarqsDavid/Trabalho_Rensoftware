@@ -68,6 +68,7 @@ async function iniciarServidor() {
         
         const query = `
     SELECT 
+     TOP 5
       NV.O_V,
       NV.NUMVENDA, 
       NV.DESCRICAO, 

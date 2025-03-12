@@ -667,15 +667,13 @@ class _MyHomePageState extends State<MyHomePage> {
         },
       ).timeout(
         const Duration(seconds: 10),
-        onTimeout: () {
-          throw TimeoutException('A conexão expirou. Verifique sua rede.');
-        },
       );
 
       if (response.statusCode == 200) {
         final List dados = json.decode(response.body);
-        if (dados.isEmpty) {
-          throw Exception('Nenhuma venda encontrada para esta máquina');
+        print('Dados recebidos da API:');
+        for (var venda in dados) {
+          print('NUMVENDA: ${venda['NUMVENDA']}, DATA_FATURAMENTO: ${venda['DATA_FATURAMENTO']}, TOTALVENDA: ${venda['TOTALVENDA']}');
         }
         return dados;
       } else {
