@@ -67,29 +67,33 @@ async function iniciarServidor() {
         const ipmaquina = req.query.ipmaquina;
         
         const query = `
-    SELECT 
-     TOP 5
+WITH UltimaVenda AS (
+  SELECT MAX(NUMVENDA) as UltimoNumero
+  FROM NVENDI2
+  WHERE IP_MAQUINA = '${ipmaquina}'
+)
+SELECT 
       NV.O_V,
       NV.NUMVENDA, 
       NV.DESCRICAO, 
       NV.QUANTIDADE AS QUANTIDADE,
       NV.UNITARIO1 AS [Valor unitario],
       NV.NVTOTAL AS [Valor total],
-      MAX(C.Nome) as Nome,
-      MAX(NV.BAIXADO) as BAIXADO,
-      MAX(NV2.CODLOJA) as CODLOJA,
-      MAX(NV2.NOMEUSUARIO) AS [Atendente],
+      C.Nome as Nome,
+      NV.BAIXADO,
+      NV2.CODLOJA AS CODLOJA,
+      NV2.NOMEUSUARIO AS [Atendente],
       NV2.TOTALVENDA,
-	    NV2.DATA_FATURAMENTO,
+      NV2.DATA_FATURAMENTO,
       NV.IP_MAQUINA
-    FROM NVENDI2 NV WITH (NOLOCK)
-    LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
-    LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
-    WHERE NV2.CODLOJA = ${codLoja}
-    AND NV.IP_MAQUINA = '${ipmaquina}'
-    AND NV.O_V = 0
-    GROUP BY NV.O_V, NV.NUMVENDA, NV.DESCRICAO, NV.QUANTIDADE, NV.UNITARIO1, NV.NVTOTAL, NV2.TOTALVENDA, NV2.DATA_FATURAMENTO, NV.IP_MAQUINA 
-    ORDER BY NV.NUMVENDA DESC`;
+FROM NVENDI2 NV WITH (NOLOCK)
+LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
+LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
+INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
+WHERE NV2.CODLOJA = ${codLoja}
+AND NV.IP_MAQUINA = '${ipmaquina}'
+ORDER BY NV.NUMVENDA DESC;
+`;
 
         const result = await sql.query(query);
         res.json(result.recordset);

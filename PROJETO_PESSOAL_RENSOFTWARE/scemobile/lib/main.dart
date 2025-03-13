@@ -3,17 +3,38 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:io';
-
+import 'package:shared_preferences/shared_preferences.dart';
 class ApiConfig {
   static String baseUrl = '222.222.3.30';
   static String port = '3000';
   static String codLoja = '1';
   static String hostName = Platform.localHostname;
+  static bool maquinaFaturaVenda = false;
   
   static String get fullUrl => 'http://$baseUrl:$port';
+
+  static Future<void> saveConfig() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('baseUrl', baseUrl);
+    await prefs.setString('port', port);
+    await prefs.setString('codLoja', codLoja);
+    await prefs.setString('hostName', hostName);
+    await prefs.setBool('maquinaFaturaVenda', maquinaFaturaVenda);
+  }
+
+  static Future<void> loadConfig() async {
+    final prefs = await SharedPreferences.getInstance();
+    baseUrl = prefs.getString('baseUrl') ?? '222.222.3.30';
+    port = prefs.getString('port') ?? '3000';
+    codLoja = prefs.getString('codLoja') ?? '1';
+    hostName = prefs.getString('hostName') ?? Platform.localHostname;
+    maquinaFaturaVenda = prefs.getBool('maquinaFaturaVenda') ?? false;
+  }
 }
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ApiConfig.loadConfig();
   runApp(const MyApp());
 }
 
@@ -47,9 +68,39 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const ConfigScreen(),
+      home: FutureBuilder<bool>(
+        future: _checkConfiguration(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          
+          if (snapshot.data == true) {
+            return MyHomePage(
+              title: 'Vendas',
+              ipMaquina: ApiConfig.hostName,
+            );
+          }
+          
+          return const ConfigScreen();
+        },
+      ),
     );
   }
+}
+
+Future<bool> _checkConfiguration() async {
+  final prefs = await SharedPreferences.getInstance();
+  final hasConfig = prefs.containsKey('baseUrl') && 
+                   prefs.containsKey('port') && 
+                   prefs.containsKey('codLoja') &&
+                   prefs.containsKey('hostName');
+                   
+  if (hasConfig) {
+    await ApiConfig.loadConfig();
+  }
+  
+  return hasConfig;
 }
 
 class ConfigScreen extends StatefulWidget {
@@ -66,12 +117,25 @@ class _ConfigScreenState extends State<ConfigScreen> {
   final _codLojaController = TextEditingController(text: ApiConfig.codLoja);
   List<String> _ipMaquinas = [];
   String? _selectedIpMaquina;
+  bool _maquinaFaturaVenda = ApiConfig.maquinaFaturaVenda;
 
   @override
   void initState() {
     super.initState();
+    _loadSavedConfig();
     _selectedIpMaquina = ApiConfig.hostName;
     _loadIpMaquinas();
+  }
+
+  Future<void> _loadSavedConfig() async {
+    await ApiConfig.loadConfig();
+    setState(() {
+      _ipController.text = ApiConfig.baseUrl;
+      _portController.text = ApiConfig.port;
+      _codLojaController.text = ApiConfig.codLoja;
+      _selectedIpMaquina = ApiConfig.hostName;
+      _maquinaFaturaVenda = ApiConfig.maquinaFaturaVenda;
+    });
   }
 
   Future<void> _loadIpMaquinas() async {
@@ -341,6 +405,53 @@ class _ConfigScreenState extends State<ConfigScreen> {
                                 return null;
                               },
                             ),
+                            const SizedBox(height: 20),
+                            Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+                                ),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.point_of_sale,
+                                      color: Theme.of(context).colorScheme.primary,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          const Text(
+                                            'Máquina Fatura Venda',
+                                            style: TextStyle(fontSize: 16),
+                                          ),
+                                          Text(
+                                            'Permite que esta máquina fature vendas',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Switch(
+                                      value: _maquinaFaturaVenda,
+                                      onChanged: (bool value) {
+                                        setState(() {
+                                          _maquinaFaturaVenda = value;
+                                        });
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -349,11 +460,15 @@ class _ConfigScreenState extends State<ConfigScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
                         if (_formKey.currentState!.validate()) {
                           ApiConfig.baseUrl = _ipController.text;
                           ApiConfig.port = _portController.text;
                           ApiConfig.codLoja = _codLojaController.text;
+                          ApiConfig.hostName = _selectedIpMaquina ?? '';
+                          ApiConfig.maquinaFaturaVenda = _maquinaFaturaVenda;
+                          
+                          await ApiConfig.saveConfig();
                           
                           Navigator.pushReplacement(
                             context,
@@ -437,13 +552,11 @@ class _MyHomePageState extends State<MyHomePage> {
   void _showVendaModal(BuildContext context, Map<String, dynamic> venda, bool isFaturamento) {
     String vendaId = venda['NUMVENDA'].toString();
     
-    // Se for faturamento e existe um modal de orçamento aberto para esta venda, fecha ele
     if (isFaturamento && _activeModals['orcamento_$vendaId'] == true) {
-      Navigator.of(context).pop();
+      Navigator.of(context, rootNavigator: true).pop();
       _activeModals.remove('orcamento_$vendaId');
     }
 
-    // Marca o modal como ativo
     String modalKey = isFaturamento ? 'faturado_$vendaId' : 'orcamento_$vendaId';
     _activeModals[modalKey] = true;
 
@@ -457,7 +570,15 @@ class _MyHomePageState extends State<MyHomePage> {
               Navigator.of(context).pop();
               _activeModals.remove(modalKey);
               _completedVendas.add(vendaId);
-              _processedVendas.add('faturado_$vendaId'); // Garante que está marcado como faturado
+            }
+          });
+        } else if (!ApiConfig.maquinaFaturaVenda) {
+          Future.delayed(const Duration(seconds: 5), () {
+            if (context.mounted && _activeModals[modalKey] == true) {
+              Navigator.of(context).pop();
+              _activeModals.remove(modalKey);
+              _completedVendas.add(vendaId);
+              _showThankYouModal(context);
             }
           });
         }
@@ -537,7 +658,6 @@ class _MyHomePageState extends State<MyHomePage> {
                   _activeModals.remove('orcamento_$vendaId');
                   _completedVendas.add(vendaId);
                   
-                  // Mostra o modal de agradecimento
                   _showThankYouModal(context);
                 },
                 style: TextButton.styleFrom(
@@ -556,7 +676,6 @@ class _MyHomePageState extends State<MyHomePage> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        // Fecha o modal automaticamente após 3 segundos
         Future.delayed(const Duration(seconds: 3), () {
           if (context.mounted) {
             Navigator.of(context).pop();
@@ -595,43 +714,29 @@ class _MyHomePageState extends State<MyHomePage> {
     try {
       final List dados = await getVendas(widget.ipMaquina);
       
-      // Filtra as vendas que já foram completadas
       final List vendasFiltradas = dados.where((venda) => 
         !_completedVendas.contains(venda['NUMVENDA'].toString())
       ).toList();
       
-      // Adiciona logs para debug
-      print('Vendas filtradas: ${vendasFiltradas.length}');
-      
       for (var venda in vendasFiltradas) {
         String vendaId = venda['NUMVENDA'].toString();
         
-        // Adiciona logs para debug de cada venda
-        print('Processando venda $vendaId:');
-        print('DATA_FATURAMENTO: ${venda['DATA_FATURAMENTO']}');
-        print('TOTALVENDA: ${venda['TOTALVENDA']}');
-        print('Processada anteriormente: ${_processedVendas.contains('faturado_$vendaId')}');
-        
-        // Verifica se a venda foi faturada
-        if (venda['DATA_FATURAMENTO'] != null && 
-            venda['DATA_FATURAMENTO'].toString().isNotEmpty &&
-            !_processedVendas.contains('faturado_$vendaId')) {
+        if (venda['BAIXADO'] != null && 
+            !_processedVendas.contains('faturado_$vendaId') &&
+            ApiConfig.maquinaFaturaVenda) {
           
-          print('Mostrando modal de faturamento para venda $vendaId');
           _processedVendas.add('faturado_$vendaId');
-          _completedVendas.add(vendaId); // Adiciona à lista de vendas completadas
+          _completedVendas.add(vendaId);
           
           if (mounted) {
             _showVendaModal(context, venda, true);
           }
         }
-        // Verifica se é um novo orçamento
         else if (venda['TOTALVENDA'] != null && 
-                 venda['DATA_FATURAMENTO'] == null &&
+                 venda['BAIXADO'] == null &&
                  !_processedVendas.contains('orcamento_$vendaId') &&
                  !_processedVendas.contains('faturado_$vendaId')) {
           
-          print('Mostrando modal de orçamento para venda $vendaId');
           _processedVendas.add('orcamento_$vendaId');
           
           if (mounted) {
@@ -686,367 +791,383 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        title: Text(
-          widget.title,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
-            fontWeight: FontWeight.bold,
+    return WillPopScope(
+      onWillPop: () async => false,
+      child: Scaffold(
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          title: Text(
+            widget.title,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-      ),
-      body: StreamBuilder<List>(
-        stream: _streamController.stream,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
-          } else if (snapshot.hasError) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 48,
-                    color: Theme.of(context).colorScheme.error,
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.settings),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ConfigScreen(),
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Erro: ${snapshot.error}',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
+                );
+              },
+            ),
+          ],
+        ),
+        body: StreamBuilder<List>(
+          stream: _streamController.stream,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData) {
+              return const Center(
+                child: CircularProgressIndicator.adaptive(),
+              );
+            } else if (snapshot.hasError) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.error_outline,
+                      size: 48,
                       color: Theme.of(context).colorScheme.error,
                     ),
-                  ),
-                ],
-              ),
-            );
-          } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.shopping_bag_outlined,
-                    size: 48,
-                    color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Nenhuma venda encontrada',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
-                      fontSize: 16,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          } else {
-            var vendasList = snapshot.data!;
-            double valorTotalVenda = 0;
-            for (var venda in vendasList) {
-              valorTotalVenda += double.parse(venda['Valor total'].toString());
-            }
-            
-            return CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 100), // Espaço para AppBar
-                      if (vendasList.isNotEmpty)
-                        Container(
-                          margin: const EdgeInsets.all(16),
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Theme.of(context).colorScheme.primary,
-                                Theme.of(context).colorScheme.secondary,
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.2),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Icon(
-                                  Icons.person_outline,
-                                  color: Colors.white,
-                                  size: 24,
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const Text(
-                                      'Atendente',
-                                      style: TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                    Text(
-                                      '${vendasList[0]['Atendente']}',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      if (vendasList.isNotEmpty && vendasList[0]['Nome'] != null)
-                        Container(
-                          margin: const EdgeInsets.all(16),
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Theme.of(context).colorScheme.primary,
-                                Theme.of(context).colorScheme.secondary,
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.2),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Icon(
-                                  Icons.person,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const Text(
-                                      'Cliente',
-                                      style: TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                    Text(
-                                      '${vendasList[0]['Nome']}',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 16),
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.secondaryContainer,
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Total da Venda',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Theme.of(context).colorScheme.onSecondaryContainer.withOpacity(0.7),
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  'R\$ ${valorTotalVenda.toStringAsFixed(2)}',
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context).colorScheme.onSecondaryContainer,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Icon(
-                                Icons.shopping_cart_checkout,
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                            ),
-                          ],
-                        ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Erro: ${snapshot.error}',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                SliverPadding(
-                  padding: const EdgeInsets.all(16),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 12),
-                          child: Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
+              );
+            } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.shopping_bag_outlined,
+                      size: 48,
+                      color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Nenhuma venda encontrada',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+                        fontSize: 16,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            } else {
+              var vendasList = snapshot.data!;
+              double valorTotalVenda = 0;
+              for (var venda in vendasList) {
+                valorTotalVenda += double.parse(venda['Valor total'].toString());
+              }
+              
+              return CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 100), // Espaço para AppBar
+                        if (vendasList.isNotEmpty)
+                          Container(
+                            margin: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  Theme.of(context).colorScheme.primary,
+                                  Theme.of(context).colorScheme.secondary,
+                                ],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              borderRadius: BorderRadius.circular(20),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.person_outline,
+                                    color: Colors.white,
+                                    size: 24,
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Container(
-                                        padding: const EdgeInsets.all(12),
-                                        decoration: BoxDecoration(
-                                          color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                                          borderRadius: BorderRadius.circular(12),
-                                        ),
-                                        child: Icon(
-                                          Icons.shopping_bag,
-                                          color: Theme.of(context).colorScheme.primary,
+                                      const Text(
+                                        'Atendente',
+                                        style: TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: 14,
                                         ),
                                       ),
-                                      const SizedBox(width: 16),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              '${vendasList[index]['DESCRICAO']}',
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              'Atendente: ${vendasList[index]['Atendente']}',
-                                              style: TextStyle(
-                                                fontSize: 14,
-                                                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
-                                              ),
-                                            ),
-                                            const SizedBox(height: 8),
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: [
-                                                Container(
-                                                  padding: const EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 4,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                                                    borderRadius: BorderRadius.circular(8),
-                                                  ),
-                                                  child: Text(
-                                                    'Qtd: ${vendasList[index]['QUANTIDADE']}',
-                                                    style: TextStyle(
-                                                      color: Theme.of(context).colorScheme.primary,
-                                                      fontWeight: FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                ),
-                                                Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                                  children: [
-                                                    Text(
-                                                      'Valor un.: R\$ ${double.parse(vendasList[index]['Valor unitario'].toString()).toStringAsFixed(2)}',
-                                                      style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      'Total: R\$ ${double.parse(vendasList[index]['Valor total'].toString()).toStringAsFixed(2)}',
-                                                      style: TextStyle(
-                                                        fontSize: 16,
-                                                        fontWeight: FontWeight.bold,
-                                                        color: Theme.of(context).colorScheme.primary,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
-                                          ],
+                                      Text(
+                                        '${vendasList[0]['Atendente']}',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                     ],
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
-                        );
-                      },
-                      childCount: vendasList.length,
+                        if (vendasList.isNotEmpty && vendasList[0]['Nome'] != null)
+                          Container(
+                            margin: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  Theme.of(context).colorScheme.primary,
+                                  Theme.of(context).colorScheme.secondary,
+                                ],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              borderRadius: BorderRadius.circular(20),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.person,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Cliente',
+                                        style: TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      Text(
+                                        '${vendasList[0]['Nome']}',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.secondaryContainer,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Total da Venda',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Theme.of(context).colorScheme.onSecondaryContainer.withOpacity(0.7),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'R\$ ${valorTotalVenda.toStringAsFixed(2)}',
+                                    style: TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                      color: Theme.of(context).colorScheme.onSecondaryContainer,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  Icons.shopping_cart_checkout,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ],
-            );
-          }
-        },
+                  SliverPadding(
+                    padding: const EdgeInsets.all(16),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 12),
+                            child: Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(12),
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(12),
+                                          ),
+                                          child: Icon(
+                                            Icons.shopping_bag,
+                                            color: Theme.of(context).colorScheme.primary,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 16),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                '${vendasList[index]['DESCRICAO']}',
+                                                style: const TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                'Atendente: ${vendasList[index]['Atendente']}',
+                                                style: TextStyle(
+                                                  fontSize: 14,
+                                                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                                                ),
+                                              ),
+                                              const SizedBox(height: 8),
+                                              Row(
+                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                children: [
+                                                  Container(
+                                                    padding: const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 4,
+                                                    ),
+                                                    decoration: BoxDecoration(
+                                                      color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                                                      borderRadius: BorderRadius.circular(8),
+                                                    ),
+                                                    child: Text(
+                                                      'Qtd: ${vendasList[index]['QUANTIDADE']}',
+                                                      style: TextStyle(
+                                                        color: Theme.of(context).colorScheme.primary,
+                                                        fontWeight: FontWeight.w500,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                                    children: [
+                                                      Text(
+                                                        'Valor un.: R\$ ${double.parse(vendasList[index]['Valor unitario'].toString()).toStringAsFixed(2)}',
+                                                        style: TextStyle(
+                                                          fontSize: 14,
+                                                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                                                        ),
+                                                      ),
+                                                      Text(
+                                                        'Total: R\$ ${double.parse(vendasList[index]['Valor total'].toString()).toStringAsFixed(2)}',
+                                                        style: TextStyle(
+                                                          fontSize: 16,
+                                                          fontWeight: FontWeight.bold,
+                                                          color: Theme.of(context).colorScheme.primary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        childCount: vendasList.length,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }
+          },
+        ),
       ),
     );
   }
