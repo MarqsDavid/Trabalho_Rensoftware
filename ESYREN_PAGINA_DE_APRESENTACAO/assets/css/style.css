@@ -229,6 +229,7 @@ section {
   margin: 0;
   padding: 0;
   line-height: 1;
+
   font-weight: 700;
   letter-spacing: 0.5px;
   font-family: "Poppins", sans-serif;
@@ -403,6 +404,10 @@ section {
   font-family: 'HelveticaLight', sans-serif;
 }
 
+.topomargin{
+  margin-top: 100px;
+}
+
 /* Media Queries */
 @media (max-width: 576px) {
   .mobile-btn {
@@ -422,6 +427,9 @@ section {
   .logo-m {
     margin-left: 3rem !important;
   }
+  .topomargin{
+    margin-top: 1px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -432,6 +440,9 @@ section {
 
   .mobile-nav-toggle {
     display: none;
+  }
+  .logo{
+    margin-left: 60px!important;
   }
 }
 
@@ -788,6 +799,57 @@ section {
   content: "/";
 }
 
+.espacamento-horizontal{
+  max-width: 80%;
+  margin: 0 auto;
+  text-align: center;
+}
+.alinhamentotexto{
+  text-align: left;
+}
+.textobody{
+  font-size: 2.0rem;
+  color: #002471;
+}
+
+.espacamento-texto{
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.espaco-footer-texto{
+  font-family: 'Helvetica Neue', sans-serif;
+  color: #012B85;
+  font-weight: bold;
+  font-size: 2.5rem;
+  margin-top: 30px;
+}
+
+.container-topo{
+  margin-top: 100px;
+}
+
+.bg-meio{
+  background-image: linear-gradient(to bottom, white 13%, #F1F2F4 10%);
+}
+.esp-topo{
+  padding-top: 40px;
+}
+.espaco-int{
+  padding: 30px
+}
+
+.botao-rodape-desktop{
+  display: initial;
+}
+
+.botao-rodape-mobile{
+  display: none;
+}
+
 @media (max-width: 768px) {
   .breadcrumbs .d-flex {
     display: block !important;
@@ -800,6 +862,52 @@ section {
   .breadcrumbs ol li {
     display: inline-block;
   }
+  .separador-interno-30 {
+    padding: 0px;
+  }
+  .espacamento-horizontal{
+    max-width: 100%;
+    text-align: left;
+  }
+  .alinhamentotexto{
+    text-align: center;
+  }
+
+  .stats-item {
+   height: 220px;
+  }
+  .textobody{
+    font-size: 1.7rem !important;
+  }
+  .espacamento-texto{
+    margin-top: 10px;
+  }
+  .espaco-footer-texto{
+    font-family: 'Helvetica Neue', sans-serif;
+    color: #012B85;
+    font-weight: bold;
+    font-size: 2.5rem;
+    margin-top: auto;
+    margin-bottom: 30px;
+  }
+  .container-topo{
+    margin-top: auto;
+  }
+  .esp-topo{
+    padding-top: 1px;
+  }
+  .bg-meio{
+    background: #F1F2F4;
+  }
+
+  .botao-rodape-desktop{
+    display: none;
+  }
+  
+  .botao-rodape-mobile{
+    display: initial;
+  }
+
 }
 
 /*--------------------------------------------------------------

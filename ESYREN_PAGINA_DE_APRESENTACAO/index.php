@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="assets/vendor/animate.css/animate.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <title>EasyRen</title>
+    <title>EasyRen </title>
 
     <!-- Favicons -->
     <link href="assets/img/favicon.png" rel="icon">
@@ -644,7 +644,7 @@
             .card-item-video img {
                 position: absolute;
                 top: 0;
-                left: 70px;
+                left: 67px;
                 width: 66%;
                 height: 100%;
                 object-fit: inherit;
@@ -1669,7 +1669,7 @@
         /* Ajustes para telas muito pequenas */
         @media (max-width: 375px) {
             .section-title h2 {
-                font-size: 1.8rem !important;
+                font-size: 1.7rem !important;
             }
 
             .section-title h3 {
@@ -2398,7 +2398,7 @@
             }
 
             h3 {
-                font-size: 1.5rem !important;
+                font-size: 1.2rem !important;
             }
 
             p {
@@ -2609,8 +2609,7 @@
                 /* Reduz o tamanho da fonte dos botões */
                 padding: 8px 12px !important;
                 /* Reduz o padding dos botões */
-                margin-left: 10px !important;
-                /* Remove margem lateral em telas pequenas */
+                margin-left: 0px !important;
             }
 
             .btn-custom span {
@@ -2997,6 +2996,29 @@
         #carouselExampleSlidesOnly .carousel-item.active {
             transition: transform 0.7s ease-in-out !important;
         }
+
+        @media (max-width: 767px) {
+            .info-extra img {
+                width: 35px !important;
+                height: 35px !important;
+            }
+            
+            .swiper.mySwiper {
+                margin-top: 5rem; /* Adiciona margem superior em dispositivos móveis */
+            }
+        }
+
+        /* Espaçamento apenas para dispositivos móveis */
+        @media (max-width: 767px) {
+            #videoNav {
+                margin-top: 10rem !important; /* Força a aplicação da margem */
+            }
+            
+            .mobile-spacing-nav {
+                margin-top: 1rem !important; /* Força a aplicação da margem */
+            }
+        }
+
     </style>
 
 
@@ -3063,7 +3085,7 @@
             </div>
         </div>
 
-        <div id="hero" class="align-items-center mt-5"> <!-- Adicionada a classe mt-5 -->
+        <div id="hero" class="align-items-center"> <!-- Adicionada a classe mt-5 -->
             <div class="container">
                 <div class="row align-items-center">
                     <!-- Texto -->
@@ -3101,7 +3123,7 @@
         </section>
 
 
-        <section id="" class="bg-categorias separador-interno-50" style="margin-top: 100px;">
+        <section id="" class="bg-categorias separador-interno-50 topomargin">
             <div class="container" id="" style="max-width: 1140px;">
                 <div class="d-flex justify-content-center mb-4">
                     <span>
@@ -3369,9 +3391,9 @@
                     </div>
 
                     <!-- Coluna do texto -->
-                    <div class="col-md-6 col-12 text-start">
-                        <div class="text-center p-4 bg-white rounded" style="max-width: 80%; margin: 0 auto;">
-                            <h1 class="fs-3 mb-5 text-start" style="font-size: 2.0rem !important; color: #002471;">
+                    <div class="col-md-6 col-12">
+                        <div class="text-center p-2 bg-white rounded espacamento-horizontal">
+                            <h1 class="fs-3 mb-5 alinhamentotexto textobody">
                                 O Easyren <span class="highlight" style="color: #e28f1c;">transforma</span> sua gestão
                                 em uma
                                 <span class="highlight" style="color: #e28f1c;">experiência</span> simples e fácil.
@@ -3463,7 +3485,7 @@
                     </div>
 
 
-                    <div style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                    <div class="espacamento-texto">
                         <h3 style="font-size: 1.7rem; margin-bottom: 0;">
                             <span style="color: #FF8C00; font-weight: bold;">
                                 Soluções pensadas
@@ -3585,29 +3607,38 @@
             </div>
         </section>
 
-        <section class="separador-interno-50 py-5">
+        <section class="separador-interno-50">
             <div class="container">
                 <div class="row">
                     <div class="col-md-6">
-                        <h3 class="display-4"
-                            style="font-family: 'Helvetica Neue', sans-serif; color: #012B85; font-weight: bold; font-size: 2.5rem; margin-top: 30px;">
+                        <h3 class="display-4 espaco-footer-texto">
                             Veja por que empresas como estas escolhem o Easyren.
                         </h3>
                     </div>
-                    <div class="col-md-6 text-white p-4 rounded-5"
-                        style="font-family: 'Helvetica Neue', sans-serif; background-color: #012B85;">
+                    <div class="col-md-6 text-white p-4 rounded-5" >
+                        <!-- <h3 style="font-size: 1.6rem;">
+                            Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade.
+                            Nossas soluções são
+                            projetadas para simplificar a rotina e maximizar resultados.
+                        </h3> -->
+
+                        <!-- teste -->
+                        <div class="d-flex flex-column p-4 rounded-5 flex-md-row" style="background-color: #002471; border-radius: 30px; padding: 5px; margin-left: -50px;">
                         <h3 style="font-size: 1.6rem;">
                             Há mais de 6 anos, ajudamos empresas como a sua a crescerem com segurança e agilidade.
                             Nossas soluções são
                             projetadas para simplificar a rotina e maximizar resultados.
-                        </h3>
+                        </h3>    
+                        </div>
+                        <!-- teste -->
+                        
                     </div>
                 </div>
             </div>
 
             <div style="background-image: linear-gradient(to bottom, #012B85  53%, white 30%);">
-                <div style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
-                    <div class="container" style="margin-top: 100px;">
+                <div class="d-none d-md-block" style="background-image: linear-gradient(to bottom, white  58%,  #012B85 30%);">
+                    <div class="container container-topo">
                         <div id="customCarousel" class="carousel-container">
                             <div class="carousel-inner">
                                 <div class="carousel-track">
@@ -3722,12 +3753,12 @@
             </div>
         </section>
 
-        <section class="separador-interno-50 py-5" style="color: #002471;">
-            <div style="background-image: linear-gradient(to bottom, white 13%, #F1F2F4 10%);">
+        <section class="" style="color: #002471;">
+            <div class="bg-meio">
                 <div class="container">
                     <div class="row align-items-center">
                         <!-- Coluna de texto -->
-                        <div class="col-12 col-md-6" style="padding-top: 40px;">
+                        <div class="col-12 col-md-6 esp-topo">
                             <p class="mt-5 mb-4" id="texto-centralizado" style="font-size: 1.0rem; font-weight: bold;">
                                 O Easyren tem uma interface intuitiva e funcional, projetada para lhe proporcionar uma
                                 visão geral do
@@ -3752,23 +3783,23 @@
             </div>
         </section>
 
-        <section class="faq-section py-5">
+        <section class="faq-section espaco-int">
             <div class="container">
                 <div class="row">
                     <!-- Coluna da esquerda -->
 
-                    <div class="col-12 col-md-4 mb-4 mb-md-0 text-center text-md-start mt-5 pt-4">
+                    <div class="col-12 col-md-4 mb-4 mb-md-0 text-center text-md-start pt-4">
                         <h3 style="color: #FFA500;">Quer saber mais?</h3>
                         <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button id="btn-hover" onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-3 mt-4 fs-5" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
+                        <button id="btn-hover" onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-2 mt-4 fs-5 botao-rodape-desktop" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
                             Mais dúvidas
                         </button>
                     </div>
 
                     <!-- Coluna da direita -->
-                    <div class="col-md-8">
+                    <div class="col-md-8 text-center">
                         <div class="accordion" id="faqAccordion">
                             <!-- Item 1 -->
                             <div class="accordion-item mb-3"
@@ -3856,7 +3887,11 @@
                                     </div>
                                 </div>
                             </div>
+
                         </div>
+                        <button id="btn-hover" onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-2 mt-4 fs-5 botao-rodape-mobile" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
+                            Mais dúvidas
+                        </button>
                     </div>
                 </div>
             </div>

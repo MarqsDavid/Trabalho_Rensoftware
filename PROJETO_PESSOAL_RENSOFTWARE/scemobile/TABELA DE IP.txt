@@ -19,3 +19,5 @@ BEGIN
     SET [IP_MAQUINA] = @ip_maquina
     WHERE NUMVENDA IN (SELECT NUMVENDA FROM inserted);
 END;
+
+npm install express mssql
