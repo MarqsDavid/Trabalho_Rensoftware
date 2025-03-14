@@ -536,9 +536,10 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   final _streamController = StreamController<List>.broadcast();
   Timer? _timer;
-  Set<String> _processedVendas = {};  // Para controlar vendas já processadas
-  Map<String, bool> _activeModals = {}; // Para controlar modais ativos
-  Set<String> _completedVendas = {}; // Para controlar vendas que não devem mais ser consultadas
+  Set<String> _processedVendas = {};
+  Map<String, bool> _activeModals = {};
+  Set<String> _completedVendas = {};
+  String _currentClientName = '';
 
   @override
   void initState() {
@@ -546,6 +547,7 @@ class _MyHomePageState extends State<MyHomePage> {
     _loadVendas();
     _timer = Timer.periodic(const Duration(seconds: 2), (timer) {
       _loadVendas();
+      _checkNotificacoes();
     });
   }
 
@@ -718,6 +720,39 @@ class _MyHomePageState extends State<MyHomePage> {
         !_completedVendas.contains(venda['NUMVENDA'].toString())
       ).toList();
       
+      if (vendasFiltradas.isNotEmpty && vendasFiltradas[0]['Nome'] != null) {
+        String newClientName = vendasFiltradas[0]['Nome'].toString();
+        
+        if (_currentClientName != newClientName) {
+          _currentClientName = newClientName;
+          
+          // if (mounted) {
+          //   ScaffoldMessenger.of(context).showSnackBar(
+          //     SnackBar(
+          //       content: Row(
+          //         children: [
+          //           const Icon(Icons.person, color: Colors.white),
+          //           const SizedBox(width: 8),
+          //           Expanded(
+          //             child: Text(
+          //               'Cliente atualizado: $_currentClientName',
+          //               style: const TextStyle(fontSize: 16),
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //       backgroundColor: Theme.of(context).colorScheme.primary,
+          //       duration: const Duration(seconds: 3),
+          //       behavior: SnackBarBehavior.floating,
+          //       shape: RoundedRectangleBorder(
+          //         borderRadius: BorderRadius.circular(10),
+          //       ),
+          //     ),
+          //   );
+          // }
+        }
+      }
+
       for (var venda in vendasFiltradas) {
         String vendaId = venda['NUMVENDA'].toString();
         
@@ -753,6 +788,52 @@ class _MyHomePageState extends State<MyHomePage> {
       if (!_streamController.isClosed) {
         _streamController.addError(e);
       }
+    }
+  }
+
+  Future<void> _checkNotificacoes() async {
+    try {
+      final response = await http.get(
+        Uri.parse('${ApiConfig.fullUrl}/notificacoes?codLoja=${ApiConfig.codLoja}&ipmaquina=${widget.ipMaquina}'),
+        headers: {
+          'Accept': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 10),
+      );
+
+      if (response.statusCode == 200) {
+        final List dados = json.decode(response.body);
+        if (dados.isNotEmpty) {
+          final venda = dados[0];
+          String vendaId = venda['NUMVENDA'].toString();
+          
+          if (venda['BAIXADO'] != null && 
+              !_processedVendas.contains('faturado_$vendaId') &&
+              ApiConfig.maquinaFaturaVenda) {
+            
+            _processedVendas.add('faturado_$vendaId');
+            _completedVendas.add(vendaId);
+            
+            if (mounted) {
+              _showVendaModal(context, venda, true);
+            }
+          }
+          else if (venda['TOTALVENDA'] != null && 
+                   venda['BAIXADO'] == null &&
+                   !_processedVendas.contains('orcamento_$vendaId') &&
+                   !_processedVendas.contains('faturado_$vendaId')) {
+            
+            _processedVendas.add('orcamento_$vendaId');
+            
+            if (mounted) {
+              _showVendaModal(context, venda, false);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      print('Erro ao verificar notificações: $e');
     }
   }
 

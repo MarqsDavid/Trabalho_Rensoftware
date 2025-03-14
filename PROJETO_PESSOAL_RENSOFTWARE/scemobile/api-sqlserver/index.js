@@ -70,7 +70,7 @@ async function iniciarServidor() {
 WITH UltimaVenda AS (
   SELECT MAX(NUMVENDA) as UltimoNumero
   FROM NVENDI2
-  WHERE IP_MAQUINA = '${ipmaquina}'
+  WHERE IP_MAQUINA = '${ipmaquina} '
 )
 SELECT 
       NV.O_V,
@@ -92,6 +92,7 @@ LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA
 INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
 WHERE NV2.CODLOJA = ${codLoja}
 AND NV.IP_MAQUINA = '${ipmaquina}'
+AND NV.O_V = 0 and NV2.TOTALVENDA is null and NV.BAIXADO is null
 ORDER BY NV.NUMVENDA DESC;
 `;
 
@@ -116,6 +117,69 @@ ORDER BY NV.NUMVENDA DESC;
       } catch (err) {
         console.error('Erro ao buscar ip maquina:', err.message);
         res.status(500).send(`Erro ao buscar ip maquina: ${err.message}`);
+      } finally {
+        sql.close();
+      }
+    });
+
+    app.get('/notificacoes', async (req, res) => {
+      try {
+        await sql.connect(dbConfig);
+        const codLoja = req.query.codLoja;
+        const ipmaquina = req.query.ipmaquina;
+        
+        const query = `
+    WITH UltimaVenda AS (
+      SELECT MAX(NUMVENDA) as UltimoNumero
+      FROM NVENDI2
+      WHERE IP_MAQUINA = '${ipmaquina} '
+    ),
+    VendaClassificada AS (
+      SELECT 
+          NV.O_V,
+          NV.NUMVENDA, 
+          NV.DESCRICAO, 
+          NV.QUANTIDADE AS QUANTIDADE,
+          NV.UNITARIO1 AS [Valor unitario],
+          NV.NVTOTAL AS [Valor total],
+          C.Nome as Nome,
+          NV.BAIXADO,
+          NV2.CODLOJA AS CODLOJA,
+          NV2.NOMEUSUARIO AS [Atendente],
+          NV2.TOTALVENDA,
+          NV2.DATA_FATURAMENTO,
+          NV.IP_MAQUINA,
+          ROW_NUMBER() OVER (PARTITION BY NV.NUMVENDA ORDER BY NV2.DATA_FATURAMENTO DESC) AS RN
+      FROM NVENDI2 NV WITH (NOLOCK)
+      LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
+      LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
+      INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
+      WHERE NV2.CODLOJA = ${codLoja}
+      AND NV.IP_MAQUINA = '${ipmaquina}'
+    )
+    SELECT 
+      O_V,
+      NUMVENDA, 
+      DESCRICAO, 
+      QUANTIDADE,
+      [Valor unitario],
+      [Valor total],
+      Nome,
+      BAIXADO,
+      CODLOJA,
+      [Atendente],
+      TOTALVENDA,
+      DATA_FATURAMENTO,
+      IP_MAQUINA
+    FROM VendaClassificada
+    WHERE RN = 1
+    ORDER BY NUMVENDA DESC;`;
+
+        const result = await sql.query(query);
+        res.json(result.recordset);
+      } catch (err) {
+        console.error('Erro específico:', err.message);
+        res.status(500).send(`Erro ao buscar notificações: ${err.message}`);
       } finally {
         sql.close();
       }
