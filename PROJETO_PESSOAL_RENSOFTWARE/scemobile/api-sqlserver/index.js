@@ -84,12 +84,21 @@ SELECT
       NV2.CODLOJA AS CODLOJA,
       NV2.NOMEUSUARIO AS [Atendente],
       NV2.TOTALVENDA,
+	  o.parcela,
+	  o.TOTBRUT AS [Valor pago],
+	  pg.nome AS [Forma de pagamento],
+	  nv2.DESCONTO,
+	  nv2.ACRESCIMO,
+    nv.NPDESC AS [Desconto no item],
+	  nv.NPACRE AS [Acrecimo no item],
       NV2.DATA_FATURAMENTO,
       NV.IP_MAQUINA
 FROM NVENDI2 NV WITH (NOLOCK)
 LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
 LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
 INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
+left join ORCPARC o on o.TITULO = nv.NUMVENDA
+left join PAGTO pg on  pg.CODIGO = o.FORMPAGTO
 WHERE NV2.CODLOJA = ${codLoja}
 AND NV.IP_MAQUINA = '${ipmaquina}'
 AND NV.O_V = 0 and NV2.TOTALVENDA is null and NV.BAIXADO is null
@@ -147,12 +156,21 @@ ORDER BY NV.NUMVENDA DESC;
           NV2.CODLOJA AS CODLOJA,
           NV2.NOMEUSUARIO AS [Atendente],
           NV2.TOTALVENDA,
+          o.parcela,
+          o.TOTBRUT AS [Valor pago],
+          pg.nome AS [Forma de pagamento],
+          nv2.DESCONTO,
+          nv2.ACRESCIMO,
+          nv.NPDESC AS [Desconto no item],
+	  nv.NPACRE AS [Acrecimo no item],
           NV2.DATA_FATURAMENTO,
           NV.IP_MAQUINA,
           ROW_NUMBER() OVER (PARTITION BY NV.NUMVENDA ORDER BY NV2.DATA_FATURAMENTO DESC) AS RN
       FROM NVENDI2 NV WITH (NOLOCK)
       LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
       LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
+      LEFT JOIN ORCPARC o ON o.TITULO = NV.NUMVENDA
+      LEFT JOIN PAGTO pg ON pg.CODIGO = o.FORMPAGTO
       INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
       WHERE NV2.CODLOJA = ${codLoja}
       AND NV.IP_MAQUINA = '${ipmaquina}'
@@ -169,6 +187,13 @@ ORDER BY NV.NUMVENDA DESC;
       CODLOJA,
       [Atendente],
       TOTALVENDA,
+      parcela,
+      [Valor pago],
+      [Forma de pagamento],
+      DESCONTO,
+      ACRESCIMO,
+      [Desconto no item],
+	  [Acrecimo no item],
       DATA_FATURAMENTO,
       IP_MAQUINA
     FROM VendaClassificada

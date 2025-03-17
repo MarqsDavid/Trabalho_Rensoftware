@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/services.dart';
 class ApiConfig {
   static String baseUrl = '222.222.3.30';
   static String port = '3000';
@@ -34,6 +35,13 @@ class ApiConfig {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Força orientação paisagem
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.landscapeRight,
+  ]);
+  
   await ApiConfig.loadConfig();
   runApp(const MyApp());
 }
@@ -533,13 +541,15 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
+class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
   final _streamController = StreamController<List>.broadcast();
   Timer? _timer;
   Set<String> _processedVendas = {};
   Map<String, bool> _activeModals = {};
   Set<String> _completedVendas = {};
   String _currentClientName = '';
+  List<Map<String, dynamic>> _previousVendas = [];
+  GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
 
   @override
   void initState() {
@@ -562,116 +572,42 @@ class _MyHomePageState extends State<MyHomePage> {
     String modalKey = isFaturamento ? 'faturado_$vendaId' : 'orcamento_$vendaId';
     _activeModals[modalKey] = true;
 
-    showDialog(
-      context: context,
-      barrierDismissible: !isFaturamento,
-      builder: (BuildContext context) {
-        if (isFaturamento) {
-          Future.delayed(const Duration(seconds: 5), () {
-            if (context.mounted && _activeModals[modalKey] == true) {
-              Navigator.of(context).pop();
-              _activeModals.remove(modalKey);
-              _completedVendas.add(vendaId);
-            }
-          });
-        } else if (!ApiConfig.maquinaFaturaVenda) {
-          Future.delayed(const Duration(seconds: 5), () {
-            if (context.mounted && _activeModals[modalKey] == true) {
-              Navigator.of(context).pop();
-              _activeModals.remove(modalKey);
-              _completedVendas.add(vendaId);
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => VendaDetailsScreen(
+          venda: venda,
+          isFaturamento: isFaturamento,
+          onClose: () {
+            _activeModals.remove(modalKey);
+            _completedVendas.add(vendaId);
+            
+            if (!isFaturamento && !ApiConfig.maquinaFaturaVenda) {
               _showThankYouModal(context);
             }
-          });
-        }
-
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Row(
-            children: [
-              Icon(
-                isFaturamento ? Icons.sentiment_very_satisfied : Icons.shopping_cart,
-                color: Theme.of(context).colorScheme.primary,
-                size: isFaturamento ? 32 : 24,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  isFaturamento ? 'Venda Faturada com Sucesso!' : 'Orçamento Criado!',
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.primary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: isFaturamento ? 20 : 18,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Venda Nº ${venda['NUMVENDA']}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Valor Total: R\$ ${double.parse(venda['TOTALVENDA'].toString()).toStringAsFixed(2)}',
-                style: const TextStyle(fontSize: 18),
-              ),
-              if (isFaturamento) ...[
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.check_circle,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          'Faturamento concluído com sucesso!',
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
-          ),
-          actions: [
-            if (!isFaturamento)
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  _activeModals.remove('orcamento_$vendaId');
-                  _completedVendas.add(vendaId);
-                  
-                  _showThankYouModal(context);
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.primary,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                ),
-                child: const Text('OK'),
-              ),
-          ],
-        );
-      },
+          },
+        ),
+      ),
     );
+
+    if (isFaturamento) {
+      Future.delayed(const Duration(seconds: 5), () {
+        if (_activeModals[modalKey] == true) {
+          Navigator.of(context).pop();
+          _activeModals.remove(modalKey);
+          _completedVendas.add(vendaId);
+        }
+      });
+    } else if (!ApiConfig.maquinaFaturaVenda) {
+      Future.delayed(const Duration(seconds: 5), () {
+        if (_activeModals[modalKey] == true) {
+          Navigator.of(context).pop();
+          _activeModals.remove(modalKey);
+          _completedVendas.add(vendaId);
+          _showThankYouModal(context);
+        }
+      });
+    }
   }
 
   void _showThankYouModal(BuildContext context) {
@@ -870,12 +806,201 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  void _updateList(List<dynamic> newVendas) {
+    if (_previousVendas.isEmpty) {
+      _previousVendas = List<Map<String, dynamic>>.from(newVendas);
+      return;
+    }
+
+    final currentVendas = List<Map<String, dynamic>>.from(newVendas);
+    
+    // Verifica itens removidos
+    for (var i = _previousVendas.length - 1; i >= 0; i--) {
+      final previousVenda = _previousVendas[i];
+      final isRemoved = !currentVendas.any(
+        (venda) => venda['NUMVENDA'] == previousVenda['NUMVENDA']
+      );
+      
+      if (isRemoved) {
+        final removedItem = _previousVendas[i];
+        _listKey.currentState?.removeItem(
+          i,
+          (context, animation) => _buildItemCard(
+            context: context,
+            venda: removedItem,
+            animation: animation,
+          ),
+          duration: const Duration(milliseconds: 300),
+        );
+      }
+    }
+
+    // Verifica novos itens
+    for (var i = 0; i < currentVendas.length; i++) {
+      final newVenda = currentVendas[i];
+      final isNew = i >= _previousVendas.length ||
+          newVenda['NUMVENDA'] != _previousVendas[i]['NUMVENDA'];
+
+      if (isNew) {
+        _listKey.currentState?.insertItem(
+          i,
+          duration: const Duration(milliseconds: 300),
+        );
+      }
+    }
+
+    // Atualiza a lista anterior
+    _previousVendas = currentVendas;
+  }
+
+  Widget _buildItemCard({
+    required BuildContext context,
+    required Map<String, dynamic> venda,
+    required Animation<double> animation,
+  }) {
+    return SizeTransition(
+      sizeFactor: animation,
+      child: SlideTransition(
+        position: animation.drive(
+          Tween<Offset>(
+            begin: const Offset(1, 0),
+            end: Offset.zero,
+          ).chain(CurveTween(curve: Curves.easeOut)),
+        ),
+        child: FadeTransition(
+          opacity: animation,
+          child: Card(
+            elevation: 0,
+            margin: const EdgeInsets.only(bottom: 8),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                ),
+              ),
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      Icons.shopping_bag_outlined,
+                      color: Theme.of(context).colorScheme.primary,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${venda['DESCRICAO']}',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                'Qtd: ${venda['QUANTIDADE']}',
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        'Valor un.: R\$ ${double.parse(venda['Valor unitario'].toString()).toStringAsFixed(2)}',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                        ),
+                      ),
+                      if (venda['Desconto no item'] != null && venda['Desconto no item'] != 0) ...[
+                        Text(
+                          () {
+                            final descontoPercentual = double.parse(venda['Desconto no item'].toString());
+                            final valorUnitario = double.parse(venda['Valor unitario'].toString());
+                            final descontoValor = (valorUnitario * descontoPercentual / 100);
+                            
+                            return 'Desconto: ${descontoPercentual.toStringAsFixed(2)}% (R\$ ${descontoValor.toStringAsFixed(2)})';
+                          }(),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.red,
+                          ),
+                        ),
+                      ],
+                      if (venda['ACRESCIMO'] != null && venda['Acrecimo no item'] != 0) ...[
+                        Text(
+                          () {
+                            final acrescimoPercentual = double.parse(venda['Acrecimo no item'].toString());
+                            final valorUnitario = double.parse(venda['Valor unitario'].toString());
+                            final acrescimoValor = (valorUnitario * acrescimoPercentual / 100);
+                            
+                            return 'Acréscimo: ${acrescimoPercentual.toStringAsFixed(2)}% (R\$ ${acrescimoValor.toStringAsFixed(2)})';
+                          }(),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.green,
+                          ),
+                        ),
+                      ],
+                      Text(
+                        'Total: R\$ ${double.parse(venda['Valor total'].toString()).toStringAsFixed(2)}',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
+        backgroundColor: Colors.grey[50],
         extendBodyBehindAppBar: true,
         appBar: AppBar(
           title: Text(
@@ -903,352 +1028,665 @@ class _MyHomePageState extends State<MyHomePage> {
           stream: _streamController.stream,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData) {
-              return const Center(
-                child: CircularProgressIndicator.adaptive(),
-              );
+              return const Center(child: CircularProgressIndicator());
             } else if (snapshot.hasError) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.error_outline,
-                      size: 48,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Erro: ${snapshot.error}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                  ],
-                ),
-              );
+              return _buildErrorState(context, snapshot.error);
             } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.shopping_bag_outlined,
-                      size: 48,
-                      color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+              _previousVendas = [];
+              return _buildEmptyState(context);
+            }
+
+            var vendasList = snapshot.data!;
+            _updateList(vendasList);
+
+            double valorTotalVenda = vendasList.fold(0.0, (sum, venda) => 
+              sum + double.parse(venda['Valor total'].toString()));
+
+            return SafeArea(
+              child: Row(
+                children: [
+                  // Painel Lateral Esquerdo
+                  Expanded(
+                    flex: 3,
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _buildInfoCard(
+                              context: context,
+                              title: 'Atendente',
+                              content: '${vendasList[0]['Atendente']}',
+                              icon: Icons.person_outline,
+                            ),
+                            const SizedBox(height: 16),
+                            if (vendasList[0]['Nome'] != null)
+                              _buildInfoCard(
+                                context: context,
+                                title: 'Cliente',
+                                content: '${vendasList[0]['Nome']}',
+                                icon: Icons.person,
+                              ),
+                            const SizedBox(height: 16),
+                            _buildTotalCard(
+                              context: context,
+                              valorTotal: valorTotalVenda,
+                              venda: vendasList[0],
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: 16),
+                  ),
+                  // Divisor vertical
+                  Container(
+                    width: 1,
+                    color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                  ),
+                  // Lista de Itens
+                  Expanded(
+                    flex: 5,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: AnimatedList(
+                        key: _listKey,
+                        initialItemCount: vendasList.length,
+                        itemBuilder: (context, index, animation) {
+                          if (index >= vendasList.length) {
+                            return const SizedBox.shrink();
+                          }
+                          return _buildItemCard(
+                            context: context,
+                            venda: vendasList[index],
+                            animation: animation,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInfoCard({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required IconData icon,
+  }) {
+    return Card(
+      elevation: 0,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+          ),
+        ),
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(
+                icon,
+                color: Theme.of(context).colorScheme.primary,
+                size: 20,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary.withOpacity(0.7),
+                      fontSize: 12,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    content,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTotalCard({
+    required BuildContext context,
+    required double valorTotal,
+    required Map<String, dynamic> venda,
+  }) {
+    // Tratamento seguro para valores nulos ou inválidos
+    final desconto = venda['DESCONTO'] != null ? 
+      double.tryParse(venda['DESCONTO'].toString()) ?? 0.0 : 0.0;
+    final acrescimo = venda['ACRESCIMO'] != null ? 
+      double.tryParse(venda['ACRESCIMO'].toString()) ?? 0.0 : 0.0;
+
+    // Calcula o valor original (antes de desconto/acréscimo)
+    final valorOriginal = valorTotal + desconto - acrescimo;
+    
+    final hasDesconto = desconto > 0;
+    final hasAcrescimo = acrescimo > 0;
+    
+    return Card(
+      elevation: 0,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+          ),
+        ),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(
+                    Icons.shopping_cart_checkout,
+                    color: Theme.of(context).colorScheme.primary,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Total',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary.withOpacity(0.7),
+                          fontSize: 12,
+                        ),
+                      ),
+                      if (hasDesconto || hasAcrescimo) ...[
+                        Text(
+                          'R\$ ${valorOriginal.toStringAsFixed(2)}',
+                          style: TextStyle(
+                            fontSize: 16,
+                            decoration: TextDecoration.lineThrough,
+                            color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+                          ),
+                        ),
+                      ],
+                      Text(
+                        'R\$ ${valorTotal.toStringAsFixed(2)}',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (hasDesconto || hasAcrescimo) ...[
+              const SizedBox(height: 12),
+              const Divider(height: 1),
+              const SizedBox(height: 12),
+              if (hasDesconto)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
                     Text(
-                      'Nenhuma venda encontrada',
+                      'Desconto:',
                       style: TextStyle(
-                        color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
-                        fontSize: 16,
+                        color: Colors.red[700],
+                        fontSize: 14,
+                      ),
+                    ),
+                    Text(
+                      '- R\$ ${desconto.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        color: Colors.red[700],
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
                       ),
                     ),
                   ],
                 ),
-              );
-            } else {
-              var vendasList = snapshot.data!;
-              double valorTotalVenda = 0;
-              for (var venda in vendasList) {
-                valorTotalVenda += double.parse(venda['Valor total'].toString());
-              }
-              
-              return CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(
+              if (hasAcrescimo) ...[
+                if (hasDesconto) const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Acréscimo:',
+                      style: TextStyle(
+                        color: Colors.green[700],
+                        fontSize: 14,
+                      ),
+                    ),
+                    Text(
+                      '+ R\$ ${acrescimo.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        color: Colors.green[700],
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorState(BuildContext context, dynamic error) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.error_outline,
+            size: 48,
+            color: Theme.of(context).colorScheme.error,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Erro: $error',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyState(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.shopping_bag_outlined,
+            size: 48,
+            color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Nenhuma venda encontrada',
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+              fontSize: 16,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class VendaDetailsScreen extends StatelessWidget {
+  final Map<String, dynamic> venda;
+  final bool isFaturamento;
+  final VoidCallback onClose;
+
+  const VendaDetailsScreen({
+    super.key,
+    required this.venda,
+    required this.isFaturamento,
+    required this.onClose,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      body: Stack(
+        children: [
+          // Fundo decorativo
+          Positioned(
+            top: -100,
+            right: -100,
+            child: Container(
+              width: 300,
+              height: 300,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: (isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary)
+                    .withOpacity(0.1),
+              ),
+            ),
+          ),
+          
+          // Conteúdo principal
+          CustomScrollView(
+            slivers: [
+              // AppBar personalizada
+              SliverAppBar(
+                backgroundColor: Colors.transparent,
+                leading: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: IconButton(
+                    icon: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 10,
+                          ),
+                        ],
+                      ),
+                      child: const Icon(Icons.close),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      onClose();
+                    },
+                  ),
+                ),
+                expandedHeight: 200,
+                floating: false,
+                pinned: true,
+                flexibleSpace: FlexibleSpaceBar(
+                  background: Container(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    alignment: Alignment.bottomCenter,
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        const SizedBox(height: 100), // Espaço para AppBar
-                        if (vendasList.isNotEmpty)
-                          Container(
-                            margin: const EdgeInsets.all(16),
-                            padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Theme.of(context).colorScheme.primary,
-                                  Theme.of(context).colorScheme.secondary,
-                                ],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              borderRadius: BorderRadius.circular(20),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Icon(
-                                    Icons.person_outline,
-                                    color: Colors.white,
-                                    size: 24,
-                                  ),
-                                ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        'Atendente',
-                                        style: TextStyle(
-                                          color: Colors.white70,
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      Text(
-                                        '${vendasList[0]['Atendente']}',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        if (vendasList.isNotEmpty && vendasList[0]['Nome'] != null)
-                          Container(
-                            margin: const EdgeInsets.all(16),
-                            padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Theme.of(context).colorScheme.primary,
-                                  Theme.of(context).colorScheme.secondary,
-                                ],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              borderRadius: BorderRadius.circular(20),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Icon(
-                                    Icons.person,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        'Cliente',
-                                        style: TextStyle(
-                                          color: Colors.white70,
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      Text(
-                                        '${vendasList[0]['Nome']}',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
                         Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 16),
-                          padding: const EdgeInsets.all(20),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.secondaryContainer,
-                            borderRadius: BorderRadius.circular(20),
+                            color: isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary,
+                            shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.05),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4),
+                                color: (isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary)
+                                    .withOpacity(0.3),
+                                blurRadius: 20,
+                                offset: const Offset(0, 5),
                               ),
                             ],
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Total da Venda',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Theme.of(context).colorScheme.onSecondaryContainer.withOpacity(0.7),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    'R\$ ${valorTotalVenda.toStringAsFixed(2)}',
-                                    style: TextStyle(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).colorScheme.onSecondaryContainer,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Icon(
-                                  Icons.shopping_cart_checkout,
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                              ),
-                            ],
+                          child: Icon(
+                            isFaturamento ? Icons.check_circle : Icons.receipt_rounded,
+                            size: 40,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          isFaturamento ? 'Venda Faturada!' : 'Orçamento Criado!',
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  SliverPadding(
-                    padding: const EdgeInsets.all(16),
-                    sliver: SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            child: Card(
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Container(
-                                          padding: const EdgeInsets.all(12),
-                                          decoration: BoxDecoration(
-                                            color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(12),
-                                          ),
-                                          child: Icon(
-                                            Icons.shopping_bag,
-                                            color: Theme.of(context).colorScheme.primary,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 16),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                '${vendasList[index]['DESCRICAO']}',
-                                                style: const TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                'Atendente: ${vendasList[index]['Atendente']}',
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
-                                                ),
-                                              ),
-                                              const SizedBox(height: 8),
-                                              Row(
-                                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: [
-                                                  Container(
-                                                    padding: const EdgeInsets.symmetric(
-                                                      horizontal: 8,
-                                                      vertical: 4,
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                                                      borderRadius: BorderRadius.circular(8),
-                                                    ),
-                                                    child: Text(
-                                                      'Qtd: ${vendasList[index]['QUANTIDADE']}',
-                                                      style: TextStyle(
-                                                        color: Theme.of(context).colorScheme.primary,
-                                                        fontWeight: FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                                    children: [
-                                                      Text(
-                                                        'Valor un.: R\$ ${double.parse(vendasList[index]['Valor unitario'].toString()).toStringAsFixed(2)}',
-                                                        style: TextStyle(
-                                                          fontSize: 14,
-                                                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        'Total: R\$ ${double.parse(vendasList[index]['Valor total'].toString()).toStringAsFixed(2)}',
-                                                        style: TextStyle(
-                                                          fontSize: 16,
-                                                          fontWeight: FontWeight.bold,
-                                                          color: Theme.of(context).colorScheme.primary,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                ),
+              ),
+
+              // Conteúdo
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      // Card de Valor Total
+                      Container(
+                        padding: const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary,
+                              isFaturamento ? Colors.green.shade300 : Theme.of(context).colorScheme.secondary,
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: (isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary)
+                                  .withOpacity(0.3),
+                              blurRadius: 15,
+                              offset: const Offset(0, 5),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Valor Total',
+                                  style: TextStyle(
+                                    color: Colors.white.withOpacity(0.8),
+                                    fontSize: 16,
+                                  ),
                                 ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Text(
+                                    'Nº ${venda['NUMVENDA']}',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              'R\$ ${double.parse(venda['TOTALVENDA'].toString()).toStringAsFixed(2)}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
-                          );
-                        },
-                        childCount: vendasList.length,
+                          ],
+                        ),
                       ),
-                    ),
+
+                      const SizedBox(height: 24),
+
+                      // Seção de Detalhes
+                      if (venda['DESCONTO'] != null || venda['ACRESCIMO'] != null)
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 10,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Detalhes',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              if (venda['DESCONTO'] != null && venda['DESCONTO'] != 0)
+                                _buildDetailRow(
+                                  context,
+                                  Icons.remove_circle_outline,
+                                  'Desconto',
+                                  'R\$ ${double.parse(venda['DESCONTO'].toString()).toStringAsFixed(2)}',
+                                  Colors.red,
+                                ),
+                              if (venda['ACRESCIMO'] != null && venda['ACRESCIMO'] != 0)
+                                _buildDetailRow(
+                                  context,
+                                  Icons.add_circle_outline,
+                                  'Acréscimo',
+                                  'R\$ ${double.parse(venda['ACRESCIMO'].toString()).toStringAsFixed(2)}',
+                                  Colors.green,
+                                ),
+                            ],
+                          ),
+                        ),
+
+                      const SizedBox(height: 24),
+
+                      // Seção de Pagamento
+                      if (venda['Forma de pagamento'] != null)
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 10,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Pagamento',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              _buildDetailRow(
+                                context,
+                                Icons.payment,
+                                'Forma',
+                                venda['Forma de pagamento'],
+                                Theme.of(context).colorScheme.primary,
+                              ),
+                              if (venda['parcela'] != null)
+                                _buildDetailRow(
+                                  context,
+                                  Icons.calendar_today,
+                                  'Parcelas',
+                                  '${venda['parcela']}x',
+                                  Theme.of(context).colorScheme.primary,
+                                ),
+                              if (venda['Valor pago'] != null)
+                                _buildDetailRow(
+                                  context,
+                                  Icons.attach_money,
+                                  'Valor Pago',
+                                  'R\$ ${double.parse(venda['Valor pago'].toString()).toStringAsFixed(2)}',
+                                  Theme.of(context).colorScheme.primary,
+                                ),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
-                ],
-              );
-            }
-          },
-        ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDetailRow(
+    BuildContext context,
+    IconData icon,
+    String label,
+    String value,
+    Color color,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              icon,
+              color: color,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+              ),
+            ),
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }

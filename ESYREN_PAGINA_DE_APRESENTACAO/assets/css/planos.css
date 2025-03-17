@@ -563,3 +563,25 @@ body {
     background-color: #0072d6;
     text-transform: uppercase;
 }
+.botao-rodape-mobile {
+  display: none;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .botao-rodape-mobile {
+      display: block;
+      margin: 0 auto;
+  }
+}
+.botao-rodape-desktop {
+  display: initial;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .botao-rodape-desktop {
+      display: none;
+  }
+}

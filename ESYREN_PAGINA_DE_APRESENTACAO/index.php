@@ -646,7 +646,7 @@
                 top: 0;
                 left: 67px;
                 width: 66%;
-                height: 100%;
+                height: 85%;
                 object-fit: inherit;
                 cursor: pointer;
                 z-index: 2;
@@ -1067,7 +1067,7 @@
         @media (max-width: 767px) {
             .swiper-slide iframe {
                 height: 410px !important;
-                width: 60% !important;
+                width: 70% !important;
                 margin: 0 auto;
                 display: block;
             }
@@ -1856,11 +1856,11 @@
             }
 
             .info-extra {
-                left: 0 !important;
+                left: -17px !important;
                 /* Remove offset lateral */
                 right: 0 !important;
                 /* Remove offset lateral */
-                width: 100%;
+                width: 300px !important;
                 /* Ocupa largura total */
                 margin: -40px auto 0;
                 /* Centraliza e mantém espaçamento vertical */
@@ -1898,7 +1898,7 @@
         /* Estilo para o ícone de play */
         .play-icon {
             position: absolute;
-            top: 50%;
+            top: 40%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 60px;
@@ -2468,9 +2468,7 @@
                 margin: 10px 0;
             }
 
-            .swiper-slide iframe {
-                height: 300px !important;
-            }
+ 
         }
 
         /* Ajustes para navegação */
@@ -2623,11 +2621,20 @@
             }
 
             .info-extra {
-                left: 10px !important;
+                left: 0px !important;
                 right: 0 !important;
                 width: 100%;
                 margin: -40px auto 0;
                 text-align: center;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .info-extra {
+                left: 0px !important;
+                right: 0 !important;
+                width: 100% !important;
+                margin: -40px auto 0;
             }
         }
 
@@ -3793,7 +3800,7 @@
                         <h2 style="color: #002471; font-size: 2.5rem;">Um espaço para<br>tirar suas
                             dúvidas.</h2>
 
-                        <button id="btn-hover" onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-2 mt-4 fs-5 botao-rodape-desktop" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
+                        <button    onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-2 mt-4 fs-5 botao-rodape-desktop" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
                             Mais dúvidas
                         </button>
                     </div>
@@ -3889,7 +3896,7 @@
                             </div>
 
                         </div>
-                        <button id="btn-hover" onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-2 mt-4 fs-5 botao-rodape-mobile" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
+                        <button  onclick="window.location.href='./pages/sobre-sistema.php'" id="botao-mais-duvidas" class="btn rounded-pill px-5 py-2 mt-4 fs-5 botao-rodape-mobile" style="background-color: #e28f1c; color: white; transition: all 0.3s ease;">
                             Mais dúvidas
                         </button>
                     </div>
