@@ -950,7 +950,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                         Text(
                           () {
                             final descontoPercentual = double.parse(venda['Desconto no item'].toString());
-                            final valorUnitario = double.parse(venda['Valor unitario'].toString());
+                            final valorUnitario = double.parse(venda['Valor Total Unitario'].toString());
                             final descontoValor = (valorUnitario * descontoPercentual / 100);
                             
                             return 'Desconto: ${descontoPercentual.toStringAsFixed(2)}% (R\$ ${descontoValor.toStringAsFixed(2)})';
@@ -961,11 +961,11 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                           ),
                         ),
                       ],
-                      if (venda['ACRESCIMO'] != null && venda['Acrecimo no item'] != 0) ...[
+                      if (venda['Acrecimo no item'] != null && venda['Acrecimo no item'] != 0) ...[
                         Text(
                           () {
                             final acrescimoPercentual = double.parse(venda['Acrecimo no item'].toString());
-                            final valorUnitario = double.parse(venda['Valor unitario'].toString());
+                            final valorUnitario = double.parse(venda['Valor Total Unitario'].toString());
                             final acrescimoValor = (valorUnitario * acrescimoPercentual / 100);
                             
                             return 'Acréscimo: ${acrescimoPercentual.toStringAsFixed(2)}% (R\$ ${acrescimoValor.toStringAsFixed(2)})';
