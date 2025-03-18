@@ -77,6 +77,7 @@ SELECT
       KA.MODULO,
       NV2.EMISSAO,
       NV.NUMVENDA, 
+      FU.NOME AS [Vendedor],
       NV.DESCRICAO, 
       NV.QUANTIDADE AS QUANTIDADE,
       NV.UNITARIO1 AS [Valor unitario],
@@ -104,6 +105,7 @@ INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
 left join ORCPARC o on o.TITULO = nv.NUMVENDA
 left join PAGTO pg on  pg.CODIGO = o.FORMPAGTO
 LEFT JOIN KARDEX_PRODUTOS_HISTORICO KA ON KA.DOCUMENTO = NV.NUMVENDA
+LEFT JOIN FUNCIONARIO FU ON FU.CODIGO = NV2.CODVENDEDOR
 WHERE NV2.CODLOJA = ${codLoja}
 AND NV.IP_MAQUINA = '${ipmaquina}'
 AND (
@@ -160,12 +162,13 @@ ORDER BY NV.NUMVENDA DESC;
     VendaClassificada AS (
       SELECT 
           NV.O_V,
+          NV2.EMISSAO,
+          KA.MODULO,
           NV.NUMVENDA, 
           NV.DESCRICAO, 
           NV.QUANTIDADE AS QUANTIDADE,
           NV.UNITARIO1 AS [Valor unitario],
           NV.NVTOTAL AS [Valor total],
-          (NV.UNITARIO1 * NV.QUANTIDADE) AS [Valor Total Unitario],
           C.Nome as Nome,
           NV.BAIXADO,
           NV2.CUPOM_FINALIZADO,
@@ -178,27 +181,35 @@ ORDER BY NV.NUMVENDA DESC;
           nv2.DESCONTO,
           nv2.ACRESCIMO,
           nv.NPDESC AS [Desconto no item],
-	  nv.NPACRE AS [Acrecimo no item],
+          nv.NPACRE AS [Acrecimo no item],
+          (NV.UNITARIO1 * NV.QUANTIDADE) AS [Valor Total Unitario],
           NV2.DATA_FATURAMENTO,
           NV.IP_MAQUINA,
+          CASE
+              WHEN NV2.DATA_FATURAMENTO IS NOT NULL THEN 'Faturado'
+              WHEN NV2.CUPOM_FINALIZADO = 's' THEN 'Faturado'
+              ELSE 'Não Faturado'
+          END AS Faturamento_Status,
           ROW_NUMBER() OVER (PARTITION BY NV.NUMVENDA ORDER BY NV2.DATA_FATURAMENTO DESC) AS RN
       FROM NVENDI2 NV WITH (NOLOCK)
       LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
       LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
       LEFT JOIN ORCPARC o ON o.TITULO = NV.NUMVENDA
       LEFT JOIN PAGTO pg ON pg.CODIGO = o.FORMPAGTO
+      LEFT JOIN KARDEX_PRODUTOS_HISTORICO KA ON KA.DOCUMENTO = NV.NUMVENDA
       INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
       WHERE NV2.CODLOJA = ${codLoja}
       AND NV.IP_MAQUINA = '${ipmaquina}'
     )
     SELECT 
       O_V,
+      EMISSAO,
+      MODULO,
       NUMVENDA, 
       DESCRICAO, 
       QUANTIDADE,
       [Valor unitario],
       [Valor total],
-      [Valor Total Unitario],
       Nome,
       BAIXADO,
       CUPOM_FINALIZADO,
@@ -211,9 +222,11 @@ ORDER BY NV.NUMVENDA DESC;
       DESCONTO,
       ACRESCIMO,
       [Desconto no item],
-	  [Acrecimo no item],
+      [Acrecimo no item],
+      [Valor Total Unitario],
       DATA_FATURAMENTO,
-      IP_MAQUINA
+      IP_MAQUINA,
+      Faturamento_Status
     FROM VendaClassificada
     WHERE RN = 1
     ORDER BY NUMVENDA DESC;`;

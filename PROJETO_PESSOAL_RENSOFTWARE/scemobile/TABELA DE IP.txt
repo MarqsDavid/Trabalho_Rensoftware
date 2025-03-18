@@ -20,4 +20,50 @@ BEGIN
     WHERE NUMVENDA IN (SELECT NUMVENDA FROM inserted);
 END;
 
+
+---- SELECT para buscar as informações -----
+
+SELECT  
+    NV.O_V,
+    nv2.EMISSAO,
+    KA.MODULO,
+    NV.NUMVENDA, 
+    NV.DESCRICAO, 
+    NV.QUANTIDADE AS QUANTIDADE,
+    NV.UNITARIO1 AS [Valor unitario],
+    NV.NVTOTAL AS [Valor total],
+    C.Nome as Nome,
+    NV.BAIXADO,
+    nv2.CUPOM_FINALIZADO,
+    NV2.CODLOJA AS CODLOJA,
+    NV2.NOMEUSUARIO AS [Atendente],
+    NV2.TOTALVENDA,
+    o.parcela,
+    o.TOTBRUT AS [Valor pago],
+    pg.nome AS [Forma de pagamento],
+    nv2.DESCONTO,
+    nv2.ACRESCIMO,
+    nv.NPDESC AS [Desconto no item],
+    nv.NPACRE AS [Acrecimo no item],
+    (NV.UNITARIO1 * NV.QUANTIDADE) AS [Valor Total Unitario],
+    NV2.DATA_FATURAMENTO,
+    NV.IP_MAQUINA,
+    CASE
+        WHEN NV2.DATA_FATURAMENTO IS NOT NULL THEN 'Faturado'
+        WHEN NV2.CUPOM_FINALIZADO = 's' THEN 'Faturado'
+        ELSE 'Não Faturado'
+    END AS Faturamento_Status
+FROM NVENDI2 NV WITH (NOLOCK)
+LEFT JOIN CLIENTES C ON NV.CODCLIENTE = C.CODIGO
+LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
+LEFT JOIN ORCPARC o ON o.TITULO = nv.NUMVENDA
+LEFT JOIN PAGTO pg ON pg.CODIGO = o.FORMPAGTO
+LEFT JOIN KARDEX_PRODUTOS_HISTORICO KA ON KA.DOCUMENTO = NV.NUMVENDA
+WHERE NV2.CODLOJA = 1
+ORDER BY NV.NUMVENDA DESC;
+
+
+
+
+
 npm install express mssql

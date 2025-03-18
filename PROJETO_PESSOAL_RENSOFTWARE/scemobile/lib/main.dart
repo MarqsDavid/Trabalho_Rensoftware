@@ -563,13 +563,15 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
 
   void _showVendaModal(BuildContext context, Map<String, dynamic> venda, bool isFaturamento) {
     String vendaId = venda['NUMVENDA'].toString();
+    String faturamentoStatus = venda['Faturamento_Status'] ?? 'Não Faturado';
+    bool isVendaFaturada = faturamentoStatus == 'Faturado';
     
     if (isFaturamento && _activeModals['orcamento_$vendaId'] == true) {
       Navigator.of(context, rootNavigator: true).pop();
       _activeModals.remove('orcamento_$vendaId');
     }
 
-    String modalKey = isFaturamento ? 'faturado_$vendaId' : 'orcamento_$vendaId';
+    String modalKey = isVendaFaturada ? 'faturado_$vendaId' : 'orcamento_$vendaId';
     _activeModals[modalKey] = true;
 
     Navigator.push(
@@ -577,12 +579,12 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
       MaterialPageRoute(
         builder: (context) => VendaDetailsScreen(
           venda: venda,
-          isFaturamento: isFaturamento,
+          isFaturamento: isVendaFaturada,
           onClose: () {
             _activeModals.remove(modalKey);
             _completedVendas.add(vendaId);
             
-            if (!isFaturamento && !ApiConfig.maquinaFaturaVenda) {
+            if (!isVendaFaturada && !ApiConfig.maquinaFaturaVenda) {
               _showThankYouModal(context);
             }
           },
@@ -590,7 +592,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
       ),
     );
 
-    if (isFaturamento) {
+    if (isVendaFaturada) {
       Future.delayed(const Duration(seconds: 5), () {
         if (_activeModals[modalKey] == true) {
           Navigator.of(context).pop();
@@ -691,8 +693,10 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
 
       for (var venda in vendasFiltradas) {
         String vendaId = venda['NUMVENDA'].toString();
+        String faturamentoStatus = venda['Faturamento_Status'] ?? 'Não Faturado';
+        bool isVendaFaturada = faturamentoStatus == 'Faturado';
         
-        if (venda['DATA_FATURAMENTO'] != null && 
+        if (isVendaFaturada && 
             !_processedVendas.contains('faturado_$vendaId') &&
             ApiConfig.maquinaFaturaVenda) {
           
@@ -704,7 +708,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
           }
         }
         else if (venda['Valor pago'] != null && 
-                 venda['DATA_FATURAMENTO'] == null &&
+                 !isVendaFaturada &&
                  !_processedVendas.contains('orcamento_$vendaId') &&
                  !_processedVendas.contains('faturado_$vendaId')) {
           
@@ -743,8 +747,10 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
         if (dados.isNotEmpty) {
           final venda = dados[0];
           String vendaId = venda['NUMVENDA'].toString();
+          String faturamentoStatus = venda['Faturamento_Status'] ?? 'Não Faturado';
+          bool isVendaFaturada = faturamentoStatus == 'Faturado';
           
-          if (venda['DATA_FATURAMENTO'] != null && 
+          if (isVendaFaturada && 
               !_processedVendas.contains('faturado_$vendaId') &&
               ApiConfig.maquinaFaturaVenda) {
             
@@ -756,7 +762,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
             }
           }
           else if (venda['Valor pago'] != null && 
-                   venda['DATA_FATURAMENTO'] == null &&
+                   !isVendaFaturada &&
                    !_processedVendas.contains('orcamento_$vendaId') &&
                    !_processedVendas.contains('faturado_$vendaId')) {
             
@@ -865,7 +871,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
           Tween<Offset>(
             begin: const Offset(1, 0),
             end: Offset.zero,
-          ).chain(CurveTween(curve: Curves.easeOut)),
+          ).chain(CurveTween(curve: Curves.easeOut))
         ),
         child: FadeTransition(
           opacity: animation,
@@ -1059,6 +1065,13 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                               title: 'Atendente',
                               content: '${vendasList[0]['Atendente']}',
                               icon: Icons.person_outline,
+                            ),
+                            const SizedBox(height: 16),
+                            _buildInfoCard(
+                              context: context,
+                              title: 'Vendedor',
+                              content: '${vendasList[0]['Vendedor'] ?? 'Não informado'}',
+                              icon: Icons.badge_outlined,
                             ),
                             const SizedBox(height: 16),
                             if (vendasList[0]['Nome'] != null)
