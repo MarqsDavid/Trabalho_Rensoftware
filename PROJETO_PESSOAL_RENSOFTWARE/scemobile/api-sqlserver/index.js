@@ -72,7 +72,7 @@ WITH UltimaVenda AS (
   FROM NVENDI2
   WHERE IP_MAQUINA = '${ipmaquina} '
 )
-SELECT 
+SELECT DISTINCT 
       NV.O_V,
       KA.MODULO,
       NV2.EMISSAO,
@@ -160,7 +160,7 @@ ORDER BY NV.NUMVENDA DESC;
       WHERE IP_MAQUINA = '${ipmaquina} '
     ),
     VendaClassificada AS (
-      SELECT 
+      SELECT DISTINCT 
           NV.O_V,
           NV2.EMISSAO,
           KA.MODULO,
@@ -200,8 +200,9 @@ ORDER BY NV.NUMVENDA DESC;
       INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
       WHERE NV2.CODLOJA = ${codLoja}
       AND NV.IP_MAQUINA = '${ipmaquina}'
+      AND CONVERT(DATE, NV2.EMISSAO) = CONVERT(DATE, GETDATE())
     )
-    SELECT 
+    SELECT DISTINCT
       O_V,
       EMISSAO,
       MODULO,
