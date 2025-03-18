@@ -23,7 +23,7 @@ END;
 
 ---- SELECT para buscar as informações -----
 
-SELECT  
+SELECT  DISTINCT
     NV.O_V,
     nv2.EMISSAO,
     KA.MODULO,
