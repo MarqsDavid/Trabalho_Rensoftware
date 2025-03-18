@@ -692,7 +692,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
       for (var venda in vendasFiltradas) {
         String vendaId = venda['NUMVENDA'].toString();
         
-        if (venda['BAIXADO'] != null && 
+        if (venda['DATA_FATURAMENTO'] != null && 
             !_processedVendas.contains('faturado_$vendaId') &&
             ApiConfig.maquinaFaturaVenda) {
           
@@ -703,8 +703,8 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
             _showVendaModal(context, venda, true);
           }
         }
-        else if (venda['TOTALVENDA'] != null && 
-                 venda['BAIXADO'] == null &&
+        else if (venda['Valor pago'] != null && 
+                 venda['DATA_FATURAMENTO'] == null &&
                  !_processedVendas.contains('orcamento_$vendaId') &&
                  !_processedVendas.contains('faturado_$vendaId')) {
           
@@ -744,7 +744,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
           final venda = dados[0];
           String vendaId = venda['NUMVENDA'].toString();
           
-          if (venda['BAIXADO'] != null && 
+          if (venda['DATA_FATURAMENTO'] != null && 
               !_processedVendas.contains('faturado_$vendaId') &&
               ApiConfig.maquinaFaturaVenda) {
             
@@ -755,8 +755,8 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
               _showVendaModal(context, venda, true);
             }
           }
-          else if (venda['TOTALVENDA'] != null && 
-                   venda['BAIXADO'] == null &&
+          else if (venda['Valor pago'] != null && 
+                   venda['DATA_FATURAMENTO'] == null &&
                    !_processedVendas.contains('orcamento_$vendaId') &&
                    !_processedVendas.contains('faturado_$vendaId')) {
             
@@ -795,7 +795,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
         final List dados = json.decode(response.body);
         print('Dados recebidos da API:');
         for (var venda in dados) {
-          print('NUMVENDA: ${venda['NUMVENDA']}, DATA_FATURAMENTO: ${venda['DATA_FATURAMENTO']}, TOTALVENDA: ${venda['TOTALVENDA']}');
+          print('NUMVENDA: ${venda['NUMVENDA']}, DATA_FATURAMENTO: ${venda['DATA_FATURAMENTO']}, Valor pago: ${venda['Valor pago']}');
         }
         return dados;
       } else {
@@ -1523,7 +1523,7 @@ class VendaDetailsScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'R\$ ${double.parse(venda['TOTALVENDA'].toString()).toStringAsFixed(2)}',
+                              'R\$ ${double.parse(venda['Valor pago'].toString()).toStringAsFixed(2)}',
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 32,

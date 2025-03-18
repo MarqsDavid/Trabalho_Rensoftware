@@ -65,7 +65,7 @@ async function iniciarServidor() {
         await sql.connect(dbConfig);
         const codLoja = req.query.codLoja;
         const ipmaquina = req.query.ipmaquina;
-        
+
         const query = `
 WITH UltimaVenda AS (
   SELECT MAX(NUMVENDA) as UltimoNumero
@@ -74,6 +74,8 @@ WITH UltimaVenda AS (
 )
 SELECT 
       NV.O_V,
+      KA.MODULO,
+      NV2.EMISSAO,
       NV.NUMVENDA, 
       NV.DESCRICAO, 
       NV.QUANTIDADE AS QUANTIDADE,
@@ -82,16 +84,17 @@ SELECT
       (NV.UNITARIO1 * NV.QUANTIDADE) AS [Valor Total Unitario],
       C.Nome as Nome,
       NV.BAIXADO,
+      NV2.CUPOM_FINALIZADO,
       NV2.CODLOJA AS CODLOJA,
       NV2.NOMEUSUARIO AS [Atendente],
       NV2.TOTALVENDA,
-	  o.parcela,
-	  o.TOTBRUT AS [Valor pago],
-	  pg.nome AS [Forma de pagamento],
-	  nv2.DESCONTO,
-	  nv2.ACRESCIMO,
-    nv.NPDESC AS [Desconto no item],
-	  nv.NPACRE AS [Acrecimo no item],
+      o.parcela,
+      o.TOTBRUT AS [Valor pago],
+      pg.nome AS [Forma de pagamento],
+      nv2.DESCONTO,
+      nv2.ACRESCIMO,
+      nv.NPDESC AS [Desconto no item],
+      nv.NPACRE AS [Acrecimo no item],
       NV2.DATA_FATURAMENTO,
       NV.IP_MAQUINA
 FROM NVENDI2 NV WITH (NOLOCK)
@@ -100,9 +103,19 @@ LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA
 INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
 left join ORCPARC o on o.TITULO = nv.NUMVENDA
 left join PAGTO pg on  pg.CODIGO = o.FORMPAGTO
+LEFT JOIN KARDEX_PRODUTOS_HISTORICO KA ON KA.DOCUMENTO = NV.NUMVENDA
 WHERE NV2.CODLOJA = ${codLoja}
 AND NV.IP_MAQUINA = '${ipmaquina}'
-AND NV.O_V = 0 and NV2.TOTALVENDA is null and NV.BAIXADO is null
+AND (
+    KA.MODULO = 'Vnd PDV'
+    OR (
+        KA.MODULO IS NULL 
+        AND NV.O_V = 0 
+        AND o.TOTBRUT is null 
+        AND NV2.DATA_FATURAMENTO is null
+    )
+)
+AND CONVERT(DATE, NV2.EMISSAO) = CONVERT(DATE, GETDATE())
 ORDER BY NV.NUMVENDA DESC;
 `;
 
@@ -137,7 +150,7 @@ ORDER BY NV.NUMVENDA DESC;
         await sql.connect(dbConfig);
         const codLoja = req.query.codLoja;
         const ipmaquina = req.query.ipmaquina;
-        
+
         const query = `
     WITH UltimaVenda AS (
       SELECT MAX(NUMVENDA) as UltimoNumero
@@ -155,6 +168,7 @@ ORDER BY NV.NUMVENDA DESC;
           (NV.UNITARIO1 * NV.QUANTIDADE) AS [Valor Total Unitario],
           C.Nome as Nome,
           NV.BAIXADO,
+          NV2.CUPOM_FINALIZADO,
           NV2.CODLOJA AS CODLOJA,
           NV2.NOMEUSUARIO AS [Atendente],
           NV2.TOTALVENDA,
@@ -187,6 +201,7 @@ ORDER BY NV.NUMVENDA DESC;
       [Valor Total Unitario],
       Nome,
       BAIXADO,
+      CUPOM_FINALIZADO,
       CODLOJA,
       [Atendente],
       TOTALVENDA,
