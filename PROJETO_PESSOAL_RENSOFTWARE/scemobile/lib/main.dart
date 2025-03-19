@@ -179,6 +179,7 @@ class _ConfigScreenState extends State<ConfigScreen> {
       backgroundColor: Theme.of(context).colorScheme.surface,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text(
           'Configuração da API',
           style: TextStyle(
@@ -1059,11 +1060,21 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: () async => false,
+      onWillPop: () async {
+        // Ao invés de bloquear o retorno, mostramos a tela de configuração
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ConfigScreen(),
+          ),
+        );
+        return false; // Impede o comportamento padrão de voltar
+      },
       child: Scaffold(
         backgroundColor: Colors.grey[50],
         extendBodyBehindAppBar: true,
         appBar: AppBar(
+          automaticallyImplyLeading: false,
           title: Text(
             widget.title,
             style: TextStyle(
@@ -1071,19 +1082,6 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
               fontWeight: FontWeight.bold,
             ),
           ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.settings),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ConfigScreen(),
-                  ),
-                );
-              },
-            ),
-          ],
         ),
         body: StreamBuilder<List>(
           stream: _streamController.stream,
