@@ -6,7 +6,7 @@ import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 class ApiConfig {
-  static String baseUrl = '222.222.3.30';
+  static String baseUrl = '';
   static String port = '3000';
   static String codLoja = '1';
   static String hostName = Platform.localHostname;
@@ -25,7 +25,7 @@ class ApiConfig {
 
   static Future<void> loadConfig() async {
     final prefs = await SharedPreferences.getInstance();
-    baseUrl = prefs.getString('baseUrl') ?? '222.222.3.30';
+    baseUrl = prefs.getString('baseUrl') ?? '';
     port = prefs.getString('port') ?? '3000';
     codLoja = prefs.getString('codLoja') ?? '1';
     hostName = prefs.getString('hostName') ?? Platform.localHostname;
@@ -544,12 +544,12 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
   final _streamController = StreamController<List>.broadcast();
   Timer? _timer;
-  Set<String> _processedVendas = {};
-  Map<String, bool> _activeModals = {};
-  Set<String> _completedVendas = {};
+  final Set<String> _processedVendas = {};
+  final Map<String, bool> _activeModals = {};
+  final Set<String> _completedVendas = {};
   String _currentClientName = '';
   List<Map<String, dynamic>> _previousVendas = [];
-  GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
+  final GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
 
   @override
   void initState() {
