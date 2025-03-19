@@ -252,6 +252,47 @@ ORDER BY NV.NUMVENDA DESC;
       }
     });
 
+    app.get('/formaspagamento', async (req, res) => {
+      try {
+        await sql.connect(dbConfig);
+        const numvenda = req.query.numvenda;
+        const codLoja = req.query.codLoja;
+
+        const query = `
+          SELECT DISTINCT
+            o.FORMPAGTO as parcela,
+            o.TOTBRUT AS [Valor pago],
+            pg.nome AS [Forma de pagamento],
+            o.VENCIMENTO AS [Data vencimento],
+            NV2.TOTALVENDA,
+            NV2.DESCONTO,
+            NV2.ACRESCIMO,
+            NV2.CUPOM_FINALIZADO,
+            NV2.DATA_FATURAMENTO,
+            CASE
+              WHEN NV2.DATA_FATURAMENTO IS NOT NULL THEN 'Faturado'
+              WHEN NV2.CUPOM_FINALIZADO = 's' THEN 'Faturado'
+              ELSE 'Não Faturado'
+            END AS Faturamento_Status
+          FROM NVENDI2 NV WITH (NOLOCK)
+          LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
+          LEFT JOIN ORCPARC o ON o.TITULO = NV.NUMVENDA
+          LEFT JOIN PAGTO pg ON pg.CODIGO = o.FORMPAGTO
+          WHERE NV.NUMVENDA = ${numvenda}
+          AND NV2.CODLOJA = ${codLoja}
+          ORDER BY o.FORMPAGTO ASC
+        `;
+
+        const result = await sql.query(query);
+        res.json(result.recordset);
+      } catch (err) {
+        console.error('Erro ao buscar formas de pagamento:', err.message);
+        res.status(500).send(`Erro ao buscar formas de pagamento: ${err.message}`);
+      } finally {
+        sql.close();
+      }
+    });
+
     app.listen(port, () => {
       console.log(`API rodando em http://${config.API_HOST}:${port}`);
     });

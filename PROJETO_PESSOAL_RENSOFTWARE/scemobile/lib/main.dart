@@ -1534,7 +1534,7 @@ class VendaDetailsScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'R\$ ${double.parse(venda['Valor pago'].toString()).toStringAsFixed(2)}',
+                            'R\$ ${double.parse(venda['TOTALVENDA'].toString()).toStringAsFixed(2)}',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 22,
@@ -1667,28 +1667,93 @@ class VendaDetailsScreen extends StatelessWidget {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Text(
-                                        'Pagamento',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      _buildDetailRow(
-                                        context,
-                                        Icons.payment,
-                                        'Forma',
-                                        venda['Forma de pagamento'],
-                                        Theme.of(context).colorScheme.primary,
-                                      ),
+                                      // const Text(
+                                      //   'Pagamento',
+                                      //   style: TextStyle(
+                                      //     fontSize: 13,
+                                      //     fontWeight: FontWeight.bold,
+                                      //   ),
+                                      // ),
+                                      // const SizedBox(height: 2),
+                                      // _buildDetailRow(
+                                      //   context,
+                                      //   Icons.payment,
+                                      //   'Forma',
+                                      //   venda['Forma de pagamento'],
+                                      //   Theme.of(context).colorScheme.primary,
+                                      // ),
                                       if (venda['parcela'] != null)
-                                        _buildDetailRow(
-                                          context,
-                                          Icons.calendar_today,
-                                          'Parcelas',
-                                          '${venda['parcela']}x',
-                                          Theme.of(context).colorScheme.primary,
+                                        FutureBuilder<List<Map<String, dynamic>>>(
+                                          future: _getFormasPagamento(venda['NUMVENDA']),
+                                          builder: (context, snapshot) {
+                                            if (snapshot.connectionState == ConnectionState.waiting) {
+                                              return const SizedBox(
+                                                height: 20,
+                                                child: Center(
+                                                  child: SizedBox(
+                                                    width: 12,
+                                                    height: 12,
+                                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                                  ),
+                                                ),
+                                              );
+                                            }
+                                            
+                                            if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                                              return _buildDetailRow(
+                                                context,
+                                                Icons.payment_outlined,
+                                                'Pagamento',
+                                                '${venda['Forma de pagamento']} - R\$ ${double.parse(venda['Valor pago'].toString()).toStringAsFixed(2)}',
+                                                Theme.of(context).colorScheme.primary,
+                                              );
+                                            }
+                                            
+                                            double totalPago = 0;
+                                            for (var pagamento in snapshot.data!) {
+                                              if (pagamento['Valor pago'] != null) {
+                                                totalPago += double.parse(pagamento['Valor pago'].toString());
+                                              }
+                                            }
+
+                                            return Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                const Text(
+                                                  'Formas de Pagamento',
+                                                  style: TextStyle(
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 4),
+                                                ...snapshot.data!.map((pagamento) {
+                                                  if (pagamento['Valor pago'] == null || 
+                                                      pagamento['Forma de pagamento'] == null) {
+                                                    return const SizedBox.shrink();
+                                                  }
+                                                  
+                                                  return _buildDetailRow(
+                                                    context,
+                                                    Icons.payment_outlined,
+                                                    '',  // Label vazio pois já temos o título acima
+                                                    '${pagamento['Forma de pagamento']} - R\$ ${double.parse(pagamento['Valor pago'].toString()).toStringAsFixed(2)}',
+                                                    Theme.of(context).colorScheme.primary,
+                                                  );
+                                                }).toList(),
+                                                if (snapshot.data!.length > 1) ...[
+                                                  const Divider(height: 8),
+                                                  _buildDetailRow(
+                                                    context,
+                                                    Icons.summarize_outlined,
+                                                    'Total',
+                                                    'R\$ ${totalPago.toStringAsFixed(2)}',
+                                                    Theme.of(context).colorScheme.secondary,
+                                                  ),
+                                                ],
+                                              ],
+                                            );
+                                          },
                                         ),
                                     ],
                                   ),
@@ -1768,5 +1833,28 @@ class VendaDetailsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<List<Map<String, dynamic>>> _getFormasPagamento(dynamic numVenda) async {
+    try {
+      final response = await http.get(
+        Uri.parse('${ApiConfig.fullUrl}/formaspagamento?numvenda=$numVenda&codLoja=${ApiConfig.codLoja}'),
+        headers: {
+          'Accept': 'application/json',
+        },
+      ).timeout(
+        const Duration(seconds: 5),
+      );
+
+      if (response.statusCode == 200) {
+        final List<dynamic> data = json.decode(response.body);
+        return List<Map<String, dynamic>>.from(data);
+      } else {
+        return [];
+      }
+    } catch (e) {
+      print('Erro ao buscar formas de pagamento: $e');
+      return [];
+    }
   }
 }
