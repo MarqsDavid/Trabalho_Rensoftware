@@ -6,7 +6,7 @@ import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 class ApiConfig {
-  static String baseUrl = '';
+  static String baseUrl = '222.222.3.30';
   static String port = '3000';
   static String codLoja = '1';
   static String hostName = Platform.localHostname;
@@ -25,7 +25,7 @@ class ApiConfig {
 
   static Future<void> loadConfig() async {
     final prefs = await SharedPreferences.getInstance();
-    baseUrl = prefs.getString('baseUrl') ?? '';
+    baseUrl = prefs.getString('baseUrl') ?? '222.222.3.30';
     port = prefs.getString('port') ?? '3000';
     codLoja = prefs.getString('codLoja') ?? '1';
     hostName = prefs.getString('hostName') ?? Platform.localHostname;
@@ -864,6 +864,11 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
     required Map<String, dynamic> venda,
     required Animation<double> animation,
   }) {
+    final bool temPromocao = venda['PCO_PROMOCAO'] != null && 
+                            venda['PCO_PROMOCAO'] != 0;
+    final double? valorAnterior = venda['PCO_REMAR_ANTERIOR'] != null ? 
+                                 double.tryParse(venda['PCO_REMAR_ANTERIOR'].toString()) : null;
+
     return SizeTransition(
       sizeFactor: animation,
       child: SlideTransition(
@@ -910,7 +915,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                           '${venda['DESCRICAO']}',
                           style: const TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.bold,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -936,6 +941,37 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                                 ),
                               ),
                             ),
+                            if (temPromocao) ...[
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.red.shade50,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.local_offer,
+                                      size: 12,
+                                      color: Colors.red.shade700,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      'PROMOÇÃO',
+                                      style: TextStyle(
+                                        color: Colors.red.shade700,
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ],
@@ -945,13 +981,32 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(
-                        'Valor un.: R\$ ${double.parse(venda['Valor unitario'].toString()).toStringAsFixed(2)}',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                      if (temPromocao && valorAnterior != null) ...[
+                        Text(
+                          'De: R\$ ${valorAnterior.toStringAsFixed(2)}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            decoration: TextDecoration.lineThrough,
+                            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                          ),
                         ),
-                      ),
+                        Text(
+                          'Por: R\$ ${double.parse(venda['Valor unitario'].toString()).toStringAsFixed(2)}',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.red.shade700,
+                          ),
+                        ),
+                      ] else ...[
+                        Text(
+                          'Valor un.: R\$ ${double.parse(venda['Valor unitario'].toString()).toStringAsFixed(2)}',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                          ),
+                        ),
+                      ],
                       if (venda['Desconto no item'] != null && venda['Desconto no item'] != 0) ...[
                         Text(
                           () {
@@ -1383,279 +1438,289 @@ class VendaDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Verificar se os dados do cliente e vendedor existem
+    final String nomeCliente = venda['Nome'] != null ? venda['Nome'].toString() : 'Cliente não informado';
+    final String nomeVendedor = venda['Vendedor'] != null ? venda['Vendedor'].toString() : 'Vendedor não informado';
+    
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
-      body: Stack(
-        children: [
-          // Fundo decorativo
-          Positioned(
-            top: -100,
-            right: -100,
-            child: Container(
-              width: 300,
-              height: 300,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: (isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary)
-                    .withOpacity(0.1),
-              ),
-            ),
-          ),
-          
-          // Conteúdo principal
-          CustomScrollView(
-            slivers: [
-              // AppBar personalizada
-              SliverAppBar(
-                backgroundColor: Colors.transparent,
-                leading: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: IconButton(
-                    icon: Container(
-                      padding: const EdgeInsets.all(8),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Cabeçalho ainda mais compacto
+              Container(
+                height: 50,
+                alignment: Alignment.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
+                        color: isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        isFaturamento ? Icons.check_circle : Icons.receipt_rounded,
+                        size: 18,
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 10,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      isFaturamento ? 'Venda Faturada!' : 'Orçamento Criado!',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Conteúdo principal
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // Card de Valor Total
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary,
+                            isFaturamento ? Colors.green.shade300 : Theme.of(context).colorScheme.secondary,
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Valor Total',
+                                style: TextStyle(
+                                  color: Colors.white.withOpacity(0.8),
+                                  fontSize: 13,
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  'Nº ${venda['NUMVENDA']}',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'R\$ ${double.parse(venda['Valor pago'].toString()).toStringAsFixed(2)}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
-                      child: const Icon(Icons.close),
                     ),
-                    onPressed: () {
-                      Navigator.pop(context);
-                      onClose();
-                    },
-                  ),
-                ),
-                expandedHeight: 200,
-                floating: false,
-                pinned: true,
-                flexibleSpace: FlexibleSpaceBar(
-                  background: Container(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    alignment: Alignment.bottomCenter,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
+
+                    // Informações, Detalhes e Pagamento em um layout mais compacto
+                    Column(
                       children: [
+                        // Seção de Cliente e Vendedor
                         Container(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(10),
+                          margin: const EdgeInsets.only(bottom: 8),
                           decoration: BoxDecoration(
-                            color: isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary,
-                            shape: BoxShape.circle,
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: (isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary)
-                                    .withOpacity(0.3),
-                                blurRadius: 20,
-                                offset: const Offset(0, 5),
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 3,
+                                offset: const Offset(0, 1),
                               ),
                             ],
                           ),
-                          child: Icon(
-                            isFaturamento ? Icons.check_circle : Icons.receipt_rounded,
-                            size: 40,
-                            color: Colors.white,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Text(
+                                'Informações',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              _buildDetailRow(
+                                context,
+                                Icons.person,
+                                'Cliente',
+                                nomeCliente,
+                                Theme.of(context).colorScheme.primary,
+                              ),
+                              _buildDetailRow(
+                                context,
+                                Icons.badge,
+                                'Vendedor',
+                                nomeVendedor,
+                                Theme.of(context).colorScheme.primary,
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        Text(
-                          isFaturamento ? 'Venda Faturada!' : 'Orçamento Criado!',
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                          ),
+
+                        // Seção de Detalhes e Pagamento em uma Row
+                        Row(
+                          children: [
+                            // Seção de Detalhes
+                            if (venda['DESCONTO'] != null || venda['ACRESCIMO'] != null)
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.all(10),
+                                  margin: const EdgeInsets.only(right: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.05),
+                                        blurRadius: 3,
+                                        offset: const Offset(0, 1),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Text(
+                                        'Detalhes',
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      if (venda['DESCONTO'] != null && venda['DESCONTO'] != 0)
+                                        _buildDetailRow(
+                                          context,
+                                          Icons.remove_circle_outline,
+                                          'Desconto',
+                                          'R\$ ${double.parse(venda['DESCONTO'].toString()).toStringAsFixed(2)}',
+                                          Colors.red,
+                                        ),
+                                      if (venda['ACRESCIMO'] != null && venda['ACRESCIMO'] != 0)
+                                        _buildDetailRow(
+                                          context,
+                                          Icons.add_circle_outline,
+                                          'Acréscimo',
+                                          'R\$ ${double.parse(venda['ACRESCIMO'].toString()).toStringAsFixed(2)}',
+                                          Colors.green,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                            // Seção de Pagamento
+                            if (venda['Forma de pagamento'] != null)
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.all(10),
+                                  margin: const EdgeInsets.only(left: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.05),
+                                        blurRadius: 3,
+                                        offset: const Offset(0, 1),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Text(
+                                        'Pagamento',
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      _buildDetailRow(
+                                        context,
+                                        Icons.payment,
+                                        'Forma',
+                                        venda['Forma de pagamento'],
+                                        Theme.of(context).colorScheme.primary,
+                                      ),
+                                      if (venda['parcela'] != null)
+                                        _buildDetailRow(
+                                          context,
+                                          Icons.calendar_today,
+                                          'Parcelas',
+                                          '${venda['parcela']}x',
+                                          Theme.of(context).colorScheme.primary,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ],
                     ),
-                  ),
-                ),
-              ),
-
-              // Conteúdo
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      // Card de Valor Total
-                      Container(
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary,
-                              isFaturamento ? Colors.green.shade300 : Theme.of(context).colorScheme.secondary,
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: (isFaturamento ? Colors.green : Theme.of(context).colorScheme.primary)
-                                  .withOpacity(0.3),
-                              blurRadius: 15,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Valor Total',
-                                  style: TextStyle(
-                                    color: Colors.white.withOpacity(0.8),
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Text(
-                                    'Nº ${venda['NUMVENDA']}',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              'R\$ ${double.parse(venda['Valor pago'].toString()).toStringAsFixed(2)}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 32,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
+                    
+                    // Botão de fechar
+                    TextButton.icon(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        onClose();
+                      },
+                      icon: const Icon(Icons.close, size: 16),
+                      label: const Text('Fechar'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Theme.of(context).colorScheme.primary,
+                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
                         ),
                       ),
-
-                      const SizedBox(height: 24),
-
-                      // Seção de Detalhes
-                      if (venda['DESCONTO'] != null || venda['ACRESCIMO'] != null)
-                        Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.05),
-                                blurRadius: 10,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'Detalhes',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              if (venda['DESCONTO'] != null && venda['DESCONTO'] != 0)
-                                _buildDetailRow(
-                                  context,
-                                  Icons.remove_circle_outline,
-                                  'Desconto',
-                                  'R\$ ${double.parse(venda['DESCONTO'].toString()).toStringAsFixed(2)}',
-                                  Colors.red,
-                                ),
-                              if (venda['ACRESCIMO'] != null && venda['ACRESCIMO'] != 0)
-                                _buildDetailRow(
-                                  context,
-                                  Icons.add_circle_outline,
-                                  'Acréscimo',
-                                  'R\$ ${double.parse(venda['ACRESCIMO'].toString()).toStringAsFixed(2)}',
-                                  Colors.green,
-                                ),
-                            ],
-                          ),
-                        ),
-
-                      const SizedBox(height: 24),
-
-                      // Seção de Pagamento
-                      if (venda['Forma de pagamento'] != null)
-                        Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.05),
-                                blurRadius: 10,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'Pagamento',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              _buildDetailRow(
-                                context,
-                                Icons.payment,
-                                'Forma',
-                                venda['Forma de pagamento'],
-                                Theme.of(context).colorScheme.primary,
-                              ),
-                              if (venda['parcela'] != null)
-                                _buildDetailRow(
-                                  context,
-                                  Icons.calendar_today,
-                                  'Parcelas',
-                                  '${venda['parcela']}x',
-                                  Theme.of(context).colorScheme.primary,
-                                ),
-                              if (venda['Valor pago'] != null)
-                                _buildDetailRow(
-                                  context,
-                                  Icons.attach_money,
-                                  'Valor Pago',
-                                  'R\$ ${double.parse(venda['Valor pago'].toString()).toStringAsFixed(2)}',
-                                  Theme.of(context).colorScheme.primary,
-                                ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -1668,35 +1733,36 @@ class VendaDetailsScreen extends StatelessWidget {
     Color color,
   ) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 2),
       child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(
-              icon,
-              color: color,
-              size: 20,
-            ),
+          Icon(
+            icon,
+            color: color,
+            size: 12,
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 4),
           Expanded(
+            flex: 1,
             child: Text(
               label,
               style: TextStyle(
+                fontSize: 11,
                 color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
               ),
             ),
           ),
-          Text(
-            value,
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              color: color,
+          Expanded(
+            flex: 2,
+            child: Text(
+              value,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.right,
             ),
           ),
         ],
