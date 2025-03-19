@@ -1115,8 +1115,8 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                           children: [
                             _buildInfoCard(
                               context: context,
-                              title: 'Atendente',
-                              content: '${vendasList[0]['Atendente']}',
+                              title: 'Usuário',
+                              content: '${vendasList[0]['usuario']}',
                               icon: Icons.person_outline,
                             ),
                             const SizedBox(height: 16),

@@ -89,7 +89,7 @@ SELECT DISTINCT
       NV.BAIXADO,
       NV2.CUPOM_FINALIZADO,
       NV2.CODLOJA AS CODLOJA,
-      NV2.NOMEUSUARIO AS [Atendente],
+      NV2.NOMEUSUARIO AS [usuario],
       NV2.TOTALVENDA,
       o.parcela,
       o.TOTBRUT AS [Valor pago],
@@ -138,7 +138,9 @@ ORDER BY NV.NUMVENDA DESC;
       try {
         await sql.connect(dbConfig);
         const query = `
-      SELECT IP_MAQUINA FROM NVENDI2 `;
+      SELECT IP_MAQUINA
+FROM NVENDI2
+WHERE data BETWEEN DATEADD(DAY, -2, GETDATE()) AND GETDATE();`;
 
         const result = await sql.query(query);
         res.json(result.recordset);
@@ -179,7 +181,7 @@ ORDER BY NV.NUMVENDA DESC;
           NV.BAIXADO,
           NV2.CUPOM_FINALIZADO,
           NV2.CODLOJA AS CODLOJA,
-          NV2.NOMEUSUARIO AS [Atendente],
+          NV2.NOMEUSUARIO AS [usuario],
           NV2.TOTALVENDA,
           o.parcela,
           o.TOTBRUT AS [Valor pago],
@@ -225,7 +227,7 @@ ORDER BY NV.NUMVENDA DESC;
       BAIXADO,
       CUPOM_FINALIZADO,
       CODLOJA,
-      [Atendente],
+      [usuario],
       TOTALVENDA,
       parcela,
       [Valor pago],
