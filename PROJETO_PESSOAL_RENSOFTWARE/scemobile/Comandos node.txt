@@ -1,0 +1,4 @@
+npm install -g pkg
+npm run build
+npm install node-windows --save
+npm install fs-extra --save

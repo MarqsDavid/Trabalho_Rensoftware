@@ -3,6 +3,9 @@ const express = require('express');
 const sql = require('mssql');
 const cors = require('cors');
 const readline = require('readline');
+const ConfigManager = require('./config-manager');
+const path = require('path');
+const fs = require('fs-extra');
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -10,6 +13,12 @@ const rl = readline.createInterface({
 });
 
 async function coletarInformacoes() {
+  // Tenta carregar configuração existente
+  const configSalva = await ConfigManager.loadConfig();
+  if (configSalva) {
+    return configSalva;
+  }
+
   const perguntas = {
     DB_SERVER: 'Digite o servidor do banco: ',
     DB_DATABASE: 'Digite o nome do banco: ',
@@ -34,6 +43,8 @@ async function coletarInformacoes() {
     });
   }
 
+  // Salva a configuração
+  await ConfigManager.saveConfig(config);
   return config;
 }
 
@@ -46,16 +57,66 @@ async function iniciarServidor() {
     const port = config.API_PORT || 3000;
 
     app.use(cors());
+    app.use(express.json());
+
+    // Rota para resetar configurações
+    app.post('/reset-config', async (req, res) => {
+      try {
+        const configPath = path.join(process.env.PROGRAMDATA, 'ApiSqlServer', 'config.json');
+        
+        // Remove o arquivo de configuração
+        await fs.remove(configPath);
+        
+        // Reinicia o processo usando PM2
+        require('child_process').exec('pm2 restart api-sqlserver', (error) => {
+          if (error) {
+            console.error('Erro ao reiniciar serviço:', error);
+            return res.status(500).json({ 
+              success: false, 
+              message: 'Erro ao reiniciar o serviço' 
+            });
+          }
+        });
+
+        return res.json({ 
+          success: true, 
+          message: 'Configurações resetadas. O serviço será reiniciado.' 
+        });
+      } catch (error) {
+        console.error('Erro ao resetar configurações:', error);
+        return res.status(500).json({ 
+          success: false, 
+          message: 'Erro ao resetar configurações' 
+        });
+      }
+    });
+
+    // Rota para verificar status
+    app.get('/status', (req, res) => {
+      res.json({ 
+        status: 'online',
+        config: {
+          server: config.DB_SERVER,
+          database: config.DB_DATABASE,
+          apiHost: config.API_HOST,
+          apiPort: config.API_PORT
+        }
+      });
+    });
 
     const dbConfig = {
-      user: config.DB_USER,
-      password: config.DB_PASSWORD,
       server: config.DB_SERVER,
+      port: 1433,
+      user: 'SUPERSCERG',
+      password: 'S35SUP5RSRG',
       database: config.DB_DATABASE,
       options: {
-        encrypt: true, // Dependendo da sua configuração, pode ser necessário ativar o encriptação
-        trustServerCertificate: true, // Para evitar problemas de certificado, mas não é recomendado em produção
-      },
+        encrypt: true,
+        trustServerCertificate: true,
+        cryptoCredentialsDetails: {
+            minVersion: 'TLSv1'
+        }
+      }
     };
 
     //node index.js
