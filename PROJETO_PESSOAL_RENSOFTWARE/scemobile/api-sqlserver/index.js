@@ -1,23 +1,45 @@
-require('dotenv').config();
 const express = require('express');
 const sql = require('mssql');
 const cors = require('cors');
 const readline = require('readline');
-const ConfigManager = require('./config-manager');
 const path = require('path');
-const fs = require('fs-extra');
+const fs = require('fs');
+const crypto = require('crypto');
 
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout
 });
 
+// Definir a pasta base no disco C
+const CONFIG_DIR = 'C:\\ApiSqlServer';
+
 async function coletarInformacoes() {
-  // Tenta carregar configuração existente
-  const configSalva = await ConfigManager.loadConfig();
-  if (configSalva) {
-    return configSalva;
+  try {
+    // Verificar se existe configuração salva
+    const configPath = path.join(CONFIG_DIR, 'config.enc');
+    if (fs.existsSync(configPath)) {
+      const keyPath = path.join(CONFIG_DIR, '.key');
+      const key = fs.readFileSync(keyPath);
+      const data = fs.readFileSync(configPath);
+      const iv = data.slice(0, 16);
+      const encryptedData = data.slice(16);
+      
+      const algorithm = 'aes-256-cbc';
+      const decipher = crypto.createDecipheriv(algorithm, key, iv);
+      const decrypted = Buffer.concat([decipher.update(encryptedData), decipher.final()]);
+      
+      return JSON.parse(decrypted.toString());
+    }
+  } catch (error) {
+    console.log('Erro ao ler configurações salvas:', error);
+    process.exit(1);
   }
+
+  const config = {
+    DB_USER: 'SUPERSCERG',
+    DB_PASSWORD: 'S35SUP5RSRG'
+  };
 
   const perguntas = {
     DB_SERVER: 'Digite o servidor do banco: ',
@@ -26,10 +48,14 @@ async function coletarInformacoes() {
     API_PORT: 'Digite a porta da API (pressione Enter para usar 3000): '
   };
 
-  const config = {
-    DB_USER: 'SUPERSCERG',
-    DB_PASSWORD: 'S35SUP5RSRG'
-  };
+  // Se estiver rodando como executável, use argumentos da linha de comando
+  if (process.pkg) {
+    config.DB_SERVER = process.argv[2] || '';
+    config.DB_DATABASE = process.argv[3] || '';
+    config.API_HOST = process.argv[4] || 'localhost';
+    config.API_PORT = process.argv[5] || '3000';
+    return config;
+  }
 
   for (const [key, pergunta] of Object.entries(perguntas)) {
     config[key] = await new Promise(resolve => {
@@ -43,8 +69,20 @@ async function coletarInformacoes() {
     });
   }
 
-  // Salva a configuração
-  await ConfigManager.saveConfig(config);
+  // Salvar configuração
+  try {
+    const configDir = path.join(CONFIG_DIR);
+    if (!fs.existsSync(configDir)) {
+      fs.mkdirSync(configDir, { recursive: true });
+    }
+    fs.writeFileSync(
+      path.join(configDir, 'config.json'), 
+      JSON.stringify(config, null, 2)
+    );
+  } catch (error) {
+    console.log('Erro ao salvar configurações:', error);
+  }
+
   return config;
 }
 
@@ -58,14 +96,15 @@ async function iniciarServidor() {
 
     app.use(cors());
     app.use(express.json());
+    app.use(express.static(CONFIG_DIR));
 
     // Rota para resetar configurações
     app.post('/reset-config', async (req, res) => {
       try {
-        const configPath = path.join(process.env.PROGRAMDATA, 'ApiSqlServer', 'config.json');
+        const configPath = path.join(CONFIG_DIR, 'config.json');
         
-        // Remove o arquivo de configuração
-        await fs.remove(configPath);
+        // Usando fs nativo ao invés de fs-extra
+        require('fs').unlinkSync(configPath);
         
         // Reinicia o processo usando PM2
         require('child_process').exec('pm2 restart api-sqlserver', (error) => {
@@ -91,35 +130,88 @@ async function iniciarServidor() {
       }
     });
 
+    // Rota para atualizar configurações
+    app.post('/update-config', async (req, res) => {
+      try {
+        const newConfig = {
+          DB_USER: 'SUPERSCERG',
+          DB_PASSWORD: 'S35SUP5RSRG',
+          DB_SERVER: req.body.DB_SERVER,
+          DB_DATABASE: req.body.DB_DATABASE,
+          API_HOST: req.body.API_HOST,
+          API_PORT: req.body.API_PORT
+        };
+
+        // Criptografar e salvar nova configuração
+        const configPath = path.join(CONFIG_DIR, 'config.enc');
+        const keyPath = path.join(CONFIG_DIR, '.key');
+        const key = fs.readFileSync(keyPath);
+        
+        const algorithm = 'aes-256-cbc';
+        const iv = crypto.randomBytes(16);
+        const cipher = crypto.createCipheriv(algorithm, key, iv);
+        
+        const encrypted = Buffer.concat([
+          iv,
+          cipher.update(JSON.stringify(newConfig)),
+          cipher.final()
+        ]);
+        
+        fs.writeFileSync(configPath, encrypted);
+
+        // Reiniciar o serviço usando PM2
+        require('child_process').exec('pm2 restart api-sqlserver', (error) => {
+          if (error) {
+            console.error('Erro ao reiniciar serviço:', error);
+            return res.status(500).json({
+              success: false,
+              message: 'Erro ao reiniciar o serviço'
+            });
+          }
+        });
+
+        res.json({
+          success: true,
+          message: 'Configurações atualizadas. O serviço será reiniciado.'
+        });
+      } catch (error) {
+        console.error('Erro ao atualizar configurações:', error);
+        res.status(500).json({
+          success: false,
+          message: 'Erro ao atualizar configurações'
+        });
+      }
+    });
+
     // Rota para verificar status
     app.get('/status', (req, res) => {
-      res.json({ 
+      res.json({
         status: 'online',
         config: {
           server: config.DB_SERVER,
           database: config.DB_DATABASE,
           apiHost: config.API_HOST,
           apiPort: config.API_PORT
-        }
+        },
+        uptime: process.uptime(),
+        memory: process.memoryUsage()
       });
     });
 
     const dbConfig = {
       server: config.DB_SERVER,
       port: 1433,
-      user: 'SUPERSCERG',
-      password: 'S35SUP5RSRG',
+      user: config.DB_USER,
+      password: config.DB_PASSWORD,
       database: config.DB_DATABASE,
       options: {
-        encrypt: true,
+        encrypt: false,
         trustServerCertificate: true,
         cryptoCredentialsDetails: {
-            minVersion: 'TLSv1'
+          minVersion: 'TLSv1'
         }
       }
     };
-
-    //node index.js
 
     app.get('/venda', async (req, res) => {
       try {
@@ -131,7 +223,7 @@ async function iniciarServidor() {
 WITH UltimaVenda AS (
   SELECT MAX(NUMVENDA) as UltimoNumero
   FROM NVENDI2
-  WHERE IP_MAQUINA = '${ipmaquina} '
+  WHERE IP_MAQUINA = '${ipmaquina}'
 )
 SELECT DISTINCT 
       NV.O_V,
@@ -144,7 +236,7 @@ SELECT DISTINCT
       NV.UNITARIO1 AS [Valor unitario],
       NV.NVTOTAL AS [Valor total],
       PR.PCO_PROMOCAO,
-	    PR.PCO_REMAR_ANTERIOR,
+      PR.PCO_REMAR_ANTERIOR,
       (NV.UNITARIO1 * NV.QUANTIDADE) AS [Valor Total Unitario],
       NV2.NOMECLI as Nome,
       NV.BAIXADO,
@@ -165,8 +257,8 @@ FROM NVENDI2 NV WITH (NOLOCK)
 
 LEFT JOIN NVENDA2 NV2 ON NV.NUMVENDA = NV2.CODIGOVENDA 
 INNER JOIN UltimaVenda UV ON NV.NUMVENDA = UV.UltimoNumero
-left join ORCPARC o on o.TITULO = nv.NUMVENDA
-left join PAGTO pg on  pg.CODIGO = o.FORMPAGTO
+LEFT JOIN ORCPARC o on o.TITULO = nv.NUMVENDA
+LEFT JOIN PAGTO pg on pg.CODIGO = o.FORMPAGTO
 LEFT JOIN KARDEX_PRODUTOS_HISTORICO KA ON KA.CODIGOVENDA = NV.NUMVENDA
 LEFT JOIN FUNCIONARIO FU ON FU.CODIGO = NV2.CODVENDEDOR
 LEFT JOIN PRODLOJAS PR ON PR.CODIGO = NV.CODPRODUTO
@@ -188,8 +280,8 @@ ORDER BY NV.NUMVENDA DESC;
         const result = await sql.query(query);
         res.json(result.recordset);
       } catch (err) {
-        console.error('Erro específico:', err.message);
-        res.status(500).send(`Erro ao buscar dados da venda: ${err.message}`);
+        console.error('Erro ao carregar os dados da venda:', err.message);
+        res.status(500).send(`Erro ao carregar os dados da venda: ${err.message}`);
       } finally {
         sql.close();
       }
