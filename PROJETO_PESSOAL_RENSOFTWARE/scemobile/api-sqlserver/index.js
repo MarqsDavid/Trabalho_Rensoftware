@@ -14,6 +14,20 @@ const rl = readline.createInterface({
 // Definir a pasta base no disco C
 const CONFIG_DIR = 'C:\\ApiSqlServer';
 
+// Adicionar configuração do pool de conexões
+const poolConfig = {
+  min: 0,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeout: 15000,
+  requestTimeout: 15000,
+  pool: {
+    max: 10,
+    min: 0,
+    idleTimeoutMillis: 30000
+  }
+};
+
 async function coletarInformacoes() {
   try {
     // Verificar se existe configuração salva
@@ -98,15 +112,63 @@ async function iniciarServidor() {
     app.use(express.json());
     app.use(express.static(CONFIG_DIR));
 
+    // Configuração do banco de dados com pool
+    const dbConfig = {
+      server: config.DB_SERVER,
+      port: 1433,
+      user: config.DB_USER,
+      password: config.DB_PASSWORD,
+      database: config.DB_DATABASE,
+      options: {
+        encrypt: false,
+        trustServerCertificate: true,
+        cryptoCredentialsDetails: {
+          minVersion: 'TLSv1'
+        },
+        enableArithAbort: true
+      },
+      ...poolConfig
+    };
+
+    // Criar pool global
+    const pool = new sql.ConnectionPool(dbConfig);
+    
+    // Gerenciar eventos do pool
+    pool.on('error', err => {
+      console.error('Erro no pool de conexão:', err);
+      setTimeout(() => {
+        pool.connect().catch(console.error);
+      }, 5000);
+    });
+
+    // Conectar ao pool
+    await pool.connect();
+    console.log('Conexão com o banco de dados estabelecida');
+
+    // Middleware para verificar conexão
+    app.use(async (req, res, next) => {
+      if (!pool.connected) {
+        try {
+          await pool.connect();
+        } catch (err) {
+          console.error('Erro ao reconectar:', err);
+          return res.status(500).json({ error: 'Erro de conexão com o banco' });
+        }
+      }
+      next();
+    });
+
     // Rota para resetar configurações
     app.post('/reset-config', async (req, res) => {
       try {
-        const configPath = path.join(CONFIG_DIR, 'config.json');
+        const configPath = path.join(CONFIG_DIR, 'config.enc');
         
-        // Usando fs nativo ao invés de fs-extra
-        require('fs').unlinkSync(configPath);
+        // Remover arquivo de configuração criptografado
+        if (fs.existsSync(configPath)) {
+          fs.unlinkSync(configPath);
+        }
         
-        // Reinicia o processo usando PM2
+        // Reiniciar o processo usando PM2
         require('child_process').exec('pm2 restart api-sqlserver', (error) => {
           if (error) {
             console.error('Erro ao reiniciar serviço:', error);
@@ -183,43 +245,51 @@ async function iniciarServidor() {
       }
     });
 
-    // Rota para verificar status
-    app.get('/status', (req, res) => {
-      res.json({
-        status: 'online',
-        config: {
-          server: config.DB_SERVER,
-          database: config.DB_DATABASE,
-          apiHost: config.API_HOST,
-          apiPort: config.API_PORT
-        },
-        uptime: process.uptime(),
-        memory: process.memoryUsage()
-      });
-    });
+    // Rota para obter status e configurações atuais
+    app.get('/status', async (req, res) => {
+      try {
+        // Ler e descriptografar configurações atuais
+        const configPath = path.join(CONFIG_DIR, 'config.enc');
+        const keyPath = path.join(CONFIG_DIR, '.key');
+        const key = fs.readFileSync(keyPath);
+        const data = fs.readFileSync(configPath);
+        const iv = data.slice(0, 16);
+        const encryptedData = data.slice(16);
+        
+        const algorithm = 'aes-256-cbc';
+        const decipher = crypto.createDecipheriv(algorithm, key, iv);
+        const decrypted = Buffer.concat([decipher.update(encryptedData), decipher.final()]);
+        const config = JSON.parse(decrypted.toString());
 
-    const dbConfig = {
-      server: config.DB_SERVER,
-      port: 1433,
-      user: config.DB_USER,
-      password: config.DB_PASSWORD,
-      database: config.DB_DATABASE,
-      options: {
-        encrypt: false,
-        trustServerCertificate: true,
-        cryptoCredentialsDetails: {
-          minVersion: 'TLSv1'
-        }
+        res.json({
+          status: 'online',
+          config: {
+            server: config.DB_SERVER,
+            database: config.DB_DATABASE,
+            apiHost: config.API_HOST,
+            apiPort: config.API_PORT
+          },
+          uptime: process.uptime(),
+          memory: process.memoryUsage()
+        });
+      } catch (error) {
+        console.error('Erro ao obter status:', error);
+        res.status(500).json({ 
+          success: false, 
+          message: 'Erro ao obter status' 
+        });
       }
-    };
+    });
 
     app.get('/venda', async (req, res) => {
       try {
-        await sql.connect(dbConfig);
         const codLoja = req.query.codLoja;
         const ipmaquina = req.query.ipmaquina;
-
-        const query = `
+        
+        const result = await pool.request()
+          .input('ipmaquina', sql.VarChar, ipmaquina)
+          .input('codLoja', sql.Int, codLoja)
+          .query(`
 WITH UltimaVenda AS (
   SELECT MAX(NUMVENDA) as UltimoNumero
   FROM NVENDI2
@@ -275,39 +345,33 @@ AND (
 )
 AND CONVERT(DATE, NV2.EMISSAO) = CONVERT(DATE, GETDATE())
 ORDER BY NV.NUMVENDA DESC;
-`;
-
-        const result = await sql.query(query);
+`);
+          
         res.json(result.recordset);
       } catch (err) {
-        console.error('Erro ao carregar os dados da venda:', err.message);
-        res.status(500).send(`Erro ao carregar os dados da venda: ${err.message}`);
-      } finally {
-        sql.close();
+        console.error('Erro ao carregar os dados da venda:', err);
+        res.status(500).json({ error: err.message });
       }
     });
 
     app.get('/ipmaquina', async (req, res) => {
       try {
-        await sql.connect(dbConfig);
         const query = `
       SELECT IP_MAQUINA
 FROM NVENDI2
 WHERE data BETWEEN DATEADD(DAY, -2, GETDATE()) AND GETDATE();`;
 
-        const result = await sql.query(query);
+        const result = await pool.request()
+          .query(query);
         res.json(result.recordset);
       } catch (err) {
         console.error('Erro ao buscar ip maquina:', err.message);
         res.status(500).send(`Erro ao buscar ip maquina: ${err.message}`);
-      } finally {
-        sql.close();
       }
     });
 
     app.get('/notificacoes', async (req, res) => {
       try {
-        await sql.connect(dbConfig);
         const codLoja = req.query.codLoja;
         const ipmaquina = req.query.ipmaquina;
 
@@ -397,19 +461,17 @@ WHERE data BETWEEN DATEADD(DAY, -2, GETDATE()) AND GETDATE();`;
     WHERE RN = 1
     ORDER BY NUMVENDA DESC;`;
 
-        const result = await sql.query(query);
+        const result = await pool.request()
+          .query(query);
         res.json(result.recordset);
       } catch (err) {
         console.error('Erro específico:', err.message);
         res.status(500).send(`Erro ao buscar notificações: ${err.message}`);
-      } finally {
-        sql.close();
       }
     });
 
     app.get('/formaspagamento', async (req, res) => {
       try {
-        await sql.connect(dbConfig);
         const numvenda = req.query.numvenda;
         const codLoja = req.query.codLoja;
 
@@ -438,18 +500,99 @@ WHERE data BETWEEN DATEADD(DAY, -2, GETDATE()) AND GETDATE();`;
           ORDER BY o.FORMPAGTO ASC
         `;
 
-        const result = await sql.query(query);
+        const result = await pool.request()
+          .query(query);
         res.json(result.recordset);
       } catch (err) {
         console.error('Erro ao buscar formas de pagamento:', err.message);
         res.status(500).send(`Erro ao buscar formas de pagamento: ${err.message}`);
-      } finally {
-        sql.close();
       }
+    });
+
+    // Rota para salvar avaliação
+    app.post('/avaliacao', async (req, res) => {
+      try {
+        console.log('Recebendo avaliação:', req.body); // Debug log
+
+        const { avaliacao, usuario, codLoja } = req.body;
+
+        if (!avaliacao || !usuario) {
+          return res.status(400).json({ 
+            success: false, 
+            message: 'Avaliação e usuário são obrigatórios.' 
+          });
+        }
+
+        if (avaliacao < 1 || avaliacao > 5) {
+          return res.status(400).json({ 
+            success: false, 
+            message: 'Avaliação deve ser entre 1 e 5.' 
+          });
+        }
+
+        const query = `
+          INSERT INTO Avaliacoes (Avaliacao, Usuario, CodLoja)
+          VALUES (@avaliacao, @usuario, @codLoja);
+        `;
+
+        const result = await pool.request()
+          .input('avaliacao', sql.Int, avaliacao)
+          .input('usuario', sql.NVarChar, usuario)
+          .input('codLoja', sql.Int, codLoja)
+          .query(query);
+
+        res.json({ 
+          success: true, 
+          message: 'Avaliação salva com sucesso.' 
+        });
+      } catch (error) {
+        console.error('Erro ao salvar avaliação:', error);
+        res.status(500).json({ 
+          success: false, 
+          message: `Erro ao salvar avaliação: ${error.message}` 
+        });
+      }
+    });
+
+    // Adicionar middleware de autenticação para a página admin
+    app.use('/admin.html', (req, res, next) => {
+      res.sendFile(path.join(CONFIG_DIR, 'login.html'));
+    });
+
+    // Adicionar rota para verificar senha
+    app.post('/verificar-senha', (req, res) => {
+      const senhaInformada = req.body.senha;
+      const data = new Date();
+      const dia = data.getDate();
+      const mes = data.getMonth() + 1;
+      const senhaDoDia = (dia * mes + 2012).toString();
+
+      if (senhaInformada === senhaDoDia) {
+        res.json({ success: true });
+      } else {
+        res.json({ success: false, message: 'Senha incorreta' });
+      }
+    });
+
+    // Adicionar rota para servir a página admin após autenticação
+    app.get('/admin-page', (req, res) => {
+      res.sendFile(path.join(CONFIG_DIR, 'admin.html'));
     });
 
     app.listen(port, () => {
       console.log(`API rodando em http://${config.API_HOST}:${port}`);
+    });
+
+    // Gerenciar encerramento gracioso
+    process.on('SIGINT', async () => {
+      try {
+        await pool.close();
+        console.log('Pool de conexão fechado');
+        process.exit(0);
+      } catch (err) {
+        console.error('Erro ao fechar pool:', err);
+        process.exit(1);
+      }
     });
 
   } catch (error) {

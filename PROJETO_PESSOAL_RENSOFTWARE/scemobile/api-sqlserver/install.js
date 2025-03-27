@@ -160,14 +160,18 @@ pause`;
 
         const vbsContent = `
 Set WshShell = CreateObject("WScript.Shell")
-Set oShellLink = WshShell.CreateShortcut("${path.join(desktopFolder, 'API SQL Server.lnk')}")
-oShellLink.TargetPath = "${path.join(INSTALL_DIR, 'start-api.bat')}"
-oShellLink.WorkingDirectory = "${INSTALL_DIR}"
+
+' Criar atalho do Painel Admin na pasta C:\\ApiSqlServer
+Set oShellLink = WshShell.CreateShortcut("C:\\ApiSqlServer\\Painel Admin.lnk")
+oShellLink.TargetPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+oShellLink.Arguments = "http://${config.API_HOST}:${config.API_PORT}/admin.html"
+oShellLink.WorkingDirectory = "C:\\ApiSqlServer"
 oShellLink.Save
 
+' Criar atalho da API na pasta Startup
 Set oShellLink = WshShell.CreateShortcut("${path.join(startupFolder, 'API SQL Server.lnk')}")
-oShellLink.TargetPath = "${path.join(INSTALL_DIR, 'start-api.bat')}"
-oShellLink.WorkingDirectory = "${INSTALL_DIR}"
+oShellLink.TargetPath = "C:\\ApiSqlServer\\start-api.bat"
+oShellLink.WorkingDirectory = "C:\\ApiSqlServer"
 oShellLink.Save`;
 
         const vbsPath = path.join(INSTALL_DIR, 'create-shortcuts.vbs');
@@ -221,77 +225,128 @@ oShellLink.Save`;
         .status-card:hover { transform: translateY(-5px); }
         .config-section { display: none; }
         .config-section.active { display: block; }
+        #mainContent { display: none; }
+        #loginScreen { display: block; }
     </style>
 </head>
 <body class="bg-light">
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <span class="navbar-brand mb-0 h1">API SQL Server - Administração</span>
-        </div>
-    </nav>
-
-    <div class="container mt-4">
-        <!-- Status da API -->
-        <div class="row mb-4">
-            <div class="col-md-4">
-                <div class="card status-card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Status da API</h5>
-                        <p id="apiStatus" class="card-text">Carregando...</p>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="text-center">Login Administração</h4>
                     </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card status-card h-100">
                     <div class="card-body">
-                        <h5 class="card-title">Configuração Atual</h5>
-                        <p id="currentConfig" class="card-text">Carregando...</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card status-card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Ações</h5>
-                        <button class="btn btn-primary me-2" onclick="checkStatus()">Atualizar Status</button>
-                        <button class="btn btn-warning" onclick="resetConfig()">Redefinir Config</button>
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="senha" class="form-label">Senha do Dia</label>
+                                <input type="password" class="form-control" id="senha" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Formulário de Configuração -->
-        <div class="card">
-            <div class="card-body">
-                <h5 class="card-title">Configuração da API</h5>
-                <form id="configForm" class="mt-3">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Servidor do Banco</label>
-                            <input type="text" class="form-control" id="dbServer" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Nome do Banco</label>
-                            <input type="text" class="form-control" id="dbName" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">IP da API</label>
-                            <input type="text" class="form-control" id="apiHost" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Porta da API</label>
-                            <input type="number" class="form-control" id="apiPort" required>
+    <!-- Conteúdo Principal -->
+    <div id="mainContent">
+        <nav class="navbar navbar-dark bg-dark">
+            <div class="container">
+                <span class="navbar-brand mb-0 h1">API SQL Server - Administração</span>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <!-- Status da API -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card status-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Status da API</h5>
+                            <p id="apiStatus" class="card-text">Carregando...</p>
                         </div>
                     </div>
-                    <div class="mt-3">
-                        <button type="submit" class="btn btn-success">Salvar Configurações</button>
+                </div>
+                <div class="col-md-4">
+                    <div class="card status-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Configuração Atual</h5>
+                            <p id="currentConfig" class="card-text">Carregando...</p>
+                        </div>
                     </div>
-                </form>
+                </div>
+                <div class="col-md-4">
+                    <div class="card status-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Ações</h5>
+                            <button class="btn btn-primary me-2" onclick="checkStatus()">Atualizar Status</button>
+                            <button class="btn btn-warning" onclick="resetConfig()">Redefinir Config</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário de Configuração -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Configuração da API</h5>
+                    <form id="configForm" class="mt-3">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Servidor do Banco</label>
+                                <input type="text" class="form-control" id="dbServer" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nome do Banco</label>
+                                <input type="text" class="form-control" id="dbName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">IP da API</label>
+                                <input type="text" class="form-control" id="apiHost" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Porta da API</label>
+                                <input type="number" class="form-control" id="apiPort" required>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-success">Salvar Configurações</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
+        // Função para verificar a senha
+        function verificarSenha(senha) {
+            const data = new Date();
+            const dia = data.getDate();
+            const mes = data.getMonth() + 1;
+            const senhaDoDia = (dia * mes + 2012).toString();
+            return senha === senhaDoDia;
+        }
+
+        // Handler do formulário de login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const senha = document.getElementById('senha').value;
+            
+            if (verificarSenha(senha)) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                // Chamar checkStatus após login bem-sucedido
+                checkStatus();
+            } else {
+                alert('Senha incorreta!');
+            }
+        });
+
         async function checkStatus() {
             try {
                 const response = await fetch('/status');

@@ -21,6 +21,15 @@ BEGIN
 END;
 
 
+CREATE TABLE [dbo].[Avaliacoes] (
+    [ID] INT IDENTITY(1,1) PRIMARY KEY,
+    [Avaliacao] INT NOT NULL,
+    [Usuario] NVARCHAR(100) NOT NULL,
+    [DataAvaliacao] DATETIME DEFAULT GETDATE(),
+    [CodLoja] INT NULL
+);
+
+
 ---- SELECT para buscar as informações -----
 
 SELECT  DISTINCT

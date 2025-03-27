@@ -25,7 +25,7 @@ class ApiConfig {
 
   static Future<void> loadConfig() async {
     final prefs = await SharedPreferences.getInstance();
-    baseUrl = prefs.getString('baseUrl') ?? '222.222.3.30';
+    baseUrl = prefs.getString('baseUrl') ?? '';
     port = prefs.getString('port') ?? '3000';
     codLoja = prefs.getString('codLoja') ?? '1';
     hostName = prefs.getString('hostName') ?? Platform.localHostname;
@@ -551,6 +551,8 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
   String _currentClientName = '';
   List<Map<String, dynamic>> _previousVendas = [];
   final GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
+  bool _avaliacaoRealizada = false;
+  String _ultimaVendaAvaliada = '';
 
   @override
   void initState() {
@@ -1061,14 +1063,13 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        // Ao invés de bloquear o retorno, mostramos a tela de configuração
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => const ConfigScreen(),
           ),
         );
-        return false; // Impede o comportamento padrão de voltar
+        return false;
       },
       child: Scaffold(
         backgroundColor: Colors.grey[50],
@@ -1150,24 +1151,52 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
                     width: 1,
                     color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
                   ),
-                  // Lista de Itens
+                  // Lista de Itens e Avaliação
                   Expanded(
                     flex: 5,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
-                      child: AnimatedList(
-                        key: _listKey,
-                        initialItemCount: vendasList.length,
-                        itemBuilder: (context, index, animation) {
-                          if (index >= vendasList.length) {
-                            return const SizedBox.shrink();
-                          }
-                          return _buildItemCard(
-                            context: context,
-                            venda: vendasList[index],
-                            animation: animation,
-                          );
-                        },
+                      child: Column(
+                        children: [
+                          // Lista de Itens
+                          Expanded(
+                            child: AnimatedList(
+                              key: _listKey,
+                              initialItemCount: vendasList.length,
+                              itemBuilder: (context, index, animation) {
+                                if (index >= vendasList.length) {
+                                  return const SizedBox.shrink();
+                                }
+                                return _buildItemCard(
+                                  context: context,
+                                  venda: vendasList[index],
+                                  animation: animation,
+                                );
+                              },
+                            ),
+                          ),
+                          // Sistema de Avaliação
+                          if (vendasList[0]['usuario'] != null) ...[
+                            const SizedBox(height: 16),
+                            Card(
+                              elevation: 0,
+                              margin: EdgeInsets.zero,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                  ),
+                                ),
+                                child: _buildAvaliacaoWidget(
+                                  context, 
+                                  vendasList[0]['usuario'].toString(),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                   ),
@@ -1375,6 +1404,170 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
     );
   }
 
+  Widget _buildAvaliacaoButton({
+    required BuildContext context,
+    required String emoji,
+    required int valor,
+    required String texto,
+    required String usuario,
+  }) {
+    return InkWell(
+      onTap: () async {
+        try {
+          await _salvarAvaliacao(valor, usuario);
+          setState(() {
+            _avaliacaoRealizada = true;
+            _ultimaVendaAvaliada = _previousVendas.isNotEmpty 
+                ? _previousVendas[0]['NUMVENDA'].toString() 
+                : '';
+          });
+        } catch (e) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Erro ao salvar avaliação: ${e.toString()}'),
+                backgroundColor: Colors.red,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            );
+          }
+        }
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            emoji,
+            style: const TextStyle(fontSize: 32),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            texto,
+            style: TextStyle(
+              fontSize: 12,
+              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAvaliacaoWidget(BuildContext context, String usuario) {
+    // Verifica se já existe uma avaliação para esta venda
+    String numVendaAtual = _previousVendas.isNotEmpty ? _previousVendas[0]['NUMVENDA'].toString() : '';
+    
+    // Reset da avaliação quando mudar o número da venda
+    if (numVendaAtual != '' && numVendaAtual != _ultimaVendaAvaliada) {
+      _avaliacaoRealizada = false;
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(
+                  _avaliacaoRealizada ? Icons.check_circle : Icons.star_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _avaliacaoRealizada 
+                          ? 'Obrigado pela sua avaliação!'
+                          : 'Como foi seu atendimento?',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                    if (!_avaliacaoRealizada)
+                      Text(
+                        'Sua opinião é muito importante para nós',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (!_avaliacaoRealizada) ...[
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                _buildAvaliacaoButton(
+                  context: context,
+                  emoji: '😞',
+                  valor: 1,
+                  texto: 'Ruim',
+                  usuario: usuario,
+                ),
+                _buildAvaliacaoButton(
+                  context: context,
+                  emoji: '😐',
+                  valor: 2,
+                  texto: 'Regular',
+                  usuario: usuario,
+                ),
+                _buildAvaliacaoButton(
+                  context: context,
+                  emoji: '🙂',
+                  valor: 3,
+                  texto: 'Bom',
+                  usuario: usuario,
+                ),
+                _buildAvaliacaoButton(
+                  context: context,
+                  emoji: '😊',
+                  valor: 4,
+                  texto: 'Muito Bom',
+                  usuario: usuario,
+                ),
+                _buildAvaliacaoButton(
+                  context: context,
+                  emoji: '😄',
+                  valor: 5,
+                  texto: 'Excelente',
+                  usuario: usuario,
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   Widget _buildErrorState(BuildContext context, dynamic error) {
     return Center(
       child: Column(
@@ -1419,6 +1612,34 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
         ],
       ),
     );
+  }
+
+  Future<void> _salvarAvaliacao(int valor, String usuario) async {
+    try {
+      print('Enviando avaliação: valor=$valor, usuario=$usuario'); // Debug print
+
+      final response = await http.post(
+        Uri.parse('${ApiConfig.fullUrl}/avaliacao'),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: json.encode({
+          'avaliacao': valor, // Mudei de 'valor' para 'avaliacao' para corresponder à API
+          'usuario': usuario,
+          'codLoja': ApiConfig.codLoja, // Adicionando o código da loja se necessário
+        }),
+      );
+
+      print('Status code: ${response.statusCode}'); // Debug print
+      print('Resposta: ${response.body}'); // Debug print
+
+      if (response.statusCode != 200) {
+        throw Exception('Erro ao salvar avaliação: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Erro ao enviar avaliação: $e');
+      rethrow;
+    }
   }
 }
 
