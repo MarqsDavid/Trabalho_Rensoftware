@@ -579,6 +579,119 @@ WHERE data BETWEEN DATEADD(DAY, -2, GETDATE()) AND GETDATE();`;
       res.sendFile(path.join(CONFIG_DIR, 'admin.html'));
     });
 
+    // Endpoint para autenticação
+    app.post('/auth-supervisor', async (req, res) => {
+      try {
+        const { usuario, senha } = req.body;
+
+        // Criar hash MD5 da senha fornecida para comparação
+        const md5Hash = crypto.createHash('md5').update(senha).digest('hex');
+
+        const query = `
+          SELECT Nome, ESuperv 
+          FROM UsuarioNew 
+          WHERE Nome = @usuario 
+          AND Senha = @senha 
+          AND ESuperv = 'S'
+        `;
+
+        const result = await pool.request()
+          .input('usuario', sql.NVarChar, usuario)
+          .input('senha', sql.NVarChar, md5Hash)
+          .query(query);
+
+        if (result.recordset.length > 0) {
+          res.json({
+            success: true,
+            message: 'Autenticação bem-sucedida',
+            user: result.recordset[0]
+          });
+        } else {
+          res.status(401).json({
+            success: false,
+            message: 'Usuário ou senha inválidos ou sem permissão de supervisor'
+          });
+        }
+      } catch (error) {
+        console.error('Erro na autenticação:', error);
+        res.status(500).json({
+          success: false,
+          message: `Erro na autenticação: ${error.message}`
+        });
+      }
+    });
+
+    // Atualizar o endpoint de estatísticas para verificar autenticação
+    app.get('/estatisticas-avaliacoes', async (req, res) => {
+      try {
+        const query = `
+          SELECT 
+            COUNT(*) as TotalAvaliacoes,
+            AVG(CAST(Avaliacao as FLOAT)) as MediaAvaliacoes,
+            COUNT(CASE WHEN Avaliacao = 5 THEN 1 END) as Nota5,
+            COUNT(CASE WHEN Avaliacao = 4 THEN 1 END) as Nota4,
+            COUNT(CASE WHEN Avaliacao = 3 THEN 1 END) as Nota3,
+            COUNT(CASE WHEN Avaliacao = 2 THEN 1 END) as Nota2,
+            COUNT(CASE WHEN Avaliacao = 1 THEN 1 END) as Nota1,
+            MAX(CONVERT(DATE, DataAvaliacao)) as UltimaAvaliacao
+          FROM Avaliacoes;
+
+          SELECT TOP 10 
+            CodLoja,
+            COUNT(*) as TotalAvaliacoes,
+            AVG(CAST(Avaliacao as FLOAT)) as MediaAvaliacoes
+          FROM Avaliacoes
+          GROUP BY CodLoja
+          ORDER BY MediaAvaliacoes DESC;
+        `;
+
+        const result = await pool.request().query(query);
+        
+        res.json({
+          success: true,
+          estatisticasGerais: result.recordsets[0][0],
+          topLojas: result.recordsets[1]
+        });
+      } catch (error) {
+        console.error('Erro ao buscar estatísticas:', error);
+        res.status(500).json({
+          success: false,
+          message: `Erro ao buscar estatísticas: ${error.message}`
+        });
+      }
+    });
+
+    app.get('/avaliacoes-por-usuario', async (req, res) => {
+      try {
+        const query = `
+          SELECT 
+            Usuario,
+            COUNT(*) as TotalAvaliacoes,
+            AVG(CAST(Avaliacao as FLOAT)) as MediaAvaliacoes,
+            COUNT(CASE WHEN Avaliacao = 5 THEN 1 END) as Nota5,
+            COUNT(CASE WHEN Avaliacao = 4 THEN 1 END) as Nota4,
+            COUNT(CASE WHEN Avaliacao = 3 THEN 1 END) as Nota3,
+            COUNT(CASE WHEN Avaliacao = 2 THEN 1 END) as Nota2,
+            COUNT(CASE WHEN Avaliacao = 1 THEN 1 END) as Nota1
+          FROM Avaliacoes
+          GROUP BY Usuario
+          ORDER BY TotalAvaliacoes DESC;
+        `;
+
+        const result = await pool.request().query(query);
+        res.json({
+          success: true,
+          avaliacoesPorUsuario: result.recordset
+        });
+      } catch (error) {
+        console.error('Erro ao buscar avaliações por usuário:', error);
+        res.status(500).json({
+          success: false,
+          message: `Erro ao buscar avaliações por usuário: ${error.message}`
+        });
+      }
+    });
+
     app.listen(port, () => {
       console.log(`API rodando em http://${config.API_HOST}:${port}`);
     });

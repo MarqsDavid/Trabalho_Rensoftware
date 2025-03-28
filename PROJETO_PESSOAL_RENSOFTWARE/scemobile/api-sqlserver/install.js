@@ -168,6 +168,13 @@ oShellLink.Arguments = "http://${config.API_HOST}:${config.API_PORT}/admin.html"
 oShellLink.WorkingDirectory = "C:\\ApiSqlServer"
 oShellLink.Save
 
+' Criar atalho das Estatísticas na pasta C:\\ApiSqlServer
+Set oShellLink = WshShell.CreateShortcut("C:\\ApiSqlServer\\Estatísticas de Avaliações.lnk")
+oShellLink.TargetPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+oShellLink.Arguments = "http://${config.API_HOST}:${config.API_PORT}/estatisticas.html"
+oShellLink.WorkingDirectory = "C:\\ApiSqlServer"
+oShellLink.Save
+
 ' Criar atalho da API na pasta Startup
 Set oShellLink = WshShell.CreateShortcut("${path.join(startupFolder, 'API SQL Server.lnk')}")
 oShellLink.TargetPath = "C:\\ApiSqlServer\\start-api.bat"
@@ -432,6 +439,343 @@ oShellLink.Save`;
 `;
 
         fs.writeFileSync(path.join(INSTALL_DIR, 'admin.html'), adminHtmlContent);
+
+        // Adicione este conteúdo antes do final da função instalar()
+        const estatisticasHtmlContent = `
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatísticas de Avaliações</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .card { transition: all 0.3s ease; }
+        .card:hover { transform: translateY(-5px); }
+        #mainContent { display: none; }
+        #loginScreen { display: block; }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="text-center">Login Supervisor</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="usuario" class="form-label">Usuário</label>
+                                <input type="text" class="form-control" id="usuario" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="senha" class="form-label">Senha</label>
+                                <input type="password" class="form-control" id="senha" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div id="mainContent">
+        <nav class="navbar navbar-dark bg-dark">
+            <div class="container">
+                <span class="navbar-brand mb-0 h1">Estatísticas de Avaliações</span>
+                <div>
+                    <button class="btn btn-outline-light" onclick="atualizarEstatisticas()">
+                        <i class="bi bi-arrow-clockwise"></i> Atualizar
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <!-- Resumo Geral -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Total de Avaliações</h5>
+                            <h2 id="totalAvaliacoes" class="text-primary">-</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Média Geral</h5>
+                            <h2 id="mediaGeral" class="text-success">-</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Última Avaliação</h5>
+                            <h2 id="ultimaAvaliacao" class="text-info">-</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Avaliações 5 Estrelas</h5>
+                            <h2 id="avaliacoes5" class="text-warning">-</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Distribuição das Avaliações</h5>
+                            <canvas id="graficoDistribuicao"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Top 10 Lojas</h5>
+                            <canvas id="graficoTopLojas"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 mt-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Avaliações por Usuário</h5>
+                            <div style="height: 400px;">
+                                <canvas id="graficoUsuarios"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let graficoDistribuicao;
+        let graficoTopLojas;
+        let graficoUsuarios;
+
+        function formatarData(dataStr) {
+            if (!dataStr) return '-';
+            const data = new Date(dataStr);
+            return data.toLocaleDateString('pt-BR');
+        }
+
+        function criarGraficoDistribuicao(dados) {
+            const ctx = document.getElementById('graficoDistribuicao').getContext('2d');
+            if (graficoDistribuicao) graficoDistribuicao.destroy();
+            
+            graficoDistribuicao = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1 Estrela', '2 Estrelas', '3 Estrelas', '4 Estrelas', '5 Estrelas'],
+                    datasets: [{
+                        label: 'Quantidade de Avaliações',
+                        data: [dados.Nota1, dados.Nota2, dados.Nota3, dados.Nota4, dados.Nota5],
+                        backgroundColor: [
+                            '#dc3545',
+                            '#ffc107',
+                            '#fd7e14',
+                            '#20c997',
+                            '#198754'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function criarGraficoTopLojas(dados) {
+            const ctx = document.getElementById('graficoTopLojas').getContext('2d');
+            if (graficoTopLojas) graficoTopLojas.destroy();
+            
+            graficoTopLojas = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dados.map(d => 'Loja ' + d.CodLoja),
+                    datasets: [{
+                        label: 'Média das Avaliações',
+                        data: dados.map(d => d.MediaAvaliacoes.toFixed(2)),
+                        backgroundColor: '#0d6efd'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5
+                        }
+                    }
+                }
+            });
+        }
+
+        function criarGraficoUsuarios(dados) {
+            const ctx = document.getElementById('graficoUsuarios').getContext('2d');
+            if (graficoUsuarios) graficoUsuarios.destroy();
+            
+            const usuarios = dados.map(d => d.Usuario);
+            const mediaAvaliacoes = dados.map(d => d.MediaAvaliacoes.toFixed(2));
+            const totalAvaliacoes = dados.map(d => d.TotalAvaliacoes);
+            
+            graficoUsuarios = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: usuarios,
+                    datasets: [
+                        {
+                            label: 'Média das Avaliações',
+                            data: mediaAvaliacoes,
+                            backgroundColor: '#198754',
+                            yAxisID: 'y',
+                        },
+                        {
+                            label: 'Total de Avaliações',
+                            data: totalAvaliacoes,
+                            backgroundColor: '#0d6efd',
+                            yAxisID: 'y1',
+                            type: 'line'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Média das Avaliações'
+                            }
+                        },
+                        y1: {
+                            beginAtZero: true,
+                            position: 'right',
+                            grid: {
+                                drawOnChartArea: false
+                            },
+                            title: {
+                                display: true,
+                                text: 'Total de Avaliações'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const datasetLabel = context.dataset.label;
+                                    const value = context.parsed.y;
+                                    return \`\${datasetLabel}: \${value}\`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        async function autenticarUsuario(usuario, senha) {
+            try {
+                const response = await fetch('/auth-supervisor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ usuario, senha })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('loginScreen').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                    // Carregar estatísticas após login bem-sucedido
+                    atualizarEstatisticas();
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Erro na autenticação:', error);
+                alert('Erro ao tentar fazer login');
+            }
+        }
+
+        // Handler do formulário de login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const usuario = document.getElementById('usuario').value;
+            const senha = document.getElementById('senha').value;
+            await autenticarUsuario(usuario, senha);
+        });
+
+        async function atualizarEstatisticas() {
+            try {
+                const responseStats = await fetch('/estatisticas-avaliacoes');
+                const dataStats = await responseStats.json();
+                
+                if (dataStats.success) {
+                    const stats = dataStats.estatisticasGerais;
+                    
+                    document.getElementById('totalAvaliacoes').textContent = stats.TotalAvaliacoes;
+                    document.getElementById('mediaGeral').textContent = stats.MediaAvaliacoes.toFixed(2);
+                    document.getElementById('ultimaAvaliacao').textContent = formatarData(stats.UltimaAvaliacao);
+                    document.getElementById('avaliacoes5').textContent = stats.Nota5;
+                    
+                    criarGraficoDistribuicao(stats);
+                    criarGraficoTopLojas(dataStats.topLojas);
+                    
+                    // Buscar e criar gráfico de usuários
+                    const responseUsers = await fetch('/avaliacoes-por-usuario');
+                    const dataUsers = await responseUsers.json();
+                    
+                    if (dataUsers.success) {
+                        criarGraficoUsuarios(dataUsers.avaliacoesPorUsuario);
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao buscar estatísticas:', error);
+                alert('Erro ao carregar estatísticas');
+            }
+        }
+
+        // Carregar estatísticas iniciais
+        atualizarEstatisticas();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+`;
+
+        fs.writeFileSync(path.join(INSTALL_DIR, 'estatisticas.html'), estatisticasHtmlContent);
 
     } catch (error) {
         console.error('Erro durante a instalação:', error);
